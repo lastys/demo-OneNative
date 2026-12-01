@@ -304,7 +304,7 @@ class SwipeCompleteViewController: UIViewController {
                 animator.continueAnimation(withTimingParameters: nil, durationFactor: 0)
             }
         }
-        link.append(to: .main, forMode: .common)
+        link.add(to: .main, forMode: .common)
         motionReleaseLink = link
     }
 }

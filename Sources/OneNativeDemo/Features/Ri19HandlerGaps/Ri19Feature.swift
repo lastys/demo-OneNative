@@ -29,7 +29,7 @@ extension Feature {
                  whatYouShouldSee: "Each tap answers at once and nothing crashes (the screen owns its ViewModel; the Android original gets it from ViewModelProvider)."),
         ],
         entries: [
-            Entry(id: "handler", title: "Handler screen") { AnyView(ActivityActionsView().oneNativeToasts()) },
+            Entry(id: "handler", title: "Handler screen") { AnyView(MainActor.assumeIsolated { ActivityActionsView().oneNativeToasts() }) },
         ]
     )
 }
