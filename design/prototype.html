@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneNative Demo prototype</title>
+<style>
+  :root {
+    --paper: #F7F4EF; --surface: #FFFFFF; --sunken: #EFEAE2; --ink: #1E1A16; --ink-soft: #6A625A; --ink-faint: #A39A90;
+    --hair: #E3DCD2; --accent: #A8431F; --accent-soft: #F3E1D8; --teal: #1F6F6B; --teal-soft: #DCEDEB;
+    --pass: #2E7D4F; --pass-soft: #DFF1E6; --wait: #9A6A00; --wait-soft: #FBEFD2; --fail: #B3261E; --fail-soft: #F9DEDC;
+    --page: #E9E4DC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140F; --surface: #221E19; --sunken: #2B2620; --ink: #F2EDE6; --ink-soft: #B9B0A5; --ink-faint: #7E766C;
+      --hair: #39322B; --accent: #E07A55; --accent-soft: #3B2419; --teal: #6CC2BC; --teal-soft: #173230;
+      --pass: #7BCB98; --pass-soft: #19301F; --wait: #E2B24D; --wait-soft: #33290F; --fail: #F2A49C; --fail-soft: #3A1D1A; --page: #0F0D0A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #17140F; --surface: #221E19; --sunken: #2B2620; --ink: #F2EDE6; --ink-soft: #B9B0A5; --ink-faint: #7E766C;
+    --hair: #39322B; --accent: #E07A55; --accent-soft: #3B2419; --teal: #6CC2BC; --teal-soft: #173230;
+    --pass: #7BCB98; --pass-soft: #19301F; --wait: #E2B24D; --wait-soft: #33290F; --fail: #F2A49C; --fail-soft: #3A1D1A; --page: #0F0D0A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 -apple-system, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; }
+  header.page { max-width: 1180px; margin: 0 auto; padding: 28px 16px 8px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header.page h1 { font-size: 22px; margin: 0; }
+  header.page p { margin: 2px 0 0; color: var(--ink-soft); max-width: 620px; }
+  .brand-board { max-width: 1180px; margin: 8px auto 0; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .board { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 16px; }
+  .board h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; }
+  .icons { display: flex; gap: 14px; align-items: end; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sw { border-radius: 10px; height: 44px; border: 1px solid var(--hair); }
+  .swatches small { display: block; font-size: 11px; line-height: 1.3; color: var(--ink-soft); margin-top: 6px; }
+  .stage { max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; justify-items: center; }
+  .device-label { font-weight: 600; font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .phone { width: 340px; height: 700px; max-width: calc(100vw - 32px); border-radius: 46px; background: #0B0A09; padding: 11px; box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+  .phone.android { border-radius: 30px; }
+  .screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--paper); position: relative; display: flex; flex-direction: column; }
+  .android .screen { border-radius: 22px; }
+  .status { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 13px; font-weight: 600; }
+  .android .status { height: 30px; padding: 0 18px; font-weight: 500; font-size: 12px; }
+  .scroll { flex: 1; overflow-y: auto; padding: 0 16px 20px; }
+  .scroll::-webkit-scrollbar { width: 0; }
+  /* iOS look */
+  .navbar { display: flex; align-items: center; gap: 6px; height: 40px; color: var(--accent); font-size: 16px; }
+  .navbar button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 2px; }
+  .large-title { display: flex; align-items: center; gap: 10px; margin: 4px 0 2px; }
+  .large-title h3 { font-size: 30px; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+  .sub { color: var(--ink-soft); font-size: 13px; margin: 0 0 14px; }
+  /* Android look */
+  .appbar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 4px; }
+  .appbar h3 { font-size: 21px; font-weight: 500; margin: 0; flex: 1; }
+  .appbar button { all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .appbar button:hover { background: var(--sunken); }
+  .summary { display: flex; gap: 8px; margin-bottom: 14px; }
+  .stat { flex: 1; background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 10px 12px; }
+  .android .stat { border: none; background: var(--sunken); border-radius: 16px; }
+  .stat b { font-size: 20px; display: block; }
+  .stat span { font-size: 12px; color: var(--ink-soft); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 2px; }
+  .chip { all: unset; cursor: pointer; white-space: nowrap; font-size: 12.5px; padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hair); color: var(--ink-soft); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .android .chip { border-radius: 8px; padding: 6px 12px; }
+  .android .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .card { all: unset; display: block; cursor: pointer; background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; }
+  .card:hover { border-color: var(--ink-faint); }
+  .android .card { border: none; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06); }
+  .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .fid { font: 600 11.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--sunken); padding: 4px 7px; border-radius: 6px; }
+  .dir { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; display: inline-flex; gap: 4px; align-items: center; }
+  .dir.i2a { background: var(--accent-soft); color: var(--accent); }
+  .dir.a2i { background: var(--teal-soft); color: var(--teal); }
+  .dir.both { background: var(--sunken); color: var(--ink-soft); }
+  .pill { margin-left: auto; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+  .pill.pass { background: var(--pass-soft); color: var(--pass); }
+  .pill.wait { background: var(--wait-soft); color: var(--wait); }
+  .card h4 { margin: 0; font-size: 16px; }
+  .card p { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .hero { background: var(--surface); border: 1px solid var(--hair); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+  .android .hero { border: none; background: var(--sunken); }
+  .hero p { margin: 8px 0 0; font-size: 13.5px; }
+  .compare { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 9px 10px; border-radius: 12px; background: var(--paper); border: 1px dashed var(--hair); font-size: 12.5px; color: var(--ink-soft); }
+  .start { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: var(--accent); color: #fff; font-weight: 600; padding: 13px 16px; border-radius: 14px; margin-bottom: 8px; }
+  .android .start { border-radius: 999px; padding: 12px 20px; }
+  .section-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 2px 8px; display: flex; justify-content: space-between; align-items: center; }
+  .progress { height: 6px; background: var(--sunken); border-radius: 99px; overflow: hidden; margin: 0 2px 10px; }
+  .progress i { display: block; height: 100%; background: var(--pass); border-radius: 99px; transition: width .25s; }
+  .step { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 12px 13px; margin-bottom: 10px; }
+  .android .step { border: none; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06); }
+  .step h5 { margin: 0 0 8px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .num { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 11.5px; flex: none; }
+  .kv { font-size: 12.5px; margin: 0 0 7px; }
+  .kv b { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1px; }
+  .verdict { display: flex; gap: 6px; margin-top: 4px; }
+  .verdict button { all: unset; cursor: pointer; flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; padding: 7px 0; border-radius: 10px; background: var(--sunken); color: var(--ink-soft); }
+  .verdict button[data-on="pass"] { background: var(--pass-soft); color: var(--pass); }
+  .verdict button[data-on="fail"] { background: var(--fail-soft); color: var(--fail); }
+  .copy { all: unset; cursor: pointer; display: block; text-align: center; font-weight: 600; color: var(--accent); padding: 12px; border: 1px solid var(--hair); border-radius: 14px; background: var(--surface); }
+  .toast { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: 12.5px; padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; }
+  .run-pill { position: absolute; left: 14px; bottom: 16px; background: rgba(30,26,22,.86); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .notes { max-width: 1180px; margin: 0 auto 48px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .notes .board p, .notes .board li { font-size: 13.5px; color: var(--ink-soft); }
+  .notes ul { padding-left: 18px; margin: 0; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<header class="page">
+  <div id="logo-lockup"></div>
+  <div>
+    <h1>OneNative Demo — design prototype</h1>
+    <p>One launcher for both demo apps. Each feature has the same id on iPhone and Android, says which way it converts, shows its run status, and lets you mark each step pass or fail on the device. Tap a feature in either phone.</p>
+  </div>
+</header>
+
+<section class="brand-board">
+  <div class="board"><h2>Logo and app icons</h2><div class="icons" id="icons"></div></div>
+  <div class="board"><h2>Colour</h2>
+    <div class="swatches">
+      <div><div class="sw" style="background:var(--accent)"></div><small>Accent · iOS → Android</small></div>
+      <div><div class="sw" style="background:var(--teal)"></div><small>Teal · Android → iOS</small></div>
+      <div><div class="sw" style="background:var(--pass)"></div><small>Passed</small></div>
+      <div><div class="sw" style="background:var(--wait)"></div><small>Waiting for a run</small></div>
+    </div>
+  </div>
+</section>
+
+<main class="stage">
+  <div><div class="device-label">iPhone · SwiftUI, iOS look</div><div class="phone" id="ios"></div></div>
+  <div><div class="device-label">Android · Jetpack Compose, Material 3 look</div><div class="phone android" id="android"></div></div>
+</main>
+
+<section class="notes">
+  <div class="board"><h2>What changes</h2><ul>
+    <li>A logo and an app icon: two phones that overlap, the shared part is what OneNative converts.</li>
+    <li>Launcher cards with the feature id, the conversion direction, and the run status (from TESTS.md, built into the app).</li>
+    <li>Filters: iOS → Android, Android → iOS, waiting for a run.</li>
+    <li>Feature page: summary, "Start" buttons, then each step as a card with Pass / Fail on the device and a progress bar.</li>
+    <li>"Copy results" puts the step results on the clipboard as TESTS.md rows, ready to paste or send.</li>
+  </ul></div>
+  <div class="board"><h2>Same features on both</h2><p>The Android demo lists the same ids. For an iOS → Android feature it runs OneNative's converted Compose; for an Android → iOS feature it runs the Android original. Open the same id on both phones to compare.</p></div>
+  <div class="board"><h2>Not in this prototype</h2><p>The feature screens themselves (they stay as they are), and real data: the statuses and steps here are taken from TESTS.md as of 29 Nov; ri-13 and ri-14 have their real steps, the others a sample.</p></div>
+</section>
+
+<script>
+const FEATURES = [
+  { id: "ri-14", title: "Compose animations, converted", ticket: "remaining-issues 28", dir: "a2i", status: "wait", entries: ["Start the converted animations"],
+    summary: "A Compose screen of compose-samples animation shapes, converted to SwiftUI; numbers animate frame by frame.",
+    steps: [["The pulse", "Watch the two squares at the bottom.", "The black square fades 1 s each way, evenly."],
+            ["Two springs", "Tap “1. Tap to expand”, then again.", "The bar grows with no bounce; the cyan box overshoots and settles."],
+            ["A change in mid-flight", "Tap expand twice quickly.", "Both turn round smoothly, no jump."],
+            ["A value read in a condition", "Tap “2. Tap to show / hide”, then again.", "The label slides in after 0.2 s and disappears only when fully out."]] },
+  { id: "ri-13", title: "Drawing, gestures and animation", ticket: "remaining-issues 12", dir: "both", status: "pass", entries: ["Drawing at the animation checkpoints", "The converted layout, live", "Tap gestures, converted", "Bark's group header", "Bark's expansion spring"],
+    summary: "Android custom views and Compose taps converted to SwiftUI; Bark's group header and spring, original.",
+    steps: [["Drawing at the checkpoints", "Pick each checkpoint and compare with the Android screenshot.", "The same drawing, size and place."],
+            ["The live drawing", "Watch 5 s, then drag in the frame.", "The tick turns once every 2 s; the dot follows the finger."],
+            ["Bark's clear asks twice", "Tap X, then Clear, then the arrow.", "X expands into Clear; only the second tap clears."]] },
+  { id: "ri-12", title: "Android layouts, converted to iOS", ticket: "remaining-issues 10", dir: "a2i", status: "pass", entries: ["Start the Android layouts check"], summary: "Two of Google's ConstraintLayout examples as UIKit Auto Layout, frame by frame against Android.", steps: [["Every view is where Android put it", "Read the line at the top.", "14 of 14 views in green."]] },
+  { id: "ri-11", title: "Real screens, converted", ticket: "remaining-issues 10", dir: "i2a", status: "pass", entries: ["Start the real screens run"], summary: "Six real Wikipedia XIB screens beside OneNative's converted Compose screens.", steps: [["Each screen", "Open each of the six screens.", "Each shows in its box; no crash."]] },
+  { id: "ri-10", title: "Real constraint-heavy screens", ticket: "remaining-issues 10", dir: "i2a", status: "pass", entries: ["Start the real screens check"], summary: "Constraints of real Wikipedia screens against OneNative's solver.", steps: [["All cases", "Read the line at the top.", "3 of 3 cases match the solver."]] },
+  { id: "ri-09", title: "Auto Layout runtime", ticket: "remaining-issues 09", dir: "i2a", status: "pass", entries: ["Start the Auto Layout check"], summary: "Twelve UIKit Auto Layout cases against OneNative's solver.", steps: [["All cases", "Read the line at the top.", "12 of 12 cases match the solver."]] },
+  { id: "fcd-10", title: "Full-screen cover", ticket: "fullscreen-cover-destination 10", dir: "i2a", status: "pass", entries: ["Start the Navigation demo", "Start the Cover lab"], summary: "The Navigation demo's full-screen covers, as SwiftUI shows them and as OneNative converts them.", steps: [["A cover covers", "Tap “Browse the Catalog”.", "The catalog covers the whole screen."]] },
+];
+const DIR = { i2a: "iOS → Android", a2i: "Android → iOS", both: "Both ways" };
+const results = {};   // feature id -> step index -> "pass" | "fail"
+
+function mark(size, rounded) {
+  // Two overlapping phones; the overlap (what OneNative converts) in the accent colour.
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    ${rounded ? `<rect width="64" height="64" rx="${rounded}" fill="var(--ink)"/>` : ""}
+    <path d="M27 22a7 7 0 0 1 7-7h3v29a7 7 0 0 1-7 7h-3z" fill="var(--accent)"/>
+    <rect x="12" y="11" width="25" height="40" rx="7" fill="none" stroke="${rounded ? "#F7F4EF" : "var(--ink)"}" stroke-width="4"/>
+    <rect x="27" y="15" width="25" height="40" rx="7" fill="none" stroke="var(--teal)" stroke-width="4"/>
+
+  </svg>`;
+}
+document.getElementById("logo-lockup").innerHTML = mark(52, 0);
+document.getElementById("icons").innerHTML =
+  `<div>${mark(64, 15)}<small style="font-size:11px;color:var(--ink-soft)">iOS icon</small></div>
+   <div>${mark(64, 32)}<small style="font-size:11px;color:var(--ink-soft)">Android icon</small></div>
+   <div style="display:flex;gap:8px;align-items:center">${mark(30, 0)}<b style="font-size:20px">OneNative</b><span style="color:var(--ink-soft);font-size:20px">Demo</span></div>`;
+
+const chevronLeft = `<svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrowBack = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>`;
+
+function makeApp(root, platform) {
+  const state = { view: "launcher", feature: null, filter: "all" };
+  const screen = document.createElement("div"); screen.className = "screen"; root.appendChild(screen);
+  const isAndroid = platform === "android";
+
+  function statusBar() { return `<div class="status"><span>9:41</span><span>${isAndroid ? "▲ ▮ 100%" : "●●● ▮"}</span></div>`; }
+
+  function launcher() {
+    const passed = FEATURES.filter(f => f.status === "pass").length, waiting = FEATURES.length - passed;
+    const shown = FEATURES.filter(f => state.filter === "all" || (state.filter === "wait" ? f.status === "wait" : f.dir === state.filter || f.dir === "both"));
+    const header = isAndroid
+      ? `<div class="appbar">${mark(30, 0)}<h3>OneNative Demo</h3></div><p class="sub">Android · same features as the iPhone app</p>`
+      : `<div class="navbar"></div><div class="large-title">${mark(34, 0)}<h3>OneNative</h3></div><p class="sub">iPhone runs of the OneNative tracker</p>`;
+    return `${statusBar()}<div class="scroll">${header}
+      <div class="summary"><div class="stat"><b>${passed}</b><span>passed on a device</span></div><div class="stat"><b>${waiting}</b><span>waiting for a run</span></div></div>
+      <div class="chips">${[["all","All"],["i2a","iOS → Android"],["a2i","Android → iOS"],["wait","Waiting"]].map(([k,l]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.filter===k}">${l}</button>`).join("")}</div>
+      ${shown.map(f => `<button class="card" data-open="${f.id}">
+        <div class="card-top"><span class="fid">${f.id}</span><span class="dir ${f.dir}">${DIR[f.dir]}</span><span class="pill ${f.status}">${f.status === "pass" ? "Passed" : "Waiting"}</span></div>
+        <h4>${f.title}</h4><p>${f.ticket} · ${f.steps.length} steps</p></button>`).join("")}
+    </div>`;
+  }
+
+  function detail() {
+    const f = FEATURES.find(x => x.id === state.feature);
+    const r = results[f.id] || {}; const done = Object.keys(r).length;
+    const back = isAndroid
+      ? `<div class="appbar"><button data-back aria-label="Back">${arrowBack}</button><h3>${f.id}</h3></div>`
+      : `<div class="navbar"><button data-back>${chevronLeft}<span>OneNative</span></button></div>`;
+    return `${statusBar()}<div class="scroll">${back}
+      <div class="hero"><div class="card-top"><span class="fid">${f.id}</span><span class="dir ${f.dir}">${DIR[f.dir]}</span><span class="pill ${f.status}">${f.status === "pass" ? "Passed" : "Waiting"}</span></div>
+        <h4 style="margin:0;font-size:19px">${f.title}</h4><p>${f.summary}</p>
+        <div class="compare">${mark(22,0)}<span>Open <b>${f.id}</b> in the ${isAndroid ? "iPhone" : "Android"} demo to compare.</span></div></div>
+      <div class="section-label">Start</div>
+      ${f.entries.map(e => `<button class="start" data-run="${e}">${e}<span>›</span></button>`).join("")}
+      <div class="section-label"><span>Steps</span><span>${done} of ${f.steps.length}</span></div>
+      <div class="progress"><i style="width:${100*done/f.steps.length}%"></i></div>
+      ${f.steps.map((s, i) => `<div class="step"><h5><span class="num">${i+1}</span>${s[0]}</h5>
+        <p class="kv"><b>What to do</b>${s[1]}</p><p class="kv"><b>What you should see</b>${s[2]}</p>
+        <div class="verdict"><button data-step="${i}" data-v="pass" data-on="${r[i]==="pass"?"pass":""}">Pass</button><button data-step="${i}" data-v="fail" data-on="${r[i]==="fail"?"fail":""}">Fail</button></div></div>`).join("")}
+      <button class="copy" data-copy>Copy results for TESTS.md</button>
+    </div><div class="toast"></div>`;
+  }
+
+  function running() {
+    return `${statusBar()}<div class="scroll" style="display:grid;place-items:center;color:var(--ink-soft);text-align:center">
+      <div><div style="font-size:40px;margin-bottom:8px">▶︎</div><b style="color:var(--ink)">${state.entry}</b><p style="font-size:12.5px">The feature's screen runs here, full screen, as today.</p></div></div>
+      <div class="run-pill" data-launcher>${mark(16,0)} ${state.feature}</div>`;
+  }
+
+  function render() { screen.innerHTML = state.view === "launcher" ? launcher() : state.view === "detail" ? detail() : running(); }
+
+  screen.addEventListener("click", e => {
+    const t = e.target.closest("button, [data-launcher]"); if (!t) return;
+    if (t.dataset.filter) state.filter = t.dataset.filter;
+    else if (t.dataset.open) { state.view = "detail"; state.feature = t.dataset.open; }
+    else if (t.hasAttribute("data-back")) state.view = "launcher";
+    else if (t.dataset.run) { state.view = "run"; state.entry = t.dataset.run; }
+    else if (t.hasAttribute("data-launcher")) state.view = "detail";
+    else if (t.dataset.step) {
+      const r = results[state.feature] = results[state.feature] || {}; const i = t.dataset.step;
+      r[i] === t.dataset.v ? delete r[i] : r[i] = t.dataset.v; renderAll(); return;
+    } else if (t.hasAttribute("data-copy")) {
+      const f = FEATURES.find(x => x.id === state.feature); const r = results[f.id] || {};
+      const rows = f.steps.map((s, i) => `| ${f.id === "ri-14" ? "A" : "S"}${i+1} | ${s[1]} | ${s[2]} | ${r[i] || ""} | ${isAndroid ? "Android" : "iPhone"} run |`).join("\n");
+      try { navigator.clipboard && navigator.clipboard.writeText(rows); } catch (_) {}
+      const toast = screen.querySelector(".toast"); toast.textContent = "Copied " + f.steps.length + " rows"; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1400); return;
+    }
+    render();
+  });
+  render();
+  return render;
+}
+const renders = [makeApp(document.getElementById("ios"), "ios"), makeApp(document.getElementById("android"), "android")];
+function renderAll() { renders.forEach(r => r()); }
+</script>
+</body>
+</html>

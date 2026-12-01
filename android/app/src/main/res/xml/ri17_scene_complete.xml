@@ -1,0 +1,13 @@
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android" xmlns:motion="http://schemas.android.com/apk/res-auto">
+    <Transition motion:constraintSetStart="@+id/start" motion:constraintSetEnd="@+id/end" motion:duration="1000">
+        <OnSwipe motion:touchAnchorId="@id/box" motion:dragDirection="dragRight" motion:onTouchUp="decelerateAndComplete" motion:maxVelocity="3" motion:maxAcceleration="2"/>
+    </Transition>
+    <ConstraintSet android:id="@+id/start">
+        <Constraint android:id="@+id/box" android:layout_width="160dp" android:layout_height="64dp"
+            motion:layout_constraintTop_toTopOf="parent" motion:layout_constraintBottom_toBottomOf="parent" motion:layout_constraintStart_toStartOf="parent"/>
+    </ConstraintSet>
+    <ConstraintSet android:id="@+id/end">
+        <Constraint android:id="@+id/box" android:layout_width="160dp" android:layout_height="64dp"
+            motion:layout_constraintTop_toTopOf="parent" motion:layout_constraintBottom_toBottomOf="parent" motion:layout_constraintEnd_toEndOf="parent"/>
+    </ConstraintSet>
+</MotionScene>

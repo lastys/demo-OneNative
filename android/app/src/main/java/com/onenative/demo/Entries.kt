@@ -1,0 +1,219 @@
+package com.onenative.demo
+
+import android.animation.ValueAnimator
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.navigation.compose.rememberNavController
+import com.onenative.demo.autolayout.AutoLayout
+import com.onenative.demo.autolayout.AutoLayoutContainer
+import com.onenative.demo.autolayout.DemoCase
+import com.onenative.demo.autolayout.demoCases
+import com.onenative.demo.autolayout.realCases
+
+/**
+ * What each feature's Start buttons run on Android. An iOS → Android feature runs OneNative's converted Compose (the side the iPhone run is compared with);
+ * an Android → iOS feature runs the Android original (the side its converted iOS code is compared with).
+ */
+fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
+    "fcd-10" -> listOf(
+        AndroidEntry("Start the converted Navigation demo", "OneNative's Compose for the demo's SwiftUI menu and its full-screen covers. The Mail demo waits for material3-adaptive (not in the offline build yet).") {
+            com.onenative.fcd10in.ui.theme.Fcd10inTheme { com.onenative.fcd10in.screens.ContentViewScreen(rememberNavController()) }
+        },
+    )
+    "ri-09" -> listOf(AndroidEntry("Start the Auto Layout check", "The twelve cases with OneNative's AutoLayoutContainer in Compose, each frame compared with the solver.") { AutoLayoutCases(demoCases) })
+    "ri-10" -> listOf(AndroidEntry("Start the real screens check", "The constraints of real Wikipedia screens with OneNative's AutoLayoutContainer, compared with the solver.") { AutoLayoutCases(realCases) })
+    "ri-11" -> listOf(AndroidEntry("Start the converted screens", "The six Wikipedia XIB screens and four storyboard screens, as OneNative converted them to Compose, in a 360 x 640 box.") { WikipediaScreens() })
+    "ri-12" -> listOf(AndroidEntry("Start Google's original layouts", "constraint_example_1 and _6 with real Android ConstraintLayout, in 360 x 640 boxes, the frames the iPhone compares with.") { GoogleLayouts() })
+    "ri-13" -> listOf(
+        AndroidEntry("Drawing at the animation checkpoints", "The sample's original custom Views, each ValueAnimator stopped at the checkpoint, in a 360 x 560 box.") { DrawingCheckpoints() },
+        AndroidEntry("The original layout, live", "The same Views animating and taking touches.") { Box360x560 { DrawingLayout(null) } },
+        AndroidEntry("Tap gestures, original", "The Compose screen of taps the iPhone runs converted.") { com.example.taps.TapsScreen() },
+    )
+    "ri-14" -> listOf(AndroidEntry("Start the original animations", "The Compose screen the iPhone runs converted, in a 360 x 560 box.") { Box360x560 { com.onenative.ri14.AnimationsScreen() } })
+    "ri-15" -> listOf(AndroidEntry("Start the original app", "The Compose app the iPhone runs converted: JetNews's Navigation 3 state with the real androidx.navigation3.") { com.onenative.ri15.NewsApp() })
+    "ri-16" -> listOf(AndroidEntry("Start the original app", "Google's JetNews, the Compose app the iPhone runs converted, as its MainActivity shows it (built offline: the few changes are marked in the files and listed in TESTS.md).") { com.onenative.ri16.JetNewsOriginal() })
+    "ri-17" -> listOf(
+        AndroidEntry("Release: decelerate", "The sample's MotionLayout with onTouchUp=\"decelerate\" (maxAcceleration 2): real MotionLayout, as the iPhone's converted screen is compared with.") { com.onenative.ri17.Ri17Host("Flick the text right, then lift: it coasts and may stop in the middle.") { com.onenative.ri17.Ri17Swipe(R.layout.ri17_swipe_decelerate) } },
+        AndroidEntry("Release: decelerate and complete", "The sample's MotionLayout with onTouchUp=\"decelerateAndComplete\" (maxVelocity 3, maxAcceleration 2).") { com.onenative.ri17.Ri17Host("Lift slowly: it completes to the nearer end. Flick: it carries to the end.") { com.onenative.ri17.Ri17Swipe(R.layout.ri17_swipe_complete) } },
+        AndroidEntry("Release: spring", "The sample's MotionLayout with autoCompleteMode=\"spring\" (stiffness 100, damping 8, bounceBoth).") { com.onenative.ri17.Ri17Host("Lift past the middle: a spring pulls it to the end.") { com.onenative.ri17.Ri17Swipe(R.layout.ri17_swipe_spring) } },
+        AndroidEntry("Profile: observable fields", "The sample's data binding screen: an ObservableField and a MutableLiveData changed in place by two buttons.") { com.onenative.ri17.Ri17Profile() },
+    )
+    "ri-18" -> listOf(
+        AndroidEntry("People list", "The sample's RecyclerView of people: Bo Chan's phone is null, so its second line is empty; a tap writes the name on the top line.") { com.onenative.ri18.Ri18People() },
+        AndroidEntry("Feed with two row types", "The sample's RecyclerView with section headings and message rows (two view types); a message tap writes the sender on the top line.") { com.onenative.ri18.Ri18Feed() },
+        AndroidEntry("Horizontal list", "The sample's RecyclerView whose LinearLayoutManager gets its horizontal orientation after it is built.") { com.onenative.ri18.Ri18Tags() },
+        AndroidEntry("Two Fragments with a graph", "The sample's navigation graph in a NavHostFragment: Home, Detail and the action between them (no action bar: the sample has none; the system back returns to this page).") { com.onenative.ri18.Ri18Navigation() },
+    )
+    "ri-19" -> listOf(
+        AndroidEntry("Handler screen", "The sample's Activity: a ViewModel from ViewModelProvider, a nullable text, a Long and a Double in local vars, and three Toasts that Android queues.") { com.onenative.ri19.Ri19Actions() },
+    )
+    "ri-20" -> listOf(
+        AndroidEntry("Code screen", "The storyboard as OneNative converted it to Compose: a navigation host with Home and Detail; Continue navigates only when the field is not empty, and the field takes only letters and digits.") { com.onenative.ri20.screens.Ri20MainNavScreen() },
+    )
+    else -> emptyList()
+}
+
+@Composable
+private fun Box360x560(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().background(Color(0xFFEEEEEE))) {
+        Box(Modifier.size(360.dp, 560.dp).background(Color.White)) { content() }
+    }
+}
+
+// ----- ri-09, ri-10 -----
+
+private val palette = listOf(Color(0xFF2196F3), Color(0xFFFF9800), Color(0xFF4CAF50), Color(0xFFE91E63))
+
+/** Each case composed with the real AutoLayoutContainer in a 320 x 480 box; the frames Compose gave are compared with OneNative's solver (a pixel's rounding is the tolerance). */
+@Composable
+private fun AutoLayoutCases(cases: List<DemoCase>) {
+    val density = LocalDensity.current.density
+    val placed = remember { mutableStateMapOf<String, List<Float>>() }
+    val verdicts = cases.associate { case ->
+        val expected = AutoLayout.solve(case.views, case.constraints, 320.0, 480.0)
+        val tolerance = 1.2 / density
+        case.id to expected.all { (name, frame) ->
+            val got = placed["${case.id}/$name"] ?: return@all false
+            val skipWidth = name in case.sumOfWidths
+            listOf(frame.x, frame.y, frame.width, frame.height).withIndex().all { (i, want) -> (skipWidth && (i == 0 || i == 2)) || Math.abs(got[i] / density - want) <= tolerance }
+        }
+    }
+    val passed = verdicts.values.count { it }
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(12.dp)) {
+        Text("$passed of ${cases.size} cases match the solver", color = if (passed == cases.size) Color(0xFF2E7D4F) else Color(0xFFB3261E), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        for (case in cases) {
+            Row(Modifier.padding(top = 16.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (verdicts[case.id] == true) "PASS" else "FAIL", color = if (verdicts[case.id] == true) Color(0xFF2E7D4F) else Color(0xFFB3261E), fontWeight = FontWeight.Bold)
+                Column { Text(case.kind, fontWeight = FontWeight.SemiBold, fontSize = 14.sp); Text(case.title, fontSize = 12.sp, color = Color(0xFF6A625A)) }
+            }
+            AutoLayoutContainer(
+                modifier = Modifier.size(320.dp, 480.dp).background(Color(0xFFEEEEEE)),
+                constraints = case.constraints,
+                contentViews = case.views.filter { it.value != null }.keys,
+            ) {
+                for ((index, entry) in case.views.entries.withIndex()) {
+                    val content = entry.value
+                    val base = Modifier.layoutId(entry.key)
+                        .onGloballyPositioned { c -> val p = c.positionInParent(); placed["${case.id}/${entry.key}"] = listOf(p.x, p.y, c.size.width.toFloat(), c.size.height.toFloat()) }
+                        .background(palette[index % palette.size].copy(alpha = 0.55f))
+                    Box(if (content != null) base.size(content.width!!.dp, content.height!!.dp) else base) {
+                        Text(entry.key, fontSize = 11.sp, modifier = Modifier.padding(2.dp))
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ----- ri-11 -----
+
+private val wikipediaScreens: List<Pair<String, @Composable () -> Unit>> = listOf(
+    "Share" to { com.onenative.wikifull.screens.ShareViewControllerScreen() },
+    "Share-a-fact card" to { com.onenative.wikifull.screens.ShareAFactViewControllerScreen() },
+    "Welcome panel label" to { com.onenative.wikifull.screens.WelcomePanelLabelContentViewControllerScreen() },
+    "Insert media preview" to { com.onenative.wikifull.screens.InsertMediaSearchResultPreviewingViewControllerScreen() },
+    "Image dimming example" to { com.onenative.wikifull.screens.ImageDimmingExampleViewControllerScreen() },
+    "Text size example" to { com.onenative.wikifull.screens.TextSizeChangeExampleViewControllerScreen() },
+    "Saved progress (storyboard)" to { com.onenative.wikifull.screens.SavedProgressViewControllerScreen() },
+    "Bar button popover (storyboard)" to { com.onenative.wikifull.screens.WMFBarButtonItemPopoverMessageViewControllerScreen() },
+    "Reference popover (storyboard)" to { com.onenative.wikifull.screens.WMFReferencePopoverMessageViewControllerScreen() },
+    "Today widget (storyboard)" to { com.onenative.wikifull.screens.WMFTodayContinueReadingWidgetViewControllerScreen() },
+)
+
+@Composable
+private fun WikipediaScreens() {
+    var selected by remember { mutableStateOf(0) }
+    Column(Modifier.fillMaxSize().background(Color(0xFFEEEEEE))) {
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            wikipediaScreens.forEachIndexed { index, (title, _) ->
+                Text(title, fontSize = 13.sp, color = if (index == selected) Color.White else Color(0xFF1E1A16),
+                    modifier = Modifier.background(if (index == selected) Color(0xFF1E1A16) else Color.White, RoundedCornerShape(8.dp)).clickable { selected = index }.padding(horizontal = 10.dp, vertical = 6.dp))
+            }
+        }
+        Box(Modifier.padding(start = 0.dp).size(360.dp, 640.dp).background(Color.White).border(1.dp, Color(0xFF9E9E9E))) { wikipediaScreens[selected].second() }
+    }
+}
+
+// ----- ri-12 -----
+
+@Composable
+private fun GoogleLayouts() {
+    Column(Modifier.verticalScroll(rememberScrollState()).background(Color(0xFFEEEEEE))) {
+        for ((title, layout) in listOf("Basic centering (constraint_example_1)" to R.layout.constraint_example_1, "Basic chains (constraint_example_6)" to R.layout.constraint_example_6)) {
+            Text(title, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(12.dp))
+            AndroidView(factory = { context -> LayoutInflater.from(context).inflate(layout, FrameLayout(context), false) }, modifier = Modifier.size(360.dp, 640.dp).background(Color.White))
+        }
+    }
+}
+
+// ----- ri-13 -----
+
+/** The sample's layout (ri13_activity_main.xml, unchanged); with a fraction, every View's ValueAnimator is paused at that fraction of its first cycle. */
+@Composable
+private fun DrawingLayout(fraction: Float?) {
+    AndroidView(
+        factory = { context -> LayoutInflater.from(context).inflate(R.layout.ri13_activity_main, FrameLayout(context), false) },
+        update = { root -> if (fraction != null) root.post { freeze(root, fraction) } },
+        modifier = Modifier.size(360.dp, 560.dp),
+    )
+}
+
+private fun freeze(view: View, fraction: Float) {
+    if (view is ViewGroup) for (i in 0 until view.childCount) freeze(view.getChildAt(i), fraction)
+    val field = view.javaClass.declaredFields.firstOrNull { ValueAnimator::class.java.isAssignableFrom(it.type) } ?: return
+    field.isAccessible = true
+    (field.get(view) as ValueAnimator).apply { pause(); setCurrentFraction(fraction) }
+}
+
+@Composable
+private fun DrawingCheckpoints() {
+    var fraction by remember { mutableFloatStateOf(0.25f) }
+    Column(Modifier.fillMaxSize().background(Color(0xFFEEEEEE))) {
+        Box(Modifier.size(360.dp, 560.dp).background(Color.White)) {
+            // A new View per checkpoint, so each starts from its first cycle (as the emulator captures did).
+            androidx.compose.runtime.key(fraction) { DrawingLayout(fraction) }
+        }
+        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { f ->
+                Text(if (f == 0f || f == 1f) "%.0f".format(f) else "%.2f".format(f), fontSize = 14.sp, color = if (f == fraction) Color.White else Color(0xFF1E1A16),
+                    modifier = Modifier.background(if (f == fraction) Color(0xFF1E1A16) else Color.White, RoundedCornerShape(8.dp)).clickable { fraction = f }.padding(horizontal = 12.dp, vertical = 7.dp))
+            }
+        }
+        Text("Checkpoint ${"%.2f".format(fraction)} of the 2 s animators: compare with the iPhone's ri-13 checkpoint screen.", fontSize = 13.sp, modifier = Modifier.padding(horizontal = 12.dp))
+    }
+}

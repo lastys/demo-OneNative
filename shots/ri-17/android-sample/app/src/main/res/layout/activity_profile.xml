@@ -1,0 +1,9 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data><variable name="user" type="com.example.ri17.Profile"/></data>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+        <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:text="@{user.title}"/>
+        <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:text="@{user.count}"/>
+        <Button android:id="@+id/rename" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rename" android:onClick="rename"/>
+        <Button android:id="@+id/reset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reset the count" android:onClick="resetCount"/>
+    </LinearLayout>
+</layout>

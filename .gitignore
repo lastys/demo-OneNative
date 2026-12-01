@@ -1,0 +1,11 @@
+.DS_Store
+*.xcodeproj/
+Sources/OneNativeDemo/Info.plist
+build/
+DerivedData/
+Payload/
+*.ipa
+xcuserdata/
+.idea/
+.build/
+.swiftpm/

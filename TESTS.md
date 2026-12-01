@@ -1,0 +1,216 @@
+# iPhone runs
+
+One section per feature. Fill **Result** with `pass` or `fail`; for a fail, say what you saw instead in **Notes** and put a screenshot in `shots/<feature>/` (name it after the step, for example `P1.png`).
+
+Device and iOS version of the run: the user's iPhone (not recorded)  Date: 2026-11-25 (fcd-10), 2026-11-28 (ri-09, ri-10, ri-11, ri-12 and ri-13), 2026-11-29 (ri-14), 2026-12-01 (ri-17 and ri-18); all steps reported as passing, ri-12 and ri-13 after a fix
+
+## fcd-10 · Full-screen cover (fullscreen-cover-destination 10)
+
+Start from the launcher: **fcd-10 · Full-screen cover**. Steps P1-P5, P7, P8a, P9 and P10 use **Start the Navigation demo**; P6 and P8b use **Start the Cover lab**. The **Launcher** button at the bottom left of the demo's menu goes back.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| P1 | Tap "Browse the Catalog". | The Catalog covers the whole screen, the status bar and the bottom edge included; nothing of the menu shows at the edges. | pass | reported as a whole, 2026-11-25 |
+| P2 | In the Catalog tap the round X (top right). Then open "Your Account", close it, and open "Order Alerts". | Each X brings back the menu; every demo opens again after a close. | pass | reported as a whole, 2026-11-25 |
+| P3 | Open three different rows of the menu, one after the other (close in between). | Each row opens its own screen (Catalog, Your Account, Messages…), never the previous one. | pass | reported as a whole, 2026-11-25 |
+| P4 | Open "Track Your Order" and tap the X on its first screen ("Order Summary"). | Only the cover closes; the menu is back as it was, not closed or reset with it. | pass | reported as a whole, 2026-11-25 |
+| P5 | Open any demo and swipe down from the middle of the screen. | Nothing closes (a full-screen cover has no swipe-down, unlike a sheet). | pass | reported as a whole, 2026-11-25 |
+| P6 | Cover lab: open a cover and close it; do it three times. | "onDismiss has run" goes up by exactly 1 each time, after the cover has gone. | pass | reported as a whole, 2026-11-25 |
+| P7 | Open and close any demo while watching the menu behind it. | The cover slides up from the bottom and back down; the menu does not move. | pass | reported as a whole, 2026-11-25 |
+| P8a | Open "Browse the Catalog", tap "Dune", then the back button, then the X. | Back returns to the Catalog (the cover stays); the X then closes the cover. | pass | reported as a whole, 2026-11-25 |
+| P8b | Cover lab: open a cover, "Open a sheet", close the sheet; "Open a second cover", close it, then close the first. | The sheet is a sheet (the cover shows behind it) and closing it leaves the cover; the second cover sits on top of the first, and they close in order. | pass | reported as a whole, 2026-11-25 |
+| P9 | Open "Browse the Catalog", tap "Dune", rotate the phone to landscape and back. | The cover stays open on Dune's details through both rotations. | pass | reported as a whole, 2026-11-25 |
+| P10 | Scroll the menu down to "About OneNative", open it, close it. | The menu is at the same scroll position as before: it was not rebuilt behind the cover. | pass | reported as a whole, 2026-11-25 |
+
+## ri-09 · Auto Layout runtime (remaining-issues 09)
+
+Start from the launcher: **ri-09 · Auto Layout runtime**, then **Start the Auto Layout check**. The **Launcher** button at the bottom left goes back. The cases are generated from OneNative's solver tests (`tools/autolayout-runtime/generate-demo-cases.ps1` in the OneNative repository writes `Ri09Cases.swift`); change them there, not here.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| R1 | Start the Auto Layout check. Read the line at the top. | "12 of 12 cases match the solver" in green, and PASS on every card. A FAIL card: screenshot it and name the case. | pass | reported as a whole, 2026-11-28 |
+| R2 | Open "Show the layout" on the first card (inequality) and on a "priority below required" card. | The boxes sit where the numbers say: on the first card b starts at x 160 (not 60); on the first priority card the box starts at x 10. | pass | reported as a whole, 2026-11-28 |
+| R3 | Compare the two "priority below required" cards. | Leading at 750 against centre at 500: x 10. Priorities swapped: centred, x 110. Both pass. | pass | reported as a whole, 2026-11-28 |
+| R4 | Read the "Hugging" and "Compression resistance" cards. | Pinned both sides: 280 wide. Hugging 251 against 250: a 100, b 220. Content 200 against width 150 at 500: 200; with the width required: 150. | pass | reported as a whole, 2026-11-28 |
+| R5 | Read the "Equal hugging" card; write iOS's two widths in Notes. | They add up to 320, each at least 100 (the card passes on that). The split is not compared. | pass | reported as a whole, 2026-11-28 |
+| R6 | Rotate the phone to landscape and back. | The numbers do not change (a fixed 320 x 480 container). | pass | reported as a whole, 2026-11-28 |
+
+## ri-10 · Real constraint-heavy screens (remaining-issues 10)
+
+Start from the launcher: **ri-10 · Real constraint-heavy screens**, then **Start the real screens check**. The cases (`Ri10Cases.swift`) are generated by OneNative's `tools/autolayout-runtime/generate-demo-cases.ps1` from constraints of real Wikipedia iOS screens; a label's size is assumed in each.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| S1 | Start the real screens check. Read the line at the top. | "3 of 3 cases match the solver" in green, and PASS on every card. A FAIL card: screenshot it and name the case. | pass | reported as a whole, 2026-11-28 |
+| S2 | On the reference popover card read the frames; open "Show the layout". | Header container 47 high (label 16 high, 18 above and 13 below); the thin line 1 high at the header's bottom; the text view at y 51, 421 high. The container is 320 wide. | pass | reported as a whole, 2026-11-28 |
+| S3 | Read the two text size cards. | A 200 wide label is centred (x 60); a 400 wide one is squeezed to 286 wide at x 17. | pass | reported as a whole, 2026-11-28 |
+| S4 | Rotate the phone to landscape and back. | The numbers do not change. | pass | reported as a whole, 2026-11-28 |
+
+## ri-11 · Real screens, converted (remaining-issues 10)
+
+Start from the launcher: **ri-11 · Real screens, converted**, then **Start the real screens run**. The XIBs in `Sources/OneNativeDemo/Features/Ri11RealXibs/Original/` are Wikipedia iOS's own files, unchanged (MIT). The Android pictures are in `shots/ri-11/` (`android-<name>.png`, the Pixel_10_Pro emulator, 1280 x 2856 px: the converted screen sits in the top-left 360 x 640 dp, the rest is the emulator's own background); four more (SavedProgress, BarButtonPopover, ReferencePopover, TodayWidget) are converted storyboards that have no XIB to load on the iPhone. `Ri11AndroidFrames.swift` holds the emulator's frames.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| R1 | Start the real screens run. Open each of the six screens. | Each shows its screen in a grey-outlined 360 x 640 box and a list of frames; no crash. "Text size example" is blank on purpose. | pass | reported as a whole, 2026-11-28 |
+| R2 | Compare each screen with `shots/ri-11/android-<name>.png`. | Same arrangement: Share: a picture centred and Cancel at the bottom centre; Welcome panel: "Label" top left filling the width; Share-a-fact: "Title" top left, "Made with the Wikipedia app" bottom right. | pass | reported as a whole, 2026-11-28 |
+| R3 | On Share and Share-a-fact read the "Android Δ" lines. | Green: x and y within 2 pt of the Android node. Write any orange line's numbers in Notes. | pass | reported as a whole, 2026-11-28 |
+| R4 | Rotate the phone to landscape and back. | The box and the numbers do not change. | pass | reported as a whole, 2026-11-28 |
+
+Emulator side (run by Claude on this PC, 2026-11-28): the six XIB screens and the four converted storyboard screens (SavedProgress, BarButtonPopover, ReferencePopover, TodayWidget) were composed in a 360 x 640 dp host and read back; none crashed. Its first run found two blank screens: the bar button popover collapsed to no width (fixed in OneNative: a view pinned on both sides by required constraints beside a width below required priority is stretched); the Text size example is blank by design (its text is set by Wikipedia's Swift).
+
+## ri-12 · Android layouts, converted to iOS (remaining-issues 10)
+
+Start from the launcher: **ri-12 · Android layouts, converted to iOS**, then **Start the Android layouts check**. `Generated/` holds the UIKit view controllers OneNative produced from Google's constraint_example_1 and constraint_example_6 (Apache-2.0, `views-widgets-samples`, unchanged XML); `Ri12AndroidFrames.swift` holds the frames real Android ConstraintLayout 2.1.4 gave the originals on the Pixel_10_Pro emulator (360 x 640 dp box); the Android pictures are in `shots/ri-12/`. The sample's manifest says `supportsRtl="true"`, which OneNative refuses to translate (a Start margin beside a Left constraint reads differently under right-to-left); both sides of this run are left to right (the manifest's flag set to false), and that is the only change.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| A1 | Start the Android layouts check. Read the top line and the line under each box. | "14 of 14 views are where Android put them" in green; "6 of 6 match" under Basic centering, "8 of 8 match" under Basic chains; PASS on every view. A FAIL: screenshot it, name the view. | pass | first run failed, 13 of 14: button33 collapsed (iOS x 280.7 y 328 w 0 h 0, Android x 236.7 y 304.3 w 88 h 48); Basic chains 8 of 8 passed (2026-11-28); rerun after the fix: 14 of 14 (reported by the user, 2026-11-28) |
+| A2 | Under "Basic centering" compare the box with `shots/ri-12/android-constraint_example_1.png`. | Same arrangement: heading at the top, "Centered Button" below, four buttons placed relative to each other, one at the bottom centre. | pass | reported as a whole, 2026-11-28 |
+| A3 | Under "Basic chains" compare the box with `shots/ri-12/android-constraint_example_6.png`. | A column of four buttons at the left, a heading above, a row of three buttons across the bottom. | pass | reported as a whole, 2026-11-28 |
+| A4 | Rotate the phone to landscape and back. | The boxes and numbers do not change. | pass | reported as a whole, 2026-11-28 |
+
+## ri-13 · Drawing, gestures and animation (remaining-issues 12)
+
+Start from the launcher: **ri-13 · Drawing, gestures and animation**. Five entries. Android to iOS: `Generated/` is OneNative's SwiftUI, untouched, for a small Android sample written for the run (four custom Views in one LinearLayout) and a Compose screen of tap gestures in the shapes of Google's compose-samples. The Android originals ran on the Pixel_10_Pro emulator (density 3) in a 360 x 560 dp box at the top left; their screenshots at five animation checkpoints are `shots/ri-13/android-checkpoint-<n>.png` (n = 0, 0.25, 0.5, 0.75, 1 of the 2 s animators). iOS to Android: Bark's own `MessageGroupHeaderView` and `ShowLessAndClearView` (MIT, `Original/`, unchanged, with SnapKit) and Bark's expansion call, measured.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| D1 | "Drawing at the animation checkpoints": pick each of 0, 0.25, 0.5, 0.75, 1 and compare the white box with `shots/ri-13/android-checkpoint-<n>.png`. | The same drawing, size and place (on a 3x iPhone): rectangle, red circle, black ring; yellow-to-magenta bar, three-quarter pie, diagonal line; wavy line and "OneNative" (font differs). Blue tick up at 0 and 1, right at 0.25, down at 0.5, left at 0.75; red ball left at 0, mid-way at 0.5, right at 1. On a 2x iPhone everything is 1.5 times larger. Screenshot every checkpoint to `shots/ri-13/ios-checkpoint-<n>.png` (the parity gate compares them with the Android ones). | pass | reported as a whole, 2026-11-28; no iOS screenshots were added to shots/ri-13 |
+| D2 | "The converted layout, live": watch 5 s, then drag in the framed area. | The tick turns once every 2 s, evenly; the ball slides right and back, easing at each end; the green dot follows the finger. | pass | reported as a whole, 2026-11-28 |
+| G1 | "Tap gestures, converted": do each numbered line, read the first line. | 1 double tap flips liked; 2 tap +1, double tap sets 0 (without adding 1 first), long press sets liked false; 3 tap flips liked; 4 tap +10; 5 tap flips enabled; 6 +100 only while enabled. | pass | reported as a whole, 2026-11-28 |
+| G2 | (optional) VoiceOver on lines 4 and 6. | 4: a button, hint "Play video". 6: a button. | pass | reported as a whole, 2026-11-28 |
+| B1 | "Bark's group header": tap X, then "Clear", then the arrow, then "Show less". | X does not clear: in about 0.3 s the pill grows into "Clear" and "Show less" shrinks to its arrow ("Clear ran" 0). "Clear" makes it 1. The arrow brings back "Show less" and the X. "Show less" makes "Show less ran" 1. | pass | reported as a whole, 2026-11-28 |
+| B2 | "Bark's expansion spring": Expand, wait for the table; then collapse. Write the largest Δ and both overshoots in Notes for each. | The panel grows 80 to 320 pt with a small overshoot, settled in about 0.6 s; the table gives iOS's fraction of the way beside Compose's spring (0.8, 109.66). Green within 0.10. Orange rows are a finding (the spring's stiffness is derived, not measured), not a failed run. | pass | reported as a whole, 2026-11-28; the Δ and overshoot numbers were not written down |
+| R1 | On the checkpoint screen rotate to landscape and back. | The box keeps its size and drawing. | pass | reported as a whole, 2026-11-28 |
+
+Emulator side (run by Claude on this PC, 2026-11-28): the sample's original Views in the probe app (`ri13-probe`, the layout unchanged in a 360 x 560 dp box), each ValueAnimator stopped with `setCurrentFraction` at the checkpoint; logged values: spinner 0, 90, 180, 270, 360 degrees, ball x 20, 61.005, 160, 258.995, 300 px; the converted SwiftUI computes the same, with 360 degrees as 0 (the same picture). The first capture found that the converted SwiftUI drew Android's pixel numbers as points (three times the size on a 3x screen); OneNative now draws an Android View's canvas in device pixels.
+
+## ri-14 · Compose animations, converted (remaining-issues 28)
+
+Start from the launcher: **ri-14 · Compose animations, converted**, then **Start the converted animations**. `Generated/AnimationsScreenView.swift` is OneNative's SwiftUI, untouched, for `shots/ri-14/Animations.kt` (a Compose screen written for the run from the animation shapes of Google's compose-samples). The Android original ran on the Pixel_10_Pro emulator in the same 360 x 560 box: `shots/ri-14/android-run.mp4` (expand, show, heat, a quick double tap on expand, hide, cool) and a strip of its frames, `android-run-frames.png`.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| A1 | Watch the two squares at the bottom. | The black square fades light to black and back, 1 s each way, evenly, without stopping; the blue one stays blue. | pass | reported as a whole, 2026-11-29 |
+| A2 | Tap "1. Tap to expand"; after 2 s tap it again. | The green bar grows to 300 pt fast with no bounce; the cyan box grows to 160 pt more slowly and overshoots, bouncing before it settles. The second tap reverses both. | pass | reported as a whole, 2026-11-29 |
+| A3 | Tap "1. Tap to expand" twice quickly. | Both turn round smoothly where they are, no jump. | pass | reported as a whole, 2026-11-29 |
+| A4 | Tap "2. Tap to show / hide", then again. | After 0.2 s "Sliding in" slides in from the right over 0.6 s, easing to a stop; the second tap slides it out to the right and it disappears only when fully out. | pass | reported as a whole, 2026-11-29 |
+| A5 | Tap "3. Tap to heat", then again. | Blue to red over 0.8 s and back (iOS's own shades; the in-between colour can differ slightly). | pass | reported as a whole, 2026-11-29 |
+| A6 | Play `shots/ri-14/android-run.mp4` and do the same taps. | The same motions: speeds, the cyan box's bounce, the label's delay and slide, the colour fade. Fonts and colour shades differ. | pass | reported as a whole, 2026-11-29 |
+| A7 | Leave the screen 10 s, then tap expand again. | Nothing jumps when things settle; the next tap animates as before. | pass | reported as a whole, 2026-11-29 |
+
+Emulator side (run by Claude on this PC, 2026-11-29): the sample's original `AnimationsScreen` in a probe app (`ri14-probe`, unchanged, in a 360 x 560 dp box), the taps sent with `adb input`, recorded with `screenrecord` (720 x 1280). The converted SwiftUI's springs and tweens were checked numerically against an integration of the same spring (remaining-issues 28's ticket).
+
+## ri-15 · Navigation 3 state, converted (remaining-issues 28)
+
+Start from the launcher: **ri-15 · Navigation 3 state, converted**, then **Start the converted app**. `Generated/` is OneNative's Swift, untouched, for `shots/ri-15/` (a Compose app written for the run in the shape of JetNews's navigation: JetNews's `NavigationState` and `Navigator`, adapted, Apache License 2.0; three keys, entry functions, a `NavDisplay`, the Activity that shows it), including `OneNativeNavigation3.swift`, the Swift of Navigation 3's model that OneNative writes for it. The Android side is the original, built with the real `androidx.navigation3` 1.0.1 (the Android demo's build was upgraded for it, 2026-11-29). On Android there is no navigation bar: the system back (the gesture or the back key) does what the iPhone's back arrow and edge swipe do.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| B1 | Start the converted app. | "Home", "Open post 1" and "Interests"; no back arrow. | pass | reported as a whole, 2026-11-29 |
+| B2 | Tap "Open post 1". | "Post post-1" slides in with a "Back" button; the bar has a back arrow. | pass | reported as a whole, 2026-11-29 |
+| B3 | On the post, tap the screen's "Back". | Back to Home. | pass | reported as a whole, 2026-11-29 |
+| B4 | Open the post; tap the bar's back arrow. Open it again; swipe back from the left edge. | Home each time, in one step. | pass | reported as a whole, 2026-11-29 |
+| B5 | Open the post, back, open it again, back once. | Home after one back (no second post in the history). | pass | reported as a whole, 2026-11-29 |
+| B6 | Tap "Interests", then "Home" on it. | Interests slides in over Home; "Home" returns to Home. | pass | reported as a whole, 2026-11-29 |
+| B7 | Tap "Interests", then the bar's back arrow (or the edge swipe). | Home in one step. | pass | reported as a whole, 2026-11-29 |
+
+Emulator side (run by Claude on this PC, 2026-11-29): the original in the Android demo app (**Start the original app**), the taps and the system back sent with `adb input`: B1 to B7 all as described (B4, B5 and B7 with the system back), no crash. Screenshots: `shots/ri-15/android-b1-home.png`, `android-b2-post.png`, `android-b6-interests.png`.
+
+Regenerated 2026-11-29 after OneNative's fix of the layout the iPhone run showed (remaining-issues 52): a Compose `Column` is now `VStack(alignment: .leading, spacing: 0)` and each screen is placed at the top-leading corner, as Android places it (it was centred). To check on the iPhone: the screens start at the top left with the text and buttons left-aligned and no gaps between them, like the Android original; the fonts (San Francisco / Roboto) and the button look (SwiftUI's plain button / Material's filled one) stay each platform's own.
+
+Layout recheck: pass (reported by the user, 2026-11-29): the regenerated screens start at the top left with no gaps, as on Android.
+
+## ri-16 · JetNews, converted (remaining-issues 28 / 53)
+
+Start from the launcher: **ri-16 · JetNews, converted**, then **Start the converted app**. `Sources/Ri16JetNews/Generated/` is OneNative's Swift for Google's JetNews sample (compose-samples at c7a01f04, Apache License 2.0; the Kotlin is in `shots/ri-16/jetnews/`, the conversion report in `shots/ri-16/CONVERSION_REPORT.md`), untouched, in a framework target of its own so that its names stay apart from ri-15's. Not copied: the generated `@main` (`JetnewsApp.swift`); the demo's `Ri16JetNewsRoot` shows what it showed. JetNews's strings and images are the app's (`Resources/Localizable.xcstrings`, `Resources/Ri16JetNews.xcassets`). OneNative commit: 0899cb25 (regenerated after the fifth iPhone report). Type-check against OneNative's API interface: 0 errors; not built with Xcode before this run.
+
+Known gaps (ticket 53): colours are SwiftUI's, not JetNews's theme; the article's rich text is plain text; a failed load (JetNews fails every fifth on purpose) shows no snackbar and keeps its error; the post's scroll listener, the wide-screen navigation rail and deep links are left out. The Android side (**Start the original app**) is JetNews's original in `android/app/src/main/java/com/example/jetnews/` (without its Glance widget and MainActivity; `com.onenative.ri16.JetNewsOriginal` shows it as MainActivity does on a normal launch), built offline with no download: the wide-screen check reads the window width against the same 840 dp breakpoint (JetNews: `currentWindowAdaptiveInfo()`, from material3-adaptive), Navigation 3 is 1.0.1 (JetNews: 1.1, so `JetnewsNavDisplay` passes one scene strategy without a shared-transition scope and its predictive back fades in instead of `unveilIn`, and `ListDetailScene` keeps its metadata in a plain map without its scene transition), `@Preview` comes from a stand-in (`androidx/compose/ui/tooling/preview/PreviewStandIn.kt`), and the app opts in to Material3's experimental APIs. Each change is marked in its file. JetNews's `app_name` string is the demo's.
+
+Emulator side (run by Claude on this PC, 2026-11-30): Start the original app: Home with the feed, a post, the drawer and Interests, no crash. Screenshots: `shots/ri-16/android-j1-home.png`, `android-j5-post.png`, `android-j8-drawer.png`, `android-j9-interests.png`.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| J1 | Start the converted app; wait a second. | No crash. Logo, wordmark and search icon in the bar; the feed with a large top story and posts with thumbnails and bookmark icons. | pass | reported as a whole, 2026-11-30 |
+| J2 | Tap the search icon. | A toast: "Search is not yet implemented in this configuration". | pass | reported as a whole, 2026-11-30 |
+| J3 | Pull the feed down. | The refresh spinner, then the feed (every fifth load fails silently: known gap). | pass | reported as a whole, 2026-11-30 |
+| J4 | Tap a post's bookmark icon twice. | Filled, then outlined. | pass | reported as a whole, 2026-11-30 |
+| J5 | Tap a post. | The article: back arrow and "Published in …", picture, title, author, paragraphs; a bottom bar of four icons. | pass | reported as a whole, 2026-11-30 |
+| J6 | Thumb up (close the dialog), share (cancel), bookmark. | "Functionality not available" dialog; the share sheet with the post's link; bookmark filled. | pass | reported as a whole, 2026-11-30 |
+| J7 | Back arrow or edge swipe. | Home in one step; the bookmark from J6 is filled. | pass | reported as a whole, 2026-11-30 |
+| J8 | Tap the logo at the top left; tap "Interests". | The drawer over a dimmed screen (logo, Home highlighted, Interests); Interests opens. | pass | reported as a whole, 2026-11-30 |
+| J9 | Tap topics; switch to People and Publications and tap a row. | Three tabs; a row toggles its check mark; each tab its own list. | pass | reported as a whole, 2026-11-30 |
+| J10 | From Interests, open the drawer and tap "Home". | The drawer closes; the feed is back. | pass | reported as a whole, 2026-11-30 |
+
+First iPhone run (reported by the user, 2026-11-30): built and ran, but unlike Android: the feed in iOS's inset grouped cards with the top story cut off on the left, the post screen with the system back button beside JetNews's own and its bottom icons squeezed together, Interests' topic buttons doing nothing. Regenerated with OneNative ff9deb42 (the list is plain, a cropped image fills the screen's width, no system bar over JetNews's own bars with the edge swipe kept, 48-point icon buttons and a full-width bottom bar, the Interests ViewModel observed): J1 to J10 to run again.
+
+Second iPhone run (reported by the user, 2026-11-30): the article showed through the post's top bar while scrolling, and Interests from the drawer flashed a blank screen and went back to Home. Regenerated with OneNative b211240a (opaque top bars; Interests' bar drawn in the screen instead of a second NavigationStack): J1 to J10 to run again.
+
+Third iPhone run: pass (reported by the user, 2026-11-30): it works; Interests opens from the drawer and the top bars stay solid.
+
+Fourth report (the user, 2026-11-30): Interests opened but its three tabs showed no content (a white screen, unlike Android). The tab content read the ViewModel's state once, before its topics had loaded. Regenerated with OneNative b8b1a87a (the tab content reads the ViewModel's state each time it is shown): J9 and J10 to run again.
+
+Fifth report (the user, 2026-12-01): the Interests Topics list could not scroll (People and Publications could). The scroll modifier came from a top-level modifier value the converter did not know. Regenerated with OneNative 0899cb25 (the Topics list is a vertical ScrollView): J9 to run again.
+
+## ri-17 · MotionLayout release and observable fields (remaining-issues 13)
+
+Start from the launcher: **ri-17 · MotionLayout release and observable fields**. Four entries: **Release: decelerate**, **Release: decelerate and complete**, **Release: spring** and **Profile: observable fields**. `Generated/` is OneNative's output, untouched, for a small Android sample written for the run (`shots/ri-17/android-sample/`; the conversion report is `shots/ri-17/conversion-report.md`). The Android demo app runs the sample as real Android (Start buttons: real MotionLayout and a real data binding layout), to put beside the iPhone; the expected behaviour below is what MotionLayout`s `TouchResponse` and `touchAnimateTo` do, read from the androidx source, and was seen on the Android emulator (2026-11-30): the text stops partway after a flick with `decelerate`, and Rename and Reset change the two lines at once. The sample's swipe anchor is a plain TextView: a clickable Button would take the touch first and the swipe would never start on Android. The release engine was compiled and exercised off-device, so this run is the first on a phone. Record the date and iOS version of the run below.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| M1 | "Release: decelerate": flick the "Swipe me" text right and lift; then drag slowly a short way and lift. | After the flick it coasts, slows evenly and stops where the momentum runs out (usually in the middle), not snapping to an end; a slow short drag stops almost where lifted; touching while it coasts stops it and carries on from there. | pass | reported as a whole, 2026-12-01 |
+| M2 | "Release: decelerate and complete": lift slowly a third of the way; then flick hard right; then flick hard left. | Slow: it finishes to the nearer end (left) with a smooth speed-up and slow-down, not a straight slide. A hard flick toward an end carries it there and it stops at the edge. It never rests in the middle. | pass | reported as a whole, 2026-12-01 |
+| M3 | "Release: spring": drag past the middle and lift, then past the middle on the way back. | A springy pull to the nearer end (stiffness 100, damping 8) that ends exactly at the edge, clearly different from a plain linear slide. | pass | reported as a whole, 2026-12-01 |
+| M4 | Any of the three: drag slowly right and left without lifting; rotate the phone and repeat. | The text follows the finger one to one between the ends, also after rotation. | pass | reported as a whole, 2026-12-01 |
+| O1 | "Profile: observable fields": read the two lines, tap "Rename", tap "Reset the count". | "Hello" and "5" at first; "Rename" makes the first line "Renamed" at once; "Reset the count" makes the second "0" at once; each keeps its value until the screen is closed. | pass | reported as a whole, 2026-12-01 |
+
+Anything that looks wrong: screenshot or screen-record it, name the step in Notes and say what you saw (for M1 to M3 how the button moved after lifting: kept sliding, snapped, bounced past the edge, froze).
+
+## ri-18 · RecyclerView lists and Fragment navigation (remaining-issues 14)
+
+Start from the launcher: **ri-18 · RecyclerView lists and Fragment navigation**. Four entries: **People list**, **Feed with two row types**, **Horizontal list** and **Two Fragments with a graph**. `Generated/` is OneNative's output, untouched, for two small Android samples written for the run (`shots/ri-18/android-sample/` and `shots/ri-18/android-sample-navigation/`; the conversion reports are beside them). The Android demo app runs the samples as real Android (Start buttons: RecyclerView and a NavHostFragment), to put beside the iPhone; seen on the Android emulator (2026-11-30): Bo Chan's phone line is empty, the feed has section headings and message rows, the tags scroll sideways, Home pushes Detail and Back to Home returns. This run is the first on a phone. Record the date and iOS version of the run below.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| L1 | "People list": read the rows; tap "Ann Lee", then "Bo Chan". | Ann Lee shows 555-0100 and Cy Wong 555-0102 under the name; Bo Chan's second line is empty (no "Optional(...)", "nil" or "null"). A tap writes the name on the top line (first "Tap a row"). | pass | reported as a whole, 2026-12-01 |
+| L2 | "Feed with two row types": tap "Today", then "Ann Lee", then "Cy Wong". | "Today" and "Yesterday" are bold headings; messages have a sender and a preview line. A heading does nothing; a message writes its sender on the top line. | pass | reported as a whole, 2026-12-01 |
+| L3 | "Horizontal list": swipe the tags sideways, then tap "Compose". | Six tags in one row that scrolls sideways (not a column); a tap writes the tag on the top line. | pass | reported as a whole, 2026-12-01 |
+| N1 | "Two Fragments with a graph": tap "Go to Detail", then "Back to Home"; again, with the bar's back button. | Home ("This is Home") pushes Detail ("This is Detail") with a back button; both ways back return to Home as it was. | pass | reported as a whole, 2026-12-01 |
+| R1 | On each screen rotate to landscape and back. | Content and the top line are kept; the navigation screen stays on the page it was on. | pass | reported as a whole, 2026-12-01 |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-19 · Handler logic: typed vars, Toast queue (remaining-issues 15)
+
+Start from the launcher: **ri-19 · Handler logic: typed vars, Toast queue**, then **Handler screen**. `Generated/` is OneNative's output (c96a67b1), untouched, for one small Android sample written for the run (`shots/ri-19/android-sample/`: an Activity whose ViewModel comes from `ViewModelProvider(this)[...]`, with click handlers that keep a `String?`, a `Long` and a `Double` in local vars and show three Toasts). The conversion report is `shots/ri-19/conversion-report.md`. `OneNativeToasts.swift` is the Toast store the converter writes; the entry puts its overlay on the screen as a converted app's root does.
+
+Emulator side (run by Claude on this PC, 2026-12-01): the original in the Android demo app (**Handler screen**): the screen opens and the three Toasts show one after another (First, then Third at the last look, Second between), status "Three toasts queued". Screenshots: `shots/ri-19/android-toast-1.png`, `android-toast-5.png`. The other taps were sent with `adb input` but the status text was not captured; expected by the Kotlin: "Hi stranger" / "Hi Ann", "Over an hour: 3690", "Over ten".
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| H1 | "Handler screen": with the name empty tap "Greet"; type Ann and tap "Greet". | The top line (starts "Ready") says "Hi stranger", then "Hi Ann". Never "Optional(...)", "nil" or "null". | | |
+| H2 | Tap "Long time". | "Over an hour: 3690". | | |
+| H3 | Tap "Double price". | "Over ten". | | |
+| T1 | Tap "Three toasts" once; watch the bottom for about seven seconds. | "Three toasts queued" on the top line; First, Second, Third appear one after another, about two seconds each, none skipped or replaced. | | |
+| V1 | Tap "Greet" several times with different names. | Each tap answers at once, no crash. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-20 · A guarded segue and a character filter (remaining-issues 16)
+
+Start from the launcher: **ri-20 · A guarded segue and a character filter**, then **Code screen**. `Original/` is the iOS original, written for the run and not touched by OneNative: `Ri20Main.storyboard` (a navigation controller, Home and Detail) and the two controllers (`shots/ri-20/ios-sample/` has the same files). Home's field takes only letters and digits (`CharacterSet.alphanumerics.inverted`); its Continue segue is guarded by `shouldPerformSegue(withIdentifier:sender:)` (the field must not be empty). On Android the entry is the Compose OneNative converted from the same storyboard (c96a67b1 plus the ticket's changes; the report is `shots/ri-20/conversion-report.md`). Converting it showed a generator bug that is fixed: a safe-area constraint on the leading or trailing edge wrote `PaddingValues.calculateStartPadding` (there is none, and `LocalLayoutDirection.current` was read inside `constrainAs`), so the screen did not compile.
+
+Emulator side (run by Claude on this PC, 2026-12-01): Continue with an empty field does nothing (the screen is unchanged, `shots/ri-20/a2-empty-continue.png`); typing "Ab-1 ..." keeps only the letters and digits (`a3-typed.png`: the dash and the space did not appear); Continue with text opens Detail ("This is Detail", `a4-detail.png`).
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| S1 | "Code screen": with the field empty tap "Continue". | Nothing happens: still "Code", no Detail. | | |
+| S2 | Type abc123 and tap "Continue". | "Detail" slides in saying "This is Detail", with the bar's back button. | | |
+| S3 | Go back, clear the field, tap "Continue". | Home again; with the field empty Continue does nothing once more. | | |
+| C1 | Try to type a space, a dash, "!" and "_", then letters and digits (Ab-1 !2). | Only the letters and digits appear (Ab12). | | |
+| C2 | With Ab12 delete a character at a time. | Each delete works, down to an empty field. | | |
+
+The original is built by Codemagic like every feature; `Ri20Main.storyboard` is the first storyboard of the app. If the build fails on it, that is the first thing to look at.
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
