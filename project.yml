@@ -17,6 +17,9 @@ packages:
   RxDataSources:
     url: https://github.com/RxSwiftCommunity/RxDataSources
     exactVersion: 5.0.2
+  CryptoSwift:
+    url: https://github.com/krzyzanowskim/CryptoSwift
+    exactVersion: 1.8.4
 
 targets:
   OneNativeDemo:
@@ -86,6 +89,7 @@ targets:
       - package: RxSwift
         product: RxRelay
       - package: RxDataSources
+      - package: CryptoSwift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri22bark

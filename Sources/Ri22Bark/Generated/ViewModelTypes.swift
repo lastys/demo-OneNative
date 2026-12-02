@@ -13,7 +13,7 @@ struct CryptoSettingFields: Hashable {
     var iv: String? = nil
 }
 
-struct Dependencies: Hashable {
+struct Dependencies {
     var settingFieldRelay: BehaviorRelay<CryptoSettingFields?>
     var deviceKey: Driver<String>
     var serverAddress: Driver<String>

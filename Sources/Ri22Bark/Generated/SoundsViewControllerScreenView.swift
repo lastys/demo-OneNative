@@ -1,5 +1,6 @@
 import SwiftUI
 import AudioToolbox
+import RxDataSources
 import RxRelay
 import RxSwift
 
@@ -23,13 +24,13 @@ struct SoundsViewControllerScreenView: View {
     var importSoundActionRelay: Any?
     @State private var currentSoundID: SystemSoundID = 0
     @State private var playingAudio: CFURL? = nil
-    @State private var tableViewSections = []
+    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
     var onBack: () -> ()
     var navigate: (String) -> ()
 
-    init(onBack: Binding<() -> ()>, navigate: Binding<(String) -> ()>, dependencies: Dependencies) {
-        self._onBack = onBack
-        self._navigate = navigate
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: Dependencies) {
+        self.onBack = onBack
+        self.navigate = navigate
         self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
     }
 

@@ -3,6 +3,29 @@ import SwiftUI
 // Compose's state holders (androidx.compose.foundation / material3) in Swift, for the code written from a Compose app that keeps them (OneNative, remaining-issues 28).
 // They hold the values the app reads and sets; SwiftUI's List, drawer and navigation bar do not read them.
 
+/// Kotlin's `Pair(a, b)` and `run { }`, which the converted code keeps (remaining-issues 18).
+struct Pair<A, B> {
+    let first: A
+    let second: B
+    init(_ first: A, _ second: B) { self.first = first; self.second = second }
+}
+
+extension Pair: Equatable where A: Equatable, B: Equatable {}
+extension Pair: Hashable where A: Hashable, B: Hashable {}
+
+func run<T>(_ block: () -> T) -> T { block() }
+
+/// Compose's `RoundedCornerShape(8)` (a shape a modifier clips or backs with).
+func RoundedCornerShape(_ radius: CGFloat) -> RoundedRectangle { RoundedRectangle(cornerRadius: radius) }
+
+/// The system clipboard as Compose's `Clipboard.text = x` reads and writes it.
+enum Clipboard {
+    static var text: String? {
+        get { UIPasteboard.general.string }
+        set { UIPasteboard.general.string = newValue }
+    }
+}
+
 /// A lazy list's scroll position (`rememberLazyListState()`).
 final class LazyListState: ObservableObject {
     @Published var firstVisibleItemIndex: Int

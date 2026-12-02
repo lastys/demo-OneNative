@@ -1,7 +1,9 @@
 import Foundation
 
-enum Checkbox {
-    case checked
-    case unchecked
+extension ListItem {
+    enum Checkbox {
+        case checked
+        case unchecked
+    }
 }
 

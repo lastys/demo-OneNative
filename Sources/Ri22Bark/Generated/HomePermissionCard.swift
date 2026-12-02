@@ -30,7 +30,7 @@ enum PermissionCardType {
 
     // from PermissionCardType.tintColor
     var tintColor: UIColor {
-        switch this {
+        switch self {
         case PermissionCardType.granted:
             return UIColor.systemGreen
         default:
@@ -40,7 +40,7 @@ enum PermissionCardType {
 
     // from PermissionCardType.legacyIconBackgroundColor
     var legacyIconBackgroundColor: UIColor {
-        switch this {
+        switch self {
         case PermissionCardType.granted:
             return UIColor.systemGreen.withAlphaComponent(0.12)
         default:

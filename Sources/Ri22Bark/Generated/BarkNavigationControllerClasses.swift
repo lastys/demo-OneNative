@@ -19,7 +19,7 @@ class BarkSnackbarController: Hashable {
     // from BarkSnackbarController.present
     func present(_ controller: UIAlertController, _ animated: Bool = true, _ completion: (() -> Void)? = nil) {
         OneNativeAlerts.present(controller)
-        completion?.invoke()
+        completion?()
     }
 }
 

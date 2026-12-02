@@ -1,7 +1,9 @@
 import Foundation
 
-enum BodyType: String, CaseIterable {
-    case plainText
-    case markdown
+extension Message {
+    enum BodyType: String, CaseIterable {
+        case plainText
+        case markdown
+    }
 }
 

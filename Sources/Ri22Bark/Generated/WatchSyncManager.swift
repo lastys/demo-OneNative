@@ -1,5 +1,9 @@
 import Foundation
 
-enum Key {
+extension WatchSyncManager {
+    enum Key {
+        static let type = "type"
+        static let payload = "payload"
+    }
 }
 

@@ -1,4 +1,5 @@
 import SwiftUI
+import RxDataSources
 import RxSwift
 
 struct SectionViewControlleriPadScreenView: View {
@@ -14,7 +15,7 @@ struct SectionViewControlleriPadScreenView: View {
     var focusManager: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val tableViewSelected = remember { PublishRelay<Any?>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `tableViewSelected` are at least declared; replace its type and add the real logic manually.
     var tableViewSelected: Any?
-    @State private var tableViewSections = []
+    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
     @Binding var onBack: () -> ()
     @Binding var navigate: (String) -> ()
 

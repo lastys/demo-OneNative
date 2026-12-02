@@ -1,4 +1,5 @@
 import SwiftUI
+import RxDataSources
 import RxRelay
 
 struct MessageSettingsViewControllerScreenView: View {
@@ -17,7 +18,7 @@ struct MessageSettingsViewControllerScreenView: View {
     var backupOrRestoreActionRelay: Any?
     @State private var headers: [String?] = []
     @State private var footers: [String?] = []
-    @State private var tableViewSections = []
+    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
     @State private var viewDidAppearEvent = PublishRelay<Void>()
     var onBack: () -> ()
     var navigate: (String) -> ()

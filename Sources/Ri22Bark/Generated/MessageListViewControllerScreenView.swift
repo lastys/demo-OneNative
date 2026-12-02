@@ -55,7 +55,7 @@ struct MessageListViewControllerScreenView: View {
     //         UiAlerts.present(alert)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `clearAlert` are at least declared; replace its type and add the real logic manually.
     var clearAlert: ((MessageDeleteTimeRange) -> ())!
-    @State private var tableViewSections = []
+    @State private var tableViewSections: [Any?] = []
     @State private var tableViewRefreshing = false
     var onBack: () -> ()
     var navigate: (String) -> ()

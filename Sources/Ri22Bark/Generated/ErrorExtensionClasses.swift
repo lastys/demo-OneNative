@@ -1,6 +1,6 @@
 import Foundation
 
-indirect enum ApiError: Hashable {
+indirect enum ApiError: Error, Hashable {
     case Error(String)
     case AccountBanned(String)
 }

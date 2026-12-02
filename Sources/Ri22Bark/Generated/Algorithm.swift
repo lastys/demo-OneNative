@@ -1,4 +1,5 @@
 import Foundation
+import CryptoSwift
 
 enum Algorithm: String {
     case aes128 = "AES128"

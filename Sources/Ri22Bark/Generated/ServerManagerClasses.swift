@@ -10,7 +10,6 @@ final class Server: Hashable {
     var address: String
     var key: String
     var name: String? = nil
-    var rawValue: String!
 
     init(id: String = UUID().uuidString, address: String, key: String) {
         self.id = id

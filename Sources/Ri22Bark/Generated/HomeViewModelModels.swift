@@ -20,6 +20,10 @@ extension HomeViewModel {
     }
 
     enum ExampleParams {
+        static let title = "title"
+        static let body = "body"
+        static let group = "example"
+        static let ttl = 600
     }
 }
 

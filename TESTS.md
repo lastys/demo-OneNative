@@ -221,10 +221,10 @@ Start from the launcher: **ri-21 · A table of custom cells and a XIB view**, th
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| L1 | Open "Contacts". | Three rows, each with a bold name and a grey role under it and a disclosure arrow: Ada Lovelace (Analyst), Grace Hopper (Admiral), Alan Turing (Mathematician). | | |
-| D1 | Tap "Grace Hopper". | Detail slides in with the bar's back button and shows "Grace Hopper" in large bold type. | | |
-| B1 | On Detail look under the name. | A blue box, 200 wide, with "Verified contact" in bold white text, centred. | | |
-| D2 | Go back and tap "Alan Turing". | Detail shows "Alan Turing", with the same blue box below. | | |
+| L1 | Open "Contacts". | Three rows, each with a bold name and a grey role under it and a disclosure arrow: Ada Lovelace (Analyst), Grace Hopper (Admiral), Alan Turing (Mathematician). | Pass | iPhone run |
+| D1 | Tap "Grace Hopper". | Detail slides in with the bar's back button and shows "Grace Hopper" in large bold type. | Pass | iPhone run |
+| B1 | On Detail look under the name. | A blue box, 200 wide, with "Verified contact" in bold white text, centred. | Pass | iPhone run |
+| D2 | Go back and tap "Alan Turing". | Detail shows "Alan Turing", with the same blue box below. | Pass | iPhone run |
 
 The original is built by Codemagic like every feature; `Ri21BadgeView.xib` is the first XIB of the app that the Swift loads itself. If the build fails, that is the first thing to look at.
 

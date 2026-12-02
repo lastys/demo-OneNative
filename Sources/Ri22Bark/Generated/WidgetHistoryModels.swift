@@ -1,6 +1,12 @@
 import Foundation
 
 enum WidgetHistoryConstants {
+    static let appGroupIdentifier = "group.bark"
+    static let snapshotFilename = "recent_messages_snapshot.json"
+    static let widgetKind = "RecentMessagesWidget"
+    static let displayLimit = 3
+    static let snapshotRetentionLimit = 100
+    static let bodyCharacterLimit = 500
 }
 
 struct WidgetHistoryMessage: Hashable {

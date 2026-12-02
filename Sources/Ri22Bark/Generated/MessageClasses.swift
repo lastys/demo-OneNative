@@ -13,7 +13,6 @@ final class Message: Hashable {
     var group: String? = nil
     var createDate: Date? = nil
     var expireDate: Date? = nil
-    var rawValue: String!
 
     init() {
     }

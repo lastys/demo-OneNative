@@ -1,5 +1,6 @@
 import Foundation
 import RxRelay
+import UserNotifications
 
 final class Client: Hashable {
     static func == (lhs: Client, rhs: Client) -> Bool { lhs === rhs }

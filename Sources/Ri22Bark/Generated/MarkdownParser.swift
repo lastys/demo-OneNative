@@ -1,16 +1,6 @@
 import Foundation
 import UIKit
 
-struct Configuration {
-    var baseFont: UIFont = UIFont.systemFont(ofSize: 14)
-    var baseColor: UIColor = BKColor.grey.darken4
-    var linkColor: UIColor = BKColor.blue.base
-    var codeTextColor: UIColor = BKColor.blue.base
-    var codeBackgroundColor: UIColor = BKColor.grey.lighten4
-    var codeBlockTextColor: UIColor = BKColor.grey.darken4
-    var quoteColor: UIColor = BKColor.grey.base
-}
-
 struct AttributedStringWalker {
     let configuration: MarkdownParser.Configuration
     var attributes: [NSAttributedString.Key: Any]
@@ -304,6 +294,18 @@ struct AttributedStringWalker {
     // from AttributedStringWalker.visitLineBreak
     func visitLineBreak(lineBreak: LineBreak) {
         attributedString.append(NSAttributedString(string: "\n", attributes: attributes))
+    }
+}
+
+extension MarkdownParser {
+    struct Configuration {
+        var baseFont: UIFont = UIFont.systemFont(ofSize: 14)
+        var baseColor: UIColor = BKColor.grey.darken4
+        var linkColor: UIColor = BKColor.blue.base
+        var codeTextColor: UIColor = BKColor.blue.base
+        var codeBackgroundColor: UIColor = BKColor.grey.lighten4
+        var codeBlockTextColor: UIColor = BKColor.grey.darken4
+        var quoteColor: UIColor = BKColor.grey.base
     }
 }
 
