@@ -1,0 +1,32 @@
+import SwiftUI
+
+struct HomeDocumentsCardView: View {
+    var onParameterButton: () -> ()
+    var onFaqButton: () -> ()
+
+    var body: some View {
+        GlassViewView {
+            Section("documentsAndExamples".localized) {
+                Spacer()
+                    .frame(height: 6)
+                Text("documentsAndExamplesDetail".localized)
+                    .font(.callout)
+                    .foregroundColor(Color.secondary)
+                Spacer()
+                    .frame(height: 14)
+                HStack(alignment: .top, spacing: 10) {
+                    HomeFlatButtonView(title: "pushParameters".localized, icon: "book", onClick: onParameterButton)
+                        .frame(maxWidth: .infinity)
+                        .frame(maxHeight: .infinity)
+                    HomeFlatButtonView(title: "faq".localized, icon: "info.circle", onClick: onFaqButton)
+                        .frame(maxWidth: .infinity)
+                        .frame(maxHeight: .infinity)
+                }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+            }
+                .padding(16)
+        }
+            .frame(maxWidth: .infinity)
+    }
+}

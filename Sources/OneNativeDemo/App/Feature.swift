@@ -43,5 +43,6 @@ extension Feature {
         .ri18ListsFragments,
         .ri19HandlerGaps,
         .ri20HandlerSegue,
+        .ri21StoryboardCells,
     ]
 }

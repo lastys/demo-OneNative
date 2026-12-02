@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="sNav">
+            <objects>
+                <navigationController id="NAV" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="LIST" kind="relationship" relationship="rootViewController" id="sgRoot"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="100"/>
+        </scene>
+        <!--Contacts-->
+        <scene sceneID="sList">
+            <objects>
+                <tableViewController id="LIST" customClass="Ri21ContactsViewController" customModule="OneNativeDemo" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="64" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="-1" id="tv1">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="ContactCell" rowHeight="64" id="cell1" customClass="Ri21ContactCell" customModule="OneNativeDemo" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="50" width="393" height="64"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cell1" id="cc1">
+                                    <rect key="frame" x="0.0" y="0.0" width="362" height="64"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lName">
+                                            <rect key="frame" x="20" y="10" width="334" height="21.5"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Role" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lRole">
+                                            <rect key="frame" x="20" y="35.5" width="334" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="lName" firstAttribute="top" secondItem="cc1" secondAttribute="top" constant="10" id="p1"/>
+                                        <constraint firstItem="lName" firstAttribute="leading" secondItem="cc1" secondAttribute="leading" constant="20" id="p2"/>
+                                        <constraint firstAttribute="trailing" secondItem="lName" secondAttribute="trailing" constant="8" id="p3"/>
+                                        <constraint firstItem="lRole" firstAttribute="top" secondItem="lName" secondAttribute="bottom" constant="4" id="p4"/>
+                                        <constraint firstItem="lRole" firstAttribute="leading" secondItem="cc1" secondAttribute="leading" constant="20" id="p5"/>
+                                        <constraint firstAttribute="trailing" secondItem="lRole" secondAttribute="trailing" constant="8" id="p6"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="nameLabel" destination="lName" id="oName"/>
+                                    <outlet property="roleLabel" destination="lRole" id="oRole"/>
+                                    <segue destination="DETAIL" kind="show" identifier="showContact" id="sgDetail"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="LIST" id="dsL"/>
+                            <outlet property="delegate" destination="LIST" id="dlL"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Contacts" id="niList"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="100"/>
+        </scene>
+        <!--Contact-->
+        <scene sceneID="sDetail">
+            <objects>
+                <viewController id="DETAIL" customClass="Ri21DetailViewController" customModule="OneNativeDemo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vDetail">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lDName">
+                                <rect key="frame" x="20" y="123" width="353" height="29"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vBadge" customClass="Ri21BadgeView" customModule="OneNativeDemo" customModuleProvider="target">
+                                <rect key="frame" x="20" y="172" width="200" height="44"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="saDetail"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="lDName" firstAttribute="top" secondItem="saDetail" secondAttribute="top" constant="20" id="d1"/>
+                            <constraint firstItem="lDName" firstAttribute="leading" secondItem="saDetail" secondAttribute="leading" constant="20" id="d2"/>
+                            <constraint firstItem="vBadge" firstAttribute="top" secondItem="lDName" secondAttribute="bottom" constant="20" id="d3"/>
+                            <constraint firstItem="vBadge" firstAttribute="leading" secondItem="saDetail" secondAttribute="leading" constant="20" id="d4"/>
+                            <constraint firstItem="vBadge" firstAttribute="width" constant="200" id="d5"/>
+                            <constraint firstItem="vBadge" firstAttribute="height" constant="44" id="d6"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Contact" id="niDetail"/>
+                    <connections>
+                        <outlet property="badgeView" destination="vBadge" id="oBadge"/>
+                        <outlet property="nameLabel" destination="lDName" id="oDName"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="100"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.60000000000000009" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

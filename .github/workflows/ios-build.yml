@@ -44,3 +44,28 @@ jobs:
         with:
           name: OneNativeDemo-ipa
           path: OneNativeDemo.ipa
+
+      - name: Probe Ri22Bark (never fails the build)
+        if: always()
+        run: |
+          # ri-22: the Bark round trip's Swift is built on its own; its compiler errors are printed and kept as an artifact, whatever the result.
+          xcodebuild \
+            -project OneNativeDemo.xcodeproj \
+            -scheme Ri22Bark \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build-ri22 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > ri22-build.log 2>&1 || true
+          echo "Ri22Bark distinct errors: $(grep -E 'error:' ri22-build.log | sort -u | wc -l)"
+          grep -E "error:" ri22-build.log | sort -u | head -80
+          true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ri22-build-log
+          path: ri22-build.log

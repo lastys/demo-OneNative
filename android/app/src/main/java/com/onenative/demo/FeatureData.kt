@@ -199,7 +199,7 @@ val features: List<FeatureInfo> = listOf(
         ticket = "remaining-issues 15",
         summary = "Android to iOS: one Activity whose click handlers keep a nullable text, a Long and a Double in local vars, call a ViewModel got from ViewModelProvider, and show three Toasts at once; converted by OneNative, the Swift is its output, untouched.",
         direction = Direction.AndroidToIos,
-        passedOn = null,
+        passedOn = "2026-12-02",
         iosEntries = listOf("Handler screen"),
         steps = listOf(
             StepInfo("H1 · A nullable text", "Open \"Handler screen\". With the name field empty tap \"Greet\"; then type a name (for example Ann) and tap \"Greet\" again.", "The line at the top (it starts as \"Ready\") says \"Hi stranger\" for an empty name and \"Hi Ann\" for the name you typed. Never \"Optional(...)\", \"nil\" or \"null\"."),
@@ -215,7 +215,7 @@ val features: List<FeatureInfo> = listOf(
         ticket = "remaining-issues 16",
         summary = "iOS to Android: a storyboard whose Continue segue runs only when the text field is not empty (shouldPerformSegue), and whose field takes only letters and digits (CharacterSet.alphanumerics). The Swift and the storyboard are the original; the converted Compose runs in the Android app.",
         direction = Direction.IosToAndroid,
-        passedOn = null,
+        passedOn = "2026-12-02",
         iosEntries = listOf("Code screen"),
         steps = listOf(
             StepInfo("S1 · The guard", "Open \"Code screen\". With the field empty tap \"Continue\".", "Nothing happens: the screen stays on \"Code\" and no Detail screen appears."),
@@ -223,6 +223,21 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("S3 · Back and the guard again", "Go back (the bar's back button or the edge swipe), clear the field and tap \"Continue\" again.", "Home again, with the text you typed. After you clear it, Continue does nothing once more."),
             StepInfo("C1 · Letters and digits only", "Try to type a space, a dash, an exclamation mark and an underscore, then letters and digits (for example Ab-1 !2).", "The space and the punctuation do not appear; only the letters and digits do (Ab12). Pasting text with punctuation in it is refused as a whole."),
             StepInfo("C2 · Deleting", "With Ab12 in the field delete a character at a time.", "Each delete works, down to an empty field."),
+        ),
+    ),
+    FeatureInfo(
+        id = "ri-21",
+        title = "A table of custom cells and a XIB view",
+        ticket = "remaining-issues 17",
+        summary = "iOS to Android: a storyboard whose table has a custom prototype cell with a segue, whose prepare(for:) passes the tapped row's name to Detail, and a reusable badge view loaded from its own XIB. The Swift, the storyboard and the XIB are the original; the converted Compose runs in the Android app.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Contacts"),
+        steps = listOf(
+            StepInfo("L1 · The list", "Open \"Contacts\".", "Three rows, each with a bold name and a grey role under it and a disclosure arrow: Ada Lovelace (Analyst), Grace Hopper (Admiral), Alan Turing (Mathematician)."),
+            StepInfo("D1 · A row opens Detail", "Tap \"Grace Hopper\".", "A Detail screen slides in with the bar's back button. It shows \"Grace Hopper\" in large bold type."),
+            StepInfo("B1 · The XIB view", "On Detail look under the name.", "A blue box, 200 wide, with \"Verified contact\" in bold white text, centred. It is the view drawn in the XIB."),
+            StepInfo("D2 · Another row", "Go back and tap \"Alan Turing\".", "Detail shows \"Alan Turing\", with the same blue box below."),
         ),
     ),
 )

@@ -64,6 +64,25 @@ targets:
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
 
+  # ri-22: OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched, in a framework of its own and NOT a dependency of the app: its first builds are a probe
+  # (the Codemagic step "Probe Ri22Bark" prints the compiler's errors and never fails the IPA). When it compiles, the feature's screens move into the app like ri-16's.
+  Ri22Bark:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri22Bark
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri22bark
+        PRODUCT_NAME: Ri22Bark
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
 schemes:
   OneNativeDemo:
     build:
@@ -73,3 +92,9 @@ schemes:
       config: Debug
     archive:
       config: Release
+  Ri22Bark:
+    build:
+      targets:
+        Ri22Bark: all
+    run:
+      config: Debug

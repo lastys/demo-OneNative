@@ -189,11 +189,11 @@ Emulator side (run by Claude on this PC, 2026-12-01): the original in the Androi
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| H1 | "Handler screen": with the name empty tap "Greet"; type Ann and tap "Greet". | The top line (starts "Ready") says "Hi stranger", then "Hi Ann". Never "Optional(...)", "nil" or "null". | | |
-| H2 | Tap "Long time". | "Over an hour: 3690". | | |
-| H3 | Tap "Double price". | "Over ten". | | |
-| T1 | Tap "Three toasts" once; watch the bottom for about seven seconds. | "Three toasts queued" on the top line; First, Second, Third appear one after another, about two seconds each, none skipped or replaced. | | |
-| V1 | Tap "Greet" several times with different names. | Each tap answers at once, no crash. | | |
+| H1 | "Handler screen": with the name empty tap "Greet"; type Ann and tap "Greet". | The top line (starts "Ready") says "Hi stranger", then "Hi Ann". Never "Optional(...)", "nil" or "null". | pass | reported as a whole, 2026-12-02 |
+| H2 | Tap "Long time". | "Over an hour: 3690". | pass | reported as a whole, 2026-12-02 |
+| H3 | Tap "Double price". | "Over ten". | pass | reported as a whole, 2026-12-02 |
+| T1 | Tap "Three toasts" once; watch the bottom for about seven seconds. | "Three toasts queued" on the top line; First, Second, Third appear one after another, about two seconds each, none skipped or replaced. | pass | reported as a whole, 2026-12-02 |
+| V1 | Tap "Greet" several times with different names. | Each tap answers at once, no crash. | pass | reported as a whole, 2026-12-02 |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
 
@@ -205,12 +205,27 @@ Emulator side (run by Claude on this PC, 2026-12-01): Continue with an empty fie
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| S1 | "Code screen": with the field empty tap "Continue". | Nothing happens: still "Code", no Detail. | | |
-| S2 | Type abc123 and tap "Continue". | "Detail" slides in saying "This is Detail", with the bar's back button. | | |
-| S3 | Go back, clear the field, tap "Continue". | Home again; with the field empty Continue does nothing once more. | | |
-| C1 | Try to type a space, a dash, "!" and "_", then letters and digits (Ab-1 !2). | Only the letters and digits appear (Ab12). | | |
-| C2 | With Ab12 delete a character at a time. | Each delete works, down to an empty field. | | |
+| S1 | "Code screen": with the field empty tap "Continue". | Nothing happens: still "Code", no Detail. | pass | reported as a whole, 2026-12-02 |
+| S2 | Type abc123 and tap "Continue". | "Detail" slides in saying "This is Detail", with the bar's back button. | pass | reported as a whole, 2026-12-02 |
+| S3 | Go back, clear the field, tap "Continue". | Home again; with the field empty Continue does nothing once more. | pass | reported as a whole, 2026-12-02 |
+| C1 | Try to type a space, a dash, "!" and "_", then letters and digits (Ab-1 !2). | Only the letters and digits appear (Ab12). | pass | reported as a whole, 2026-12-02 |
+| C2 | With Ab12 delete a character at a time. | Each delete works, down to an empty field. | pass | reported as a whole, 2026-12-02 |
 
 The original is built by Codemagic like every feature; `Ri20Main.storyboard` is the first storyboard of the app. If the build fails on it, that is the first thing to look at.
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-21 · A table of custom cells and a XIB view (remaining-issues 17)
+
+Start from the launcher: **ri-21 · A table of custom cells and a XIB view**, then **Contacts**. `Original/` is the iOS original, written for the run and not touched by OneNative: `Ri21Main.storyboard` (a navigation controller, a `UITableViewController` with a custom prototype cell and a segue from it, and Detail), `Ri21BadgeView.xib` (the reusable view, loaded with `Bundle.main.loadNibNamed`) and the Swift (`shots/ri-21/ios-sample/` has the same files). On Android the entry is the Compose OneNative converted from the same storyboard and XIB (the report is `shots/ri-21/conversion-report.md`). Converting it showed four gaps, all fixed in OneNative: a segue from a custom prototype cell was refused; a XIB whose owner's outlet to its view is `contentView` (the `loadNibNamed(owner: self)` pattern) was refused; the one-line `if segue.identifier == "x", let d = segue.destination as? T, let row = tableView.indexPathForSelectedRow?.row` was outside the translated `prepare(for:)`; a `var name = ""` of an inferred type was not a passed property; and a `UITableViewController` class was also written as a Kotlin class with TODO stubs. Not translated, so left out of the sample: a title set from code (`title = name`).
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| L1 | Open "Contacts". | Three rows, each with a bold name and a grey role under it and a disclosure arrow: Ada Lovelace (Analyst), Grace Hopper (Admiral), Alan Turing (Mathematician). | | |
+| D1 | Tap "Grace Hopper". | Detail slides in with the bar's back button and shows "Grace Hopper" in large bold type. | | |
+| B1 | On Detail look under the name. | A blue box, 200 wide, with "Verified contact" in bold white text, centred. | | |
+| D2 | Go back and tap "Alan Turing". | Detail shows "Alan Turing", with the same blue box below. | | |
+
+The original is built by Codemagic like every feature; `Ri21BadgeView.xib` is the first XIB of the app that the Swift loads itself. If the build fails, that is the first thing to look at.
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.

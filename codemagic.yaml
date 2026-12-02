@@ -19,6 +19,7 @@ workflows:
       - name: Build (unsigned, device)
         script: |
           set -o pipefail
+          # The log is long and Codemagic shows its last 50 lines: keep it in a file and print the compiler errors at the end.
           xcodebuild \
             -project OneNativeDemo.xcodeproj \
             -scheme OneNativeDemo \
@@ -29,12 +30,39 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo ""
+            echo "===== Compiler errors ====="
+            grep -E "error:" build.log | sort -u | head -60
+            echo "==========================="
+          fi
+          exit $status
       - name: Package IPA
         script: |
           rm -rf Payload && mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/OneNativeDemo.app Payload/
           zip -qry OneNativeDemo.ipa Payload
           ls -la OneNativeDemo.ipa
+      - name: Probe Ri22Bark (never fails the build)
+        script: |
+          # ri-22: the Bark round trip's Swift is built on its own, after the IPA is packaged; its compiler errors are printed (and kept as an artifact), whatever the result.
+          xcodebuild \
+            -project OneNativeDemo.xcodeproj \
+            -scheme Ri22Bark \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build-ri22 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > ri22-build.log 2>&1
+          echo "Ri22Bark xcodebuild exit status: $?"
+          echo "Ri22Bark distinct errors: $(grep -E 'error:' ri22-build.log | sort -u | wc -l)"
+          grep -E "error:" ri22-build.log | sort -u | head -80
+          true
     artifacts:
       - OneNativeDemo.ipa
+      - ri22-build.log
