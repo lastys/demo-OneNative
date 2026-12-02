@@ -89,7 +89,7 @@ struct SoundsViewControllerScreenView: View {
         let output = viewModel.transform(input: SoundsViewModel.Input(soundSelected: tableViewSelected.asObservable().compactMap { $0 as? SoundItem }.asDriver(), importSound: importSoundActionRelay.asDriver(), soundDeleted: tableViewDeleted.asObservable().compactMap { $0 as? SoundItem }.asDriver()))
         output.audios.asObservable().subscribe(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in
-            Clipboard.text = name.trimmingCharacters(in: `in` = CharacterSet.whitespacesAndNewlines)
+            Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)
         }).disposed(by: disposeBag)
         output.playAction.drive(onNext: { url in
@@ -97,7 +97,7 @@ struct SoundsViewControllerScreenView: View {
             if (playingAudio == url) {
                 playingAudio = nil
                 currentSoundID = 0
-                return@onEach
+                return
             }
             playingAudio = url
             currentSoundID = AudioServicesCreateSystemSoundID(url)

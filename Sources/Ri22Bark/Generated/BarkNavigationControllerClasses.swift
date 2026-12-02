@@ -39,7 +39,7 @@ class StateRestoringTabBarContr: Hashable {
             TabBarState.selectedIndex
         }
         set(value) {
-            if (value in 0 until TabBarState.count && value != TabBarState.selectedIndex) {
+            if ((0..<TabBarState.count).contains(value) && value != TabBarState.selectedIndex) {
                 TabBarState.select(value)
             }
         }

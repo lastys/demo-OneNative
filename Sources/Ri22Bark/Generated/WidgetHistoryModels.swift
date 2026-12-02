@@ -38,7 +38,7 @@ struct WidgetHistorySnapshot {
     // from WidgetHistorySnapshot.recentMessages
     func recentMessages(`in`: String?, limit: Int = WidgetHistoryConstants.displayLimit) -> [WidgetHistoryMessage] {
         let group = `in`
-        val filteredMessages: List<WidgetHistoryMessage>
+        let filteredMessages: [WidgetHistoryMessage]
         if (group != nil) {
             let group = group!
             filteredMessages = messages.filter { $0.group == group }

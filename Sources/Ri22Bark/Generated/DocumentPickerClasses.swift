@@ -86,7 +86,7 @@ enum DocumentPicker {
 
     // from DocumentPicker.share
     static func share(_ items: [String]) {
-        let host = activity?.get() ?? throw IllegalStateException("DocumentPicker has no Activity: call DocumentPicker.attach(this) from MainActivity.onCreate")
+        guard let host = activity?.get() else { throw IllegalStateException("DocumentPicker has no Activity: call DocumentPicker.attach(this) from MainActivity.onCreate") }
         ShareSheet.present([items.joined(separator: "\n")])
     }
 }

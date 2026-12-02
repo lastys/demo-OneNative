@@ -10,6 +10,13 @@ packages:
   SnapKit:
     url: https://github.com/SnapKit/SnapKit
     exactVersion: 5.7.1
+  # ri-22: the Bark round trip imports the Rx modules, as Bark does.
+  RxSwift:
+    url: https://github.com/ReactiveX/RxSwift
+    exactVersion: 6.9.0
+  RxDataSources:
+    url: https://github.com/RxSwiftCommunity/RxDataSources
+    exactVersion: 5.0.2
 
 targets:
   OneNativeDemo:
@@ -71,6 +78,14 @@ targets:
     platform: iOS
     sources:
       - path: Sources/Ri22Bark
+    dependencies:
+      - package: RxSwift
+        product: RxSwift
+      - package: RxSwift
+        product: RxCocoa
+      - package: RxSwift
+        product: RxRelay
+      - package: RxDataSources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri22bark

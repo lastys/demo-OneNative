@@ -78,7 +78,7 @@ struct ServerListViewControllerScreenView: View {
             let relay = PublishRelay<Pair<Server, ServerActionType>>()
             let viewModel = (indexPath as? ServerListTableViewCellViewModel)
             if (viewModel == nil) {
-                return@flatMapLatest relay.asObservable()
+                return relay.asObservable()
             }
             let alertController = UIAlertController(title: nil, message: viewModel.server.host, preferredStyle: .actionSheet)
             alertController.addAction(UIAlertAction(title: "copyAddressAndKey".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.copy)) }))
@@ -116,7 +116,7 @@ struct ServerListViewControllerScreenView: View {
                 let subject0 = r.second
                 if (subject0 is ServerActionType.reset) {
                     let key = subject0.key
-                    return@mapNotNull Pair(r.first, key)
+                    return Pair(r.first, key)
                 }
             }
             nil
@@ -126,7 +126,7 @@ struct ServerListViewControllerScreenView: View {
                 let subject1 = r.second
                 if (subject1 is ServerActionType.setName) {
                     let name = subject1.name
-                    return@mapNotNull Pair(r.first, name)
+                    return Pair(r.first, name)
                 }
             }
             nil

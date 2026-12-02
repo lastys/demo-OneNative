@@ -1,6 +1,6 @@
 import Foundation
 
-struct import: Hashable {
+struct `import`: Hashable {
     let data: Data
 }
 
