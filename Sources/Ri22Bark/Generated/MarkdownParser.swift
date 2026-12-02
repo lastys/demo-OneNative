@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 
 struct Configuration {
-    var baseFont: UIFont = UIFont.preferredFont(ofSize: 14)
+    var baseFont: UIFont = UIFont.systemFont(ofSize: 14)
     var baseColor: UIColor = BKColor.grey.darken4
     var linkColor: UIColor = BKColor.blue.base
     var codeTextColor: UIColor = BKColor.blue.base

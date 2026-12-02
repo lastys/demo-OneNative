@@ -31,10 +31,10 @@ struct MessageListViewControllerScreenView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val listState = androidx.compose.foundation.lazy.rememberLazyListState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `listState` are at least declared; replace its type and add the real logic manually.
     var listState: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { listState.animateScrollToItem(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
-    var screenScrollToTop: () -> ()!
+    var screenScrollToTop: (() -> ())!
     @State private var hasFinishedInitialLoadingTransition = false
     // ONENATIVE-REVIEW (confidence: low): Local value `val finishInitialLoadingTransition: () -> Unit = { if (!hasFinishedInitialLoadingTransition) hasFinishedInitialLoadingTransition = true }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `finishInitialLoadingTransition` are at least declared; replace its type and add the real logic manually.
-    var finishInitialLoadingTransition: () -> ()!
+    var finishInitialLoadingTransition: (() -> ())!
     // ONENATIVE-REVIEW (confidence: low): Local value `val foregroundOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `foregroundOwner` are at least declared; replace its type and add the real logic manually.
     var foregroundOwner: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val messageActions: (MessageItemModel, () -> Unit) -> Unit = { message, remove ->
@@ -44,7 +44,7 @@ struct MessageListViewControllerScreenView: View {
     //         sheet.addAction(UIAlertAction("Cancel".localized, UIAlertActionStyle.Cancel))
     //         UiAlerts.present(sheet)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `messageActions` are at least declared; replace its type and add the real logic manually.
-    var messageActions: (MessageItemModel, () -> ()) -> ()!
+    var messageActions: ((MessageItemModel, () -> ()) -> ())!
     @State private var groupButtonTap = PublishRelay<Void>()
     @State private var groupButtonSelected = false
     @State private var groupButtonHidden = true
@@ -54,7 +54,7 @@ struct MessageListViewControllerScreenView: View {
     //         alert.addAction(UIAlertAction("Cancel".localized, UIAlertActionStyle.Cancel))
     //         UiAlerts.present(alert)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `clearAlert` are at least declared; replace its type and add the real logic manually.
-    var clearAlert: (MessageDeleteTimeRange) -> ()!
+    var clearAlert: ((MessageDeleteTimeRange) -> ())!
     @State private var tableViewSections = []
     @State private var tableViewRefreshing = false
     var onBack: () -> ()

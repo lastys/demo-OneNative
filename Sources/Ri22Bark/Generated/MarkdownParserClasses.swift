@@ -8,7 +8,7 @@ final class MarkdownParser: Hashable {
     var configuration: Configuration
     var baseFont: UIFont!
     static let `default`: Configuration = Configuration()
-    static let clear: Configuration = Configuration(baseFont: UIFont.preferredFont(ofSize: 14), baseColor: UIColor.black, linkColor: UIColor.blue, codeTextColor: UIColor.blue, codeBackgroundColor: UIColor.clear, codeBlockTextColor: UIColor.black, quoteColor: UIColor.gray)
+    static let clear: Configuration = Configuration(baseFont: UIFont.systemFont(ofSize: 14), baseColor: UIColor.black, linkColor: UIColor.blue, codeTextColor: UIColor.blue, codeBackgroundColor: UIColor.clear, codeBlockTextColor: UIColor.black, quoteColor: UIColor.gray)
 
     init(configuration: Configuration = Configuration.default) {
         self.configuration = configuration

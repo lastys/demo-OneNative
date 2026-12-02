@@ -27,6 +27,13 @@ func rememberLazyListState(initialFirstVisibleItemIndex: Int = 0, initialFirstVi
     LazyListState(firstVisibleItemIndex: initialFirstVisibleItemIndex, firstVisibleItemScrollOffset: initialFirstVisibleItemScrollOffset)
 }
 
+/// Navigation's controller (`navController: NavHostController`): a screen holds it and calls `navigate`; SwiftUI navigates by its own stack, so these do nothing here (remaining-issues 18).
+final class NavHostController: ObservableObject {
+    func navigate(_ route: String) {}
+    func popBackStack() -> Bool { false }
+    func navigateUp() -> Bool { false }
+}
+
 /// Whether a navigation drawer is open (Compose's spelling of the cases).
 enum DrawerValue: Hashable {
     case Closed
