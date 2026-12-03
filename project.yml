@@ -33,6 +33,7 @@ targets:
     dependencies:
       - package: SnapKit
       - target: Ri16JetNews
+      - target: Ri23RecyclerViewSimple
     info:
       path: Sources/OneNativeDemo/Info.plist
       properties:
@@ -69,6 +70,24 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri16jetnews
         PRODUCT_NAME: Ri16JetNews
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  # ri-23: OneNative's Swift for Google's RecyclerViewSimple sample, untouched, in a framework of its own (its screen is called ActivityMainView, as ri-13's is).
+  Ri23RecyclerViewSimple:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri23RecyclerViewSimple
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri23recyclerviewsimple
+        PRODUCT_NAME: Ri23RecyclerViewSimple
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"

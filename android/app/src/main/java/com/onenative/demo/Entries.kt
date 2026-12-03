@@ -85,6 +85,9 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-20" -> listOf(
         AndroidEntry("Code screen", "The storyboard as OneNative converted it to Compose: a navigation host with Home and Detail; Continue navigates only when the field is not empty, and the field takes only letters and digits.") { com.onenative.ri20.screens.Ri20MainNavScreen() },
     )
+    "ri-23" -> listOf(
+        AndroidEntry("RecyclerViewSimple", "The sample as it is: a RecyclerView of the 13 flower names read from the string-array, each row one TextView at 50 dp (no separators, no insets).") { com.onenative.ri23.Ri23RecyclerViewSimple() }
+    )
     "ri-21" -> listOf(
         AndroidEntry("Contacts", "The storyboard and XIB as OneNative converted them to Compose: a navigation host with the Contacts list (a custom cell per row), Detail with the tapped name and the badge view from the XIB.") { com.onenative.ri21.screens.Ri21MainNavScreen() },
     )

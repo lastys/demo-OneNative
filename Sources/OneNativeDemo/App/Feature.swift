@@ -44,5 +44,6 @@ extension Feature {
         .ri19HandlerGaps,
         .ri20HandlerSegue,
         .ri21StoryboardCells,
+        .ri23RecyclerViewSimple,
     ]
 }

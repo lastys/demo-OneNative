@@ -229,3 +229,17 @@ Start from the launcher: **ri-21 · A table of custom cells and a XIB view**, th
 The original is built by Codemagic like every feature; `Ri21BadgeView.xib` is the first XIB of the app that the Swift loads itself. If the build fails, that is the first thing to look at.
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-23 · An Android XML sample, converted (remaining-issues 19)
+
+Start from the launcher: **ri-23 · An Android XML sample, converted**, then **RecyclerViewSimple**. `Sources/Ri23RecyclerViewSimple/Generated/` is OneNative's SwiftUI, untouched, for Google's RecyclerViewSimple sample (android/views-widgets-samples, Apache License 2.0; the sample's files are in `shots/ri-23/android-sample-src/`, the conversion report is `shots/ri-23/conversion-report.md`), in a framework of its own because its screen is called `ActivityMainView`, as ri-13's is. The Android original runs in the Android demo app (**RecyclerViewSimple**), to put beside the iPhone: the sample's own layouts and adapter, names prefixed. This is the first run of an Android XML sample on a phone.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| S1 | Open "RecyclerViewSimple" and read the list. | Thirteen names: Lily, Poppy, Sunflower, Freesia, Daisy, Rose, Daffodil, Lavender, Peony, Lilac, Dahlia, Tulip, Dandelion; each one line of large text at the left; no row says "TextView". | | |
+| S2 | Scroll to the end and back. | Smooth; Dandelion is the last row, Lily the first; nothing repeated or missing. iOS shows row separators and an inset that Android's original does not: expected. | | |
+| R1 | Rotate to landscape and back. | The same thirteen names, usable in both orientations. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+Emulator side (run by Claude on this PC, 2026-12-03): the original in the Android demo app (**RecyclerViewSimple**): the thirteen names in order, one line each at 50 dp, no separators, the text in the sample theme's grey (the iPhone's is the default black: a known colour difference). Screenshot: `shots/ri-23/android-run.png`.

@@ -231,13 +231,27 @@ val features: List<FeatureInfo> = listOf(
         ticket = "remaining-issues 17",
         summary = "iOS to Android: a storyboard whose table has a custom prototype cell with a segue, whose prepare(for:) passes the tapped row's name to Detail, and a reusable badge view loaded from its own XIB. The Swift, the storyboard and the XIB are the original; the converted Compose runs in the Android app.",
         direction = Direction.IosToAndroid,
-        passedOn = null,
+        passedOn = "2026-12-02",
         iosEntries = listOf("Contacts"),
         steps = listOf(
             StepInfo("L1 · The list", "Open \"Contacts\".", "Three rows, each with a bold name and a grey role under it and a disclosure arrow: Ada Lovelace (Analyst), Grace Hopper (Admiral), Alan Turing (Mathematician)."),
             StepInfo("D1 · A row opens Detail", "Tap \"Grace Hopper\".", "A Detail screen slides in with the bar's back button. It shows \"Grace Hopper\" in large bold type."),
             StepInfo("B1 · The XIB view", "On Detail look under the name.", "A blue box, 200 wide, with \"Verified contact\" in bold white text, centred. It is the view drawn in the XIB."),
             StepInfo("D2 · Another row", "Go back and tap \"Alan Turing\".", "Detail shows \"Alan Turing\", with the same blue box below."),
+        ),
+    ),
+    FeatureInfo(
+        id = "ri-23",
+        title = "An Android XML sample, converted",
+        ticket = "remaining-issues 19",
+        summary = "Google's RecyclerViewSimple sample (an XML layout with a RecyclerView, a row layout with one big TextView, the names read from a string-array) converted by OneNative to SwiftUI, untouched. The Android original runs in the Android demo app.",
+        direction = Direction.AndroidToIos,
+        passedOn = null,
+        iosEntries = listOf("RecyclerViewSimple"),
+        steps = listOf(
+            StepInfo("S1 · The list", "Open \"RecyclerViewSimple\" and read the list.", "Thirteen flower names in this order: Lily, Poppy, Sunflower, Freesia, Daisy, Rose, Daffodil, Lavender, Peony, Lilac, Dahlia, Tulip, Dandelion. Each is one line of large text (50 points, about 5 times the size of body text) at the left, and no row shows \"TextView\" (the layout's placeholder). The list fills the screen below the status bar."),
+            StepInfo("S2 · Scrolling", "Scroll to the end of the list and back to the top.", "The list scrolls smoothly; \"Dandelion\" is reachable as the last row and \"Lily\" is the first when you return. Nothing is repeated or missing. (iOS draws thin separators between rows and an inset at the left; Android's original has none: both are expected.)"),
+            StepInfo("R1 · Rotation", "Rotate the phone to landscape and back.", "The list is still the same thirteen names and stays usable in both orientations."),
         ),
     ),
 )
