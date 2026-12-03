@@ -4,7 +4,7 @@ struct HomeSplitButtonView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val interaction = remember { MutableInteractionSource() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `interaction` are at least declared; replace its type and add the real logic manually.
     var interaction: Any?
     // ONENATIVE-REVIEW (confidence: low): Local delegate `val pressed by interaction.collectIsPressedAsState()` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `pressed` are at least declared; replace its type and add the real delegate logic manually.
-    var pressed: Any?
+    var pressed: Bool = false
     @State private var menuOpen = false
     var title: String? = nil
     var menu: [(String, () -> ())] = []
@@ -30,7 +30,7 @@ struct HomeSplitButtonView: View {
                 .frame(width: 1)
                 .frame(maxHeight: .infinity)
                 .padding(.vertical, 12)
-                .background(BKColor.home.divider.resolve())
+                .background(Color(BKColor.home.divider))
             ZStack(alignment: .center) {
                 Image(systemName: "questionmark.circle")
                     .frame(width: 18, height: 18)
@@ -42,8 +42,8 @@ struct HomeSplitButtonView: View {
         }
             .fixedSize(horizontal: false, vertical: true)
             .opacity(!enabled ? 0.45 : 1)
-            .clip(shape)
-            .background(BKColor.home.legacyButton.resolve())
-            .border(BKColor.home.legacyBorder.resolve(), width: CGFloat.Hairline)
+            .clipShape(shape)
+            .background(Color(BKColor.home.legacyButton))
+            .border(Color(BKColor.home.legacyBorder), width: CGFloat.Hairline)
     }
 }

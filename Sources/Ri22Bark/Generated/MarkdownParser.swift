@@ -6,6 +6,7 @@ struct AttributedStringWalker {
     let configuration: MarkdownParser.Configuration
     var attributes: [NSAttributedString.Key: Any]
     var listStack: [ListStackTuple] = []
+    var attributedString: NSMutableAttributedString = NSMutableAttributedString()
 
     // from AttributedStringWalker.visitDocument
     // ONENATIVE-REVIEW (confidence: low): not translated — the body uses a loop. Original Kotlin:

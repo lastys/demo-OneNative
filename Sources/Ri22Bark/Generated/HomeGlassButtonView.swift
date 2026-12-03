@@ -4,7 +4,7 @@ struct HomeGlassButtonView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val interaction = remember { MutableInteractionSource() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `interaction` are at least declared; replace its type and add the real logic manually.
     var interaction: Any?
     // ONENATIVE-REVIEW (confidence: low): Local delegate `val pressed by interaction.collectIsPressedAsState()` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `pressed` are at least declared; replace its type and add the real delegate logic manually.
-    var pressed: Any?
+    var pressed: Bool = false
     var title: String? = nil
     var icon: String? = nil
     var tintColor: Color = Color.primary
@@ -13,7 +13,7 @@ struct HomeGlassButtonView: View {
     var onClick: () -> ()
 
     var body: some View {
-        GlassViewView(cornerRadius: 18, glassTintColor: glassTintColor, legacyBackgroundColor: BKColor.home.legacyButton.resolve()) {
+        GlassViewView(cornerRadius: 18, glassTintColor: glassTintColor, legacyBackgroundColor: Color(BKColor.home.legacyButton)) {
             ZStack(alignment: .center) {
                 HStack(alignment: .center, spacing: 7) {
                     if !(title?.isEmpty ?? true) {

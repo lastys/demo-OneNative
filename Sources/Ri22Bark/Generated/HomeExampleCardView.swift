@@ -19,7 +19,7 @@ struct HomeExampleCardView: View {
                                 .foregroundColor(Color.secondary)
                                 .align(Alignment.CenterStart)
                                 .font(.system(size: 10))
-                            HomeExampleSegmentedControlView(titles: selectedIndex, selectedIndex: onSelectedIndexChange)
+                            HomeExampleSegmentedControlView(selectedIndex: selectedIndex, onSelectedIndexChange: onSelectedIndexChange)
                                 .align(Alignment.CenterEnd)
                         }
                             .frame(maxWidth: .infinity)
@@ -35,7 +35,7 @@ struct HomeExampleCardView: View {
                 }
                     .frame(maxWidth: .infinity)
                     .cornerRadius(14)
-                    .background(BKColor.home.codePanel.resolve())
+                    .background(Color(BKColor.home.codePanel))
                 HStack(alignment: .top, spacing: 10) {
                     HomeSplitButtonView(title: "Copy2".localized, menu: copyMenu, onClick: onCopy)
                         .frame(maxWidth: .infinity)

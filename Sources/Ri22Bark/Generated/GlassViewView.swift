@@ -9,6 +9,6 @@ struct GlassViewView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {}
-            .background(legacyBackgroundColor ?? BKColor.background.secondary.resolve())
+            .background(legacyBackgroundColor ?? Color(BKColor.background.secondary))
     }
 }
