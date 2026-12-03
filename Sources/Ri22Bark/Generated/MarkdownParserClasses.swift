@@ -1,4 +1,5 @@
 import Foundation
+import Markdown
 
 final class MarkdownParser: Hashable {
     static func == (lhs: MarkdownParser, rhs: MarkdownParser) -> Bool { lhs === rhs }

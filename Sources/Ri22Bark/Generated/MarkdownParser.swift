@@ -306,6 +306,8 @@ extension MarkdownParser {
         var codeBackgroundColor: UIColor = BKColor.grey.lighten4
         var codeBlockTextColor: UIColor = BKColor.grey.darken4
         var quoteColor: UIColor = BKColor.grey.base
+        static let `default` = Configuration()
+        static let clear = Configuration(baseFont: UIFont.systemFont(ofSize: 14), baseColor: UIColor.black, linkColor: UIColor.blue, codeTextColor: UIColor.blue, codeBackgroundColor: UIColor.clear, codeBlockTextColor: UIColor.black, quoteColor: UIColor.gray)
     }
 }
 

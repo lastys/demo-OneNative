@@ -17,6 +17,12 @@ packages:
   RxDataSources:
     url: https://github.com/RxSwiftCommunity/RxDataSources
     exactVersion: 5.0.2
+  Markdown:
+    url: https://github.com/swiftlang/swift-markdown
+    exactVersion: 0.5.0
+  Realm:
+    url: https://github.com/realm/realm-swift
+    exactVersion: 10.54.6
   CryptoSwift:
     url: https://github.com/krzyzanowskim/CryptoSwift
     exactVersion: 1.8.4
@@ -90,6 +96,9 @@ targets:
         product: RxRelay
       - package: RxDataSources
       - package: CryptoSwift
+      - package: Markdown
+      - package: Realm
+        product: RealmSwift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri22bark

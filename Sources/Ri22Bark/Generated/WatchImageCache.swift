@@ -7,8 +7,5 @@ enum WatchImageCache {
     static let maxCacheSize = 20 * 1024 * 1024
     static let fileNamePrefix = "bark.image."
     static let attachmentsDirectoryName = "BarkWatchAttachments"
-    static let groupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.bark")
-    static let directory = groupUrl.appendingPathComponent("Library/Caches/BarkWatchImages", isDirectory: true)
-    static let file = downloadIfNeeded(url)
 }
 
