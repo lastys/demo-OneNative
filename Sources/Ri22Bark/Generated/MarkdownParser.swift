@@ -1,4 +1,5 @@
 import Foundation
+import Markdown
 import UIKit
 
 struct AttributedStringWalker {
@@ -308,6 +309,18 @@ extension MarkdownParser {
         var quoteColor: UIColor = BKColor.grey.base
         static let `default` = Configuration()
         static let clear = Configuration(baseFont: UIFont.systemFont(ofSize: 14), baseColor: UIColor.black, linkColor: UIColor.blue, codeTextColor: UIColor.blue, codeBackgroundColor: UIColor.clear, codeBlockTextColor: UIColor.black, quoteColor: UIColor.gray)
+    }
+}
+
+extension AttributedStringWalker {
+    struct ListStackTuple: Hashable {
+        var type: ListType
+        var index: Int
+    }
+
+    enum ListType {
+        case ordered
+        case unordered
     }
 }
 
