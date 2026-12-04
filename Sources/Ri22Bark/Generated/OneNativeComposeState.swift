@@ -13,6 +13,27 @@ struct Pair<A, B> {
 extension Pair: Equatable where A: Equatable, B: Equatable {}
 extension Pair: Hashable where A: Hashable, B: Hashable {}
 
+/// Kotlin's `Triple(a, b, c)`.
+struct Triple<A, B, C> {
+    let first: A
+    let second: B
+    let third: C
+    init(_ first: A, _ second: B, _ third: C) { self.first = first; self.second = second; self.third = third }
+}
+
+extension Triple: Equatable where A: Equatable, B: Equatable, C: Equatable {}
+extension Triple: Hashable where A: Hashable, B: Hashable, C: Hashable {}
+
+/// Compose's `Brush.horizontalGradient(listOf(a, b))`, and `Modifier.background(brush, shape)` as SwiftUI's `background(_:in:)`.
+enum Brush {
+    static func horizontalGradient(_ colors: [Color]) -> LinearGradient { LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing) }
+    static func verticalGradient(_ colors: [Color]) -> LinearGradient { LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom) }
+}
+
+extension View {
+    func background<S: ShapeStyle, T: Shape>(_ style: S, _ shape: T) -> some View { background(style, in: shape) }
+}
+
 func run<T>(_ block: () -> T) -> T { block() }
 
 /// Compose's `RoundedCornerShape(8)` (a shape a modifier clips or backs with).

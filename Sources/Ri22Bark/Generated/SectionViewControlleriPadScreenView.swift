@@ -35,7 +35,7 @@ struct SectionViewControlleriPadScreenView: View {
                                     }
                                     ForEach(section.items, id: \.self) { item in
                                         ZStack(alignment: .topLeading) {
-                                            tableViewRow(item)
+                                            tableViewRow_SectionViewControlleriPadScreen(item: item)
                                         }
                                             .onTapGesture { tableViewSelected.accept(item)  }
                                     }

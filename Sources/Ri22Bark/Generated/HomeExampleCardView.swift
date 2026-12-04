@@ -17,10 +17,10 @@ struct HomeExampleCardView: View {
                             Text("bash")
                                 .fontWeight(Font.Weight.semibold)
                                 .foregroundColor(Color.secondary)
-                                .align(Alignment.CenterStart)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                                 .font(.system(size: 10))
                             HomeExampleSegmentedControlView(titleColor: selectedIndex, selectedIndex: onSelectedIndexChange)
-                                .align(Alignment.CenterEnd)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
                         }
                             .frame(maxWidth: .infinity)
                             .padding(.top, 10)

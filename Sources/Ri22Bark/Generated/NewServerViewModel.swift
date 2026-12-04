@@ -15,19 +15,19 @@ final class NewServerViewModel: ObservableObject {
         let showKeyboard = PublishRelay<Bool>()
         let urlText = PublishRelay<String>()
         let showSnackbar = PublishRelay<String>()
-        let notice = input.noticeClick.map { urlOrNull("deployUrl".localized)! }.asDriver()
+        let notice = input.noticeClick.map { URL(string: "deployUrl".localized)! }.asDriver()
         _ = input.viewDidAppear.map { "https://" }.asObservable().take(1).asObservable().subscribe(onNext: { text in
             showKeyboard.accept(true)
             urlText.accept(text)
         })
-        _ = input.didScan.compactMap { text in urlOrNull(text) }.asObservable().subscribe(onNext: { url in
+        _ = input.didScan.compactMap { text in URL(string: text) }.asObservable().subscribe(onNext: { url in
             urlText.accept(url.toString())
         })
         _ = input.done.asObservable().flatMapLatest { url in
     showKeyboard.accept(false)
-    if (urlOrNull(url) != nil) {
+    if (URL(string: url) != nil) {
         self.url = url
-        return BarkApi.ping(baseURL: url).request().filterResponseError()
+        return BarkApi.ping(url).request().filterResponseError()
     } else {
         showSnackbar.accept("InvalidURL".localized)
         return Observable.empty()
@@ -40,7 +40,7 @@ final class NewServerViewModel: ObservableObject {
             ServerManager.shared.addServer(server)
             ServerManager.shared.setCurrentServer(server.id)
             ServerManager.shared.syncAllServers()
-            self.pop.accept(urlOrNull(self.url)?.host ?? "")
+            self.pop.accept(URL(string: self.url)?.host ?? "")
             showSnackbar.accept("AddedSuccessfully".localized)
             case .failure(let subject0_error):
             let error = subject0_error

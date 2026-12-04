@@ -2,6 +2,7 @@ import Foundation
 import Combine
 import RealmSwift
 import RxRelay
+import RxSwift
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageListViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageListViewModel.kt).
 final class MessageListViewModel: ObservableObject {
@@ -125,7 +126,7 @@ final class MessageListViewModel: ObservableObject {
     }
     return BehaviorRelay<[String?]>(value: [])
 }()
-        let searchText = input.searchText.onStart { emit("") }.distinctUntilChanged() { p0, p1 in p0 == p1 }
+        let searchText = input.searchText.startWith("").distinctUntilChanged() { p0, p1 in p0 == p1 }
         _ = filterGroups.asObservable().asObservable().subscribe(onNext: { filterGroups in
             if (filterGroups.count <= 0) {
             titleRelay.accept("historyMessage".localized)
@@ -133,13 +134,13 @@ final class MessageListViewModel: ObservableObject {
             titleRelay.accept(filterGroups.map { $0 ?? "default".localized }.joined(separator: " , "))
             }
         })
-        let queryState = combine(filterGroups.asObservable(), searchText) { a, b in (a, b) }
+        let queryState = Observable.combineLatest(filterGroups.asObservable(), searchText) { a, b in (a, b) }
         let initialLoad = input.initialLoad.asObservable().map { _ in () }
         let messageTypeChanged = input.groupToggleTap.compactMap { 
     self.type = self.type == MessageListType.group ? MessageListType.list : MessageListType.group
     return self.type
 }
-        _ = merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.drop(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
+        _ = Observable.merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.drop(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
             self.reloadResults(groups, searchText)
             self.page = 0
             let messages = self.getNextPage()
@@ -239,8 +240,8 @@ final class MessageListViewModel: ObservableObject {
             if let index = section.messages.indexOfFirst { item in
             run {
             let subject4 = item
-            if (subject4 is MessageListCellItem.messageGroup) {
-            let messages = subject4.messages
+            if case let .messageGroup(subject4_name, subject4_totalCount, subject4_messages)? = (subject4 as? MessageListCellItem) {
+            let messages = subject4_messages
             return messages.contains { item in item.id == model.id }
             }
             }
@@ -282,7 +283,7 @@ final class MessageListViewModel: ObservableObject {
     }
     return false
 }()
-        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(), type: merge(messageTypeChanged.asDriver(), flowOf(self.type)), title: titleRelay.asDriver(), groupToggleButtonHidden: flowOf(groupToggleButtonHidden), errorAlert: errorAlert.asDriver())
+        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(), type: Observable.merge(messageTypeChanged.asDriver(), Observable.just(self.type)), title: titleRelay.asDriver(), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden), errorAlert: errorAlert.asDriver())
     }
 
     // TODO(OneNative): `type` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function

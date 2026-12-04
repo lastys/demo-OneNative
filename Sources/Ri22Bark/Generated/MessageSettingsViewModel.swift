@@ -3,6 +3,7 @@ import Combine
 import RealmSwift
 import RxDataSources
 import RxRelay
+import RxSwift
 import SwiftyJSON
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageSettingsViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageSettingsViewModel.kt).
@@ -31,7 +32,7 @@ final class MessageSettingsViewModel: ObservableObject {
             if (messageObject == nil) {
                 continue
             }
-            realm.append(messageObject, update: UpdatePolicy.modified)
+            realm.add(messageObject, update: .modified)
         }
     })
     return ()
@@ -39,16 +40,16 @@ final class MessageSettingsViewModel: ObservableObject {
         let settings: List<SectionModel<MessageSettingSection, MessageSettingItem>> = {
     var settings = [SectionModel<MessageSettingSection, MessageSettingItem>]()
     var messageSettings = [MessageSettingItem]()
-    messageSettings.append(MessageSettingItem.backup(viewModel: MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: [restoreSuccess, input.viewDidAppear].merge().map { 
+    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: [restoreSuccess, input.viewDidAppear].merge().map { 
         if let realm = (try? Realm()) {
             return realm.objects(Message.self).count
         }
         return 0
     }.map { count in "\(count) \("items".localized)" }.asDriver())))
-    messageSettings.append(MessageSettingItem.archiveSetting(viewModel: ArchiveSettingCellViewModel(on: input.archiveSettingRelay)))
+    messageSettings.append(MessageSettingItem.archiveSetting(ArchiveSettingCellViewModel(on: input.archiveSettingRelay)))
     settings.append(SectionModel(model: MessageSettingSection(header: "historyMessage".localized, footer: "archiveNote".localized), items: messageSettings))
     var infosettings = [MessageSettingItem]()
-    infosettings.append(MessageSettingItem.deviceToken(viewModel: MutableTextCellViewModel(title: "Device Token", text: input.deviceToken.map { deviceToken in
+    infosettings.append(MessageSettingItem.deviceToken(MutableTextCellViewModel(title: "Device Token", text: input.deviceToken.map { deviceToken in
         if let deviceToken = deviceToken {
             return "\(deviceToken.take(2))****\(deviceToken.takeLast(4))"
         }
@@ -57,18 +58,18 @@ final class MessageSettingsViewModel: ObservableObject {
     if let infoDict = Bundle.main.infoDictionary {
         let runId = infoDict["GitHub Run Id"] as? String
         if (runId != nil) {
-            infosettings.append(MessageSettingItem.detail(title: "Github Run Id", text: "\(runId)", textColor: BKColor.grey.darken2, url: urlOrNull("https://github.com/Finb/Bark/actions/runs/\(runId)")))
+            infosettings.append(MessageSettingItem.detail("Github Run Id", "\(runId)", BKColor.grey.darken2, URL(string: "https://github.com/Finb/Bark/actions/runs/\(runId)")))
         }
     }
     settings.append(SectionModel(model: MessageSettingSection(header: "info".localized, footer: "buildDesc".localized), items: infosettings))
     var otherSettings = [MessageSettingItem]()
-    otherSettings.append(MessageSettingItem.detail(title: "faq".localized, text: nil, textColor: nil, url: urlOrNull("faqUrl".localized)))
-    otherSettings.append(MessageSettingItem.detail(title: "documentation".localized, text: nil, textColor: nil, url: urlOrNull("docUrl".localized)))
-    otherSettings.append(MessageSettingItem.detail(title: "sourceCode".localized, text: nil, textColor: nil, url: urlOrNull("https://github.com/Finb/Bark")))
+    otherSettings.append(MessageSettingItem.detail("faq".localized, nil, nil, URL(string: "faqUrl".localized)))
+    otherSettings.append(MessageSettingItem.detail("documentation".localized, nil, nil, URL(string: "docUrl".localized)))
+    otherSettings.append(MessageSettingItem.detail("sourceCode".localized, nil, nil, URL(string: "https://github.com/Finb/Bark")))
     settings.append(SectionModel(model: MessageSettingSection(header: "other".localized), items: otherSettings))
     var donateSettings = [MessageSettingItem]()
-    donateSettings.append(MessageSettingItem.donate(title: "oneTimeDonation".localized, productId: "bark.oneTimeDonation.18"))
-    donateSettings.append(MessageSettingItem.donate(title: "continuousSupport".localized, productId: "bark.continuousSupport.18"))
+    donateSettings.append(MessageSettingItem.donate("oneTimeDonation".localized, "bark.oneTimeDonation.18"))
+    donateSettings.append(MessageSettingItem.donate("continuousSupport".localized, "bark.continuousSupport.18"))
     settings.append(SectionModel(model: MessageSettingSection(header: "donate".localized, footer: nil), items: donateSettings))
     return settings
 }()
@@ -100,7 +101,7 @@ final class MessageSettingsViewModel: ObservableObject {
     }
     return nil
 }
-        return Output(settings: flowOf(settings), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver())
+        return Output(settings: Observable.just(settings), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver())
     }
 }
 

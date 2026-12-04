@@ -1,6 +1,7 @@
 import Foundation
 import RxCocoa
 import RxRelay
+import UIKit
 
 protocol AVURLAsset {
 }
@@ -51,6 +52,11 @@ struct Output {
     var showSnackbar: Driver<String>
     var done: Driver<Void>
     var copy: Driver<String>
+}
+
+struct SectionItem: Hashable {
+    var image: UIImage?
+    var title: String
 }
 
 

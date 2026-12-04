@@ -33,14 +33,14 @@ struct MessageSettingsViewControllerScreenView: View {
                                     let sectionInfo = section.model as? MessageSettingSection
                                     let header = sectionInfo?.header
                                     if let header, !header.isEmpty {
-                                        tableViewSectionHeader(header)
+                                        tableViewSectionHeader(text: header)
                                     }
                                     ForEach(section.items, id: \.self) { item in
-                                        tableViewRow(item, onSelect: { tableViewSelected.accept($0) })
+                                        tableViewRow_MessageSettingsViewControllerScreen(item: item, onSelect: { tableViewSelected.accept($0) })
                                     }
                                     let footer = sectionInfo?.footer
                                     if let footer, !footer.isEmpty {
-                                        tableViewSectionFooter(footer)
+                                        tableViewSectionFooter_MessageSettingsViewControllerScreen(text: footer)
                                     }
                                 }
                                 tableViewFooter()

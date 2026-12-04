@@ -48,10 +48,10 @@ struct SoundsViewControllerScreenView: View {
                                             .font(.subheadline)
                                     }
                                     ForEach(section.items, id: \.self) { item in
-                                        tableViewRow(item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
+                                        tableViewRow_SoundsViewControllerScreen(item: item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
                                     }
                                     if sectionIndex == 0 {
-                                        tableViewSectionFooter("uploadSoundNoticeFullText".localized, "uploadSoundNoticeHighlightText".localized, "https://convertio.co/mp3-caf/")
+                                        tableViewSectionFooter_SoundsViewControllerScreen(full: "uploadSoundNoticeFullText".localized, highlight: "uploadSoundNoticeHighlightText".localized, url: "https://convertio.co/mp3-caf/")
                                     }
                                 }
                             }
@@ -112,7 +112,8 @@ struct SoundsViewControllerScreenView: View {
         }).disposed(by: disposeBag)
         output.pickerFile.drive(onNext: {
             Task {
-                let pickedDocument = DocumentPicker.open(["audio/*"])
+                // declined (no iOS form): `DocumentPicker.open`
+                // let pickedDocument = DocumentPicker.open(["audio/*"])
                 // declined (no iOS form): `android.n`
                 // if pickedDocument != nil { importSoundActionRelay.accept(android.net.Uri.parse(pickedDocument.uri)) }
             }

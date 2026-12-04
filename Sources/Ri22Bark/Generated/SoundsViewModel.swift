@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import RxSwift
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundsViewModel.kt).
 final class SoundsViewModel: ObservableObject {
@@ -20,11 +21,11 @@ final class SoundsViewModel: ObservableObject {
             let model = subject0_model
             self.dependencies.soundFileStorage.deleteSound(model.model.url.lastPathComponent)
         })
-        let soundsListUpdated = merge(flowOf(()), input.importSound.map { _ in () }.asObservable(), input.soundDeleted.map { _ in () }.asObservable())
+        let soundsListUpdated = Observable.merge(Observable.just(()), input.importSound.map { _ in () }.asObservable(), input.soundDeleted.map { _ in () }.asObservable())
         let sounds = soundsListUpdated.map { 
     let defaultSounds = self.getSounds(urls: Bundle.main.urls(forResourcesWithExtension: "caf", subdirectory: nil) ?? [])
     let customSounds: [SoundItem] = {
-        let soundsDirectoryUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.bark")?.appendingPathComponent("Library/Sounds")?.path
+        let soundsDirectoryUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.bark")?.appendingPathComponent("Library/Sounds").path
         if (soundsDirectoryUrl == nil) {
             return [SoundItem.addSound]
         }

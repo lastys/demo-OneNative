@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import RxRelay
+import RxSwift
 
 /// Translated by OneNative from the Kotlin ViewModel `CryptoSettingViewModel` (app\src\main\java\com\onenative\barksrc\screens\CryptoSettingViewModel.kt).
 final class CryptoSettingViewModel: ObservableObject {
@@ -12,7 +13,7 @@ final class CryptoSettingViewModel: ObservableObject {
 
     func transform(input: Input) -> Output {
         let showSnackbar = PublishRelay<String>()
-        let modeList = input.algorithmChanged.compactMap { Algorithm.allCases.first { rawCase in rawCase.rawValue == it } }.map { $0.modes }
+        let modeList = input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it } }.map { $0.modes }
         let paddingList = input.modeChanged.map { mode in
     if (mode == "GCM") {
         return ["noPadding"]
@@ -20,7 +21,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return ["pkcs7"]
     }
 }
-        let keyLength = [flowOf(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { Algorithm.allCases.first { rawCase in rawCase.rawValue == it.algorithm }?.keyLength }, input.algorithmChanged.compactMap { Algorithm.allCases.first { rawCase in rawCase.rawValue == it }?.keyLength }].merge()
+        let keyLength = Observable.merge([Observable.just(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it.algorithm }?.keyLength }, input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it }?.keyLength }])
         let done = input.done.filter { fields in
     do {
         try AESCryptoModel.validate(cryptoFields: fields)
@@ -43,7 +44,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return false
     }
 }
-        let copy = combine(copyScript, dependencies.deviceKey, dependencies.serverAddress) { a, b, c in Triple(a, b, c) }.compactMap { (fields, deviceKey, serverAddress) in
+        let copy = Observable.combineLatest(copyScript, dependencies.deviceKey, dependencies.serverAddress) { a, b, c in Triple(a, b, c) }.compactMap { (fields, deviceKey, serverAddress) in
     let key = fields.key ?? ""
     let iv = randomIv(fields.mode)
     var previewFields = fields
@@ -54,7 +55,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return "#!/usr/bin/env bash\n\n# Documentation: \("encryptionUrl".localized)\n\nset -e\n\n# bark key\ndeviceKey='\(deviceKey)'\n# push payload\njson='{\"body\": \"test\", \"sound\": \"birdsong\"}'\n\n# \("keyComment".localized(Int(fields.algorithm.takeLast(3))! / 8)) )\nkey='\(key)'\n# \("ivComment".localized)\niv='\(iv)'\n\n# \("opensslEncodingComment".localized)\nkey=$(printf \\\(key) | xxd -ps -c 200)\niv=$(printf \\\(iv) | xxd -ps -c 200)\n\n# \("base64Notice".localized)\nciphertext=$(echo -n \\\(json) | openssl enc -aes-\(fields.algorithm.takeLast(3))-\(fields.mode.lowercased()) -K \\\(key) \((iv.count > 0 ? "-iv $iv " : ""))| base64)\n\n# \("consoleComment".localized) \"\(((try? AESCryptoModel(cryptoFields: previewFields).encrypt(text: "{\"body\": \"test\", \"sound\": \"birdsong\"}"))) ?? "")\"\necho \\\(ciphertext)\n\n# \("ciphertextComment".localized)\ncurl --data-urlencode \"ciphertext=\\\(ciphertext)\"\((iv.count == 0) ? "" : " --data-urlencode \"iv=\(iv)\"") \(serverAddress)/\\\(deviceKey)"
     }
 }
-return Output(initial: flowOf(InitialTuple(algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256], modeList: ["CBC", "ECB", "GCM"], paddingList: ["pkcs7"], initialFields: dependencies.settingFieldRelay.value)), modeListChanged: modeList, paddingListChanged: paddingList, keyLengthChanged: keyLength, showSnackbar: showSnackbar.asDriver(), done: done.map { Unit }, copy: copy)
+return Output(initial: Observable.just(InitialTuple(algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256], modeList: ["CBC", "ECB", "GCM"], paddingList: ["pkcs7"], initialFields: dependencies.settingFieldRelay.value)), modeListChanged: modeList, paddingListChanged: paddingList, keyLengthChanged: keyLength, showSnackbar: showSnackbar.asDriver(), done: done.map { Unit }, copy: copy)
     }
 
     // TODO(OneNative): `preservingIv` was not translated — an infix call or unknown operator `to`. The Kotlin it came from:

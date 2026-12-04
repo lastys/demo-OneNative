@@ -37,7 +37,7 @@ struct ServerListViewControllerScreenView: View {
                                     }
                                     ForEach(section.items, id: \.self) { item in
                                         ZStack(alignment: .topLeading) {
-                                            tableViewRow(item)
+                                            tableViewRow_ServerListViewControllerScreen(item: item)
                                         }
                                             .onTapGesture { tableViewSelected.accept(item)  }
                                     }
@@ -86,7 +86,7 @@ struct ServerListViewControllerScreenView: View {
             alertController.addAction(UIAlertAction(title: "resetKey".localized, style: .default, handler: {
                 let alertController = UIAlertController(title: "resetKey".localized, message: "resetKeyDesc".localized, preferredStyle: .alert)
                 alertController.addTextField() { textField in textField.placeholder = "resetKeyPlaceholder".localized }
-                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.reset(key: alertController.textFields?.first?.text))) }))
+                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.reset(alertController.textFields?.first?.text))) }))
                 alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
                 OneNativeAlerts.present(alertController)
             }))
@@ -94,7 +94,7 @@ struct ServerListViewControllerScreenView: View {
             alertController.addAction(UIAlertAction(title: "setServerName".localized, style: .default, handler: {
                 let alertController = UIAlertController(title: "setServerName".localized, message: nil, preferredStyle: .alert)
                 alertController.addTextField() { textField in textField.text = viewModel.server.name }
-                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.setName(name: alertController.textFields?.first?.text))) }))
+                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.setName(alertController.textFields?.first?.text))) }))
                 alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
                 OneNativeAlerts.present(alertController)
             }))
@@ -115,8 +115,8 @@ struct ServerListViewControllerScreenView: View {
         let resetServer = action.compactMap { r in
             run {
                 let subject0 = r.second
-                if (subject0 is ServerActionType.reset) {
-                    let key = subject0.key
+                if case let .reset(subject0_key)? = (subject0 as? ServerActionType) {
+                    let key = subject0_key
                     return Pair(r.first, key)
                 }
             }
@@ -125,8 +125,8 @@ struct ServerListViewControllerScreenView: View {
         let setServerName = action.compactMap { r in
             run {
                 let subject1 = r.second
-                if (subject1 is ServerActionType.setName) {
-                    let name = subject1.name
+                if case let .setName(subject1_name)? = (subject1 as? ServerActionType) {
+                    let name = subject1_name
                     return Pair(r.first, name)
                 }
             }

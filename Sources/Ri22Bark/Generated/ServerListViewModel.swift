@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import RxRelay
+import RxSwift
 import SwiftyJSON
 
 /// Translated by OneNative from the Kotlin ViewModel `ServerListViewModel` (app\src\main\java\com\onenative\barksrc\screens\ServerListViewModel.kt).
@@ -28,7 +29,7 @@ final class ServerListViewModel: ObservableObject {
     if (server.key.count > 0) {
         return BarkApi.register(server.address, server.key, "deleted").request().filterResponseError()
     }
-    return flowOf(Result.success(JSON())).delay(.milliseconds(300), scheduler: MainScheduler.instance)
+    return Observable.just(Result.success(JSON())).delay(.milliseconds(300), scheduler: MainScheduler.instance)
 }
         let serverDeleted = delete.withLatestFrom(input.deleteServer).map { server in ServerManager.shared.removeServer(server) }
         _ = serverDeleted.map { "deletedSuccessfully".localized }.asObservable().subscribe(onNext: { it in
@@ -64,7 +65,7 @@ final class ServerListViewModel: ObservableObject {
         })
         let serverStateChanged = PublishRelay<Void>()
         _ = ServerManager.shared.servers.map { server in
-    return BarkApi.ping(baseURL: server.address).request().filterResponseError().map { result in
+    return BarkApi.ping(server.address).request().filterResponseError().map { result in
         let subject1 = result
         switch subject1 {
         case .success(_):
@@ -76,7 +77,7 @@ final class ServerListViewModel: ObservableObject {
 }.merge().asObservable().subscribe(onNext: { it in
             serverStateChanged.accept(())
         })
-        let servers = merge(flowOf(()), serverDeleted, serverResetSuccess, input.setServerName.map { _ in () }.asObservable(), serverStateChanged.asObservable()).map { [SectionModel(model: "servers", items: ServerManager.shared.servers.map { ServerListTableViewCellViewModel(server: $0, state: self.serverStates[$0.id]) })] }.asDriver()
+        let servers = Observable.merge(Observable.just(()), serverDeleted, serverResetSuccess, input.setServerName.map { _ in () }.asObservable(), serverStateChanged.asObservable()).map { [SectionModel(model: "servers", items: ServerManager.shared.servers.map { ServerListTableViewCellViewModel(server: $0, state: self.serverStates[$0.id]) })] }.asDriver()
         _ = input.selectServer.asObservable().subscribe(onNext: { server in
             ServerManager.shared.setCurrentServer(server.id)
             showSnackbar.accept("setSuccessfully".localized)

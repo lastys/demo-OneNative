@@ -36,18 +36,23 @@ class StateRestoringTabBarContr: Hashable {
     // from StateRestoringTabBarContr.currentSelectedIndex
     var currentSelectedIndex: Int {
         get {
-            TabBarState.selectedIndex
+            // declined (no iOS form): `TabBarState`
+            // TabBarState.selectedIndex
+            fatalError("declined (no iOS form): the getter's Swift is in the comment above")
         }
         set(value) {
-            if ((0..<TabBarState.count).contains(value) && value != TabBarState.selectedIndex) {
-                TabBarState.select(value)
-            }
+            // declined (no iOS form): `TabBarState`
+            // if ((0..<TabBarState.count).contains(value) && value != TabBarState.selectedIndex) {
+            // TabBarState.select(value)
+            // }
         }
     }
 
     // from StateRestoringTabBarContr.selectedIndex
     var selectedIndex: Int {
-        TabBarState.selectedIndex
+        // declined (no iOS form): `TabBarState`
+        // TabBarState.selectedIndex
+        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
     }
 }
 
