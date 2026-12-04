@@ -8,16 +8,14 @@ struct MessageListViewControllerScreenView: View {
     var viewModel: MessageListViewModel!
     @State private var viewAll: String? = nil
     @State private var viewAllOpen = false
-    // ONENATIVE-REVIEW (confidence: low): Local value `val snackbar = remember { SnackbarHostState() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `snackbar` are at least declared; replace its type and add the real logic manually.
-    var snackbar: Any?
+    @State private var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
     var uriHandler: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val tableViewDeleted = remember { PublishRelay<Any?>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `tableViewDeleted` are at least declared; replace its type and add the real logic manually.
-    var tableViewDeleted: Any?
+    @State private var tableViewDeleted = PublishRelay<Any?>()
     @State private var tableViewLoadMore = PublishRelay<Void>()
     @State private var searchBarText = ""
     @State private var screenTitle = ""
@@ -151,12 +149,12 @@ struct MessageListViewControllerScreenView: View {
         }
             .task {
                 (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
-        let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(), refresh: refreshRelay.asDriver(), loadMore: tableViewLoadMore.asDriver(), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(), delete: clearRelay.asDriver(), groupToggleTap: groupButtonTap.asDriver().asDriver(), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver()))
+        let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
         output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
-        output.messages.drive(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
+        output.messages.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
         output.messages.asObservable().drop(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
         output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
-        output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
+        output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
         output.errorAlert.drive(onNext: { error in
             finishInitialLoadingTransition()
             let alertController = UIAlertController(title: "Error", message: error, preferredStyle: .alert)

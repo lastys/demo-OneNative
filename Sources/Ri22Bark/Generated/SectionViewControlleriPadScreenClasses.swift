@@ -8,7 +8,7 @@ struct tableViewRow_SectionViewControlleriPadScreen: View {
     var body: some View {
         // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
         // when (item) {
-        //         else -> Text(item.toString(), modifier = Modifier.fillMaxWidth().padding(16.dp))
+        //         else -> Text(String(describing: item), modifier = Modifier.fillMaxWidth().padding(16.dp))
         //     }
         EmptyView()
     }

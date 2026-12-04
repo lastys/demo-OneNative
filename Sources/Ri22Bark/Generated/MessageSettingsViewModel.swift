@@ -15,15 +15,15 @@ final class MessageSettingsViewModel: ObservableObject {
     func transform(input: Input) -> Output {
         let restoreSuccess = input.restoreAction.compactMap { data in
     let json = (try? JSON(data: data))
-    if (json == nil) {
+    guard let json else {
         return nil
     }
     let arr = json.array
-    if (arr == nil) {
+    guard let arr else {
         return nil
     }
     let realm = (try? Realm())
-    if (realm == nil) {
+    guard let realm else {
         return nil
     }
     (try? realm.write() { 
@@ -45,7 +45,7 @@ final class MessageSettingsViewModel: ObservableObject {
             return realm.objects(Message.self).count
         }
         return 0
-    }.map { count in "\(count) \("items".localized)" }.asDriver())))
+    }.map { count in "\(count) \("items".localized)" }.asDriver(onErrorDriveWith: .empty()))))
     messageSettings.append(MessageSettingItem.archiveSetting(ArchiveSettingCellViewModel(on: input.archiveSettingRelay)))
     settings.append(SectionModel(model: MessageSettingSection(header: "historyMessage".localized, footer: "archiveNote".localized), items: messageSettings))
     var infosettings = [MessageSettingItem]()
@@ -101,7 +101,7 @@ final class MessageSettingsViewModel: ObservableObject {
     }
     return nil
 }
-        return Output(settings: Observable.just(settings), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver())
+        return Output(settings: Observable.just(settings), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver(onErrorDriveWith: .empty()))
     }
 }
 

@@ -18,14 +18,14 @@ final class HomeViewModel: ObservableObject {
             selectedExample.accept(type)
             exampleText.accept(self.makeExampleText(type))
         })
-        _ = ServerManager.shared.currentServerUpdateRelay.asObservable().subscribe(onNext: { server in
+        _ = ServerManager.shared.currentServerUpdateRelay.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { server in
             title.accept(server.displayName)
             exampleText.accept(self.makeExampleText(selectedExample.value))
         })
         _ = input.testExample.asObservable().flatMapLatest { type in self.sendTestPush(type) }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
-        return Output(title: title.asDriver(), exampleText: exampleText.asDriver(), showSnackbar: showSnackbar.asDriver())
+        return Output(title: title.asDriver(onErrorDriveWith: .empty()), exampleText: exampleText.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()))
     }
 
     // TODO(OneNative): `sendTestPush` was not translated — unexpected keyword `for`. The Kotlin it came from:

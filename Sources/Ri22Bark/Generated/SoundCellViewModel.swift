@@ -4,7 +4,7 @@ import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundCellViewModel.kt).
 final class SoundCellViewModel: ObservableObject {
-    private let model: any AVURLAsset
+    let model: any AVURLAsset
     let name: BehaviorRelay<String> = BehaviorRelay<String>(value: "")
     let copyNameAction: PublishRelay<String> = PublishRelay<String>()
 

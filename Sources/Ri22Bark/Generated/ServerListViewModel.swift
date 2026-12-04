@@ -77,12 +77,12 @@ final class ServerListViewModel: ObservableObject {
 }.merge().asObservable().subscribe(onNext: { it in
             serverStateChanged.accept(())
         })
-        let servers = Observable.merge(Observable.just(()), serverDeleted, serverResetSuccess, input.setServerName.map { _ in () }.asObservable(), serverStateChanged.asObservable()).map { [SectionModel(model: "servers", items: ServerManager.shared.servers.map { ServerListTableViewCellViewModel(server: $0, state: self.serverStates[$0.id]) })] }.asDriver()
+        let servers = Observable.merge(Observable.just(()), serverDeleted, serverResetSuccess, input.setServerName.map { _ in () }.asObservable(), serverStateChanged.asObservable()).map { [SectionModel(model: "servers", items: ServerManager.shared.servers.map { ServerListTableViewCellViewModel(server: $0, state: self.serverStates[$0.id]) })] }.asDriver(onErrorDriveWith: .empty())
         _ = input.selectServer.asObservable().subscribe(onNext: { server in
             ServerManager.shared.setCurrentServer(server.id)
             showSnackbar.accept("setSuccessfully".localized)
         })
-        return Output(servers: servers, showSnackbar: showSnackbar.asDriver(), copy: copy)
+        return Output(servers: servers, showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), copy: copy)
     }
 
     // TODO(OneNative): `serverStates` was not translated — the call `mutableMapOf(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function

@@ -6,8 +6,7 @@ import RxSwift
 struct ServerListViewControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel = ServerListViewModel.make()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val snackbar = remember { SnackbarHostState() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `snackbar` are at least declared; replace its type and add the real logic manually.
-    var snackbar: Any?
+    @State private var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
@@ -15,8 +14,7 @@ struct ServerListViewControllerScreenView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
     @State private var closeButtonTap = PublishRelay<Void>()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val tableViewSelected = remember { PublishRelay<Any?>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `tableViewSelected` are at least declared; replace its type and add the real logic manually.
-    var tableViewSelected: Any?
+    @State private var tableViewSelected = PublishRelay<Any?>()
     @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
     var onBack: () -> ()
     var navigate: (String) -> ()
@@ -28,14 +26,14 @@ struct ServerListViewControllerScreenView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         List {
                             Group {
-                                ForEach(tableViewSections, id: \.self) { section in
+                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
                                     let header = section.model as? String
                                     if let header, !header.isEmpty {
                                         Text(header)
                                             .padding(16)
                                             .font(.subheadline)
                                     }
-                                    ForEach(section.items, id: \.self) { item in
+                                    ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         ZStack(alignment: .topLeading) {
                                             tableViewRow_ServerListViewControllerScreen(item: item)
                                         }
@@ -74,11 +72,11 @@ struct ServerListViewControllerScreenView: View {
             }
         }
             .task {
-                closeButtonTap.asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
+                closeButtonTap.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
         let action = tableViewSelected.asObservable().flatMapLatest { indexPath in
             let relay = PublishRelay<Pair<Server, ServerActionType>>()
             let viewModel = (indexPath as? ServerListTableViewCellViewModel)
-            if (viewModel == nil) {
+            guard let viewModel else {
                 return relay.asObservable()
             }
             let alertController = UIAlertController(title: nil, message: viewModel.server.host, preferredStyle: .actionSheet)
@@ -108,10 +106,10 @@ struct ServerListViewControllerScreenView: View {
             // left out: the iPad idiom block (an Android build has the phone idiom only)
             OneNativeAlerts.present(alertController)
             relay.asObservable()
-        }.asDriver()
-        let selectServer = action.filter { $0.second == ServerActionType.select }.map { $0.first }.asDriver()
-        let copyServer = action.filter { $0.second == ServerActionType.copy }.map { $0.first }.asDriver()
-        let deleteServer = action.filter { $0.second == ServerActionType.delete }.map { $0.first }.asDriver()
+        }.asDriver(onErrorDriveWith: .empty())
+        let selectServer = action.filter { $0.second == ServerActionType.select }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
+        let copyServer = action.filter { $0.second == ServerActionType.copy }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
+        let deleteServer = action.filter { $0.second == ServerActionType.delete }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
         let resetServer = action.compactMap { r in
             run {
                 let subject0 = r.second
@@ -121,7 +119,7 @@ struct ServerListViewControllerScreenView: View {
                 }
             }
             nil
-        }.asDriver()
+        }.asDriver(onErrorDriveWith: .empty())
         let setServerName = action.compactMap { r in
             run {
                 let subject1 = r.second
@@ -131,9 +129,9 @@ struct ServerListViewControllerScreenView: View {
                 }
             }
             nil
-        }.asDriver()
+        }.asDriver(onErrorDriveWith: .empty())
         let output = viewModel.transform(input: ServerListViewModel.Input(selectServer: selectServer, copyServer: copyServer, deleteServer: deleteServer, resetServer: resetServer, setServerName: setServerName))
-        output.servers.drive(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
+        output.servers.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
         output.copy.drive(onNext: { text in
             Clipboard.text = text
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)

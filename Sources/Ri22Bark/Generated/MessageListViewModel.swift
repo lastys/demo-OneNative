@@ -283,7 +283,7 @@ final class MessageListViewModel: ObservableObject {
     }
     return false
 }()
-        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(), type: Observable.merge(messageTypeChanged.asDriver(), Observable.just(self.type)), title: titleRelay.asDriver(), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden), errorAlert: errorAlert.asDriver())
+        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asDriver(onErrorDriveWith: .empty()), Observable.just(self.type)), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
     }
 
     // TODO(OneNative): `type` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function

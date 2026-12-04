@@ -15,10 +15,10 @@ struct tableViewRow_ServerListViewControllerScreen: View {
 
     var body: some View {
         if let item = item as? ServerListTableViewCellViewModel {
-            ServerListTableViewCellRow(item)
+            ServerListTableViewCellRow(item: item)
         }
         else {
-            Text(item.toString())
+            Text(String(describing: item))
                 .frame(maxWidth: .infinity)
                 .padding(16)
         }
@@ -31,19 +31,22 @@ struct ServerListTableViewCellRow: View {
     @ObservedObject var item: ServerListTableViewCellViewModel
 
     var body: some View {
-        let state = item.state.observedValue() as? Bool
+        // declined (no iOS form): `.observedValue()`
+        // let state = item.state.observedValue() as? Bool
         HStack(alignment: .center, spacing: 0) {
             // declined (no iOS form): `androidx.c`
             // Image(painter: androidx.compose.ui.res.painterResource(id: iconImage), contentDescription: nil)
             // .frame(width: 30, height: 30)
             // .opacity(iconAlpha)
             VStack(alignment: .leading, spacing: 0) {
-                Text(item.name.observedText())
-                    .font(.callout)
+                // declined (no iOS form): `.observedText()`
+                // Text(item.name.observedText())
+                // .font(.callout)
                 Spacer()
                     .frame(height: 1)
-                Text(item.key.observedText())
-                    .font(.footnote)
+                // declined (no iOS form): `.observedText()`
+                // Text(item.key.observedText())
+                // .font(.footnote)
             }
                 .frame(maxWidth: .infinity)
                 .padding(.leading, 8)

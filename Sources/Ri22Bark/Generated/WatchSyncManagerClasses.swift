@@ -45,7 +45,7 @@ final class WatchSyncManager: Hashable {
             return false
         }
         let value = message[Key.payload] as? String
-        if (value == nil) {
+        guard let value else {
             return false
         }
         if (!(!value.isEmpty)) {

@@ -57,7 +57,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
             if case let .backup(item_viewModel)? = (item as? MessageSettingItem) {
                 let viewModel = item_viewModel
                 ZStack(alignment: .topLeading) {
-                    MutableTextCellRow(viewModel)
+                    MutableTextCellRow(item: viewModel)
                 }
                     .frame(maxWidth: .infinity)
                     .onTapGesture { onSelect(item)  }
@@ -67,7 +67,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                 if case let .archiveSetting(item_viewModel)? = (item as? MessageSettingItem) {
                     let viewModel = item_viewModel
                     ZStack(alignment: .topLeading) {
-                        ArchiveSettingCellRow(viewModel)
+                        ArchiveSettingCellRow(item: viewModel)
                     }
                         .frame(maxWidth: .infinity)
                         .onTapGesture { onSelect(item)  }
@@ -85,7 +85,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                         if case let .deviceToken(item_viewModel)? = (item as? MessageSettingItem) {
                             let viewModel = item_viewModel
                             ZStack(alignment: .topLeading) {
-                                MutableTextCellRow(viewModel)
+                                MutableTextCellRow(item: viewModel)
                             }
                                 .frame(maxWidth: .infinity)
                                 .onTapGesture { onSelect(item)  }
@@ -150,7 +150,7 @@ struct tableViewSectionHeader: View {
 import SwiftUI
 
 struct ArchiveSettingCellRow: View {
-    // ONENATIVE-REVIEW (confidence: low): Local delegate `val checked by item.on.asDriver().collectAsState(item.on.value)` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `checked` are at least declared; replace its type and add the real delegate logic manually.
+    // ONENATIVE-REVIEW (confidence: low): Local delegate `val checked by item.on.asDriver(onErrorDriveWith: .empty()).collectAsState(item.on.value)` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `checked` are at least declared; replace its type and add the real delegate logic manually.
     var checked: Any?
     @ObservedObject var item: ArchiveSettingCellViewModel
 

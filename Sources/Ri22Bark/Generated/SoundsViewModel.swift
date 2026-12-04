@@ -26,7 +26,7 @@ final class SoundsViewModel: ObservableObject {
     let defaultSounds = self.getSounds(urls: Bundle.main.urls(forResourcesWithExtension: "caf", subdirectory: nil) ?? [])
     let customSounds: [SoundItem] = {
         let soundsDirectoryUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.bark")?.appendingPathComponent("Library/Sounds").path
-        if (soundsDirectoryUrl == nil) {
+        guard let soundsDirectoryUrl else {
             return [SoundItem.addSound]
         }
         return self.getSounds(urls: self.getFilesInDirectory(directory: soundsDirectoryUrl, suffix: "caf")) + [SoundItem.addSound]
@@ -43,7 +43,7 @@ final class SoundsViewModel: ObservableObject {
         return nil
     }.map { model in model.copyNameAction.asObservable() }
     return observables.merge()
-}.asDriver()
+}.asDriver(onErrorDriveWith: .empty())
         return Output(audios: dataSource, copyNameAction: copyAction, playAction: input.soundSelected.compactMap { item in
     if case .sound(let subject2_model) = item {
         let model = subject2_model

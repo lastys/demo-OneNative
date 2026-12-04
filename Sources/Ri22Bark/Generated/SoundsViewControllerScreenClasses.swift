@@ -12,7 +12,7 @@ struct tableViewRow_SoundsViewControllerScreen: View {
             let model = item_model
             HStack(alignment: .top, spacing: 0) {
                 ZStack(alignment: .topLeading) {
-                    SoundCellRow(model)
+                    SoundCellRow(item: model)
                 }
                     .frame(maxWidth: .infinity)
                 Button(action: { onDelete(item) }) {
@@ -59,8 +59,9 @@ struct SoundCellRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(item.name.observedText())
-                    .font(.callout)
+                // declined (no iOS form): `.observedText()`
+                // Text(item.name.observedText())
+                // .font(.callout)
                 Text(item.duration.observed().let { swiftFormat("%.2g second(s)", CMTimeGetSeconds($0)) })
                     .font(.footnote)
             }

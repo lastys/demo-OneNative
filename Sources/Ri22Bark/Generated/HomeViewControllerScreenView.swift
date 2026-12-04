@@ -6,8 +6,7 @@ import RxSwift
 struct HomeViewControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel = HomeViewModel.make()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val snackbar = remember { SnackbarHostState() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `snackbar` are at least declared; replace its type and add the real logic manually.
-    var snackbar: Any?
+    @State private var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
@@ -203,11 +202,11 @@ struct HomeViewControllerScreenView: View {
             }
         }
             .task {
-                ServerManager.shared.currentServerUpdateRelay.asObservable().subscribe(onNext: { _ in refreshCopyMenu() }).disposed(by: disposeBag)
+                ServerManager.shared.currentServerUpdateRelay.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { _ in refreshCopyMenu() }).disposed(by: disposeBag)
         (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.service }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
         refreshCopyMenu()
-        let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(), testExample: testExampleRelay.asDriver()))
-        output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
+        let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(onErrorDriveWith: .empty()), testExample: testExampleRelay.asDriver(onErrorDriveWith: .empty())))
+        output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
         output.exampleText.drive(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
         output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }

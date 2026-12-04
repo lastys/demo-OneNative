@@ -14,11 +14,11 @@ final class CryptoSettingManager: Hashable {
     var fields: CryptoSettingFields? {
         get {
             let data = defaults.object(forKey: "cryptoSettingFields") as? Data
-            if (data == nil) {
+            guard let data else {
                 return nil
             }
             let fields = runCatching { JSONDecoder().decode(CryptoSettingFields.self, data) }.getOrNull()
-            if (fields == nil) {
+            guard let fields else {
                 return nil
             }
             return fields

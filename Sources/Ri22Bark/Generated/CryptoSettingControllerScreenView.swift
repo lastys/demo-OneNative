@@ -5,8 +5,7 @@ import RxSwift
 struct CryptoSettingControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel: CryptoSettingViewModel
-    // ONENATIVE-REVIEW (confidence: low): Local value `val snackbar = remember { SnackbarHostState() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `snackbar` are at least declared; replace its type and add the real logic manually.
-    var snackbar: Any?
+    @State private var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
@@ -106,7 +105,7 @@ struct CryptoSettingControllerScreenView: View {
             }
         }
             .task {
-                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(), copyScript: copyButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(), done: doneButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver()))
+                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), copyScript: copyButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty()), done: doneButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty())))
         output.initial.drive(onNext: { `val` in
             algorithmFeild.values = `val`.algorithmList.map { $0.rawValue }
             modeFeild.values = `val`.modeList

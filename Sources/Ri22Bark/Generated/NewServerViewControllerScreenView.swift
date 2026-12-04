@@ -5,8 +5,7 @@ import RxSwift
 struct NewServerViewControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel = NewServerViewModel.make()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val snackbar = remember { SnackbarHostState() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `snackbar` are at least declared; replace its type and add the real logic manually.
-    var snackbar: Any?
+    @State private var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
@@ -74,15 +73,15 @@ struct NewServerViewControllerScreenView: View {
         }
             .task {
                 let noticeTap = noticeLabelTap.map { _ in () }.asDriver(onErrorJustReturn: ())
-        let done = doneButtonTap.map { addressTextFieldText ?? "" }.asDriver()
-        let viewDidAppear = viewDidAppearEvent.map { _ in () }.asDriver()
+        let done = doneButtonTap.map { addressTextFieldText ?? "" }.asDriver(onErrorDriveWith: .empty())
+        let viewDidAppear = viewDidAppearEvent.map { _ in () }.asDriver(onErrorDriveWith: .empty())
         // declined (no iOS form): `flow {`
-        // let scannerDidScan = scanButtonTap.asDriver().flatMapLatest {
+        // let scannerDidScan = scanButtonTap.asDriver(onErrorDriveWith: .empty()).flatMapLatest {
         // flow {
         // let scanResult = CodeScanner.scan([CodeFormat.Qr])
         // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { snackbar.showSnackbar("QR scanning is not available on this device") })
         // }
-        // }.asDriver()
+        // }.asDriver(onErrorDriveWith: .empty())
         // declined (no iOS form): `scannerDidScan`
         // let output = viewModel.transform(input: NewServerViewModel.Input(noticeClick: noticeTap, done: done, viewDidAppear: viewDidAppear, didScan: scannerDidScan))
         // declined (no iOS form): `output`
@@ -94,9 +93,9 @@ struct NewServerViewControllerScreenView: View {
         // }
         // }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.notice.drive(onNext: { url in UIApplication.shared.open(URL(string: url.toString())!) }).disposed(by: disposeBag)
+        // output.notice.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.urlText.drive(onNext: { addressTextFieldText.accept($0) }).disposed(by: disposeBag)
+        // output.urlText.drive(onNext: { addressTextFieldText = $0 }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
         // output.pop.drive(onNext: { onBack() }).disposed(by: disposeBag)
         // declined (no iOS form): `output`

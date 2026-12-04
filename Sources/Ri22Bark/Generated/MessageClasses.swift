@@ -29,11 +29,11 @@ final class Message: Hashable {
 func MessageFunction(_ json: JSON) -> Message? {
     let instance = Message()
     let id = json["id"].string
-    if (id == nil) {
+    guard let id else {
         return nil
     }
     let createDate = json["createDate"].int64
-    if (createDate == nil) {
+    guard let createDate else {
         return nil
     }
     instance.id = id
