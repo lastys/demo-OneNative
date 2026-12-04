@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 final class WatchSyncManager: Hashable {
     static func == (lhs: WatchSyncManager, rhs: WatchSyncManager) -> Bool { lhs === rhs }
@@ -16,18 +17,15 @@ final class WatchSyncManager: Hashable {
     }
 
     // from WatchSyncManager.payload
-    // ONENATIVE-REVIEW (confidence: low): not translated — the body uses a loop. Original Kotlin:
-    // val request = `for`
-    //         when (val subject0 = request) {
-    //             WatchSyncRequest.cryptoSetting -> {
-    //                 return CryptoSettingManager.shared.fields.flatMapMerge { runCatching { JSONEncoder().encode(it) }.getOrNull() }
-    //             }
-    //             WatchSyncRequest.serverList -> {
-    //                 return runCatching { JSONEncoder().encode(ServerManager.shared.servers.map { it.cleanAddress }) }.getOrNull()
-    //             }
-    //         }
     func payload(`for`: WatchSyncRequest) -> Data? {
-        fatalError("TODO: port from Kotlin")
+        let request = `for`
+        let subject0 = request
+        switch subject0 {
+        case WatchSyncRequest.cryptoSetting:
+            return CryptoSettingManager.shared.fields.flatMapMerge { runCatching { JSONEncoder().encode($0) }.getOrNull() }
+        case WatchSyncRequest.serverList:
+            return runCatching { JSONEncoder().encode(ServerManager.shared.servers.map { $0.cleanAddress }) }.getOrNull()
+        }
     }
 
     // from WatchSyncManager.copyPendingIfNeeded
@@ -42,28 +40,26 @@ final class WatchSyncManager: Hashable {
     }
 
     // from WatchSyncManager.handleCopyAction
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
-    // if (!(WatchSyncAction.values().firstOrNull { rawCase -> rawCase.rawValue == message[Key.type] as? String ?: "" } == WatchSyncAction.copyAddressAndKey)) {
-    //             return false
-    //         }
-    //         val value = message[Key.payload] as? String
-    //         if (value == null) {
-    //             return false
-    //         }
-    //         if (!(!value.isEmpty())) {
-    //             return false
-    //         }
-    //         dispatch_sync_safely_main_queue() {
-    //             if (UIApplication.shared.applicationState == DispatchQoS.background) {
-    //                 this.pendingCopy = value
-    //             } else {
-    //                 Clipboard.text = value
-    //                 HUDSuccess("Copy".localized)
-    //             }
-    //         }
-    //         return true
     func handleCopyAction(_ message: [String: Any]) -> Bool {
-        fatalError("TODO: port from Kotlin")
+        if (!(WatchSyncAction.allCases.first { rawCase in rawCase.rawValue == message[Key.type] as? String ?? "" } == WatchSyncAction.copyAddressAndKey)) {
+            return false
+        }
+        let value = message[Key.payload] as? String
+        if (value == nil) {
+            return false
+        }
+        if (!(!value.isEmpty)) {
+            return false
+        }
+        dispatch_sync_safely_main_queue() { 
+            if (UIApplication.shared.applicationState == DispatchQoS.background) {
+                return self.pendingCopy = value
+            } else {
+                Clipboard.text = value
+                return HUDSuccess("Copy".localized)
+            }
+        }
+        return true
     }
 }
 

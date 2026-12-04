@@ -71,18 +71,16 @@ final class ServerManager: Hashable {
     }
 
     // from ServerManager.setCurrentServer
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
-    // run {
-    //             val server = servers.firstOrNull { it.id == serverId }
-    //             if (server != null) {
-    //                 currentServer = server
-    //             } else {
-    //                 currentServer = servers.firstOrNull()!!
-    //             }
-    //         }
-    //         Settings[BarkSettingKey.currentServerId] = serverId
     func setCurrentServer(_ serverId: String) {
-        fatalError("TODO: port from Kotlin")
+        // declined (no iOS form): `Settings[` has no iOS counterpart. The Swift that was here:
+        // if let server = servers.first { $0.id == serverId } {
+        // currentServer = server
+        // } else {
+        // currentServer = servers.first!
+        // }
+        // Settings[BarkSettingKey.currentServerId] = serverId
+        // 
+        fatalError("declined (no iOS form): Settings[")
     }
 
     // from ServerManager.addServer

@@ -20,25 +20,19 @@ final class MessageItemModel: Hashable {
     }
 
     // from MessageItemModel.dateStyleDidSet
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
-    // var dateText: String?
-    //         when (val subject0 = dateStyle) {
-    //             MessageListCellDateStyle.relative -> {
-    //                 dateText = createDate?.agoFormatString()
-    //             }
-    //             MessageListCellDateStyle.exact -> {
-    //                 dateText = createDate?.formatString(format = "yyyy-MM-dd HH:mm")
-    //             }
-    //         }
-    //         run {
-    //             val expireDate = expireDate
-    //             if (expireDate != null) {
-    //                 dateText = listOf(dateText, expireDate.expiryTimeSinceNow).mapNotNull { it }.joinToString(" · ")
-    //             }
-    //         }
-    //         this.dateText = dateText
     func dateStyleDidSet() {
-        fatalError("TODO: port from Kotlin")
+        var dateText: String?
+        let subject0 = dateStyle
+        switch subject0 {
+        case MessageListCellDateStyle.relative:
+            dateText = createDate?.agoFormatString()
+        case MessageListCellDateStyle.exact:
+            dateText = createDate?.formatString(format: "yyyy-MM-dd HH:mm")
+        }
+        if let expireDate = expireDate {
+            dateText = [dateText, expireDate!.expiryTimeSinceNow].compactMap { $0 }.joined(separator: " · ")
+        }
+        self.dateText = dateText
     }
 }
 

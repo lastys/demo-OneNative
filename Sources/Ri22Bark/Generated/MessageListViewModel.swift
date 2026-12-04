@@ -1,11 +1,14 @@
 import Foundation
 import Combine
+import RealmSwift
+import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageListViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageListViewModel.kt).
 final class MessageListViewModel: ObservableObject {
     var sourceType: MessageSourceType = MessageSourceType.all
     var page: Int = 0
     let pageCount: Int = 20
+    var errorAlert: PublishRelay<String> = PublishRelay()
     var searchText: String = ""
     static let typeKey = "me.fin.messageListType"
 
@@ -111,21 +114,188 @@ final class MessageListViewModel: ObservableObject {
         }
     }
 
-    // TODO(OneNative): `type` was not translated — the type `MessageListType` isn't a primitive, collection or type declared in the project
+    func transform(input: Input) -> Output {
+        let titleRelay = BehaviorRelay<String>(value: "historyMessage".localized)
+        let messagesRelay = BehaviorRelay<[MessageSection]>(value: [])
+        let refreshAction = BehaviorRelay<MJRefreshAction>(value: MJRefreshAction.none)
+        let filterGroups: BehaviorRelay<[String?]> = {
+    if case .group(let subject0_value) = self.sourceType {
+        let name = subject0_value
+        return BehaviorRelay<[String?]>(value: [name])
+    }
+    return BehaviorRelay<[String?]>(value: [])
+}()
+        let searchText = input.searchText.onStart { emit("") }.distinctUntilChanged() { p0, p1 in p0 == p1 }
+        _ = filterGroups.asObservable().asObservable().subscribe(onNext: { filterGroups in
+            if (filterGroups.count <= 0) {
+            titleRelay.accept("historyMessage".localized)
+            } else {
+            titleRelay.accept(filterGroups.map { $0 ?? "default".localized }.joined(separator: " , "))
+            }
+        })
+        let queryState = combine(filterGroups.asObservable(), searchText) { a, b in (a, b) }
+        let initialLoad = input.initialLoad.asObservable().map { _ in () }
+        let messageTypeChanged = input.groupToggleTap.compactMap { 
+    self.type = self.type == MessageListType.group ? MessageListType.list : MessageListType.group
+    return self.type
+}
+        _ = merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.drop(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
+            self.reloadResults(filterGroups: groups, searchText: searchText)
+            self.page = 0
+            let messages = self.getNextPage()
+            messagesRelay.accept([MessageSection(header: "model", messages: messages)])
+            refreshAction.accept(MJRefreshAction.endRefresh)
+        })
+        _ = input.loadMore.asObservable().delay(.milliseconds(10), scheduler: MainScheduler.instance).asObservable().subscribe(onNext: { it in
+            let items = self.getNextPage()
+            refreshAction.accept(MJRefreshAction.endLoadmore)
+            if let section = messagesRelay.value.first {
+            section!.messages = section!.messages + items
+            messagesRelay.accept([section])
+            } else {
+            messagesRelay.accept([MessageSection(header: "model", messages: items)])
+            }
+        })
+        _ = input.reload.asObservable().subscribe(onNext: { it in
+            if (!(self.page > 0)) {
+            return
+            }
+            if (!(self.page <= 10)) {
+            return
+            }
+            let messages = self.getPage(page: 0, pageCount: self.page * self.pageCount)
+            messagesRelay.accept([MessageSection(header: "model", messages: messages)])
+        })
+        _ = input.itemDelete.asObservable().subscribe(onNext: { item in
+            let section = messagesRelay.value.first
+            if (section == nil) {
+            return
+            }
+            let subject1 = item
+            switch subject1 {
+            case .message(let subject1_model):
+            let model = subject1_model
+            Task { @MainActor in
+            do {
+            try await MessageDeletionCoordinator.delete(ids: [model.id])
+            } catch {
+            self.errorAlert.accept(error.localizedDescription)
+            }
+            }
+            section.messages = section.messages.filterNot { cellItem in
+            if case .message(let subject2_model) = cellItem {
+            let m = subject2_model
+            return m.id == model.id
+            }
+            return false
+            }
+            case .messageGroup(let subject1_name, _, let subject1_messages):
+            let groupName = subject1_name
+            let messages = subject1_messages
+            if let first = messages.first {
+            let messageResult: Results<Message>?
+            if let group = first!.group {
+            messageResult = self.results?.filter("group == %@", group)
+            } else {
+            messageResult = self.results?.filter("group == nil")
+            }
+            if let messageResult = messageResult {
+            let messageIds = messageResult!.map { $0.id }
+            Task { @MainActor in
+            do {
+            try await MessageDeletionCoordinator.delete(ids: messageIds)
+            } catch {
+            self.errorAlert.accept(error.localizedDescription)
+            }
+            }
+            }
+            }
+            section.messages = section.messages.filterNot { cellItem in
+            if case .messageGroup(let subject3_name, _, _) = cellItem {
+            let name = subject3_name
+            return name == groupName
+            }
+            return false
+            }
+            }
+            messagesRelay.accept([section])
+        })
+        _ = input.itemDeleteInGroup.asObservable().subscribe(onNext: { model in
+            let results = results
+            if (results == nil) {
+            return
+            }
+            let section = messagesRelay.value.first
+            if (section == nil) {
+            return
+            }
+            Task { @MainActor in
+            do {
+            try await MessageDeletionCoordinator.delete(ids: [model.id])
+            } catch {
+            self.errorAlert.accept(error.localizedDescription)
+            }
+            }
+            if let index = section.messages.indexOfFirst { item in
+            run {
+            let subject4 = item
+            if (subject4 is MessageListCellItem.messageGroup) {
+            let messages = subject4.messages
+            return messages.contains { item in item.id == model.id }
+            }
+            }
+            false
+            }.takeIf { $0 >= 0 } {
+            if case .messageGroup(let subject5_name, _, let subject5_messages) = section.messages[index] {
+            let name = subject5_name
+            var messages = subject5_messages
+            let messagesResult = self.getMessages(in: results, group: messages.first?.group)
+            messages = Array(messagesResult.prefix(5)).map { MessageItemModel(message: $0) }
+            if (messages.count == 0) {
+            section.messages = section.messages.also { $0.removeAt(index) }
+            } else {
+            section.messages = section.messages.also { $0[index] = MessageListCellItem.messageGroup(name: name, totalCount: messagesResult.count, messages: messages) }
+            }
+            }
+            }
+            messagesRelay.accept([section])
+        })
+        _ = input.delete.asObservable().subscribe(onNext: { range in
+            let messages = self.getResults(filterGroups: filterGroups.value, searchText: nil)?.filter("createDate >= %@ and createDate <= %@ ", range.startDate, range.endDate)
+            if (messages == nil) {
+            return
+            }
+            let messageIds = messages.map { $0.id }
+            Task { @MainActor in
+            do {
+            try await MessageDeletionCoordinator.delete(ids: messageIds)
+            } catch {
+            self.errorAlert.accept(error.localizedDescription)
+            }
+            }
+            self.page = 0
+            messagesRelay.accept([MessageSection(header: "model", messages: self.getNextPage())])
+        })
+        let groupToggleButtonHidden = {
+    if case .group(_) = self.sourceType {
+        return true
+    }
+    return false
+}()
+        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(), type: merge(messageTypeChanged.asDriver(), flowOf(self.type)), title: titleRelay.asDriver(), groupToggleButtonHidden: flowOf(groupToggleButtonHidden), errorAlert: errorAlert.asDriver())
+    }
+
+    // TODO(OneNative): `type` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
 
     // TODO(OneNative): `groups` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
 
     // TODO(OneNative): `results` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `errorAlert` was not translated — the type `PublishRelay` isn't a primitive, collection or type declared in the project
 
     // TODO(OneNative): `getResults()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
 
     // TODO(OneNative): `getGroups()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
 
     // TODO(OneNative): `getMessages()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `transform()` was not translated — an overridden function
 }
 
 extension MessageListViewModel {

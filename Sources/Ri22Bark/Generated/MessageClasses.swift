@@ -24,3 +24,29 @@ final class Message: Hashable {
     }
 }
 
+// from global.Message
+func MessageFunction(_ json: JSON) -> Message? {
+    let instance = Message()
+    let id = json["id"].string
+    if (id == nil) {
+        return nil
+    }
+    let createDate = json["createDate"].int64
+    if (createDate == nil) {
+        return nil
+    }
+    instance.id = id
+    instance.title = json["title"].string
+    instance.subtitle = json["subtitle"].string
+    instance.body = json["body"].string
+    instance.bodyType = json["bodyType"].string
+    instance.url = json["url"].string
+    instance.image = json["image"].string
+    instance.group = json["group"].string
+    instance.createDate = Date(timeIntervalSince1970: TimeInterval(createDate))
+    if let expireDate = json["expireDate"].int64 {
+        instance.expireDate = Date(timeIntervalSince1970: TimeInterval(expireDate))
+    }
+    return instance
+}
+

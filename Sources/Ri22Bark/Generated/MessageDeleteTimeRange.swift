@@ -12,7 +12,7 @@ enum MessageDeleteTimeRange {
     case beforeOneMonth
 
     // from MessageDeleteTimeRange.string
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Me ageDeleteTimeRange.la tHour -> "la tHour".localized                 Me` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 MessageDeleteTimeRange.lastHour -> "lastHour".localized
     //                 MessageDeleteTimeRange.today -> "today".localized
@@ -29,7 +29,7 @@ enum MessageDeleteTimeRange {
     }
 
     // from MessageDeleteTimeRange.startDate
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Me ageDeleteTimeRange.la tHour -> Date.la tHour                 Me ageDel` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 MessageDeleteTimeRange.lastHour -> Date.lastHour
     //                 MessageDeleteTimeRange.today -> Date().startOfDay
@@ -42,7 +42,7 @@ enum MessageDeleteTimeRange {
     }
 
     // from MessageDeleteTimeRange.endDate
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Me ageDeleteTimeRange.la tHour, Me ageDeleteTimeRange.today, Me ageDelete` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 MessageDeleteTimeRange.lastHour, MessageDeleteTimeRange.today, MessageDeleteTimeRange.todayAndYesterday, MessageDeleteTimeRange.lastMonth, MessageDeleteTimeRange.allTime -> Date()
     //                 MessageDeleteTimeRange.beforeOneHour -> Date.lastHour

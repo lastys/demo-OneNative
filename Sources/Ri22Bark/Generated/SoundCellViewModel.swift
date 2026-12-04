@@ -1,23 +1,22 @@
 import Foundation
 import Combine
+import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundCellViewModel.kt).
 final class SoundCellViewModel: ObservableObject {
     private let model: any AVURLAsset
+    let name: BehaviorRelay<String> = BehaviorRelay<String>(value: "")
+    let copyNameAction: PublishRelay<String> = PublishRelay<String>()
 
     init(model: any AVURLAsset) {
         self.model = model
     }
 
-    // TODO(OneNative): `name` was not translated — the call `BehaviorRelay(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
+    // TODO(OneNative): `duration` was not translated — the type `CMTime` isn't a primitive, collection or type declared in the project
 
-    // TODO(OneNative): `duration` was not translated — the call `BehaviorRelay(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
+    // TODO(OneNative): `playAction` was not translated — the type `CFURL` isn't a primitive, collection or type declared in the project
 
-    // TODO(OneNative): `copyNameAction` was not translated — the call `PublishRelay(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
-
-    // TODO(OneNative): `playAction` was not translated — the call `PublishRelay(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
-
-    // TODO(OneNative): the Kotlin `init { }` block was not translated — the name `name` isn't a local, parameter or member of this ViewModel
+    // TODO(OneNative): the Kotlin `init { }` block was not translated — the member call `.accept(…)` on `BehaviorRelay<String>` isn't in the supported subset
     //   name.accept(model.url.deletingPathExtension().lastPathComponent)
     //           duration.accept(model.duration)
 }

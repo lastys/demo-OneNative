@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `ServerListViewModel` (app\src\main\java\com\onenative\barksrc\screens\ServerListViewModel.kt).
 final class ServerListViewModel: ObservableObject {
@@ -7,9 +8,82 @@ final class ServerListViewModel: ObservableObject {
     init() {
     }
 
-    // TODO(OneNative): `serverStates` was not translated — the call `mutableMapOf(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
+    func transform(input: Input) -> Output {
+        let showSnackbar = PublishRelay<String>()
+        let copy = input.copyServer.map { server in "\(server.address)/\(server.key)/" }
+        _ = input.setServerName.asObservable().subscribe(onNext: { (server, name) in
+            ServerManager.shared.setServerName(server, name)
+        })
+        let deleteCheck = input.deleteServer.map { server in
+    if (ServerManager.shared.servers.count > 1) {
+        return server
+    }
+    return nil
+}.asObservable()
+        _ = deleteCheck.filter { $0 == nil }.map { "deleteFailed".localized }.asObservable().subscribe(onNext: { it in
+            showSnackbar.accept(it)
+        })
+        let delete = deleteCheck.compactMap { $0 }.flatMapLatest { server in
+    if (server.key.count > 0) {
+        return BarkApi.register(server.address, server.key, "deleted").request().filterResponseError()
+    }
+    return flowOf(Result.success(JSON())).delay(.milliseconds(300), scheduler: MainScheduler.instance)
+}
+        let serverDeleted = delete.withLatestFrom(input.deleteServer).map { server in ServerManager.shared.removeServer(server) }
+        _ = serverDeleted.map { "deletedSuccessfully".localized }.asObservable().subscribe(onNext: { it in
+            showSnackbar.accept(it)
+        })
+        let resetServer = input.resetServer.map { Triple($0.first, $0.second, Client.shared.deviceToken.value) }.asObservable()
+        _ = resetServer.filter { ($0.third?.count ?? 0) <= 0 }.map { "resetFailed2".localized }.asObservable().subscribe(onNext: { it in
+            showSnackbar.accept(it)
+        })
+        _ = resetServer.filter { ($0.third?.count ?? 0) > 0 && $0.first.key.count > 0 }.flatMapLatest { BarkApi.register($0.first.address, $0.first.key, "deleted").request().filterResponseError() }.asObservable().subscribe()
+        let serverReseted = resetServer.filter { ($0.third?.count ?? 0) > 0 }.flatMapLatest { r in
+    let server = r.first
+    let newKey = r.second
+    let deviceToken = r.third!
+    return BarkApi.register(server.address, newKey, deviceToken).request().filterResponseError()
+}.map { result in
+    let subject0 = result
+    switch subject0 {
+    case .success(let subject0_value):
+        let json = subject0_value
+        return json["data", "key"].rawString()
+    case .failure(_):
+        return nil
+    }
+}
+        let serverResetSuccess = serverReseted.compactMap { $0 }.withLatestFrom(input.resetServer) { newKey, r in
+            let server = r.first
+            server.key = newKey
+            ServerManager.shared.updateServerKey(server)
+        }
+        _ = serverReseted.filter { $0 == nil }.map { "resetFailed".localized }.asObservable().subscribe(onNext: { it in
+            showSnackbar.accept(it)
+        })
+        let serverStateChanged = PublishRelay<Void>()
+        _ = ServerManager.shared.servers.map { server in
+    return BarkApi.ping(baseURL: server.address).request().filterResponseError().map { result in
+        let subject1 = result
+        switch subject1 {
+        case .success(_):
+            self.serverStates[server.id] = true
+        case .failure(_):
+            self.serverStates[server.id] = false
+        }
+    }
+}.merge().asObservable().subscribe(onNext: { it in
+            serverStateChanged.accept(())
+        })
+        let servers = merge(flowOf(()), serverDeleted, serverResetSuccess, input.setServerName.map { _ in () }.asObservable(), serverStateChanged.asObservable()).map { [SectionModel(model: "servers", items: ServerManager.shared.servers.map { ServerListTableViewCellViewModel(server: $0, state: self.serverStates[$0.id]) })] }.asDriver()
+        _ = input.selectServer.asObservable().subscribe(onNext: { server in
+            ServerManager.shared.setCurrentServer(server.id)
+            showSnackbar.accept("setSuccessfully".localized)
+        })
+        return Output(servers: servers, showSnackbar: showSnackbar.asDriver(), copy: copy)
+    }
 
-    // TODO(OneNative): `transform()` was not translated — an overridden function
+    // TODO(OneNative): `serverStates` was not translated — the call `mutableMapOf(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
 }
 
 extension ServerListViewModel {

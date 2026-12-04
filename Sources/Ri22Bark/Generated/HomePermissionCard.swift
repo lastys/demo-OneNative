@@ -7,7 +7,7 @@ enum PermissionCardType {
     case granted
 
     // from PermissionCardType.title
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Permi ionCardType.notification -> "notificationPermi ionOff".localized   ` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 PermissionCardType.notification -> "notificationPermissionOff".localized
     //                 PermissionCardType.criticalAlert -> "criticalAlertPermissionOff".localized
@@ -18,7 +18,7 @@ enum PermissionCardType {
     }
 
     // from PermissionCardType.detail
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Permi ionCardType.notification -> "notificationPermi ionOffDetail".locali` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 PermissionCardType.notification -> "notificationPermissionOffDetail".localized
     //                 PermissionCardType.criticalAlert -> "criticalAlertPermissionOffDetail".localized
@@ -49,7 +49,7 @@ enum PermissionCardType {
     }
 
     // from PermissionCardType.showsButton
-    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator doesn't recognize (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `return when (thi ) {                 Permi ionCardType.granted -> fal e                 el e -> true          ` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
     // return when (this) {
     //                 PermissionCardType.granted -> false
     //                 else -> true

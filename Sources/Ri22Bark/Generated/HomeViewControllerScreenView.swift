@@ -207,8 +207,8 @@ struct HomeViewControllerScreenView: View {
         (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.service }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
         refreshCopyMenu()
         let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(), testExample: testExampleRelay.asDriver()))
-        output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
-        output.exampleText.drive(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
+        output.title.asObservable().subscribe(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
+        output.exampleText.asObservable().subscribe(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
         output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }
     }
