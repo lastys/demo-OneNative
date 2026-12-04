@@ -1,4 +1,5 @@
 import Foundation
+import SwiftyJSON
 
 final class Message: Hashable {
     static func == (lhs: Message, rhs: Message) -> Bool { lhs === rhs }

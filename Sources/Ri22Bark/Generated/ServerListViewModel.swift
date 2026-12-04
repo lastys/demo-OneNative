@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import RxRelay
+import SwiftyJSON
 
 /// Translated by OneNative from the Kotlin ViewModel `ServerListViewModel` (app\src\main\java\com\onenative\barksrc\screens\ServerListViewModel.kt).
 final class ServerListViewModel: ObservableObject {

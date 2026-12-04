@@ -26,6 +26,9 @@ packages:
   Realm:
     url: https://github.com/realm/realm-swift
     exactVersion: 20.0.5
+  SwiftyJSON:
+    url: https://github.com/SwiftyJSON/SwiftyJSON
+    exactVersion: 5.0.2
 
 targets:
   OneNativeDemo:
@@ -117,6 +120,7 @@ targets:
       - package: CryptoSwift
       - package: Realm
         product: RealmSwift
+      - package: SwiftyJSON
       - package: Markdown
     settings:
       base:

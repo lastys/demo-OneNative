@@ -3,6 +3,7 @@ import Combine
 import RealmSwift
 import RxDataSources
 import RxRelay
+import SwiftyJSON
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageSettingsViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageSettingsViewModel.kt).
 final class MessageSettingsViewModel: ObservableObject {
