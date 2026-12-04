@@ -103,7 +103,7 @@ struct CryptoSettingControllerScreenView: View {
             }
         }
             .task {
-                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(), copyScript: copyButtonTap.asDriver().map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(), done: doneButtonTap.asDriver().map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver()))
+                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(), copyScript: copyButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(), done: doneButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver()))
         output.initial.drive(onNext: { `val` in
             algorithmFeild.values = `val`.algorithmList.map { $0.rawValue }
             modeFeild.values = `val`.modeList

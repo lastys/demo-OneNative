@@ -74,7 +74,7 @@ struct ServerListViewControllerScreenView: View {
             }
         }
             .task {
-                closeButtonTap.asDriver().asObservable().subscribe(onNext: { onBack() }).disposed(by: disposeBag)
+                closeButtonTap.asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
         let action = tableViewSelected.asObservable().flatMapLatest { indexPath in
             let relay = PublishRelay<Pair<Server, ServerActionType>>()
             let viewModel = (indexPath as? ServerListTableViewCellViewModel)

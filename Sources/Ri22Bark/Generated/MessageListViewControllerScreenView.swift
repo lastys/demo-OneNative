@@ -152,11 +152,11 @@ struct MessageListViewControllerScreenView: View {
             }
         }
             .task {
-                (Client.shared.currentTabBarController?.tabBarItemDidClick?.asObservable() ?? emptyFlow()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { screenScrollToTop() }).disposed(by: disposeBag)
+                (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
         let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(), refresh: refreshRelay.asDriver(), loadMore: tableViewLoadMore.asDriver(), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(), delete: clearRelay.asDriver(), groupToggleTap: groupButtonTap.asDriver().asDriver(), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver()))
         output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
         output.messages.drive(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
-        output.messages.asObservable().drop(1).take(1).asObservable().subscribe(onNext: { finishInitialLoadingTransition() }).disposed(by: disposeBag)
+        output.messages.asObservable().drop(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
         output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
         output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
         output.errorAlert.drive(onNext: { error in

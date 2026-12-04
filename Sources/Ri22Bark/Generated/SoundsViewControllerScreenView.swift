@@ -87,7 +87,7 @@ struct SoundsViewControllerScreenView: View {
             }
         }
             .task {
-                closeButtonTap.asDriver().asObservable().subscribe(onNext: { onBack() }).disposed(by: disposeBag)
+                closeButtonTap.asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
         let output = viewModel.transform(input: SoundsViewModel.Input(soundSelected: tableViewSelected.asObservable().compactMap { $0 as? SoundItem }.asDriver(), importSound: importSoundActionRelay.asDriver(), soundDeleted: tableViewDeleted.asObservable().compactMap { $0 as? SoundItem }.asDriver()))
         output.audios.asObservable().subscribe(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in

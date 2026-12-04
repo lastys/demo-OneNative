@@ -30,7 +30,7 @@ struct HomeFlatButtonView: View {
             .opacity((!enabled ? 0.45 : (pressed ? 0.78 : 1)))
             .clipShape(shape)
             .background(Color(BKColor.home.legacyButton))
-            .border(Color(BKColor.home.legacyBorder), width: CGFloat.Hairline)
+            .border(Color(BKColor.home.legacyBorder), width: 0.5)
             .onTapGesture { if (enabled) { onClick() } }
             .padding(.leading, 14)
             .padding(.top, 12)

@@ -44,6 +44,6 @@ struct HomeSplitButtonView: View {
             .opacity(!enabled ? 0.45 : 1)
             .clipShape(shape)
             .background(Color(BKColor.home.legacyButton))
-            .border(Color(BKColor.home.legacyBorder), width: CGFloat.Hairline)
+            .border(Color(BKColor.home.legacyBorder), width: 0.5)
     }
 }
