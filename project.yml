@@ -25,7 +25,7 @@ packages:
     exactVersion: 1.8.4
   Realm:
     url: https://github.com/realm/realm-swift
-    exactVersion: 10.54.6
+    exactVersion: 20.0.5
 
 targets:
   OneNativeDemo:
