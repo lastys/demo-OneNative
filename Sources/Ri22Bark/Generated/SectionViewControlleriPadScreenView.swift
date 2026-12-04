@@ -28,7 +28,7 @@ struct SectionViewControlleriPadScreenView: View {
                             Group {
                                 ForEach(tableViewSections, id: \.self) { section in
                                     let header = section.model as? String
-                                    if !(header?.isEmpty ?? true) {
+                                    if let header, !header.isEmpty {
                                         Text(header)
                                             .padding(16)
                                             .font(.subheadline)

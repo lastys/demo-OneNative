@@ -20,37 +20,58 @@ final class ProgressHUD: Hashable {
 
     // from ProgressHUD.show
     static func show() {
-        Hud.show()
+        // declined (no iOS form): `Hud.show` has no iOS counterpart. The Swift that was here:
+        // Hud.show()
+        // 
+        fatalError("declined (no iOS form): Hud.show")
     }
 
     // from ProgressHUD.showWithClearMask
     static func showWithClearMask() {
-        Hud.show()
+        // declined (no iOS form): `Hud.show` has no iOS counterpart. The Swift that was here:
+        // Hud.show()
+        // 
+        fatalError("declined (no iOS form): Hud.show")
     }
 
     // from ProgressHUD.dismiss
     static func dismiss() {
-        Hud.dismiss()
+        // declined (no iOS form): `Hud.dismiss` has no iOS counterpart. The Swift that was here:
+        // Hud.dismiss()
+        // 
+        fatalError("declined (no iOS form): Hud.dismiss")
     }
 
     // from ProgressHUD.showWithStatus
     static func showWithStatus(_ status: String?) {
-        Hud.showWithStatus(status)
+        // declined (no iOS form): `Hud.showWithStatus` has no iOS counterpart. The Swift that was here:
+        // Hud.showWithStatus(status)
+        // 
+        fatalError("declined (no iOS form): Hud.showWithStatus")
     }
 
     // from ProgressHUD.success
     static func success(_ status: String?) {
-        Hud.success(status)
+        // declined (no iOS form): `Hud.success` has no iOS counterpart. The Swift that was here:
+        // Hud.success(status)
+        // 
+        fatalError("declined (no iOS form): Hud.success")
     }
 
     // from ProgressHUD.error
     static func error(_ status: String?) {
-        Hud.error(status)
+        // declined (no iOS form): `Hud.error` has no iOS counterpart. The Swift that was here:
+        // Hud.error(status)
+        // 
+        fatalError("declined (no iOS form): Hud.error")
     }
 
     // from ProgressHUD.inform
     static func inform(_ status: String?) {
-        Hud.info(status)
+        // declined (no iOS form): `Hud.info` has no iOS counterpart. The Swift that was here:
+        // Hud.info(status)
+        // 
+        fatalError("declined (no iOS form): Hud.info")
     }
 }
 

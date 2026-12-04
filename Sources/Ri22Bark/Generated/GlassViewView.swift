@@ -1,11 +1,10 @@
 import SwiftUI
 
-struct GlassViewView: View {
+struct GlassViewView<Content: View>: View {
     var cornerRadius: CGFloat = 22
     var glassTintColor: Color? = nil
     var legacyBackgroundColor: Color? = nil
-    // declined (no iOS form): `@Composable`
-    // @Binding var content: @Composable BoxScope.() -> ()
+    @ViewBuilder var content: () -> Content
 
     var body: some View {
         ZStack(alignment: .topLeading) {}

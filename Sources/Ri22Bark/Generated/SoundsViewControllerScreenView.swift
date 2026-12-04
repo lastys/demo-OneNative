@@ -20,8 +20,7 @@ struct SoundsViewControllerScreenView: View {
     var tableViewSelected: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val tableViewDeleted = remember { PublishRelay<Any?>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `tableViewDeleted` are at least declared; replace its type and add the real logic manually.
     var tableViewDeleted: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val importSoundActionRelay = remember { PublishRelay<URL>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `importSoundActionRelay` are at least declared; replace its type and add the real logic manually.
-    var importSoundActionRelay: Any?
+    @State private var importSoundActionRelay = PublishRelay<URL>()
     @State private var currentSoundID: SystemSoundID = 0
     @State private var playingAudio: CFURL? = nil
     @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
@@ -43,7 +42,7 @@ struct SoundsViewControllerScreenView: View {
                             Group {
                                 ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (sectionIndex, section) in
                                     let header = section.model as? String
-                                    if !(header?.isEmpty ?? true) {
+                                    if let header, !header.isEmpty {
                                         Text(header)
                                             .padding(16)
                                             .font(.subheadline)
@@ -90,11 +89,11 @@ struct SoundsViewControllerScreenView: View {
                 closeButtonTap.asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
         let output = viewModel.transform(input: SoundsViewModel.Input(soundSelected: tableViewSelected.asObservable().compactMap { $0 as? SoundItem }.asDriver(), importSound: importSoundActionRelay.asDriver(), soundDeleted: tableViewDeleted.asObservable().compactMap { $0 as? SoundItem }.asDriver()))
         output.audios.asObservable().subscribe(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
-        output.copyNameAction.asObservable().subscribe(onNext: { name in
+        output.copyNameAction.drive(onNext: { name in
             Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)
         }).disposed(by: disposeBag)
-        output.playAction.asObservable().subscribe(onNext: { url in
+        output.playAction.drive(onNext: { url in
             AudioServicesDisposeSystemSoundID(currentSoundID)
             if (playingAudio == url) {
                 playingAudio = nil
@@ -111,7 +110,7 @@ struct SoundsViewControllerScreenView: View {
                 }
             }
         }).disposed(by: disposeBag)
-        output.pickerFile.asObservable().subscribe(onNext: {
+        output.pickerFile.drive(onNext: {
             Task {
                 let pickedDocument = DocumentPicker.open(["audio/*"])
                 // declined (no iOS form): `android.n`

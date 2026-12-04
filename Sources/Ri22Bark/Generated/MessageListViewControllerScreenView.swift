@@ -21,13 +21,11 @@ struct MessageListViewControllerScreenView: View {
     @State private var tableViewLoadMore = PublishRelay<Void>()
     @State private var searchBarText = ""
     @State private var screenTitle = ""
-    // ONENATIVE-REVIEW (confidence: low): Local value `val itemDeleteInGroupRelay = remember { PublishRelay<MessageItemModel>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `itemDeleteInGroupRelay` are at least declared; replace its type and add the real logic manually.
-    var itemDeleteInGroupRelay: Any?
+    @State private var itemDeleteInGroupRelay = PublishRelay<MessageItemModel>()
     @State private var refreshRelay = PublishRelay<Void>()
     @State private var initialLoadRelay = PublishRelay<Void>()
     @State private var reloadRelay = PublishRelay<Void>()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val clearRelay = remember { PublishRelay<MessageDeleteTimeRange>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `clearRelay` are at least declared; replace its type and add the real logic manually.
-    var clearRelay: Any?
+    @State private var clearRelay = PublishRelay<MessageDeleteTimeRange>()
     // ONENATIVE-REVIEW (confidence: low): Local value `val listState = androidx.compose.foundation.lazy.rememberLazyListState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `listState` are at least declared; replace its type and add the real logic manually.
     var listState: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { listState.animateScrollToItem(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
@@ -154,19 +152,19 @@ struct MessageListViewControllerScreenView: View {
             .task {
                 (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
         let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(), refresh: refreshRelay.asDriver(), loadMore: tableViewLoadMore.asDriver(), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(), delete: clearRelay.asDriver(), groupToggleTap: groupButtonTap.asDriver().asDriver(), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver()))
-        output.refreshAction.asObservable().subscribe(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
-        output.messages.asObservable().subscribe(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
+        output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
+        output.messages.drive(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
         output.messages.asObservable().drop(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
-        output.type.asObservable().subscribe(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
-        output.title.asObservable().subscribe(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
-        output.errorAlert.asObservable().subscribe(onNext: { error in
+        output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
+        output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
+        output.errorAlert.drive(onNext: { error in
             finishInitialLoadingTransition()
             let alertController = UIAlertController(title: "Error", message: error, preferredStyle: .alert)
             alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { Clipboard.text = error }))
             alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
             OneNativeAlerts.present(alertController)
         }).disposed(by: disposeBag)
-        output.groupToggleButtonHidden.asObservable().subscribe(onNext: { isHidden in groupButtonHidden = isHidden }).disposed(by: disposeBag)
+        output.groupToggleButtonHidden.drive(onNext: { isHidden in groupButtonHidden = isHidden }).disposed(by: disposeBag)
         DispatchQueue.main.async { initialLoadRelay.accept(()) }
             }
     }

@@ -30,7 +30,7 @@ struct ServerListViewControllerScreenView: View {
                             Group {
                                 ForEach(tableViewSections, id: \.self) { section in
                                     let header = section.model as? String
-                                    if !(header?.isEmpty ?? true) {
+                                    if let header, !header.isEmpty {
                                         Text(header)
                                             .padding(16)
                                             .font(.subheadline)
@@ -133,7 +133,7 @@ struct ServerListViewControllerScreenView: View {
             nil
         }.asDriver()
         let output = viewModel.transform(input: ServerListViewModel.Input(selectServer: selectServer, copyServer: copyServer, deleteServer: deleteServer, resetServer: resetServer, setServerName: setServerName))
-        output.servers.asObservable().subscribe(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
+        output.servers.drive(onNext: { tableViewSections.accept($0) }).disposed(by: disposeBag)
         output.copy.drive(onNext: { text in
             Clipboard.text = text
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)

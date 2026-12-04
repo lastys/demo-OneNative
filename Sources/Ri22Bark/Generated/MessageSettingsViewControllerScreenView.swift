@@ -14,8 +14,7 @@ struct MessageSettingsViewControllerScreenView: View {
     var focusManager: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val tableViewSelected = remember { PublishRelay<Any?>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `tableViewSelected` are at least declared; replace its type and add the real logic manually.
     var tableViewSelected: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val backupOrRestoreActionRelay = remember { PublishRelay<BackupOrRestoreActionEnum>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `backupOrRestoreActionRelay` are at least declared; replace its type and add the real logic manually.
-    var backupOrRestoreActionRelay: Any?
+    @State private var backupOrRestoreActionRelay = PublishRelay<BackupOrRestoreActionEnum>()
     @State private var headers: [String?] = []
     @State private var footers: [String?] = []
     @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
@@ -33,14 +32,14 @@ struct MessageSettingsViewControllerScreenView: View {
                                 ForEach(tableViewSections, id: \.self) { section in
                                     let sectionInfo = section.model as? MessageSettingSection
                                     let header = sectionInfo?.header
-                                    if !(header?.isEmpty ?? true) {
+                                    if let header, !header.isEmpty {
                                         tableViewSectionHeader(header)
                                     }
                                     ForEach(section.items, id: \.self) { item in
                                         tableViewRow(item, onSelect: { tableViewSelected.accept($0) })
                                     }
                                     let footer = sectionInfo?.footer
-                                    if !(footer?.isEmpty ?? true) {
+                                    if let footer, !footer.isEmpty {
                                         tableViewSectionFooter(footer)
                                     }
                                 }

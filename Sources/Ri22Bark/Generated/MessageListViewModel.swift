@@ -140,7 +140,7 @@ final class MessageListViewModel: ObservableObject {
     return self.type
 }
         _ = merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.drop(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
-            self.reloadResults(filterGroups: groups, searchText: searchText)
+            self.reloadResults(groups, searchText)
             self.page = 0
             let messages = self.getNextPage()
             messagesRelay.accept([MessageSection(header: "model", messages: messages)])
@@ -163,7 +163,7 @@ final class MessageListViewModel: ObservableObject {
             if (!(self.page <= 10)) {
             return
             }
-            let messages = self.getPage(page: 0, pageCount: self.page * self.pageCount)
+            let messages = self.getPage(0, self.page * self.pageCount)
             messagesRelay.accept([MessageSection(header: "model", messages: messages)])
         })
         _ = input.itemDelete.asObservable().subscribe(onNext: { item in

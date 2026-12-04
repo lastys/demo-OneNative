@@ -19,7 +19,7 @@ struct HomeExampleCardView: View {
                                 .foregroundColor(Color.secondary)
                                 .align(Alignment.CenterStart)
                                 .font(.system(size: 10))
-                            HomeExampleSegmentedControlView(selectedIndex: selectedIndex, onSelectedIndexChange: onSelectedIndexChange)
+                            HomeExampleSegmentedControlView(titleColor: selectedIndex, selectedIndex: onSelectedIndexChange)
                                 .align(Alignment.CenterEnd)
                         }
                             .frame(maxWidth: .infinity)

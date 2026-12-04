@@ -86,7 +86,7 @@ struct NewServerViewControllerScreenView: View {
         // declined (no iOS form): `scannerDidScan`
         // let output = viewModel.transform(input: NewServerViewModel.Input(noticeClick: noticeTap, done: done, viewDidAppear: viewDidAppear, didScan: scannerDidScan))
         // declined (no iOS form): `output`
-        // output.showKeyboard.asObservable().subscribe(onNext: { show in
+        // output.showKeyboard.drive(onNext: { show in
         // if (show) {
         // addressTextFieldFocus.requestFocus()
         // } else {
@@ -94,11 +94,11 @@ struct NewServerViewControllerScreenView: View {
         // }
         // }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.notice.asObservable().subscribe(onNext: { url in UIApplication.shared.open(URL(string: url.toString())!) }).disposed(by: disposeBag)
+        // output.notice.drive(onNext: { url in UIApplication.shared.open(URL(string: url.toString())!) }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.urlText.asObservable().subscribe(onNext: { addressTextFieldText.accept($0) }).disposed(by: disposeBag)
+        // output.urlText.drive(onNext: { addressTextFieldText.accept($0) }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.pop.asObservable().subscribe(onNext: { onBack() }).disposed(by: disposeBag)
+        // output.pop.drive(onNext: { onBack() }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
         // output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
         await Task.yield()

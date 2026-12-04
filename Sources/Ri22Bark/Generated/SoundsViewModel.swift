@@ -11,14 +11,14 @@ final class SoundsViewModel: ObservableObject {
 
     func transform(input: Input) -> Output {
         _ = input.importSound.asObservable().subscribe(onNext: { url in
-            self.dependencies.soundFileStorage.saveSound(url: url)
+            self.dependencies.soundFileStorage.saveSound(url)
         })
         _ = input.soundDeleted.asObservable().subscribe(onNext: { item in
             guard case .sound(let subject0_model) = item else { 
             return
             }
             let model = subject0_model
-            self.dependencies.soundFileStorage.deleteSound(name: model.model.url.lastPathComponent)
+            self.dependencies.soundFileStorage.deleteSound(model.model.url.lastPathComponent)
         })
         let soundsListUpdated = merge(flowOf(()), input.importSound.map { _ in () }.asObservable(), input.soundDeleted.map { _ in () }.asObservable())
         let sounds = soundsListUpdated.map { 

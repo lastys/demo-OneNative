@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import RxRelay
 import RxSwift
 
 struct HomeViewControllerScreenView: View {
@@ -14,10 +15,8 @@ struct HomeViewControllerScreenView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
     @State private var screenTitle = ""
-    // ONENATIVE-REVIEW (confidence: low): Local value `val exampleTypeRelay = remember { PublishRelay<HomeViewModel.ExampleType>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `exampleTypeRelay` are at least declared; replace its type and add the real logic manually.
-    var exampleTypeRelay: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val testExampleRelay = remember { PublishRelay<HomeViewModel.ExampleType>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `testExampleRelay` are at least declared; replace its type and add the real logic manually.
-    var testExampleRelay: Any?
+    @State private var exampleTypeRelay = PublishRelay<HomeViewModel.ExampleType>()
+    @State private var testExampleRelay = PublishRelay<HomeViewModel.ExampleType>()
     @State private var permissionCardTypeState: PermissionCardType? = nil
     @State private var exampleCardCodeText = ""
     @State private var exampleCardSelectedIndex = 0
@@ -155,7 +154,8 @@ struct HomeViewControllerScreenView: View {
 
     var body: some View {
         VStack {
-            NotificationAuthorizationHost()
+            // declined (no iOS form): `NotificationAuthorizationHost`
+            // NotificationAuthorizationHost()
             // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
             // DisposableEffect(resumeOwner) {
             //         val observer = androidx.lifecycle.LifecycleEventObserver { _, event -> if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) { refreshNotificationPermission() } }
@@ -207,8 +207,8 @@ struct HomeViewControllerScreenView: View {
         (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.service }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
         refreshCopyMenu()
         let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(), testExample: testExampleRelay.asDriver()))
-        output.title.asObservable().subscribe(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
-        output.exampleText.asObservable().subscribe(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
+        output.title.drive(onNext: { screenTitle.accept($0) }).disposed(by: disposeBag)
+        output.exampleText.drive(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
         output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }
     }

@@ -15,7 +15,7 @@ struct HomeFlatButtonView: View {
         let shape = RoundedCornerShape(18)
         ZStack(alignment: .center) {
             HStack(alignment: .center, spacing: 7) {
-                if !(title?.isEmpty ?? true) {
+                if let title, !title.isEmpty {
                     Text(title)
                         .font(.callout)
                         .foregroundColor(tintColor)

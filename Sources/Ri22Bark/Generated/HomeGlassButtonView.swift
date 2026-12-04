@@ -16,7 +16,7 @@ struct HomeGlassButtonView: View {
         GlassViewView(cornerRadius: 18, glassTintColor: glassTintColor, legacyBackgroundColor: Color(BKColor.home.legacyButton)) {
             ZStack(alignment: .center) {
                 HStack(alignment: .center, spacing: 7) {
-                    if !(title?.isEmpty ?? true) {
+                    if let title, !title.isEmpty {
                         Text(title)
                             .font(.callout)
                             .foregroundColor(tintColor)

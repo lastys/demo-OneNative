@@ -12,17 +12,17 @@ final class HomeViewModel: ObservableObject {
     func transform(input: Input) -> Output {
         let title = BehaviorRelay(value: ServerManager.shared.currentServer.displayName)
         let selectedExample = BehaviorRelay(value: ExampleType.get)
-        let exampleText = BehaviorRelay(value: makeExampleText(for: HomeViewModel.ExampleType.get))
+        let exampleText = BehaviorRelay(value: makeExampleText(HomeViewModel.ExampleType.get))
         let showSnackbar = PublishRelay<String>()
         _ = input.exampleType.asObservable().subscribe(onNext: { type in
             selectedExample.accept(type)
-            exampleText.accept(self.makeExampleText(for: type))
+            exampleText.accept(self.makeExampleText(type))
         })
         _ = ServerManager.shared.currentServerUpdateRelay.asObservable().subscribe(onNext: { server in
             title.accept(server.displayName)
-            exampleText.accept(self.makeExampleText(for: selectedExample.value))
+            exampleText.accept(self.makeExampleText(selectedExample.value))
         })
-        _ = input.testExample.asObservable().flatMapLatest { type in self.sendTestPush(for: type) }.asObservable().subscribe(onNext: { it in
+        _ = input.testExample.asObservable().flatMapLatest { type in self.sendTestPush(type) }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
         return Output(title: title.asDriver(), exampleText: exampleText.asDriver(), showSnackbar: showSnackbar.asDriver())
