@@ -44,7 +44,7 @@ import SwiftUI
 
 struct tableViewRow_MessageSettingsViewControllerScreen: View {
     var item: Any?
-    var onDelete: (Any?) -> () = {}
+    var onDelete: (Any?) -> () = { _ in }
     var onSelect: (Any?) -> ()
 
     var body: some View {
