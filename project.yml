@@ -23,6 +23,9 @@ packages:
   CryptoSwift:
     url: https://github.com/krzyzanowskim/CryptoSwift
     exactVersion: 1.8.4
+  Realm:
+    url: https://github.com/realm/realm-swift
+    exactVersion: 10.54.6
 
 targets:
   OneNativeDemo:
@@ -112,6 +115,8 @@ targets:
         product: RxRelay
       - package: RxDataSources
       - package: CryptoSwift
+      - package: Realm
+        product: RealmSwift
       - package: Markdown
     settings:
       base:

@@ -236,10 +236,12 @@ Start from the launcher: **ri-23 · An Android XML sample, converted**, then **R
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| S1 | Open "RecyclerViewSimple" and read the list. | Thirteen names: Lily, Poppy, Sunflower, Freesia, Daisy, Rose, Daffodil, Lavender, Peony, Lilac, Dahlia, Tulip, Dandelion; each one line of large text at the left; no row says "TextView". | | |
-| S2 | Scroll to the end and back. | Smooth; Dandelion is the last row, Lily the first; nothing repeated or missing. iOS shows row separators and an inset that Android's original does not: expected. | | |
-| R1 | Rotate to landscape and back. | The same thirteen names, usable in both orientations. | | |
+| S1 | Open "RecyclerViewSimple" and read the list. | Thirteen names: Lily, Poppy, Sunflower, Freesia, Daisy, Rose, Daffodil, Lavender, Peony, Lilac, Dahlia, Tulip, Dandelion; each one line of large text at the left; no row says "TextView". | pass | reported as a whole, 2026-12-04 |
+| S2 | Scroll to the end and back. | Smooth; Dandelion is the last row, Lily the first; nothing repeated or missing. iOS shows row separators and an inset that Android's original does not: expected. | pass | reported as a whole, 2026-12-04 |
+| R1 | Rotate to landscape and back. | The same thirteen names, usable in both orientations. | pass | reported as a whole, 2026-12-04 |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
 
 Emulator side (run by Claude on this PC, 2026-12-03): the original in the Android demo app (**RecyclerViewSimple**): the thirteen names in order, one line each at 50 dp, no separators, the text in the sample theme's grey (the iPhone's is the default black: a known colour difference). Screenshot: `shots/ri-23/android-run.png`.
+
+Parity (reported by the user, 2026-12-04): the Android original and the iPhone looked the same.
