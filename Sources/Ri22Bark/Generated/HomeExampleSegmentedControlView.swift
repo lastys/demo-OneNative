@@ -14,7 +14,7 @@ struct HomeExampleSegmentedControlView: View {
                 Text(title)
                     .fontWeight(Font.Weight.semibold)
                     .foregroundColor(titleColor)
-                    .onTapGesture { if (index != selectedIndex) onSelectedIndexChange(index)  }
+                    .onTapGesture { if index != selectedIndex { onSelectedIndexChange(index) } }
                     .padding(.leading, 2)
                     .padding(.top, 6)
                     .padding(.trailing, 2)
