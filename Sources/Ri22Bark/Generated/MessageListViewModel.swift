@@ -22,7 +22,7 @@ final class MessageListViewModel: ObservableObject {
     // TODO(OneNative): `getResults` was not translated — the call `Realm(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
     //   fun getResults(filterGroups: List<String?>, searchText: String?): Results<Message>? {
     //           try {
-    //               val realm = Realm()
+    //               val realm = try! Realm()
     //               var results = realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false)
     //               if (filterGroups.count > 0) {
     //                   results = results.filter("group in %@", filterGroups)
@@ -61,7 +61,7 @@ final class MessageListViewModel: ObservableObject {
     // TODO(OneNative): `getGroups` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
     //   fun getGroups(): Results<Message>? {
     //           run {
-    //               val realm = runCatching { Realm() }.getOrNull()
+    //               val realm = runCatching { try! Realm() }.getOrNull()
     //               if (realm != null) {
     //                   return realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false).distinct(by = listOf("group"))
     //               }
@@ -111,7 +111,7 @@ final class MessageListViewModel: ObservableObject {
     //           var items: MutableList<MessageListCellItem> = mutableListOf()
     //           for (i in startIndex until endIndex) {
     //               val group = groups[i].group
-    //               val messageResult = getMessages(`in` = results, group = group)
+    //               val messageResult = getMessages(in: results, group = group)
     //               var messages: MutableList<MessageItemModel> = mutableListOf()
     //               for (i in 0 until minOf(messageResult.count, 5)) {
     //                   messages.add(MessageItemModel(message = messageResult[i]))
@@ -206,7 +206,7 @@ final class MessageListViewModel: ObservableObject {
         _ = input.loadMore.asObservable().delay(.milliseconds(10), scheduler: MainScheduler.instance).asObservable().subscribe(onNext: { it in
             let items = self.getNextPage()
             refreshAction.accept(MJRefreshAction.endLoadmore)
-            if let section = messagesRelay.value.first {
+            if var section = messagesRelay.value.first {
             section.messages = section.messages + items
             messagesRelay.accept([section])
             } else {
@@ -339,7 +339,7 @@ final class MessageListViewModel: ObservableObject {
     }
     return false
 }()
-        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asDriver(onErrorDriveWith: .empty()), Observable.just(self.type)).asDriver(onErrorDriveWith: .empty()), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden).asDriver(onErrorDriveWith: .empty()), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
+        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asObservable(), Observable.just(self.type)).asDriver(onErrorDriveWith: .empty()), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden).asDriver(onErrorDriveWith: .empty()), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
     }
 
     // TODO(OneNative): `type (initial value)` was not translated — the block that computed its initial value (`the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function`) was not translated: it starts as `MessageListType.list`

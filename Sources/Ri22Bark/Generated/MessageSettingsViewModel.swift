@@ -13,7 +13,7 @@ final class MessageSettingsViewModel: ObservableObject {
     }
 
     func transform(input: Input) -> Output {
-        let restoreSuccess = input.restoreAction.compactMap { data in
+        let restoreSuccess = input.restoreAction.compactMap { data -> Void? in
     let json = (try? JSON(data: data))
     guard let json else {
         return nil
@@ -40,7 +40,7 @@ final class MessageSettingsViewModel: ObservableObject {
         let settings: [SectionModel<MessageSettingSection, MessageSettingItem>] = {
     var settings = [SectionModel<MessageSettingSection, MessageSettingItem>]()
     var messageSettings = [MessageSettingItem]()
-    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess, input.viewDidAppear]).map { 
+    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess, input.viewDidAppear]).map { () -> Int in
         if let realm = (try? Realm()) {
             return realm.objects(Message.self).count
         }

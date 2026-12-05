@@ -50,7 +50,7 @@ final class SoundsViewModel: ObservableObject {
         return model
     }
     return nil
-}.map { $0.model.url as! CFURL }, pickerFile: input.soundSelected.compactMap { item in
+}.map { $0.model.url as! CFURL }, pickerFile: input.soundSelected.compactMap { item -> Void? in
     if case .addSound = item {
         return ()
     }
