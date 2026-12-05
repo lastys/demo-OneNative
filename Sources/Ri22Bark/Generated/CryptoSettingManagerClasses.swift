@@ -26,7 +26,7 @@ final class CryptoSettingManager: Hashable {
         set(value) {
             let value = value
             if (value == nil) {
-                defaults?.removeObject(forKey: "cryptoSettingFields")
+                defaults.removeObject(forKey: "cryptoSettingFields")
                 return
             }
             let encoded = (try? JSONEncoder().encode(value))

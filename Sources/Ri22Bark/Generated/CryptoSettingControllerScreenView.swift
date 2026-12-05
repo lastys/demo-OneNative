@@ -18,12 +18,9 @@ struct CryptoSettingControllerScreenView: View {
     @State private var copyButtonTap = PublishRelay<Void>()
     @State private var doneButtonTap = PublishRelay<Void>()
     @State private var keyTextFieldPlaceholder = "enterKey".localized
-    // ONENATIVE-REVIEW (confidence: low): Local value `val algorithmFeild = remember { DropDownFieldState(listOf("AES128", "AES192", "AES256")) }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `algorithmFeild` are at least declared; replace its type and add the real logic manually.
-    var algorithmFeild: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val modeFeild = remember { DropDownFieldState(listOf("CBC", "ECB", "GCM")) }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `modeFeild` are at least declared; replace its type and add the real logic manually.
-    var modeFeild: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val paddingField = remember { DropDownFieldState(listOf("pkcs7")) }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `paddingField` are at least declared; replace its type and add the real logic manually.
-    var paddingField: Any?
+    @State private var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
+    @State private var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
+    @State private var paddingField = DropDownFieldState(["pkcs7"])
     // declined: @State private var keyTextFieldField = androidx.compose.ui.text.input.TextFieldValue(keyTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
     var navigate: (String) -> ()
@@ -120,8 +117,8 @@ struct CryptoSettingControllerScreenView: View {
                 }
             }
         }).disposed(by: disposeBag)
-        output.modeListChanged.drive(onNext: { modeFeild.accept($0) }).disposed(by: disposeBag)
-        output.paddingListChanged.drive(onNext: { paddingField.accept($0) }).disposed(by: disposeBag)
+        output.modeListChanged.drive(onNext: { modeFeild = $0 }).disposed(by: disposeBag)
+        output.paddingListChanged.drive(onNext: { paddingField = $0 }).disposed(by: disposeBag)
         output.keyLengthChanged.drive(onNext: { keyLength in keyTextFieldPlaceholder = "enterKey".localized ?? "" }).disposed(by: disposeBag)
         output.showSnackbar.drive(onNext: { text in HUDError(text) }).disposed(by: disposeBag)
         output.done.drive(onNext: { onBack() }).disposed(by: disposeBag)

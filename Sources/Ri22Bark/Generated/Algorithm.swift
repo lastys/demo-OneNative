@@ -35,12 +35,53 @@ struct AESCryptoModel {
 
     // from AESCryptoModel.encrypt
     func encrypt(text: String) -> String {
-        return aes.encrypt(text.toByteArray(.utf8)).toBase64()
+        return aes.encrypt(Array(text.utf8)).toBase64()
     }
 
     // from AESCryptoModel.decrypt
     func decrypt(ciphertext: String) -> String {
         fatalError("Port from Swift: decrypt")
+    }
+
+    // from AESCryptoModel.validate
+    static func validate(cryptoFields: CryptoSettingFields) throws -> String {
+        let algorithm = Algorithm.allCases.first { rawCase in rawCase.rawValue == cryptoFields.algorithm }
+        if (algorithm == nil) {
+            throw StringError("Invalid algorithm")
+        }
+        let key = cryptoFields.key
+        if (key == nil) {
+            throw StringError(swiftFormat("enterKey".localized, algorithm.keyLength))
+        }
+        if (!(algorithm.keyLength == key.count)) {
+            throw StringError(swiftFormat("enterKey".localized, algorithm.keyLength))
+        }
+        if (!(algorithm.modes.contains(cryptoFields.mode))) {
+            throw StringError("Invalid Mode")
+        }
+        if (!(["noPadding", "pkcs7"].contains(cryptoFields.padding))) {
+            throw StringError("Invalid Padding")
+        }
+        return key
+    }
+
+    // from AESCryptoModel.iv
+    // ONENATIVE-REVIEW (confidence: low): not translated — a Kotlin collection-builder call (e.g. `listOf(...)`, `mapOf(...)`) with no Swift equivalent this pass translates. Original Kotlin:
+    // val fields = `for`
+    //             if (!(listOf("CBC", "GCM").contains(fields.mode))) {
+    //                 return ""
+    //             }
+    //             val expectIVLength = mapOf("CBC" to 16, "GCM" to 12)[fields.mode] ?: 0
+    //             val ivField = fields.iv
+    //             if (ivField == null) {
+    //                 throw StringError(swiftFormat("enterIv".localized, expectIVLength))
+    //             }
+    //             if (!(ivField.count == expectIVLength)) {
+    //                 throw StringError(swiftFormat("enterIv".localized, expectIVLength))
+    //             }
+    //             return ivField
+    static func iv(`for`: CryptoSettingFields) -> String {
+        fatalError("TODO: port from Kotlin")
     }
 }
 
