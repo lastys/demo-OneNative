@@ -105,7 +105,7 @@ struct ServerListViewControllerScreenView: View {
             alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
             // left out: the iPad idiom block (an Android build has the phone idiom only)
             OneNativeAlerts.present(alertController)
-            relay.asObservable()
+            return relay.asObservable()
         }.asDriver(onErrorDriveWith: .empty())
         let selectServer = action.filter { $0.second == ServerActionType.select }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
         let copyServer = action.filter { $0.second == ServerActionType.copy }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
