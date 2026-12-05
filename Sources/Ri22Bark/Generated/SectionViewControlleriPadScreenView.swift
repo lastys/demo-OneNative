@@ -67,7 +67,7 @@ struct SectionViewControlleriPadScreenView: View {
         }
             .task {
                 let output = viewModel.transform(input: SectionViewModel.Input())
-        output.items.asObservable().subscribe(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
+        output.items.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
             }
     }
 }

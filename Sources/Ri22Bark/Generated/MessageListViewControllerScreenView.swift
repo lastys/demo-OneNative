@@ -158,7 +158,7 @@ struct MessageListViewControllerScreenView: View {
         output.errorAlert.drive(onNext: { error in
             finishInitialLoadingTransition()
             let alertController = UIAlertController(title: "Error", message: error, preferredStyle: .alert)
-            alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { Clipboard.text = error }))
+            alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { _ in Clipboard.text = error }))
             alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
             OneNativeAlerts.present(alertController)
         }).disposed(by: disposeBag)

@@ -80,25 +80,25 @@ struct ServerListViewControllerScreenView: View {
                 return relay.asObservable()
             }
             let alertController = UIAlertController(title: nil, message: viewModel.server.host, preferredStyle: .actionSheet)
-            alertController.addAction(UIAlertAction(title: "copyAddressAndKey".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.copy)) }))
-            alertController.addAction(UIAlertAction(title: "resetKey".localized, style: .default, handler: {
+            alertController.addAction(UIAlertAction(title: "copyAddressAndKey".localized, style: .default, handler: { _ in relay.accept(Pair(viewModel.server, ServerActionType.copy)) }))
+            alertController.addAction(UIAlertAction(title: "resetKey".localized, style: .default, handler: { _ in
                 let alertController = UIAlertController(title: "resetKey".localized, message: "resetKeyDesc".localized, preferredStyle: .alert)
                 alertController.addTextField() { textField in textField.placeholder = "resetKeyPlaceholder".localized }
-                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.reset(alertController.textFields?.first?.text))) }))
+                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { _ in relay.accept(Pair(viewModel.server, ServerActionType.reset(alertController.textFields?.first?.text))) }))
                 alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
                 OneNativeAlerts.present(alertController)
             }))
-            alertController.addAction(UIAlertAction(title: "setAsDefaultServer".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.select)) }))
-            alertController.addAction(UIAlertAction(title: "setServerName".localized, style: .default, handler: {
+            alertController.addAction(UIAlertAction(title: "setAsDefaultServer".localized, style: .default, handler: { _ in relay.accept(Pair(viewModel.server, ServerActionType.select)) }))
+            alertController.addAction(UIAlertAction(title: "setServerName".localized, style: .default, handler: { _ in
                 let alertController = UIAlertController(title: "setServerName".localized, message: nil, preferredStyle: .alert)
                 alertController.addTextField() { textField in textField.text = viewModel.server.name }
-                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { relay.accept(Pair(viewModel.server, ServerActionType.setName(alertController.textFields?.first?.text))) }))
+                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .default, handler: { _ in relay.accept(Pair(viewModel.server, ServerActionType.setName(alertController.textFields?.first?.text))) }))
                 alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
                 OneNativeAlerts.present(alertController)
             }))
-            alertController.addAction(UIAlertAction(title: "deleteServer".localized, style: .destructive, handler: {
+            alertController.addAction(UIAlertAction(title: "deleteServer".localized, style: .destructive, handler: { _ in
                 let alertController = UIAlertController(title: nil, message: "confirmDeleteServer".localized, preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .destructive, handler: { relay.accept(Pair(viewModel.server, ServerActionType.delete)) }))
+                alertController.addAction(UIAlertAction(title: "confirm".localized, style: .destructive, handler: { _ in relay.accept(Pair(viewModel.server, ServerActionType.delete)) }))
                 alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
                 OneNativeAlerts.present(alertController)
             }))
@@ -131,7 +131,7 @@ struct ServerListViewControllerScreenView: View {
             nil
         }.asDriver(onErrorDriveWith: .empty())
         let output = viewModel.transform(input: ServerListViewModel.Input(selectServer: selectServer, copyServer: copyServer, deleteServer: deleteServer, resetServer: resetServer, setServerName: setServerName))
-        output.servers.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
+        output.servers.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copy.drive(onNext: { text in
             Clipboard.text = text
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)

@@ -85,7 +85,7 @@ struct SoundsViewControllerScreenView: View {
             .task {
                 closeButtonTap.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
         let output = viewModel.transform(input: SoundsViewModel.Input(soundSelected: tableViewSelected.asObservable().compactMap { $0 as? SoundItem }.asDriver(onErrorDriveWith: .empty()), importSound: importSoundActionRelay.asDriver(onErrorDriveWith: .empty()), soundDeleted: tableViewDeleted.asObservable().compactMap { $0 as? SoundItem }.asDriver(onErrorDriveWith: .empty())))
-        output.audios.asObservable().subscribe(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
+        output.audios.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in
             Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
             // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)
