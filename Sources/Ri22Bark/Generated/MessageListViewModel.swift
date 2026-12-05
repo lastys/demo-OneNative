@@ -19,147 +19,119 @@ final class MessageListViewModel: ObservableObject {
     init() {
     }
 
-    // TODO(OneNative): `getResults` was not translated — the call `Realm(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
-    //   fun getResults(filterGroups: List<String?>, searchText: String?): Results<Message>? {
-    //           try {
-    //               val realm = try! Realm()
-    //               var results = realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false)
-    //               if (filterGroups.count > 0) {
-    //                   results = results.filter("group in %@", filterGroups)
-    //               }
-    //               run {
-    //                   val text = searchText
-    //                   if (text != null && text.count > 0) {
-    //                       results = results.filter("title CONTAINS[c] %@ OR subtitle CONTAINS[c] %@ OR body CONTAINS[c] %@", text, text, text)
-    //                   }
-    //               }
-    //               return results
-    //           } catch (error: Exception) {
-    //               DispatchQueue.main.asyncAfter(deadline = DispatchTime.now() + 1) { this.errorAlert.accept(error.localizedDescription) }
-    //           }
-    //           return null
-    //       }
     func getResults(_ filterGroups: [String?], _ searchText: String?) -> Results<Message>? {
-        fatalError("TODO: port getResults from Kotlin")
+        do {
+            let realm = try Realm()
+            var results = realm.objects(Message.self).sorted(byKeyPath: "createDate", ascending: false)
+            if filterGroups.count > 0 {
+                results = results.filter("group in %@", filterGroups)
+            }
+            do {
+                let text = searchText
+                if let text = text, text.count > 0 {
+                    results = results.filter("title CONTAINS[c] %@ OR subtitle CONTAINS[c] %@ OR body CONTAINS[c] %@", text, text, text)
+                }
+            }
+            return results
+        } catch let error {
+            DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 1) {
+                self.errorAlert.accept(error.localizedDescription)
+            }
+        }
+        return nil
     }
 
-    // TODO(OneNative): `reloadResults` was not translated — `is`. The Kotlin it came from:
-    //   fun reloadResults(filterGroups: List<String?>, searchText: String?) {
-    //           this.searchText = searchText ?: ""
-    //           results = getResults(filterGroups = filterGroups, searchText = searchText)
-    //           run {
-    //               val subject0 = sourceType
-    //               if (subject0 is MessageSourceType.all) {
-    //                   groups = getGroups()
-    //               }
-    //           }
-    //       }
     func reloadResults(_ filterGroups: [String?], _ searchText: String?) {
-        fatalError("TODO: port reloadResults from Kotlin")
+        self.searchText = searchText ?? ""
+        results = getResults(filterGroups, searchText)
+        do {
+            let subject0 = sourceType
+            if case .all = subject0 {
+                groups = getGroups()
+            }
+        }
     }
 
-    // TODO(OneNative): `getGroups` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
-    //   fun getGroups(): Results<Message>? {
-    //           run {
-    //               val realm = (try? Realm())
-    //               if (realm != null) {
-    //                   return realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false).distinct(by = listOf("group"))
-    //               }
-    //           }
-    //           return null
-    //       }
     func getGroups() -> Results<Message>? {
-        fatalError("TODO: port getGroups from Kotlin")
+        do {
+            let realm = (try? Realm())
+            if let realm = realm {
+                return realm.objects(Message.self).sorted(byKeyPath: "createDate", ascending: false).distinct(by: ["group"])
+            }
+        }
+        return nil
     }
 
-    // TODO(OneNative): `getListNextPage` was not translated — an infix call or unknown operator `until`. The Kotlin it came from:
-    //   fun getListNextPage(page: Int, pageCount: Int): List<MessageListCellItem> {
-    //           val result = results
-    //           if (result == null) {
-    //               return listOf()
-    //           }
-    //           val startIndex = page * pageCount
-    //           val endIndex = minOf(startIndex + pageCount, result.count)
-    //           if (!(endIndex > startIndex)) {
-    //               return listOf()
-    //           }
-    //           var messages: MutableList<MessageListCellItem> = mutableListOf()
-    //           for (i in startIndex until endIndex) {
-    //               messages.add(MessageListCellItem.message(model = MessageItemModel(message = result[i])))
-    //           }
-    //           return messages
-    //       }
     func getListNextPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
-        fatalError("TODO: port getListNextPage from Kotlin")
+        let result = results
+        guard let result = result else {
+            return []
+        }
+        let startIndex = page * pageCount
+        let endIndex = min(startIndex + pageCount, result.count)
+        if !(endIndex > startIndex) {
+            return []
+        }
+        var messages: [MessageListCellItem] = []
+        for i in startIndex..<endIndex {
+            messages.append(MessageListCellItem.message(model: MessageItemModel(message: result[i])))
+        }
+        return messages
     }
 
-    // TODO(OneNative): `getGroupNextPage` was not translated — an infix call or unknown operator `until`. The Kotlin it came from:
-    //   fun getGroupNextPage(page: Int, pageCount: Int): List<MessageListCellItem> {
-    //           val groups = groups
-    //           if (groups == null) {
-    //               return listOf()
-    //           }
-    //           val results = results
-    //           if (results == null) {
-    //               return listOf()
-    //           }
-    //           val startIndex = page * pageCount
-    //           val endIndex = minOf(startIndex + pageCount, groups.count)
-    //           if (!(endIndex > startIndex)) {
-    //               return listOf()
-    //           }
-    //           var items: MutableList<MessageListCellItem> = mutableListOf()
-    //           for (i in startIndex until endIndex) {
-    //               val group = groups[i].group
-    //               val messageResult = getMessages(in: results, group = group)
-    //               var messages: MutableList<MessageItemModel> = mutableListOf()
-    //               for (i in 0 until minOf(messageResult.count, 5)) {
-    //                   messages.add(MessageItemModel(message = messageResult[i]))
-    //               }
-    //               if (messages.count == 1) {
-    //                   items.add(MessageListCellItem.message(model = messages[0]))
-    //               } else {
-    //                   if (messages.count > 0) {
-    //                       items.add(MessageListCellItem.messageGroup(name = group ?: "default".localized, totalCount = messageResult.count, messages = messages))
-    //                   }
-    //               }
-    //           }
-    //           return items
-    //       }
     func getGroupNextPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
-        fatalError("TODO: port getGroupNextPage from Kotlin")
+        let groups = self.groups
+        guard let groups = groups else {
+            return []
+        }
+        let results = self.results
+        guard let results = results else {
+            return []
+        }
+        let startIndex = page * pageCount
+        let endIndex = min(startIndex + pageCount, groups.count)
+        if !(endIndex > startIndex) {
+            return []
+        }
+        var items: [MessageListCellItem] = []
+        for i in startIndex..<endIndex {
+            let group = groups[i].group
+            let messageResult = getMessages(results, group)
+            var messages: [MessageItemModel] = []
+            for i in 0..<min(messageResult.count, 5) {
+                messages.append(MessageItemModel(message: messageResult[i]))
+            }
+            if messages.count == 1 {
+                items.append(MessageListCellItem.message(model: messages[0]))
+            } else if messages.count > 0 {
+                items.append(MessageListCellItem.messageGroup(name: group ?? "default".localized, totalCount: messageResult.count, messages: messages))
+            }
+        }
+        return items
     }
 
-    // TODO(OneNative): `getMessages` was not translated — unexpected keyword `in`. The Kotlin it came from:
-    //   fun getMessages(`in`: Results<Message>, group: String?): Results<Message> {
-    //           run {
-    //               val group = group
-    //               if (group != null) {
-    //                   return `in`.filter("group == %@", group)
-    //               } else {
-    //                   return `in`.filter("group == nil")
-    //               }
-    //           }
-    //       }
     func getMessages(_ `in`: Results<Message>, _ group: String?) -> Results<Message> {
-        fatalError("TODO: port getMessages from Kotlin")
+        do {
+            let group = group
+            if let group = group {
+                return `in`.filter("group == %@", group)
+            } else {
+                return `in`.filter("group == nil")
+            }
+        }
     }
 
-    // TODO(OneNative): `getPage` was not translated — `is`. The Kotlin it came from:
-    //   fun getPage(page: Int, pageCount: Int): List<MessageListCellItem> {
-    //           run {
-    //               val subject0 = this.sourceType
-    //               if (subject0 is MessageSourceType.group) {
-    //                   return getListNextPage(page = page, pageCount = pageCount)
-    //               }
-    //           }
-    //           if (type == MessageListType.list || !searchText.isEmpty()) {
-    //               return getListNextPage(page = page, pageCount = pageCount)
-    //           }
-    //           return getGroupNextPage(page = page, pageCount = pageCount)
-    //       }
     func getPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
-        fatalError("TODO: port getPage from Kotlin")
+        do {
+            let subject0 = self.sourceType
+            if case .group = subject0 {
+                return getListNextPage(page, pageCount)
+            }
+        }
+        if type == MessageListType.list || !searchText.isEmpty {
+            return getListNextPage(page, pageCount)
+        }
+        return getGroupNextPage(page, pageCount)
     }
 
     func getNextPage() -> [MessageListCellItem] {

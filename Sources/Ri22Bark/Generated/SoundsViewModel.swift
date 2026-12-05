@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import AVFoundation
 import RxDataSources
 import RxSwift
 
@@ -11,16 +12,12 @@ final class SoundsViewModel: ObservableObject {
         self.dependencies = dependencies
     }
 
-    // TODO(OneNative): `getSounds` was not translated — the member call `.sortedWith(…)` on `List<android.net.Uri>` isn't in the supported subset. The Kotlin it came from:
-    //   fun getSounds(urls: List<android.net.Uri>): List<SoundItem> {
-    //           val urls = urls.sortedWith { u1, u2 -> if (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending) -1 else if (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending) 1 else 0 }
-    //           return urls.map { AVURLAsset(url = it) }.map { SoundCellViewModel(model = it) }.map { SoundItem.sound(model = it) }
-    //       }
     func getSounds(_ urls: [URL]) -> [SoundItem] {
-        fatalError("TODO: port getSounds from Kotlin")
+        let urls = urls.sorted { u1, u2 in (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending ? -1 : (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending ? 1 : 0)) < 0 }
+        return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
     }
 
-    // TODO(OneNative): `getFilesInDirectory` was not translated — `FileManager.default` isn't an enum entry or sealed object the translator knows. The Kotlin it came from:
+    // TODO(OneNative): `getFilesInDirectory` was not translated — the member call `.mapNotNull(…)` on `List<String>` isn't in the supported subset. The Kotlin it came from:
     //   fun getFilesInDirectory(directory: String, suffix: String): List<android.net.Uri> {
     //           val fileManager = FileManager.default
     //           try {

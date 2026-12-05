@@ -28,7 +28,7 @@ final class HomeViewModel: ObservableObject {
         return Output(title: title.asDriver(onErrorDriveWith: .empty()), exampleText: exampleText.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()))
     }
 
-    // TODO(OneNative): `sendTestPush` was not translated — unexpected keyword `for`. The Kotlin it came from:
+    // TODO(OneNative): `sendTestPush` was not translated — the call `callbackFlow(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
     //   fun sendTestPush(`for`: ExampleType): Observable<String> {
     //           val server = ServerManager.shared.currentServer
     //           if (!(!server.key.isEmpty())) {
@@ -61,7 +61,7 @@ final class HomeViewModel: ObservableObject {
         fatalError("TODO: port sendTestPush from Kotlin")
     }
 
-    // TODO(OneNative): `makeTestRequest` was not translated — a `when` subject that declares a variable. The Kotlin it came from:
+    // TODO(OneNative): `makeTestRequest` was not translated — an assignment to a property of another object. The Kotlin it came from:
     //   fun makeTestRequest(`for`: ExampleType, server: Server): URLRequest? {
     //           val components = URLComponents(string = server.address)
     //           if (components == null) {
@@ -107,25 +107,18 @@ final class HomeViewModel: ObservableObject {
         fatalError("TODO: port makeTestRequest from Kotlin")
     }
 
-    // TODO(OneNative): `makeExampleText` was not translated — a `when` subject that declares a variable. The Kotlin it came from:
-    //   fun makeExampleText(`for`: ExampleType): String {
-    //           val server = ServerManager.shared.currentServer
-    //           val address = server.cleanAddress
-    //           val key = if (server.key.isEmpty()) "YOUR_KEY" else server.key
-    //           when (val subject0 = `for`) {
-    //               HomeViewModel.ExampleType.get -> {
-    //                   return "curl -X GET '${address}/${key}/${ExampleParams.title}/${ExampleParams.body}?group=${ExampleParams.group}&ttl=${ExampleParams.ttl}'"
-    //               }
-    //               HomeViewModel.ExampleType.post -> {
-    //                   return "curl -X POST ${address}/${key} \\\n  -d \"title=${ExampleParams.title}\" \\\n  -d \"body=${ExampleParams.body}\" \\\n  -d \"group=${ExampleParams.group}\" \\\n  -d \"ttl=${ExampleParams.ttl}\""
-    //               }
-    //               HomeViewModel.ExampleType.json -> {
-    //                   return "curl -X POST ${address}/push \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"device_key\": \"${key}\",\n    \"title\": \"${ExampleParams.title}\",\n    \"body\": \"${ExampleParams.body}\",\n    \"group\": \"${ExampleParams.group}\",\n    \"ttl\": ${ExampleParams.ttl}\n  }'"
-    //               }
-    //           }
-    //       }
     func makeExampleText(_ `for`: ExampleType) -> String {
-        fatalError("TODO: port makeExampleText from Kotlin")
+        let server = ServerManager.shared.currentServer
+        let address = server.cleanAddress
+        let key = server.key.isEmpty ? "YOUR_KEY" : server.key
+        switch `for` {
+        case .get:
+            return "curl -X GET '\(address)/\(key)/\(ExampleParams.title)/\(ExampleParams.body)?group=\(ExampleParams.group)&ttl=\(ExampleParams.ttl)'"
+        case .post:
+            return "curl -X POST \(address)/\(key) \\\n  -d \"title=\(ExampleParams.title)\" \\\n  -d \"body=\(ExampleParams.body)\" \\\n  -d \"group=\(ExampleParams.group)\" \\\n  -d \"ttl=\(ExampleParams.ttl)\""
+        case .json:
+            return "curl -X POST \(address)/push \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"device_key\": \"\(key)\",\n    \"title\": \"\(ExampleParams.title)\",\n    \"body\": \"\(ExampleParams.body)\",\n    \"group\": \"\(ExampleParams.group)\",\n    \"ttl\": \(ExampleParams.ttl)\n  }'"
+        }
     }
 }
 

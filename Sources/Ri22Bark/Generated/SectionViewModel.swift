@@ -9,7 +9,7 @@ final class SectionViewModel: ObservableObject {
     init() {
     }
 
-    // TODO(OneNative): `initSectionItems` was not translated — the call `UIImage(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
+    // TODO(OneNative): `initSectionItems` was not translated — the name `Icon` isn't a local, parameter or member of this ViewModel. The Kotlin it came from:
     //   fun initSectionItems(): Observable<List<SectionModel<String, SectionItem>>> {
     //           val sectionItems = listOf(SectionItem(image = UIImage(named = "baseline_gite_black_24pt"), title = "service".localized), SectionItem(image = Icon.history, title = "historyMessage".localized), SectionItem(image = UIImage(named = "baseline_manage_accounts_black_24pt"), title = "settings".localized))
     //           val section = listOf(SectionModel(model = "", items = sectionItems))

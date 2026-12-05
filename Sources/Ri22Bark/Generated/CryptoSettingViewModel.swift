@@ -58,19 +58,15 @@ final class CryptoSettingViewModel: ObservableObject {
 return Output(initial: Observable.just(InitialTuple(algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256], modeList: ["CBC", "ECB", "GCM"], paddingList: ["pkcs7"], initialFields: dependencies.settingFieldRelay.value)).asDriver(onErrorDriveWith: .empty()), modeListChanged: modeList, paddingListChanged: paddingList, keyLengthChanged: keyLength.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), done: done.map { _ in () }, copy: copy.asDriver(onErrorDriveWith: .empty()))
     }
 
-    // TODO(OneNative): `preservingIv` was not translated — an infix call or unknown operator `to`. The Kotlin it came from:
-    //   fun preservingIv(fields: CryptoSettingFields): CryptoSettingFields {
-    //           var fields = fields
-    //           val iv = dependencies.settingFieldRelay.value?.iv
-    //           if (iv == null) {
-    //               return fields
-    //           }
-    //           val expect = mapOf("CBC" to 16, "GCM" to 12)[fields.mode] ?: 0
-    //           fields.iv = if (iv.count == expect) iv else null
-    //           return fields
-    //       }
     func preservingIv(_ fields: CryptoSettingFields) -> CryptoSettingFields {
-        fatalError("TODO: port preservingIv from Kotlin")
+        var fields = fields
+        let iv = dependencies.settingFieldRelay.value?.iv
+        guard let iv = iv else {
+            return fields
+        }
+        let expect = ["CBC": 16, "GCM": 12][fields.mode] ?? 0
+        fields.iv = iv.count == expect ? iv : nil
+        return fields
     }
 }
 

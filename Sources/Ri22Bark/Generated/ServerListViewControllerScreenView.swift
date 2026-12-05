@@ -4,18 +4,18 @@ import RxRelay
 import RxSwift
 
 struct ServerListViewControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
-    @StateObject private var viewModel = ServerListViewModel.make()
-    @State private var snackbar = SnackbarHostState()
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel = ServerListViewModel.make()
+    @State var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
     var uriHandler: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
-    @State private var closeButtonTap = PublishRelay<Void>()
-    @State private var tableViewSelected = PublishRelay<Any?>()
-    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
+    @State var closeButtonTap = PublishRelay<Void>()
+    @State var tableViewSelected = PublishRelay<Any?>()
+    @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     var onBack: () -> ()
     var navigate: (String) -> ()
 
