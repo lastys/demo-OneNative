@@ -32,7 +32,7 @@ final class Server: Hashable {
 
     // from Server.displayName
     var displayName: String {
-        let name = name
+        let name = self.name
         if let name = name, !name.isEmpty {
             return name
         }

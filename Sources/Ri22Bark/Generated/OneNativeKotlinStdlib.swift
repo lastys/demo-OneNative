@@ -25,6 +25,9 @@ extension Array {
 extension String {
     /// Kotlin's `takeLast(n)`.
     func takeLast(_ n: Int) -> String { String(suffix(n)) }
+
+    /// Kotlin's `take(n)` (the rewrite of the code leaves the ones inside a string interpolation).
+    func take(_ n: Int) -> String { String(prefix(n)) }
 }
 
 /// What Kotlin's scope functions (`takeIf`, `takeUnless`, `also`) are called on.

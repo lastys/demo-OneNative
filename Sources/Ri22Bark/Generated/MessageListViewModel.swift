@@ -278,7 +278,7 @@ final class MessageListViewModel: ObservableObject {
             messagesRelay.accept([section])
         })
         _ = input.itemDeleteInGroup.asObservable().subscribe(onNext: { model in
-            let results = results
+            let results = self.results
             guard let results else {
             return
             }
