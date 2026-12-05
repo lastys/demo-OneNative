@@ -48,3 +48,57 @@ extension BarkApi {
         return Http.send(HttpRequest(String(describing: baseURL), path, HttpMethod.GET, parameters ?? [:]))
     }
 }
+
+extension Date {
+    var expiryTimeSinceNow: String {
+        let timeInterval = timeIntervalSinceNow
+        if (timeInterval > 60 * 60 * 24 * 365) {
+            return "expiryTimeYear".localized(Int((timeInterval / (60 * 60 * 24 * 365))))
+        }
+        if (timeInterval > 60 * 60 * 24 * 30) {
+            return "expiryTimeMonth".localized(Int((timeInterval / (60 * 60 * 24 * 30))))
+        }
+        if (timeInterval > 60 * 60 * 24) {
+            return "expiryTimeDay".localized(Int((timeInterval / (60 * 60 * 24))))
+        }
+        if (timeInterval > 60 * 60) {
+            return "expiryTimeHour".localized(Int((timeInterval / (60 * 60))))
+        }
+        if (timeInterval > 60) {
+            return "expiryTimeMinute".localized(Int((timeInterval / 60)))
+        }
+        if (timeInterval > 0) {
+            return "expiryTimeSecond".localized(Int(timeInterval))
+        }
+        return "expired".localized
+    }
+    var month: Int {
+        return Calendar.current.component(Calendar.Component.month, from: self)
+    }
+    var timeInterval: Int {
+        return Int(timeIntervalSince1970)
+    }
+    var isLastDayOfMonth: Bool {
+        return dayAfter.month != month
+    }
+    func formatString(_ format: String) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = format
+        return formatter.string(from: self) ?? ""
+    }
+    func agoFormatString() -> String {
+        fatalError("Port from Swift: agoFormatString")
+    }
+    var dayBefore: Date {
+        return Calendar.current.date(byAdding: Calendar.Component.day, value: -1, to: startOfDay)!
+    }
+    var dayAfter: Date {
+        return Calendar.current.date(byAdding: Calendar.Component.day, value: 1, to: startOfDay)!
+    }
+    var startOfDay: Date {
+        return Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: self)!
+    }
+    var endOfDay: Date {
+        return Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: self)!
+    }
+}

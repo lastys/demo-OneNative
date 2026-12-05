@@ -152,7 +152,7 @@ struct MessageListViewControllerScreenView: View {
         let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
         output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
         output.messages.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
-        output.messages.asObservable().drop(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
+        output.messages.asObservable().skip(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
         output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
         output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
         output.errorAlert.drive(onNext: { error in

@@ -140,7 +140,7 @@ final class MessageListViewModel: ObservableObject {
     self.type = self.type == MessageListType.group ? MessageListType.list : MessageListType.group
     return self.type
 }
-        _ = Observable.merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.drop(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
+        _ = Observable.merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.skip(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
             self.reloadResults(groups, searchText)
             self.page = 0
             let messages = self.getNextPage()
@@ -151,7 +151,7 @@ final class MessageListViewModel: ObservableObject {
             let items = self.getNextPage()
             refreshAction.accept(MJRefreshAction.endLoadmore)
             if let section = messagesRelay.value.first {
-            section!.messages = section!.messages + items
+            section.messages = section.messages + items
             messagesRelay.accept([section])
             } else {
             messagesRelay.accept([MessageSection(header: "model", messages: items)])
@@ -195,13 +195,13 @@ final class MessageListViewModel: ObservableObject {
             let messages = subject1_messages
             if let first = messages.first {
             let messageResult: Results<Message>?
-            if let group = first!.group {
+            if let group = first.group {
             messageResult = self.results?.filter("group == %@", group)
             } else {
             messageResult = self.results?.filter("group == nil")
             }
             if let messageResult = messageResult {
-            let messageIds = messageResult!.map { $0.id }
+            let messageIds = messageResult.map { $0.id }
             Task { @MainActor in
             do {
             try await MessageDeletionCoordinator.delete(ids: messageIds)
@@ -283,7 +283,7 @@ final class MessageListViewModel: ObservableObject {
     }
     return false
 }()
-        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asDriver(onErrorDriveWith: .empty()), Observable.just(self.type)), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
+        return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asDriver(onErrorDriveWith: .empty()), Observable.just(self.type)).asDriver(onErrorDriveWith: .empty()), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden).asDriver(onErrorDriveWith: .empty()), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
     }
 
     // TODO(OneNative): `type` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function

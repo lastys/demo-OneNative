@@ -30,7 +30,7 @@ final class MessageItemModel: Hashable {
             dateText = createDate?.formatString(format: "yyyy-MM-dd HH:mm")
         }
         if let expireDate = expireDate {
-            dateText = [dateText, expireDate!.expiryTimeSinceNow].compactMap { $0 }.joined(separator: " · ")
+            dateText = [dateText, expireDate.expiryTimeSinceNow].compactMap { $0 }.joined(separator: " · ")
         }
         self.dateText = dateText
     }

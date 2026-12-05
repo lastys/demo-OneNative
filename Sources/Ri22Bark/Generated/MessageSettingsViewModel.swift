@@ -40,7 +40,7 @@ final class MessageSettingsViewModel: ObservableObject {
         let settings: List<SectionModel<MessageSettingSection, MessageSettingItem>> = {
     var settings = [SectionModel<MessageSettingSection, MessageSettingItem>]()
     var messageSettings = [MessageSettingItem]()
-    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: [restoreSuccess, input.viewDidAppear].merge().map { 
+    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess, input.viewDidAppear]).map { 
         if let realm = (try? Realm()) {
             return realm.objects(Message.self).count
         }
@@ -92,7 +92,7 @@ final class MessageSettingsViewModel: ObservableObject {
 }
         let exportSuccess = input.backupAction.asObservable().compactMap { 
     if let realm = (try? Realm()) {
-        let messages = realm!.objects(Message.self).sorted(byKeyPath: "createDate", ascending: false)
+        let messages = realm.objects(Message.self).sorted(byKeyPath: "createDate", ascending: false)
         var arr = [[String: Any]]()
         for message in messages {
             arr.append(message.toDictionary())
@@ -101,7 +101,7 @@ final class MessageSettingsViewModel: ObservableObject {
     }
     return nil
 }
-        return Output(settings: Observable.just(settings), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver(onErrorDriveWith: .empty()))
+        return Output(settings: Observable.just(settings).asDriver(onErrorDriveWith: .empty()), openUrl: openUrl, copyDeviceToken: copyDeviceToken, exportData: exportSuccess.asDriver(onErrorDriveWith: .empty()))
     }
 }
 

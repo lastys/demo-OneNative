@@ -18,19 +18,19 @@ struct tableViewFooter: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("\("version".localized) \(version)")
-                .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+                .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
                 .font(.system(size: 12))
             HStack(alignment: .top, spacing: 0) {
                 Text("privacyPolicy".localized)
                     .onTapGesture { UIApplication.shared.open(URL(string: "https://api.day.app/privacy")!)  }
-                    .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+                    .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
                     .font(.system(size: 12))
                 Text("  ·  ")
-                    .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+                    .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
                     .font(.system(size: 12))
                 Text("userAgreement".localized)
                     .onTapGesture { UIApplication.shared.open(URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula")!)  }
-                    .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+                    .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
                     .font(.system(size: 12))
             }
                 .padding(.top, 6)
@@ -97,7 +97,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                                 let color = item_color
                                 Spacer()
                                     .frame(maxWidth: .infinity)
-                                    .frame(height: (height))
+                                    .frame(height: CGFloat(height))
                             }
                             else {
                                 if case let .donate(item_title, item_productId)? = (item as? MessageSettingItem) {
@@ -125,7 +125,7 @@ struct tableViewSectionFooter_MessageSettingsViewControllerScreen: View {
             .padding(.trailing, 28)
             .padding(.top, 8)
             .padding(.bottom, 6)
-            .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
             .font(.system(size: 12))
     }
 }
@@ -142,7 +142,7 @@ struct tableViewSectionHeader: View {
             .padding(.trailing, 29)
             .padding(.top, 12)
             .padding(.bottom, 12)
-            .foregroundColor((UIColor(named: "grey_darken1")?.resolve() ?? Color.secondary))
+            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
             .font(.system(size: 12))
     }
 }
