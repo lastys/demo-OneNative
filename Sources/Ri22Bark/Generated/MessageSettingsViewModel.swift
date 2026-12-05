@@ -29,7 +29,7 @@ final class MessageSettingsViewModel: ObservableObject {
     (try? realm.write() { 
         for message in arr {
             let messageObject = MessageFunction(message)
-            if (messageObject == nil) {
+            guard let messageObject else {
                 continue
             }
             realm.add(messageObject, update: .modified)

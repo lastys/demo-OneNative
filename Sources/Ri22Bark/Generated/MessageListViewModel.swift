@@ -225,7 +225,7 @@ final class MessageListViewModel: ObservableObject {
         })
         _ = input.itemDelete.asObservable().subscribe(onNext: { item in
             let section = messagesRelay.value.first
-            guard let section else {
+            guard var section else {
             return
             }
             let subject1 = item
@@ -257,7 +257,7 @@ final class MessageListViewModel: ObservableObject {
             messageResult = self.results?.filter("group == nil")
             }
             if let messageResult = messageResult {
-            let messageIds = messageResult.map { $0.id }
+            let messageIds = Array(messageResult.map { $0.id })
             Task { @MainActor in
             do {
             try await MessageDeletionCoordinator.delete(ids: messageIds)
@@ -283,7 +283,7 @@ final class MessageListViewModel: ObservableObject {
             return
             }
             let section = messagesRelay.value.first
-            guard let section else {
+            guard var section else {
             return
             }
             Task { @MainActor in
@@ -309,7 +309,7 @@ final class MessageListViewModel: ObservableObject {
             let messagesResult = self.getMessages(results, messages.first?.group)
             messages = Array(messagesResult.prefix(5)).map { MessageItemModel(message: $0) }
             if (messages.count == 0) {
-            section.messages = section.messages.also { $0.removeAt(index) }
+            section.messages = section.messages.also { $0.remove(at: index) }
             } else {
             section.messages = section.messages.also { $0[index] = MessageListCellItem.messageGroup(name: name, totalCount: messagesResult.count, messages: messages) }
             }
@@ -322,7 +322,7 @@ final class MessageListViewModel: ObservableObject {
             guard let messages else {
             return
             }
-            let messageIds = messages.map { $0.id }
+            let messageIds = Array(messages.map { $0.id })
             Task { @MainActor in
             do {
             try await MessageDeletionCoordinator.delete(ids: messageIds)
