@@ -24,7 +24,7 @@ struct SoundsViewControllerScreenView: View {
     var onBack: () -> ()
     var navigate: (String) -> ()
 
-    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: Dependencies) {
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: SoundsViewModel.Dependencies) {
         self.onBack = onBack
         self.navigate = navigate
         self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))

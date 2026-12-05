@@ -26,7 +26,7 @@ struct tableViewRow_SoundsViewControllerScreen: View {
             Divider()
         }
         else {
-            if item is SoundItem.addSound {
+            if case .addSound? = (item as? SoundItem) {
             }
         }
     }

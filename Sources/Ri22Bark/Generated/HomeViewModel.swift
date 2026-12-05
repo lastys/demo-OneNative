@@ -34,7 +34,7 @@ final class HomeViewModel: ObservableObject {
     //           if (!(!server.key.isEmpty())) {
     //               return flowOf("deviceNotRegistered".localized)
     //           }
-    //           val request = makeTestRequest(`for` = `for`, server = server)
+    //           val request = makeTestRequest(for: `for`, server = server)
     //           if (request == null) {
     //               return flowOf("InvalidServer".localized)
     //           }

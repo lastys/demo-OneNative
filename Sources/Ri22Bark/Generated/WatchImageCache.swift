@@ -16,7 +16,7 @@ enum WatchImageCache {
     // from WatchImageCache.data
     static func data(`for`: URL) -> Data? {
         let url = `for`
-        if let cached = cachedFile(`for`: `for` = url) {
+        if let cached = cachedFile(for: url) {
             return (try? Data(contentsOf: cached))
         }
         let file = downloadIfNeeded(url: url)

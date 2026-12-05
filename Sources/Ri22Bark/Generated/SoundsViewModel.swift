@@ -64,16 +64,16 @@ final class SoundsViewModel: ObservableObject {
 }
         let dataSource = sounds.map { sounds in [SectionModel(model: "customSounds", items: sounds.0), SectionModel(model: "defaultSounds", items: sounds.1)] }
         let copyAction = sounds.flatMapLatest { sounds in
-    let observables = (sounds.0 + sounds.1).compactMap { item in
+    let observables = (sounds.0 + sounds.1).compactMap { item -> SoundCellViewModel? in
         if case .sound(let subject1_model) = item {
             let model = subject1_model
             return model
         }
         return nil
     }.map { model in model.copyNameAction.asObservable() }
-    return observables.merge()
+    return Observable.merge(observables)
 }.asDriver(onErrorDriveWith: .empty())
-        return Output(audios: dataSource, copyNameAction: copyAction, playAction: input.soundSelected.compactMap { item in
+        return Output(audios: dataSource, copyNameAction: copyAction, playAction: input.soundSelected.compactMap { item -> SoundCellViewModel? in
     if case .sound(let subject2_model) = item {
         let model = subject2_model
         return model

@@ -28,7 +28,7 @@ struct CryptoSettingControllerScreenView: View {
     var onBack: () -> ()
     var navigate: (String) -> ()
 
-    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: Dependencies) {
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies) {
         self.onBack = onBack
         self.navigate = navigate
         self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))

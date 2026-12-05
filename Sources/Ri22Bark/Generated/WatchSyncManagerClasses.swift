@@ -24,7 +24,7 @@ final class WatchSyncManager: Hashable {
         case WatchSyncRequest.cryptoSetting:
             return CryptoSettingManager.shared.fields.flatMap { (try? JSONEncoder().encode($0)) }
         case WatchSyncRequest.serverList:
-            return runCatching { JSONEncoder().encode(ServerManager.shared.servers.map { $0.cleanAddress }) }.getOrNull()
+            return (try? JSONEncoder().encode(ServerManager.shared.servers.map { $0.cleanAddress }))
         }
     }
 

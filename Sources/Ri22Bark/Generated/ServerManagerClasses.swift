@@ -149,7 +149,7 @@ final class ServerManager: Hashable {
     //                 }
     //             }.catch() { flowOf(Pair(server, null)) }
     //         }
-    //         dispose = apis.merge().subscribe() { result ->
+    //         dispose = Observable.merge(apis).subscribe() { result ->
     //             run {
     //                 val key = result.second
     //                 if (key != null) {
