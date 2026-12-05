@@ -7,6 +7,7 @@ import SwiftyJSON
 
 /// Translated by OneNative from the Kotlin ViewModel `ServerListViewModel` (app\src\main\java\com\onenative\barksrc\screens\ServerListViewModel.kt).
 final class ServerListViewModel: ObservableObject {
+    var serverStates: [String: Bool] = [:]
 
     init() {
     }
@@ -14,12 +15,13 @@ final class ServerListViewModel: ObservableObject {
     func transform(input: Input) -> Output {
         let showSnackbar = PublishRelay<String>()
         let copy = input.copyServer.map { server in "\(server.address)/\(server.key)/" }
-        _ = input.setServerName.asObservable().subscribe(onNext: { (server, name) in
+        _ = input.setServerName.asObservable().subscribe(onNext: { pair in
+            let (server, name) = (pair.first, pair.second)
             ServerManager.shared.setServerName(server, name)
         })
         let deleteCheck = input.deleteServer.map { server in
     if (ServerManager.shared.servers.count > 1) {
-        return server
+        return Optional(server)
     }
     return nil
 }.asObservable()
@@ -51,7 +53,7 @@ final class ServerListViewModel: ObservableObject {
     switch subject0 {
     case .success(let subject0_value):
         let json = subject0_value
-        return json["data", "key"].rawString()
+        return Optional(json["data", "key"].rawString())
     case .failure(_):
         return nil
     }
@@ -85,8 +87,6 @@ final class ServerListViewModel: ObservableObject {
         })
         return Output(servers: servers, showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), copy: copy)
     }
-
-    // TODO(OneNative): `serverStates` was not translated — the call `mutableMapOf(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
 }
 
 extension ServerListViewModel {

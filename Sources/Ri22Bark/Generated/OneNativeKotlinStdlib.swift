@@ -1,4 +1,5 @@
 import Foundation
+import RxSwift
 
 extension Sequence {
     /// Kotlin's `filterNot`.
@@ -63,3 +64,7 @@ extension Array: KotlinScoped {}
 extension Dictionary: KotlinScoped {}
 extension Set: KotlinScoped {}
 extension Optional: KotlinScoped {}
+extension Array where Element: ObservableType {
+    /// Kotlin's `Observable.merge(list)` of flows.
+    func merge() -> Observable<Element.Element> { Observable.merge(map { $0.asObservable() }) }
+}

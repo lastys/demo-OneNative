@@ -7,8 +7,8 @@ extension ServerListViewModel {
         let selectServer: Driver<Server>
         let copyServer: Driver<Server>
         let deleteServer: Driver<Server>
-        let resetServer: Driver<(Server, String?)>
-        let setServerName: Driver<(Server, String?)>
+        let resetServer: Driver<Pair<Server, String?>>
+        let setServerName: Driver<Pair<Server, String?>>
     }
 
     struct Output {
