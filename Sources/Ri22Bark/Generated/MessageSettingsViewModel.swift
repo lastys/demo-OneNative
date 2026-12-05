@@ -37,7 +37,7 @@ final class MessageSettingsViewModel: ObservableObject {
     })
     return ()
 }.asObservable()
-        let settings: List<SectionModel<MessageSettingSection, MessageSettingItem>> = {
+        let settings: [SectionModel<MessageSettingSection, MessageSettingItem>] = {
     var settings = [SectionModel<MessageSettingSection, MessageSettingItem>]()
     var messageSettings = [MessageSettingItem]()
     messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess, input.viewDidAppear]).map { 

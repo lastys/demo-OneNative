@@ -61,6 +61,52 @@ final class HomeViewModel: ObservableObject {
         fatalError("TODO: port sendTestPush from Kotlin")
     }
 
+    // TODO(OneNative): `makeTestRequest` was not translated — a `when` subject that declares a variable. The Kotlin it came from:
+    //   fun makeTestRequest(`for`: ExampleType, server: Server): URLRequest? {
+    //           val components = URLComponents(string = server.address)
+    //           if (components == null) {
+    //               return null
+    //           }
+    //           when (val subject0 = `for`) {
+    //               HomeViewModel.ExampleType.get -> {
+    //                   components.path = components.path + "/${server.key}/${ExampleParams.title.urlEncoded()}/${ExampleParams.body.urlEncoded()}"
+    //                   components.queryItems = listOf(URLQueryItem(name = "group", value = ExampleParams.group), URLQueryItem(name = "ttl", value = swiftString(ExampleParams.ttl)))
+    //                   val url = components.url
+    //                   if (url == null) {
+    //                       return null
+    //                   }
+    //                   return URLRequest(url = url)
+    //               }
+    //               HomeViewModel.ExampleType.post -> {
+    //                   components.path = components.path + "/${server.key}"
+    //                   val url = components.url
+    //                   if (url == null) {
+    //                       return null
+    //                   }
+    //                   var request = URLRequest(url = url)
+    //                   request.httpMethod = "POST"
+    //                   request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField = "Content-Type")
+    //                   request.httpBody = "title=${ExampleParams.title.urlEncoded()}&body=${ExampleParams.body.urlEncoded()}&group=${ExampleParams.group.urlEncoded()}&ttl=${ExampleParams.ttl}".data(using = Charsets.UTF_8)
+    //                   return request
+    //               }
+    //               HomeViewModel.ExampleType.json -> {
+    //                   components.path = components.path + "/push"
+    //                   val url = components.url
+    //                   if (url == null) {
+    //                       return null
+    //                   }
+    //                   var request = URLRequest(url = url)
+    //                   request.httpMethod = "POST"
+    //                   request.setValue("application/json", forHTTPHeaderField = "Content-Type")
+    //                   request.httpBody = runCatching { JSONSerialization.data(withJSONObject = mapOf("device_key" to server.key, "title" to ExampleParams.title, "body" to ExampleParams.body, "group" to ExampleParams.group, "ttl" to ExampleParams.ttl)) }.getOrNull()
+    //                   return request
+    //               }
+    //           }
+    //       }
+    func makeTestRequest(_ `for`: ExampleType, _ server: Server) -> URLRequest? {
+        fatalError("TODO: port makeTestRequest from Kotlin")
+    }
+
     // TODO(OneNative): `makeExampleText` was not translated — a `when` subject that declares a variable. The Kotlin it came from:
     //   fun makeExampleText(`for`: ExampleType): String {
     //           val server = ServerManager.shared.currentServer
@@ -81,8 +127,6 @@ final class HomeViewModel: ObservableObject {
     func makeExampleText(_ `for`: ExampleType) -> String {
         fatalError("TODO: port makeExampleText from Kotlin")
     }
-
-    // TODO(OneNative): `makeTestRequest()` was not translated — the type `Server` isn't a primitive, collection or type declared in the project
 }
 
 extension HomeViewModel {

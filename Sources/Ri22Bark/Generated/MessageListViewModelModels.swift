@@ -2,11 +2,6 @@ import Foundation
 import RxCocoa
 import RxSwift
 
-enum MessageListType: Int {
-    case list = 0
-    case group = 1
-}
-
 extension MessageListViewModel {
     struct Input {
         let initialLoad: Driver<Void>

@@ -3,9 +3,6 @@ import RxCocoa
 import RxRelay
 import UIKit
 
-protocol AVURLAsset {
-}
-
 struct CryptoSettingFields: Hashable {
     var algorithm: String
     var mode: String
@@ -34,9 +31,14 @@ struct Input {
     var done: Driver<CryptoSettingFields>
 }
 
-enum MessageListCellItem {
-    case message(model: Any)
-    case messageGroup(name: String, totalCount: Int, messages: Any)
+enum MessageListCellItem: Hashable {
+    case message(model: MessageItemModel)
+    case messageGroup(name: String, totalCount: Int, messages: [MessageItemModel])
+}
+
+enum MessageListType: Hashable, CaseIterable {
+    case list
+    case group
 }
 
 enum MessageSourceType: Hashable {
@@ -58,5 +60,4 @@ struct SectionItem: Hashable {
     var image: UIImage?
     var title: String
 }
-
 

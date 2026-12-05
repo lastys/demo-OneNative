@@ -1,22 +1,22 @@
 import Foundation
+import RealmSwift
 import SwiftyJSON
 
-final class Message: Hashable {
-    static func == (lhs: Message, rhs: Message) -> Bool { lhs === rhs }
-    func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+class Message: Object {
 
-    var title: String? = nil
-    var subtitle: String? = nil
-    var body: String? = nil
-    var bodyType: String? = nil
-    var url: String? = nil
-    var image: String? = nil
-    var group: String? = nil
-    var createDate: Date? = nil
-    var expireDate: Date? = nil
+    override static func primaryKey() -> String? { "id" }
 
-    init() {
-    }
+
+    @objc dynamic var id: String = UUID().uuidString
+    @objc dynamic var title: String? = nil
+    @objc dynamic var subtitle: String? = nil
+    @objc dynamic var body: String? = nil
+    @objc dynamic var bodyType: String? = nil
+    @objc dynamic var url: String? = nil
+    @objc dynamic var image: String? = nil
+    @objc dynamic var group: String? = nil
+    @objc dynamic var createDate: Date? = nil
+    @objc dynamic var expireDate: Date? = nil
 
     // from Message.type
     var type: BodyType {

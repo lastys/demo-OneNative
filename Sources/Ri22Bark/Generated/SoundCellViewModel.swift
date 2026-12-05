@@ -4,15 +4,15 @@ import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundCellViewModel.kt).
 final class SoundCellViewModel: ObservableObject {
-    let model: any AVURLAsset
+    let model: AVURLAsset
     let name: BehaviorRelay<String> = BehaviorRelay<String>(value: "")
     let copyNameAction: PublishRelay<String> = PublishRelay<String>()
 
-    init(model: any AVURLAsset) {
+    init(model: AVURLAsset) {
         self.model = model
     }
 
-    // TODO(OneNative): `duration` was not translated — the type `CMTime` isn't a primitive, collection or type declared in the project
+    // TODO(OneNative): `duration` was not translated — `CMTime.zero` isn't an enum entry or sealed object the translator knows
 
     // TODO(OneNative): `playAction` was not translated — the type `CFURL` isn't a primitive, collection or type declared in the project
 
@@ -23,7 +23,7 @@ final class SoundCellViewModel: ObservableObject {
 
 extension SoundCellViewModel {
     /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
-    static func make() -> SoundCellViewModel {
-        SoundCellViewModel(model: AppDependencies.aVURLAsset)
+    static func make(model: AVURLAsset) -> SoundCellViewModel {
+        SoundCellViewModel(model: model)
     }
 }

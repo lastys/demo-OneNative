@@ -6,14 +6,41 @@ import RxSwift
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageListViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageListViewModel.kt).
 final class MessageListViewModel: ObservableObject {
+    var type: MessageListType = MessageListType.list
     var sourceType: MessageSourceType = MessageSourceType.all
     var page: Int = 0
     let pageCount: Int = 20
+    var groups: Results<Message>? = nil
+    var results: Results<Message>? = nil
     var errorAlert: PublishRelay<String> = PublishRelay()
     var searchText: String = ""
     static let typeKey = "me.fin.messageListType"
 
     init() {
+    }
+
+    // TODO(OneNative): `getResults` was not translated — the call `Realm(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
+    //   fun getResults(filterGroups: List<String?>, searchText: String?): Results<Message>? {
+    //           try {
+    //               val realm = Realm()
+    //               var results = realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false)
+    //               if (filterGroups.count > 0) {
+    //                   results = results.filter("group in %@", filterGroups)
+    //               }
+    //               run {
+    //                   val text = searchText
+    //                   if (text != null && text.count > 0) {
+    //                       results = results.filter("title CONTAINS[c] %@ OR subtitle CONTAINS[c] %@ OR body CONTAINS[c] %@", text, text, text)
+    //                   }
+    //               }
+    //               return results
+    //           } catch (error: Exception) {
+    //               DispatchQueue.main.asyncAfter(deadline = DispatchTime.now() + 1) { this.errorAlert.accept(error.localizedDescription) }
+    //           }
+    //           return null
+    //       }
+    func getResults(_ filterGroups: [String?], _ searchText: String?) -> Results<Message>? {
+        fatalError("TODO: port getResults from Kotlin")
     }
 
     // TODO(OneNative): `reloadResults` was not translated — `is`. The Kotlin it came from:
@@ -29,6 +56,20 @@ final class MessageListViewModel: ObservableObject {
     //       }
     func reloadResults(_ filterGroups: [String?], _ searchText: String?) {
         fatalError("TODO: port reloadResults from Kotlin")
+    }
+
+    // TODO(OneNative): `getGroups` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
+    //   fun getGroups(): Results<Message>? {
+    //           run {
+    //               val realm = runCatching { Realm() }.getOrNull()
+    //               if (realm != null) {
+    //                   return realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false).distinct(by = listOf("group"))
+    //               }
+    //           }
+    //           return null
+    //       }
+    func getGroups() -> Results<Message>? {
+        fatalError("TODO: port getGroups from Kotlin")
     }
 
     // TODO(OneNative): `getListNextPage` was not translated — an infix call or unknown operator `until`. The Kotlin it came from:
@@ -87,6 +128,21 @@ final class MessageListViewModel: ObservableObject {
     //       }
     func getGroupNextPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
         fatalError("TODO: port getGroupNextPage from Kotlin")
+    }
+
+    // TODO(OneNative): `getMessages` was not translated — unexpected keyword `in`. The Kotlin it came from:
+    //   fun getMessages(`in`: Results<Message>, group: String?): Results<Message> {
+    //           run {
+    //               val group = group
+    //               if (group != null) {
+    //                   return `in`.filter("group == %@", group)
+    //               } else {
+    //                   return `in`.filter("group == nil")
+    //               }
+    //           }
+    //       }
+    func getMessages(_ `in`: Results<Message>, _ group: String?) -> Results<Message> {
+        fatalError("TODO: port getMessages from Kotlin")
     }
 
     // TODO(OneNative): `getPage` was not translated — `is`. The Kotlin it came from:
@@ -250,7 +306,7 @@ final class MessageListViewModel: ObservableObject {
             if case .messageGroup(let subject5_name, _, let subject5_messages) = section.messages[index] {
             let name = subject5_name
             var messages = subject5_messages
-            let messagesResult = self.getMessages(in: results, group: messages.first?.group)
+            let messagesResult = self.getMessages(results, messages.first?.group)
             messages = Array(messagesResult.prefix(5)).map { MessageItemModel(message: $0) }
             if (messages.count == 0) {
             section.messages = section.messages.also { $0.removeAt(index) }
@@ -262,7 +318,7 @@ final class MessageListViewModel: ObservableObject {
             messagesRelay.accept([section])
         })
         _ = input.delete.asObservable().subscribe(onNext: { range in
-            let messages = self.getResults(filterGroups: filterGroups.value, searchText: nil)?.filter("createDate >= %@ and createDate <= %@ ", range.startDate, range.endDate)
+            let messages = self.getResults(filterGroups.value, nil)?.filter("createDate >= %@ and createDate <= %@ ", range.startDate, range.endDate)
             if (messages == nil) {
             return
             }
@@ -286,17 +342,7 @@ final class MessageListViewModel: ObservableObject {
         return Output(messages: messagesRelay.asDriver(onErrorJustReturn: []), refreshAction: refreshAction.asDriver(onErrorDriveWith: .empty()), type: Observable.merge(messageTypeChanged.asDriver(onErrorDriveWith: .empty()), Observable.just(self.type)).asDriver(onErrorDriveWith: .empty()), title: titleRelay.asDriver(onErrorDriveWith: .empty()), groupToggleButtonHidden: Observable.just(groupToggleButtonHidden).asDriver(onErrorDriveWith: .empty()), errorAlert: errorAlert.asDriver(onErrorDriveWith: .empty()))
     }
 
-    // TODO(OneNative): `type` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function
-
-    // TODO(OneNative): `groups` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `results` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `getResults()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `getGroups()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `getMessages()` was not translated — the type `Results` isn't a primitive, collection or type declared in the project
+    // TODO(OneNative): `type (initial value)` was not translated — the block that computed its initial value (`the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function`) was not translated: it starts as `MessageListType.list`
 }
 
 extension MessageListViewModel {

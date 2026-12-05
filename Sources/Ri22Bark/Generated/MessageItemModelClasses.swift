@@ -27,7 +27,7 @@ final class MessageItemModel: Hashable {
         case MessageListCellDateStyle.relative:
             dateText = createDate?.agoFormatString()
         case MessageListCellDateStyle.exact:
-            dateText = createDate?.formatString(format: "yyyy-MM-dd HH:mm")
+            dateText = createDate?.formatString("yyyy-MM-dd HH:mm")
         }
         if let expireDate = expireDate {
             dateText = [dateText, expireDate.expiryTimeSinceNow].compactMap { $0 }.joined(separator: " · ")

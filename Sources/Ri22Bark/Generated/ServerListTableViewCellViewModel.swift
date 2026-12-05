@@ -32,7 +32,7 @@ final class ServerListTableViewCellViewModel: ObservableObject {
 
 extension ServerListTableViewCellViewModel {
     /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
-    static func make(state: Bool?) -> ServerListTableViewCellViewModel {
-        ServerListTableViewCellViewModel(server: AppDependencies.server, state: state)
+    static func make(server: Server, state: Bool?) -> ServerListTableViewCellViewModel {
+        ServerListTableViewCellViewModel(server: server, state: state)
     }
 }

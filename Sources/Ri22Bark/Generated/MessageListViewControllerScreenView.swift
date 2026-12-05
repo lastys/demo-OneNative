@@ -58,6 +58,8 @@ struct MessageListViewControllerScreenView: View {
     var group: String? = nil
     var filtered: Bool = false
 
+    @State private var deleteButtonMenuOpen = false
+
     var body: some View {
         VStack {
             // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
@@ -79,7 +81,7 @@ struct MessageListViewControllerScreenView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             List {
                                 Group {
-                                    tableViewSections()
+                                    // the loop over tableViewSections was not translated
                                     // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
                                     // .value.forEach { section ->
                                     //                     items((section as MessageSection).messages) { item -> tableViewRow(item, onDelete = { tableViewDeleted.accept(it) }, onSelect = {  }, onMessageTap = { cellItem, message, inGroup -> messageActions(message) { if (inGroup) itemDeleteInGroupRelay.accept(message) else tableViewDeleted.accept(cellItem) } }, onViewAll = { g -> viewAll = g; viewAllOpen = true }) }
@@ -149,7 +151,7 @@ struct MessageListViewControllerScreenView: View {
         }
             .task {
                 (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
-        let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: snapshotFlow { searchBarText as! String? }.asObservable(), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
+        let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: Driver.just(searchBarText as! String?), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
         output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
         output.messages.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
         output.messages.asObservable().skip(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
