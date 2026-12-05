@@ -294,14 +294,12 @@ final class MessageListViewModel: ObservableObject {
             }
             }
             if let index = section.messages.indexOfFirst { item in
-            run {
             let subject4 = item
             if case let .messageGroup(subject4_name, subject4_totalCount, subject4_messages)? = (subject4 as? MessageListCellItem) {
             let messages = subject4_messages
             return messages.contains { item in item.id == model.id }
             }
-            }
-            false
+            return false
             }.takeIf { $0 >= 0 } {
             if case .messageGroup(let subject5_name, _, let subject5_messages) = section.messages[index] {
             let name = subject5_name
