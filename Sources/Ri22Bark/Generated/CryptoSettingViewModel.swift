@@ -44,8 +44,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return false
     }
 }
-        let copy = Observable.combineLatest(copyScript.asObservable(), dependencies.deviceKey.asObservable(), dependencies.serverAddress.asObservable()) { a, b, c in Triple(a, b, c) }.compactMap { triple -> String in
-    let (fields, deviceKey, serverAddress) = (triple.first, triple.second, triple.third)
+        let copy = Observable.combineLatest(copyScript.asObservable(), dependencies.deviceKey.asObservable(), dependencies.serverAddress.asObservable()) { a, b, c in (a, b, c) }.compactMap { (fields, deviceKey, serverAddress) -> String in
     let key = fields.key ?? ""
     let iv = randomIv(fields.mode)
     var previewFields = fields
