@@ -61,7 +61,7 @@ struct SectionItem: Hashable {
     var title: String
 }
 
-enum SoundItem: Hashable {
+enum SoundItem {
     case sound(model: SoundCellViewModel)
     case addSound
 }
