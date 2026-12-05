@@ -83,5 +83,40 @@ struct AESCryptoModel {
     static func iv(`for`: CryptoSettingFields) -> String {
         fatalError("TODO: port from Kotlin")
     }
+
+    // from AESCryptoModel.invoke
+    static func invoke(cryptoFields: CryptoSettingFields) throws -> AESCryptoModel {
+        let selfKey: String
+        let selfMode: BlockMode
+        let selfPadding: Padding
+        let selfAes: AES
+        let key = try AESCryptoModel.validate(cryptoFields: cryptoFields)
+        let iv = AESCryptoModel.iv(for: cryptoFields)
+        let mode: BlockMode
+        switch cryptoFields.mode {
+        case "CBC":
+            mode = CBC(iv: iv.bytes)
+        case "ECB":
+            mode = ECB()
+        case "GCM":
+            mode = GCM(iv: iv.bytes, mode: .combined)
+        default:
+            throw StringError("Invalid Mode")
+        }
+        let padding: Padding
+        switch cryptoFields.padding {
+        case "noPadding":
+            padding = Padding.noPadding
+        case "pkcs7":
+            padding = Padding.pkcs7
+        default:
+            throw StringError("Invalid Padding")
+        }
+        selfKey = key
+        selfMode = mode
+        selfPadding = padding
+        selfAes = try AES(key: key.bytes, blockMode: selfMode, padding: selfPadding)
+        return AESCryptoModel(key: selfKey, mode: selfMode, padding: selfPadding, aes: selfAes)
+    }
 }
 
