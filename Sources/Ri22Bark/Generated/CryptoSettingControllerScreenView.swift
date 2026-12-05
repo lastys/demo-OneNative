@@ -117,8 +117,8 @@ struct CryptoSettingControllerScreenView: View {
                 }
             }
         }).disposed(by: disposeBag)
-        output.modeListChanged.drive(onNext: { modeFeild = $0 }).disposed(by: disposeBag)
-        output.paddingListChanged.drive(onNext: { paddingField = $0 }).disposed(by: disposeBag)
+        output.modeListChanged.drive(onNext: { modeFeild.accept($0) }).disposed(by: disposeBag)
+        output.paddingListChanged.drive(onNext: { paddingField.accept($0) }).disposed(by: disposeBag)
         output.keyLengthChanged.drive(onNext: { keyLength in keyTextFieldPlaceholder = "enterKey".localized ?? "" }).disposed(by: disposeBag)
         output.showSnackbar.drive(onNext: { text in HUDError(text) }).disposed(by: disposeBag)
         output.done.drive(onNext: { onBack() }).disposed(by: disposeBag)

@@ -85,7 +85,7 @@ final class ServerListViewModel: ObservableObject {
             ServerManager.shared.setCurrentServer(server.id)
             showSnackbar.accept("setSuccessfully".localized)
         })
-        return Output(servers: servers, showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), copy: copy)
+        return Output(servers: servers.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), copy: copy)
     }
 }
 

@@ -44,7 +44,8 @@ final class CryptoSettingViewModel: ObservableObject {
         return false
     }
 }
-        let copy = Observable.combineLatest(copyScript.asObservable(), dependencies.deviceKey.asObservable(), dependencies.serverAddress.asObservable()) { a, b, c in Triple(a, b, c) }.compactMap { (fields, deviceKey, serverAddress) in
+        let copy = Observable.combineLatest(copyScript.asObservable(), dependencies.deviceKey.asObservable(), dependencies.serverAddress.asObservable()) { a, b, c in Triple(a, b, c) }.compactMap { triple in
+    let (fields, deviceKey, serverAddress) = (triple.first, triple.second, triple.third)
     let key = fields.key ?? ""
     let iv = randomIv(fields.mode)
     var previewFields = fields
@@ -55,7 +56,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return "#!/usr/bin/env bash\n\n# Documentation: \("encryptionUrl".localized)\n\nset -e\n\n# bark key\ndeviceKey='\(deviceKey)'\n# push payload\njson='{\"body\": \"test\", \"sound\": \"birdsong\"}'\n\n# \("keyComment".localized(Int(fields.algorithm.takeLast(3))! / 8)) )\nkey='\(key)'\n# \("ivComment".localized)\niv='\(iv)'\n\n# \("opensslEncodingComment".localized)\nkey=$(printf ${key} | xxd -ps -c 200)\niv=$(printf ${iv} | xxd -ps -c 200)\n\n# \("base64Notice".localized)\nciphertext=$(echo -n ${json} | openssl enc -aes-\(fields.algorithm.takeLast(3))-\(fields.mode.lowercased()) -K ${key} \((iv.count > 0 ? "-iv $iv " : ""))| base64)\n\n# \("consoleComment".localized) \"\(((try? AESCryptoModel(cryptoFields: previewFields).encrypt(text: "{\"body\": \"test\", \"sound\": \"birdsong\"}"))) ?? "")\"\necho ${ciphertext}\n\n# \("ciphertextComment".localized)\ncurl --data-urlencode \"ciphertext=${ciphertext}\"\((iv.count == 0) ? "" : " --data-urlencode \"iv=\(iv)\"") \(serverAddress)/${deviceKey}"
     }
 }
-return Output(initial: Observable.just(InitialTuple(algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256], modeList: ["CBC", "ECB", "GCM"], paddingList: ["pkcs7"], initialFields: dependencies.settingFieldRelay.value)).asDriver(onErrorDriveWith: .empty()), modeListChanged: modeList, paddingListChanged: paddingList, keyLengthChanged: keyLength, showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), done: done.map { _ in Unit }, copy: copy)
+return Output(initial: Observable.just(InitialTuple(algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256], modeList: ["CBC", "ECB", "GCM"], paddingList: ["pkcs7"], initialFields: dependencies.settingFieldRelay.value)).asDriver(onErrorDriveWith: .empty()), modeListChanged: modeList, paddingListChanged: paddingList, keyLengthChanged: keyLength.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()), done: done.map { _ in Unit }, copy: copy.asDriver(onErrorDriveWith: .empty()))
     }
 
     // TODO(OneNative): `preservingIv` was not translated — an infix call or unknown operator `to`. The Kotlin it came from:
