@@ -111,24 +111,20 @@ struct ServerListViewControllerScreenView: View {
         let copyServer = action.filter { $0.second == ServerActionType.copy }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
         let deleteServer = action.filter { $0.second == ServerActionType.delete }.map { $0.first }.asDriver(onErrorDriveWith: .empty())
         let resetServer = action.compactMap { r in
-            run {
                 let subject0 = r.second
                 if case let .reset(subject0_key)? = (subject0 as? ServerActionType) {
                     let key = subject0_key
                     return Pair(r.first, key)
                 }
-            }
-            nil
+            return nil
         }.asDriver(onErrorDriveWith: .empty())
         let setServerName = action.compactMap { r in
-            run {
                 let subject1 = r.second
                 if case let .setName(subject1_name)? = (subject1 as? ServerActionType) {
                     let name = subject1_name
                     return Pair(r.first, name)
                 }
-            }
-            nil
+            return nil
         }.asDriver(onErrorDriveWith: .empty())
         let output = viewModel.transform(input: ServerListViewModel.Input(selectServer: selectServer, copyServer: copyServer, deleteServer: deleteServer, resetServer: resetServer, setServerName: setServerName))
         output.servers.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
