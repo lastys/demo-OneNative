@@ -43,6 +43,7 @@ targets:
       # Realm builds as a dynamic framework; the app has to embed it, or the app stops at launch (dyld: Library not loaded: RealmSwift) as the first ri-22 build did.
       - package: Realm
         product: RealmSwift
+        embed: true
       - target: Ri23RecyclerViewSimple
     info:
       path: Sources/OneNativeDemo/Info.plist
