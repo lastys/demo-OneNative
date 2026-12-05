@@ -58,7 +58,7 @@ struct HomeViewControllerScreenView: View {
     //                 }
     //                 return@launch
     //             }
-    //             val granted = (runCatching { UNUserNotificationCenter.current().requestAuthorization(options = listOf(UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert)) }.getOrNull()) ?: false
+    //             val granted = ((try? UNUserNotificationCenter.current().requestAuthorization(options = listOf(UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert)))) ?: false
     //             if (granted) {
     //                 UIApplication.shared.registerForRemoteNotifications()
     //             }

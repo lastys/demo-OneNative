@@ -26,7 +26,7 @@ struct tableViewRow_SoundsViewControllerScreen: View {
             Divider()
         }
         else {
-            if case .addSound? = (item as? SoundItem) {
+            if item is SoundItem.addSound {
             }
         }
     }
@@ -62,8 +62,9 @@ struct SoundCellRow: View {
                 // declined (no iOS form): `.observedText()`
                 // Text(item.name.observedText())
                 // .font(.callout)
-                Text(item.duration.observed().let { swiftFormat("%.2g second(s)", CMTimeGetSeconds($0)) })
-                    .font(.footnote)
+                // declined (no iOS form): `.observed()`
+                // Text(item.duration.observed().let { swiftFormat("%.2g second(s)", CMTimeGetSeconds($0)) })
+                // .font(.footnote)
             }
                 .frame(maxWidth: .infinity)
             Button(action: { item.copyNameAction.accept(item.name.value) }) {

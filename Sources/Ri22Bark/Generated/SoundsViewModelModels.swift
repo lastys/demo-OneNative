@@ -3,10 +3,6 @@ import RxCocoa
 import RxDataSources
 import RxSwift
 
-struct sound {
-    let model: SoundCellViewModel
-}
-
 extension SoundsViewModel {
     struct Input {
         let soundSelected: Driver<SoundItem>

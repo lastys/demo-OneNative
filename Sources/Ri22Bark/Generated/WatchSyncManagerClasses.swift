@@ -22,7 +22,7 @@ final class WatchSyncManager: Hashable {
         let subject0 = request
         switch subject0 {
         case WatchSyncRequest.cryptoSetting:
-            return CryptoSettingManager.shared.fields.flatMapMerge { runCatching { JSONEncoder().encode($0) }.getOrNull() }
+            return CryptoSettingManager.shared.fields.flatMap { (try? JSONEncoder().encode($0)) }
         case WatchSyncRequest.serverList:
             return runCatching { JSONEncoder().encode(ServerManager.shared.servers.map { $0.cleanAddress }) }.getOrNull()
         }
@@ -52,7 +52,7 @@ final class WatchSyncManager: Hashable {
             return false
         }
         dispatch_sync_safely_main_queue() { 
-            if (UIApplication.shared.applicationState == DispatchQoS.background) {
+            if (UIApplication.shared.applicationState == .background) {
                 return self.pendingCopy = value
             } else {
                 Clipboard.text = value

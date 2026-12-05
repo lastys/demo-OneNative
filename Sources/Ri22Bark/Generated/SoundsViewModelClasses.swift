@@ -5,8 +5,3 @@ protocol SoundFileStorageProtocol {
     func deleteSound(_ name: String)
 }
 
-indirect enum SoundItem {
-    case sound(SoundCellViewModel)
-    case addSound
-}
-

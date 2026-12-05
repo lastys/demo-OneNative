@@ -61,7 +61,7 @@ final class MessageListViewModel: ObservableObject {
     // TODO(OneNative): `getGroups` was not translated — the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
     //   fun getGroups(): Results<Message>? {
     //           run {
-    //               val realm = runCatching { try! Realm() }.getOrNull()
+    //               val realm = (try? Realm())
     //               if (realm != null) {
     //                   return realm.objects(Message::class).sorted(byKeyPath = "createDate", ascending = false).distinct(by = listOf("group"))
     //               }

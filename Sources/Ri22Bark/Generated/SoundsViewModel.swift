@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import RxDataSources
 import RxSwift
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundsViewModel.kt).
@@ -8,6 +9,34 @@ final class SoundsViewModel: ObservableObject {
 
     init(dependencies: Dependencies) {
         self.dependencies = dependencies
+    }
+
+    // TODO(OneNative): `getSounds` was not translated — the member call `.sortedWith(…)` on `List<android.net.Uri>` isn't in the supported subset. The Kotlin it came from:
+    //   fun getSounds(urls: List<android.net.Uri>): List<SoundItem> {
+    //           val urls = urls.sortedWith { u1, u2 -> if (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending) -1 else if (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending) 1 else 0 }
+    //           return urls.map { AVURLAsset(url = it) }.map { SoundCellViewModel(model = it) }.map { SoundItem.sound(model = it) }
+    //       }
+    func getSounds(_ urls: [URL]) -> [SoundItem] {
+        fatalError("TODO: port getSounds from Kotlin")
+    }
+
+    // TODO(OneNative): `getFilesInDirectory` was not translated — `FileManager.default` isn't an enum entry or sealed object the translator knows. The Kotlin it came from:
+    //   fun getFilesInDirectory(directory: String, suffix: String): List<android.net.Uri> {
+    //           val fileManager = FileManager.default
+    //           try {
+    //               val files = fileManager.contentsOfDirectory(atPath = directory)
+    //               return files.mapNotNull { file ->
+    //                   if (file.hasSuffix(suffix) && !file.hasPrefix(kBarkSoundPrefix) && !file.hasPrefix(kBarkRemoteSoundPrefix)) {
+    //                       return@mapNotNull URL(fileURLWithPath = directory).appendingPathComponent(file)
+    //                   }
+    //                   null
+    //               }
+    //           } catch (error: Exception) {
+    //               return listOf()
+    //           }
+    //       }
+    func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
+        fatalError("TODO: port getFilesInDirectory from Kotlin")
     }
 
     func transform(input: Input) -> Output {
@@ -23,13 +52,13 @@ final class SoundsViewModel: ObservableObject {
         })
         let soundsListUpdated = Observable.merge(Observable.just(()), input.importSound.map { _ in () }.asObservable(), input.soundDeleted.map { _ in () }.asObservable())
         let sounds = soundsListUpdated.map { 
-    let defaultSounds = self.getSounds(urls: Bundle.main.urls(forResourcesWithExtension: "caf", subdirectory: nil) ?? [])
+    let defaultSounds = self.getSounds(Bundle.main.urls(forResourcesWithExtension: "caf", subdirectory: nil) ?? [])
     let customSounds: [SoundItem] = {
         let soundsDirectoryUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.bark")?.appendingPathComponent("Library/Sounds").path
         guard let soundsDirectoryUrl else {
             return [SoundItem.addSound]
         }
-        return self.getSounds(urls: self.getFilesInDirectory(directory: soundsDirectoryUrl, suffix: "caf")) + [SoundItem.addSound]
+        return self.getSounds(self.getFilesInDirectory(soundsDirectoryUrl, "caf")) + [SoundItem.addSound]
     }()
     return (customSounds, defaultSounds)
 }
@@ -57,10 +86,6 @@ final class SoundsViewModel: ObservableObject {
     return nil
 })
     }
-
-    // TODO(OneNative): `getSounds()` was not translated — the type `android.net.Uri` isn't a primitive, collection or type declared in the project
-
-    // TODO(OneNative): `getFilesInDirectory()` was not translated — the type `android.net.Uri` isn't a primitive, collection or type declared in the project
 }
 
 extension SoundsViewModel {

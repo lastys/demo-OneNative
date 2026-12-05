@@ -98,7 +98,7 @@ final class HomeViewModel: ObservableObject {
     //                   var request = URLRequest(url = url)
     //                   request.httpMethod = "POST"
     //                   request.setValue("application/json", forHTTPHeaderField = "Content-Type")
-    //                   request.httpBody = runCatching { JSONSerialization.data(withJSONObject = mapOf("device_key" to server.key, "title" to ExampleParams.title, "body" to ExampleParams.body, "group" to ExampleParams.group, "ttl" to ExampleParams.ttl)) }.getOrNull()
+    //                   request.httpBody = (try? JSONSerialization.data(withJSONObject = mapOf("device_key" to server.key, "title" to ExampleParams.title, "body" to ExampleParams.body, "group" to ExampleParams.group, "ttl" to ExampleParams.ttl)))
     //                   return request
     //               }
     //           }

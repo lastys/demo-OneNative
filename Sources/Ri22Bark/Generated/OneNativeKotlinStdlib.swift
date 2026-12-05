@@ -20,6 +20,9 @@ extension Array {
 
     /// Kotlin's `takeLast(n)`.
     func takeLast(_ n: Int) -> [Element] { Array(suffix(n)) }
+
+    /// Kotlin's `take(n)`.
+    func take(_ n: Int) -> [Element] { Array(prefix(n)) }
 }
 
 extension String {
@@ -28,6 +31,12 @@ extension String {
 
     /// Kotlin's `take(n)` (the rewrite of the code leaves the ones inside a string interpolation).
     func take(_ n: Int) -> String { String(prefix(n)) }
+
+    /// Kotlin's `indexOf(text)`: -1 when the text is not in the string.
+    func indexOf(_ text: String) -> Int {
+        guard let range = range(of: text) else { return -1 }
+        return distance(from: startIndex, to: range.lowerBound)
+    }
 }
 
 /// What Kotlin's scope functions (`takeIf`, `takeUnless`, `also`) are called on.

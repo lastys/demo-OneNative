@@ -98,7 +98,9 @@ struct SoundsViewControllerScreenView: View {
                 return
             }
             playingAudio = url
-            currentSoundID = AudioServicesCreateSystemSoundID(url)
+            var created: SystemSoundID = 0
+            AudioServicesCreateSystemSoundID(url as CFURL, &created)
+            currentSoundID = created
             AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
                 if (playingAudio == url) {
                     AudioServicesDisposeSystemSoundID(currentSoundID)

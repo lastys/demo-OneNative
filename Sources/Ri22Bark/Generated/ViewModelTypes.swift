@@ -3,7 +3,7 @@ import RxCocoa
 import RxRelay
 import UIKit
 
-struct CryptoSettingFields: Hashable {
+struct CryptoSettingFields: Hashable, Codable {
     var algorithm: String
     var mode: String
     var padding: String
@@ -59,5 +59,10 @@ struct Output {
 struct SectionItem: Hashable {
     var image: UIImage?
     var title: String
+}
+
+enum SoundItem: Hashable {
+    case sound(model: SoundCellViewModel)
+    case addSound
 }
 

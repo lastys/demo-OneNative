@@ -51,11 +51,11 @@ final class WidgetHistorySnapshotStore: Hashable {
         guard let url else {
             return nil
         }
-        let data = runCatching { Data(contentsOf: url) }.getOrNull()
+        let data = (try? Data(contentsOf: url))
         guard let data else {
             return nil
         }
-        return runCatching { decoder.decode(WidgetHistorySnapshot.self, from: data) }.getOrNull()
+        return (try? decoder.decode(WidgetHistorySnapshot.self, from: data))
     }
 
     // from WidgetHistorySnapshotStore.write

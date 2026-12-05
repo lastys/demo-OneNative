@@ -17,7 +17,7 @@ final class CryptoSettingManager: Hashable {
             guard let data else {
                 return nil
             }
-            let fields = runCatching { JSONDecoder().decode(CryptoSettingFields.self, data) }.getOrNull()
+            let fields = (try? JSONDecoder().decode(CryptoSettingFields.self, from: data))
             guard let fields else {
                 return nil
             }
@@ -29,7 +29,7 @@ final class CryptoSettingManager: Hashable {
                 defaults?.removeObject(forKey: "cryptoSettingFields")
                 return
             }
-            let encoded = runCatching { JSONEncoder().encode(value) }.getOrNull()
+            let encoded = (try? JSONEncoder().encode(value))
             guard let encoded else {
                 return
             }
