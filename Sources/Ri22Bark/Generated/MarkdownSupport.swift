@@ -25,5 +25,13 @@ enum MarkdownText {
     static func swiftUIAttributed(from: NSAttributedString) -> Any? {
         fatalError("Port from Swift: swiftUIAttributed")
     }
+
+    // from MarkdownText.configuration
+    // ONENATIVE-REVIEW (confidence: low): not translated — its Kotlin getter is a TODO. Original Kotlin:
+    // val configuration: MarkdownParser.Configuration
+    //             get() = TODO(
+    static var configuration: MarkdownParser.Configuration {
+        fatalError("Port from Swift: configuration")
+    }
 }
 

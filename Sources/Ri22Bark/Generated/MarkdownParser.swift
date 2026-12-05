@@ -2,7 +2,7 @@ import Foundation
 import Markdown
 import UIKit
 
-struct AttributedStringWalker {
+struct AttributedStringWalker: MarkupWalker {
     let configuration: MarkdownParser.Configuration
     var attributes: [NSAttributedString.Key: Any] = [:]
     var listStack: [ListStackTuple] = []
@@ -13,7 +13,7 @@ struct AttributedStringWalker {
     // for (child in document.children) {
     //             visit(child)
     //         }
-    func visitDocument(document: Document) {
+    mutating func visitDocument(_ document: Document) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -25,12 +25,12 @@ struct AttributedStringWalker {
     //         for (child in paragraph.children) {
     //             visit(child)
     //         }
-    func visitParagraph(paragraph: Paragraph) {
+    mutating func visitParagraph(_ paragraph: Paragraph) {
         fatalError("TODO: port from Kotlin")
     }
 
     // from AttributedStringWalker.visitText
-    func visitText(text: Text) {
+    mutating func visitText(_ text: Text) {
         attributedString.append(NSAttributedString(string: text.string, attributes: attributes))
     }
 
@@ -46,7 +46,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitStrong(strong: Strong) {
+    mutating func visitStrong(_ strong: Strong) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -62,7 +62,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitEmphasis(emphasis: Emphasis) {
+    mutating func visitEmphasis(_ emphasis: Emphasis) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -77,7 +77,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitStrikethrough(strikethrough: Strikethrough) {
+    mutating func visitStrikethrough(_ strikethrough: Strikethrough) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -99,12 +99,12 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitLink(link: Link) {
+    mutating func visitLink(_ link: Link) {
         fatalError("TODO: port from Kotlin")
     }
 
     // from AttributedStringWalker.visitInlineCode
-    func visitInlineCode(inlineCode: InlineCode) {
+    mutating func visitInlineCode(_ inlineCode: InlineCode) {
         var currentAttributes = attributes
         currentAttributes[NSAttributedString.Key.font] = UIFont.monospacedSystemFont(ofSize: configuration.baseFont.pointSize, weight: UIFont.Weight.regular)
         currentAttributes[NSAttributedString.Key.foregroundColor] = configuration.codeTextColor
@@ -123,7 +123,7 @@ struct AttributedStringWalker {
     //         currentAttributes[NSAttributedString.Key.backgroundColor] = configuration.codeBackgroundColor
     //         attributedString.append(NSAttributedString(string = codeBlock.code, attributes = currentAttributes))
     //         attributedString.append(NSAttributedString(string = "\n", attributes = mapOf(NSAttributedString.Key.font to configuration.baseFont)))
-    func visitCodeBlock(codeBlock: CodeBlock) {
+    mutating func visitCodeBlock(_ codeBlock: CodeBlock) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -160,7 +160,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitHeading(heading: Heading) {
+    mutating func visitHeading(_ heading: Heading) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -182,7 +182,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitBlockQuote(blockQuote: BlockQuote) {
+    mutating func visitBlockQuote(_ blockQuote: BlockQuote) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -196,7 +196,7 @@ struct AttributedStringWalker {
     //             visit(child)
     //         }
     //         listStack.removeLast()
-    func visitOrderedList(orderedList: OrderedList) {
+    mutating func visitOrderedList(_ orderedList: OrderedList) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -210,7 +210,7 @@ struct AttributedStringWalker {
     //             visit(child)
     //         }
     //         listStack.removeLast()
-    func visitUnorderedList(unorderedList: UnorderedList) {
+    mutating func visitUnorderedList(_ unorderedList: UnorderedList) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -263,7 +263,7 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitListItem(listItem: ListItem) {
+    mutating func visitListItem(_ listItem: ListItem) {
         fatalError("TODO: port from Kotlin")
     }
 
@@ -284,17 +284,17 @@ struct AttributedStringWalker {
     //         } finally {
     //             attributes = originalAttributes.toMutableMap()
     //         }
-    func visitImage(image: Image) {
+    mutating func visitImage(_ image: Image) {
         fatalError("TODO: port from Kotlin")
     }
 
     // from AttributedStringWalker.visitSoftBreak
-    func visitSoftBreak(softBreak: SoftBreak) {
+    mutating func visitSoftBreak(_ softBreak: SoftBreak) {
         attributedString.append(NSAttributedString(string: " ", attributes: attributes))
     }
 
     // from AttributedStringWalker.visitLineBreak
-    func visitLineBreak(lineBreak: LineBreak) {
+    mutating func visitLineBreak(_ lineBreak: LineBreak) {
         attributedString.append(NSAttributedString(string: "\n", attributes: attributes))
     }
 }
