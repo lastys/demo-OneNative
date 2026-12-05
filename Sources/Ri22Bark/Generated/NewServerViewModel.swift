@@ -15,8 +15,8 @@ final class NewServerViewModel: ObservableObject {
         let showKeyboard = PublishRelay<Bool>()
         let urlText = PublishRelay<String>()
         let showSnackbar = PublishRelay<String>()
-        let notice = input.noticeClick.map { URL(string: "deployUrl".localized)! }.asDriver(onErrorDriveWith: .empty())
-        _ = input.viewDidAppear.map { "https://" }.asObservable().take(1).asObservable().subscribe(onNext: { text in
+        let notice = input.noticeClick.map { _ in URL(string: "deployUrl".localized)! }.asDriver(onErrorDriveWith: .empty())
+        _ = input.viewDidAppear.map { _ in "https://" }.asObservable().take(1).asObservable().subscribe(onNext: { text in
             showKeyboard.accept(true)
             urlText.accept(text)
         })

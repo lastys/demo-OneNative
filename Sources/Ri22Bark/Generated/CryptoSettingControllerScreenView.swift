@@ -105,7 +105,7 @@ struct CryptoSettingControllerScreenView: View {
             }
         }
             .task {
-                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), copyScript: copyButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty()), done: doneButtonTap.map { CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty())))
+                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), copyScript: copyButtonTap.map { _ in CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty()), done: doneButtonTap.map { _ in CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty())))
         output.initial.drive(onNext: { `val` in
             algorithmFeild.values = `val`.algorithmList.map { $0.rawValue }
             modeFeild.values = `val`.modeList

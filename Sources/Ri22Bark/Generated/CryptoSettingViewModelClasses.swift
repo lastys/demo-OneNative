@@ -7,7 +7,7 @@ import Foundation
 //         return ""
 //     }
 //     val chars = "0123456789abcdef".toList()
-//     return swiftString((0 until length).map { chars.randomOrNull()!! })
+//     return swiftString((0 until length).map { _ in chars.randomOrNull()!! })
 func randomIv(_ mode: String) -> String {
     fatalError("TODO: port from Kotlin")
 }

@@ -73,7 +73,7 @@ struct NewServerViewControllerScreenView: View {
         }
             .task {
                 let noticeTap = noticeLabelTap.map { _ in () }.asDriver(onErrorJustReturn: ())
-        let done = doneButtonTap.map { addressTextFieldText ?? "" }.asDriver(onErrorDriveWith: .empty())
+        let done = doneButtonTap.map { _ in addressTextFieldText ?? "" }.asDriver(onErrorDriveWith: .empty())
         let viewDidAppear = viewDidAppearEvent.map { _ in () }.asDriver(onErrorDriveWith: .empty())
         // declined (no iOS form): `flow {`
         // let scannerDidScan = scanButtonTap.asDriver(onErrorDriveWith: .empty()).flatMapLatest {

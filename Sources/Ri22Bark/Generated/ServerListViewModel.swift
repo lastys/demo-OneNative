@@ -25,7 +25,7 @@ final class ServerListViewModel: ObservableObject {
     }
     return nil
 }.asObservable()
-        _ = deleteCheck.filter { $0 == nil }.map { "deleteFailed".localized }.asObservable().subscribe(onNext: { it in
+        _ = deleteCheck.filter { $0 == nil }.map { _ in "deleteFailed".localized }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
         let delete = deleteCheck.compactMap { $0 }.flatMapLatest { server in
@@ -35,11 +35,11 @@ final class ServerListViewModel: ObservableObject {
     return Observable.just(Result.success(JSON())).delay(.milliseconds(300), scheduler: MainScheduler.instance)
 }
         let serverDeleted = delete.withLatestFrom(input.deleteServer).map { server in ServerManager.shared.removeServer(server) }
-        _ = serverDeleted.map { "deletedSuccessfully".localized }.asObservable().subscribe(onNext: { it in
+        _ = serverDeleted.map { _ in "deletedSuccessfully".localized }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
         let resetServer = input.resetServer.map { Triple($0.first, $0.second, Client.shared.deviceToken.value) }.asObservable()
-        _ = resetServer.filter { ($0.third?.count ?? 0) <= 0 }.map { "resetFailed2".localized }.asObservable().subscribe(onNext: { it in
+        _ = resetServer.filter { ($0.third?.count ?? 0) <= 0 }.map { _ in "resetFailed2".localized }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
         _ = resetServer.filter { ($0.third?.count ?? 0) > 0 && $0.first.key.count > 0 }.flatMapLatest { BarkApi.register($0.first.address, $0.first.key, "deleted").request().filterResponseError() }.asObservable().subscribe()
@@ -53,7 +53,7 @@ final class ServerListViewModel: ObservableObject {
     switch subject0 {
     case .success(let subject0_value):
         let json = subject0_value
-        return Optional(json["data", "key"].rawString())
+        return json["data", "key"].rawString()
     case .failure(_):
         return nil
     }
@@ -63,7 +63,7 @@ final class ServerListViewModel: ObservableObject {
             server.key = newKey
             ServerManager.shared.updateServerKey(server)
         }
-        _ = serverReseted.filter { $0 == nil }.map { "resetFailed".localized }.asObservable().subscribe(onNext: { it in
+        _ = serverReseted.filter { $0 == nil }.map { _ in "resetFailed".localized }.asObservable().subscribe(onNext: { it in
             showSnackbar.accept(it)
         })
         let serverStateChanged = PublishRelay<Void>()
