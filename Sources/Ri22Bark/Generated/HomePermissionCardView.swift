@@ -7,7 +7,7 @@ struct HomePermissionCardView: View {
     var body: some View {
         GlassViewView {
             HStack(alignment: .center, spacing: 0) {
-                GlassViewView(glassTintColor: Color(type.tintColor.argb).copy(alpha: 0.12), legacyBackgroundColor: Color(type.legacyIconBackgroundColor.argb)) {
+                GlassViewView(glassTintColor: Color(type.tintColor).opacity(0.12), legacyBackgroundColor: Color(type.legacyIconBackgroundColor)) {
                     ZStack(alignment: .topLeading) {
                         Image(systemName: "info.circle")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -40,7 +40,7 @@ struct NewServerViewControllerScreenView: View {
                             // TextField("ServerAddress".localized, text: $addressTextFieldField)
                             // .padding(.top, 40)
                             // .frame(maxWidth: .infinity)
-                            // .focusRequester(addressTextFieldFocus)
+                                // dropped (the value was not translated): .focusRequester(addressTextFieldFocus)
                             Text("DeploymentDocuments".localized)
                                 .padding(.top, 40)
                                 .onTapGesture { noticeLabelTap.accept(())  }

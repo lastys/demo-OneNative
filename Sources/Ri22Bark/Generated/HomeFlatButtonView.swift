@@ -22,7 +22,7 @@ struct HomeFlatButtonView: View {
                 }
                 if let icon = icon {
                     Image(systemName: "questionmark.circle")
-                        .accessibilityLabel(title)
+                        .accessibilityLabel(title ?? "")
                         .frame(width: 20, height: 20)
                 }
             }

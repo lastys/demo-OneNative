@@ -191,7 +191,7 @@ final class SnackbarHostState: ObservableObject {
 
     init() {}
 
-    func showSnackbar(message: String, actionLabel: String? = nil) async -> SnackbarResult {
+    func showSnackbar(_ message: String, actionLabel: String? = nil) async -> SnackbarResult {
         current?.finish(.Dismissed)
         return await withCheckedContinuation { continuation in
             var made: Shown?

@@ -61,8 +61,8 @@ struct ServerListTableViewCellRow: View {
             .padding(.bottom, 5)
             // declined (no iOS form): `androidx.c`
             // .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent: 50))
-            // .background(Color(BKColor.background.secondary.argb))
-            // .border(Color(BKColor.grey.lighten3.argb), width: 1)
+            // .background(Color(BKColor.background.secondary))
+            // .border(Color(BKColor.grey.lighten3), width: 1)
             // .padding(.leading, 13)
     }
 }

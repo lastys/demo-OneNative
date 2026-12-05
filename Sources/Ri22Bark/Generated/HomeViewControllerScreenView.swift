@@ -19,8 +19,7 @@ struct HomeViewControllerScreenView: View {
     @State private var permissionCardTypeState: PermissionCardType? = nil
     @State private var exampleCardCodeText = ""
     @State private var exampleCardSelectedIndex = 0
-    // ONENATIVE-REVIEW (confidence: low): Local delegate `var exampleCardCopyMenu by remember { mutableStateOf<List<Pair<String, () -> Unit>>>(emptyList()) }` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `exampleCardCopyMenu` are at least declared; replace its type and add the real delegate logic manually.
-    var exampleCardCopyMenu: Any?
+    @State private var exampleCardCopyMenu: [(String, () -> ())] = []
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScroll = rememberScrollState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScroll` are at least declared; replace its type and add the real logic manually.
     var screenScroll: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { screenScroll.animateScrollTo(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.

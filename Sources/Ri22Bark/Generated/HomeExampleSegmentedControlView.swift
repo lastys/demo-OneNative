@@ -13,7 +13,7 @@ struct HomeExampleSegmentedControlView: View {
             ForEach(Array(titles.enumerated()), id: \.offset) { (index, title) in
                 Text(title)
                     .fontWeight(Font.Weight.semibold)
-                    .foregroundColor(titleColor)
+                    // dropped (the value was not translated): .foregroundColor(titleColor)
                     .onTapGesture { if index != selectedIndex { onSelectedIndexChange(index) } }
                     .padding(.leading, 2)
                     .padding(.top, 6)
