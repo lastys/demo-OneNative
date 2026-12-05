@@ -35,7 +35,7 @@ struct AESCryptoModel {
 
     // from AESCryptoModel.encrypt
     func encrypt(text: String) -> String {
-        return aes.encrypt(Array(text.utf8)).toBase64()
+        return (try? aes.encrypt(Array(text.utf8)).toBase64()) ?? ""
     }
 
     // from AESCryptoModel.decrypt
@@ -46,11 +46,11 @@ struct AESCryptoModel {
     // from AESCryptoModel.validate
     static func validate(cryptoFields: CryptoSettingFields) throws -> String {
         let algorithm = Algorithm.allCases.first { rawCase in rawCase.rawValue == cryptoFields.algorithm }
-        if (algorithm == nil) {
+        guard let algorithm else {
             throw StringError("Invalid algorithm")
         }
         let key = cryptoFields.key
-        if (key == nil) {
+        guard let key else {
             throw StringError(swiftFormat("enterKey".localized, algorithm.keyLength))
         }
         if (!(algorithm.keyLength == key.count)) {

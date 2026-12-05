@@ -109,7 +109,7 @@ struct CryptoSettingControllerScreenView: View {
             paddingField.values = `val`.paddingList
             run {
                 let fields = `val`.initialFields
-                if (fields != nil) {
+                if let fields = fields {
                     algorithmFeild.currentValue = fields.algorithm
                     modeFeild.currentValue = fields.mode
                     paddingField.currentValue = fields.padding

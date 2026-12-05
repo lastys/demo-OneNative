@@ -21,7 +21,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return ["pkcs7"]
     }
 }
-        let keyLength = Observable.merge([Observable.just(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it.algorithm }?.keyLength }, input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it }?.keyLength }])
+        let keyLength = Observable.merge([Observable.just(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it.algorithm }?.keyLength }.asObservable(), input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it }?.keyLength }.asObservable()])
         let done = input.done.filter { fields in
     do {
         try AESCryptoModel.validate(cryptoFields: fields)
@@ -44,7 +44,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return false
     }
 }
-        let copy = Observable.combineLatest(copyScript, dependencies.deviceKey, dependencies.serverAddress) { a, b, c in Triple(a, b, c) }.compactMap { (fields, deviceKey, serverAddress) in
+        let copy = Observable.combineLatest(copyScript.asObservable(), dependencies.deviceKey.asObservable(), dependencies.serverAddress.asObservable()) { a, b, c in Triple(a, b, c) }.compactMap { (fields, deviceKey, serverAddress) in
     let key = fields.key ?? ""
     let iv = randomIv(fields.mode)
     var previewFields = fields

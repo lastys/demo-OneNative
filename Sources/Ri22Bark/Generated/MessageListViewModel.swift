@@ -190,13 +190,13 @@ final class MessageListViewModel: ObservableObject {
             titleRelay.accept(filterGroups.map { $0 ?? "default".localized }.joined(separator: " , "))
             }
         })
-        let queryState = Observable.combineLatest(filterGroups.asObservable(), searchText) { a, b in (a, b) }
+        let queryState = Observable.combineLatest(filterGroups.asObservable(), searchText.asObservable()) { a, b in (a, b) }
         let initialLoad = input.initialLoad.asObservable().map { _ in () }
         let messageTypeChanged = input.groupToggleTap.compactMap { 
     self.type = self.type == MessageListType.group ? MessageListType.list : MessageListType.group
     return self.type
 }
-        _ = Observable.merge(initialLoad, input.refresh.asObservable().map { _ in () }, searchText.skip(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
+        _ = Observable.merge(initialLoad.asObservable(), input.refresh.asObservable().map { _ in () }, searchText.skip(1).map { _ in () }, messageTypeChanged.asObservable().map { _ in () }).withLatestFrom(queryState).asObservable().subscribe(onNext: { (groups, searchText) in
             self.reloadResults(groups, searchText)
             self.page = 0
             let messages = self.getNextPage()

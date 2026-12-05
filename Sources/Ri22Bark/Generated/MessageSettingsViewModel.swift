@@ -40,7 +40,7 @@ final class MessageSettingsViewModel: ObservableObject {
         let settings: [SectionModel<MessageSettingSection, MessageSettingItem>] = {
     var settings = [SectionModel<MessageSettingSection, MessageSettingItem>]()
     var messageSettings = [MessageSettingItem]()
-    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess, input.viewDidAppear]).map { () -> Int in
+    messageSettings.append(MessageSettingItem.backup(MutableTextCellViewModel(title: "\("export".localized)/\("import".localized)", text: Observable.merge([restoreSuccess.asObservable(), input.viewDidAppear.asObservable()]).map { () -> Int in
         if let realm = (try? Realm()) {
             return realm.objects(Message.self).count
         }

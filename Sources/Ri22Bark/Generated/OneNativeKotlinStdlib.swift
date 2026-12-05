@@ -40,6 +40,18 @@ extension String {
     }
 }
 
+/// The shared code's own error with a message (`throw StringError("Invalid Mode")`); its text is what `rawString()` shows.
+struct StringError: LocalizedError {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var errorDescription: String? { text }
+}
+
+/// `String(format:)` as the shared code calls it: `swiftFormat("%d keys", count)`.
+func swiftFormat(_ format: String, _ arguments: CVarArg...) -> String {
+    String(format: format, arguments: arguments)
+}
+
 /// What Kotlin's scope functions (`takeIf`, `takeUnless`, `also`) are called on.
 protocol KotlinScoped {}
 
