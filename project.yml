@@ -40,6 +40,9 @@ targets:
       - package: SnapKit
       - target: Ri16JetNews
       - target: Ri22Bark
+      # Realm builds as a dynamic framework; the app has to embed it, or the app stops at launch (dyld: Library not loaded: RealmSwift) as the first ri-22 build did.
+      - package: Realm
+        product: RealmSwift
       - target: Ri23RecyclerViewSimple
     info:
       path: Sources/OneNativeDemo/Info.plist
