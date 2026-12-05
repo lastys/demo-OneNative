@@ -225,7 +225,7 @@ final class MessageListViewModel: ObservableObject {
         })
         _ = input.itemDelete.asObservable().subscribe(onNext: { item in
             let section = messagesRelay.value.first
-            if (section == nil) {
+            guard let section else {
             return
             }
             let subject1 = item
@@ -279,11 +279,11 @@ final class MessageListViewModel: ObservableObject {
         })
         _ = input.itemDeleteInGroup.asObservable().subscribe(onNext: { model in
             let results = results
-            if (results == nil) {
+            guard let results else {
             return
             }
             let section = messagesRelay.value.first
-            if (section == nil) {
+            guard let section else {
             return
             }
             Task { @MainActor in
@@ -319,7 +319,7 @@ final class MessageListViewModel: ObservableObject {
         })
         _ = input.delete.asObservable().subscribe(onNext: { range in
             let messages = self.getResults(filterGroups.value, nil)?.filter("createDate >= %@ and createDate <= %@ ", range.startDate, range.endDate)
-            if (messages == nil) {
+            guard let messages else {
             return
             }
             let messageIds = messages.map { $0.id }

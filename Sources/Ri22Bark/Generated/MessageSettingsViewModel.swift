@@ -28,7 +28,7 @@ final class MessageSettingsViewModel: ObservableObject {
     }
     (try? realm.write() { 
         for message in arr {
-            let messageObject = Message(json: message)
+            let messageObject = MessageFunction(message)
             if (messageObject == nil) {
                 continue
             }

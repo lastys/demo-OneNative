@@ -17,7 +17,7 @@ final class MessageImageCleaner: Hashable {
     }
 
     // from MessageImageCleaner.imageUrls
-    func imageUrls(`in`: Results<Message>) -> [String] {
+    func imageUrls(_ `in`: Results<Message>) -> [String] {
         let messages = `in`
         return Array(Set(messages.compactMap { $0.image }))
     }

@@ -46,12 +46,12 @@ final class MessageStore: Hashable {
     }
 
     // from MessageStore.upsertGroup
-    func upsertGroup(_ key: String, _ date: Date, `in`: Any?) {
+    func upsertGroup(_ key: String, _ date: Date, _ `in`: Any?) {
         fatalError("Port from Swift: upsertGroup")
     }
 
     // from MessageStore.reconcileGroups
-    func reconcileGroups(`in`: Any?) {
+    func reconcileGroups(_ `in`: Any?) {
         fatalError("Port from Swift: reconcileGroups")
     }
 

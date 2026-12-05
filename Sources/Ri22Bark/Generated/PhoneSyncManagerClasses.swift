@@ -15,7 +15,7 @@ final class PhoneSyncManager: Hashable {
     }
 
     // from PhoneSyncManager.requestData
-    func requestData(`for`: WatchSyncRequest) -> Data? {
+    func requestData(_ `for`: WatchSyncRequest) -> Data? {
         fatalError("Port from Swift: requestData")
     }
 

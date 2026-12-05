@@ -30,7 +30,7 @@ final class CryptoSettingManager: Hashable {
                 return
             }
             let encoded = runCatching { JSONEncoder().encode(value) }.getOrNull()
-            if (encoded == nil) {
+            guard let encoded else {
                 return
             }
             defaults.set(encoded, forKey: "cryptoSettingFields")

@@ -1,0 +1,53 @@
+import Foundation
+
+extension Sequence {
+    /// Kotlin's `filterNot`.
+    func filterNot(_ isExcluded: (Element) throws -> Bool) rethrows -> [Element] {
+        try filter { !(try isExcluded($0)) }
+    }
+}
+
+extension Array {
+    /// Kotlin's `indexOfFirst`: -1 when no element matches.
+    func indexOfFirst(_ predicate: (Element) throws -> Bool) rethrows -> Int {
+        try firstIndex(where: predicate) ?? -1
+    }
+
+    /// Kotlin's `indexOfLast`: -1 when no element matches.
+    func indexOfLast(_ predicate: (Element) throws -> Bool) rethrows -> Int {
+        try lastIndex(where: predicate) ?? -1
+    }
+
+    /// Kotlin's `takeLast(n)`.
+    func takeLast(_ n: Int) -> [Element] { Array(suffix(n)) }
+}
+
+extension String {
+    /// Kotlin's `takeLast(n)`.
+    func takeLast(_ n: Int) -> String { String(suffix(n)) }
+}
+
+/// What Kotlin's scope functions (`takeIf`, `takeUnless`, `also`) are called on.
+protocol KotlinScoped {}
+
+extension KotlinScoped {
+    func takeIf(_ predicate: (Self) -> Bool) -> Self? { predicate(self) ? self : nil }
+    func takeUnless(_ predicate: (Self) -> Bool) -> Self? { predicate(self) ? nil : self }
+
+    /// The receiver, after the block has changed it.
+    func also(_ block: (inout Self) -> Void) -> Self {
+        var copy = self
+        block(&copy)
+        return copy
+    }
+}
+
+extension Int: KotlinScoped {}
+extension Int64: KotlinScoped {}
+extension Double: KotlinScoped {}
+extension Bool: KotlinScoped {}
+extension String: KotlinScoped {}
+extension Array: KotlinScoped {}
+extension Dictionary: KotlinScoped {}
+extension Set: KotlinScoped {}
+extension Optional: KotlinScoped {}

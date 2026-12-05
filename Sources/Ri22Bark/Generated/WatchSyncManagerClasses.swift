@@ -17,7 +17,7 @@ final class WatchSyncManager: Hashable {
     }
 
     // from WatchSyncManager.payload
-    func payload(`for`: WatchSyncRequest) -> Data? {
+    func payload(_ `for`: WatchSyncRequest) -> Data? {
         let request = `for`
         let subject0 = request
         switch subject0 {
@@ -31,7 +31,7 @@ final class WatchSyncManager: Hashable {
     // from WatchSyncManager.copyPendingIfNeeded
     func copyPendingIfNeeded() {
         let value = pendingCopy
-        if (value == nil) {
+        guard let value else {
             return
         }
         pendingCopy = nil

@@ -26,7 +26,7 @@ struct WidgetHistorySnapshot {
     var availableGroups: [String] {
         return messages.reduce(into: []) { result, message in
             let group = message.group
-            if (group == nil) {
+            guard let group else {
                 return
             }
             if (!(!group.isEmpty)) {

@@ -1,5 +1,6 @@
 import Foundation
 import RxSwift
+import RealmSwift
 
 extension BarkApi {
     var baseURL: URL {
@@ -100,5 +101,40 @@ extension Date {
     }
     var endOfDay: Date {
         return Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: self)!
+    }
+}
+
+extension Object {
+    func toDictionary() -> [String: Any] {
+        // declined: the body has no Swift form this pass translates
+        // var dicProps = mutableMapOf<String, Any>()
+        // this.objectSchema.properties.forEach() { property ->
+        // if (property.isArray) {
+        // var arr: MutableList<Map<String, Any>> = mutableListOf()
+        // for (obj in this.dynamicList(property.name)) {
+        // arr.add(obj.toDictionary())
+        // }
+        // dicProps[property.name] = arr as Any
+        // } else {
+        // run {
+        // val value = this[property.name] as? Object
+        // if (value != null) {
+        // dicProps[property.name] = value.toDictionary() as Any
+        // } else {
+        // run {
+        // val value = this[property.name] as? Date
+        // if (value != null) {
+        // dicProps[property.name] = Int64(value.timeIntervalSince1970) as Any
+        // } else {
+        // val value = this[property.name]
+        // dicProps[property.name] = value as Any
+        // }
+        // }
+        // }
+        // }
+        // }
+        // }
+        // return dicProps
+        fatalError("Port from Kotlin: toDictionary")
     }
 }
