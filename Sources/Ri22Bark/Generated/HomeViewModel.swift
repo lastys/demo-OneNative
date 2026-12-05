@@ -108,7 +108,7 @@ final class HomeViewModel: ObservableObject {
     }
 
     func makeExampleText(_ `for`: ExampleType) -> String {
-        let server = ServerManager.shared.currentServer
+        let server = ServerManager.shared.currentServer!
         let address = server.cleanAddress
         let key = server.key.isEmpty ? "YOUR_KEY" : server.key
         switch `for` {
