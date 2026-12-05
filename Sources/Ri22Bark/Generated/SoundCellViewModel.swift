@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import AVFoundation
 import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundCellViewModel.kt).
