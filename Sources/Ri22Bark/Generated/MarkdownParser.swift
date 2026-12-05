@@ -4,7 +4,7 @@ import UIKit
 
 struct AttributedStringWalker {
     let configuration: MarkdownParser.Configuration
-    var attributes: [NSAttributedString.Key: Any]
+    var attributes: [NSAttributedString.Key: Any] = [:]
     var listStack: [ListStackTuple] = []
     var attributedString: NSMutableAttributedString = NSMutableAttributedString()
 

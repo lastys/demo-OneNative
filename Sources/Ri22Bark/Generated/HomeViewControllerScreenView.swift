@@ -76,7 +76,7 @@ struct HomeViewControllerScreenView: View {
     var updateExample: (() -> ())!
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyToClipboard: (String) -> Unit = copyToClipboard@{ text ->
     //         Clipboard.text = text
-    //         scope.launch { snackbar.showSnackbar("Copy".localized) }
+    //         scope.launch { _ = await snackbar.showSnackbar("Copy".localized) }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyToClipboard` are at least declared; replace its type and add the real logic manually.
     var copyToClipboard: ((String) -> ())!
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyExample: () -> Unit = copyExample@{
@@ -207,7 +207,7 @@ struct HomeViewControllerScreenView: View {
         let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(onErrorDriveWith: .empty()), testExample: testExampleRelay.asDriver(onErrorDriveWith: .empty())))
         output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
         output.exampleText.drive(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
-        output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        output.showSnackbar.drive(onNext: { text in Task { _ = await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }
     }
 }

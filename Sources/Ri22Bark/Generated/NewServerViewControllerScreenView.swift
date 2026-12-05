@@ -79,7 +79,7 @@ struct NewServerViewControllerScreenView: View {
         // let scannerDidScan = scanButtonTap.asDriver(onErrorDriveWith: .empty()).flatMapLatest {
         // flow {
         // let scanResult = CodeScanner.scan([CodeFormat.Qr])
-        // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { snackbar.showSnackbar("QR scanning is not available on this device") })
+        // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { _ = await snackbar.showSnackbar("QR scanning is not available on this device") })
         // }
         // }.asDriver(onErrorDriveWith: .empty())
         // declined (no iOS form): `scannerDidScan`
@@ -99,7 +99,7 @@ struct NewServerViewControllerScreenView: View {
         // declined (no iOS form): `output`
         // output.pop.drive(onNext: { onBack() }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        // output.showSnackbar.drive(onNext: { text in Task { _ = await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
         await Task.yield()
         viewDidAppearEvent.accept(())
             }

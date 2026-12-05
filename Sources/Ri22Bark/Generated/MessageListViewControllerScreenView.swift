@@ -35,7 +35,7 @@ struct MessageListViewControllerScreenView: View {
     var foregroundOwner: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val messageActions: (MessageItemModel, () -> Unit) -> Unit = { message, remove ->
     //         val sheet = UIAlertController(null, null, UIAlertControllerStyle.ActionSheet)
-    //         sheet.addAction(UIAlertAction("Copy2".localized) { Clipboard.text = message.attributedText?.string ?: ""; scope.launch { snackbar.showSnackbar("Copy".localized) } })
+    //         sheet.addAction(UIAlertAction("Copy2".localized) { Clipboard.text = message.attributedText?.string ?: ""; scope.launch { _ = await snackbar.showSnackbar("Copy".localized) } })
     //         sheet.addAction(UIAlertAction("removeMessage".localized, UIAlertActionStyle.Destructive) { remove() })
     //         sheet.addAction(UIAlertAction("Cancel".localized, UIAlertActionStyle.Cancel))
     //         UiAlerts.present(sheet)

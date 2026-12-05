@@ -134,9 +134,9 @@ struct ServerListViewControllerScreenView: View {
         output.servers.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copy.drive(onNext: { text in
             Clipboard.text = text
-            // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)
+            Task { _ = await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
-        output.showSnackbar.drive(onNext: { text in Task { snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        output.showSnackbar.drive(onNext: { text in Task { _ = await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }
     }
 }

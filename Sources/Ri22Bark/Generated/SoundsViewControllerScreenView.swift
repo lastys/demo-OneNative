@@ -88,7 +88,7 @@ struct SoundsViewControllerScreenView: View {
         output.audios.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in
             Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
-            // declined: snackbar.showSnackbar("Copy".localized) has no SwiftUI counterpart (a view has no snackbar host)
+            Task { _ = await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         output.playAction.drive(onNext: { url in
             AudioServicesDisposeSystemSoundID(currentSoundID)
