@@ -39,6 +39,7 @@ targets:
     dependencies:
       - package: SnapKit
       - target: Ri16JetNews
+      - target: Ri22Bark
       - target: Ri23RecyclerViewSimple
     info:
       path: Sources/OneNativeDemo/Info.plist
@@ -102,7 +103,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
 
-  # ri-22: OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched, in a framework of its own and NOT a dependency of the app: its first builds are a probe
+  # ri-22: OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched, in a framework of its own, an app dependency since it compiled (build #43); its first builds were a probe
   # (the Codemagic step "Probe Ri22Bark" prints the compiler's errors and never fails the IPA). When it compiles, the feature's screens move into the app like ri-16's.
   Ri22Bark:
     type: framework

@@ -62,6 +62,6 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-20 · A guarded segue and a character filter | remaining-issues 16 | iOS → Android (a storyboard whose Continue segue is guarded by shouldPerformSegue and whose field takes only letters and digits; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
 | ri-21 · A table of custom cells and a XIB view | remaining-issues 17 | iOS → Android (a storyboard whose table has a custom prototype cell with a segue passing the tapped row to Detail, and a reusable view drawn in its own XIB; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
 
-## ri-22 · Bark round trip (probe, not a feature yet)
+## ri-22 · Bark round trip
 
-`Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS, OneNative c7babd5e, see `shots/ri-22/conversion-report.md`), untouched, in the framework target `Ri22Bark`. The app does **not** depend on it: Codemagic's step "Probe Ri22Bark" builds it after the IPA is packaged, prints its compiler errors and keeps `ri22-build.log`, and never fails the build. Once it compiles, its screens become the feature ri-22 (an entry per screen and a scenario sheet), like ri-16.
+`Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS, OneNative c7babd5e, see `shots/ri-22/conversion-report.md`), untouched, in the framework target `Ri22Bark`. It compiled on 2026-12-05 (build #43) and is now an app dependency: the feature ri-22 (`Features/Ri22Bark/`) opens `Ri22BarkRoot`, a host that lists the eight whole screens. Codemagic's step "Probe Ri22Bark" still builds the framework alone.

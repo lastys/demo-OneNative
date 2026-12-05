@@ -241,6 +241,23 @@ val features: List<FeatureInfo> = listOf(
         ),
     ),
     FeatureInfo(
+        id = "ri-22",
+        title = "Bark, round trip",
+        ticket = "remaining-issues 18",
+        summary = "Bark (an iOS app) converted to Android and back to SwiftUI by OneNative, untouched. Eight of its screens are translated whole and are listed in the app; the rest are placeholders. Some code is still a stub that stops the app: report where.",
+        direction = Direction.AndroidToIos,
+        passedOn = null,
+        iosEntries = listOf("Bark"),
+        steps = listOf(
+            StepInfo("S1 · Opens", "Open \"Bark\".", "A list of eight screens: Home, Message list, Server list, New server, Message settings, Encryption settings, Sounds, Section (iPad). The app does not close."),
+            StepInfo("S2 · Home", "Open \"Home\" and look at it, then go back.", "Bark's home screen draws (or stops: say which). Going back returns to the list."),
+            StepInfo("S3 · Message list", "Open \"Message list\".", "The list screen draws, empty (no messages yet). It may stop: its database queries are stubs; say what you saw."),
+            StepInfo("S4 · Servers", "Open \"Server list\", then \"New server\".", "Both screens draw. Typing an address into New server works; saving it may stop."),
+            StepInfo("S5 · Settings", "Open \"Message settings\", then \"Encryption settings\".", "Both draw. The encryption screen's algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs)."),
+            StepInfo("S6 · Sounds", "Open \"Sounds\" and \"Section (iPad)\".", "Each draws or stops. The sound rows may be blank."),
+        ),
+    ),
+    FeatureInfo(
         id = "ri-23",
         title = "An Android XML sample, converted",
         ticket = "remaining-issues 19",

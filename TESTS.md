@@ -230,6 +230,21 @@ The original is built by Codemagic like every feature; `Ri21BadgeView.xib` is th
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
 
+## ri-22 · Bark, round trip (remaining-issues 18)
+
+Start from the launcher: **ri-22 · Bark, round trip**, then **Bark**. `Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched (conversion report: `shots/ri-22/conversion-report.md`); `Ri22BarkRoot` is the host written for the run: a list of the eight screens that were translated whole, each pushed on a navigation stack. Twelve other screens are placeholders and are not listed. The Swift compiled on 2026-12-05 (Xcode 26.6); this is the first run. Some code is still a stub that stops the app when it is reached (`BarkApi.parameters`, the Realm queries, `AESCryptoModel.iv` and `decrypt`, `MarkdownText.configuration`, the DropDown view): when a screen stops, write the step and what you saw in Notes. There is no Android side for this feature yet.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| S1 | Open "Bark". | A list of eight screens: Home, Message list, Server list, New server, Message settings, Encryption settings, Sounds, Section (iPad). The app does not close. | | |
+| S2 | Open "Home", look, go back. | Bark's home screen draws (or stops: say which). Back returns to the list. | | |
+| S3 | Open "Message list". | The screen draws, empty. It may stop (database queries are stubs). | | |
+| S4 | Open "Server list", then "New server". | Both draw. Typing an address works; saving may stop. | | |
+| S5 | Open "Message settings", then "Encryption settings". | Both draw. The algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs). | | |
+| S6 | Open "Sounds" and "Section (iPad)". | Each draws or stops. Sound rows may be blank. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
 ## ri-23 · An Android XML sample, converted (remaining-issues 19)
 
 Start from the launcher: **ri-23 · An Android XML sample, converted**, then **RecyclerViewSimple**. `Sources/Ri23RecyclerViewSimple/Generated/` is OneNative's SwiftUI, untouched, for Google's RecyclerViewSimple sample (android/views-widgets-samples, Apache License 2.0; the sample's files are in `shots/ri-23/android-sample-src/`, the conversion report is `shots/ri-23/conversion-report.md`), in a framework of its own because its screen is called `ActivityMainView`, as ri-13's is. The Android original runs in the Android demo app (**RecyclerViewSimple**), to put beside the iPhone: the sample's own layouts and adapter, names prefixed. This is the first run of an Android XML sample on a phone.

@@ -4,22 +4,22 @@ import RxRelay
 import RxSwift
 
 struct HomeViewControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
-    @StateObject private var viewModel = HomeViewModel.make()
-    @State private var snackbar = SnackbarHostState()
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel = HomeViewModel.make()
+    @State var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
     var uriHandler: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
-    @State private var screenTitle = ""
-    @State private var exampleTypeRelay = PublishRelay<HomeViewModel.ExampleType>()
-    @State private var testExampleRelay = PublishRelay<HomeViewModel.ExampleType>()
-    @State private var permissionCardTypeState: PermissionCardType? = nil
-    @State private var exampleCardCodeText = ""
-    @State private var exampleCardSelectedIndex = 0
-    @State private var exampleCardCopyMenu: [(String, () -> ())] = []
+    @State var screenTitle = ""
+    @State var exampleTypeRelay = PublishRelay<HomeViewModel.ExampleType>()
+    @State var testExampleRelay = PublishRelay<HomeViewModel.ExampleType>()
+    @State var permissionCardTypeState: PermissionCardType? = nil
+    @State var exampleCardCodeText = ""
+    @State var exampleCardSelectedIndex = 0
+    @State var exampleCardCopyMenu: [(String, () -> ())] = []
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScroll = rememberScrollState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScroll` are at least declared; replace its type and add the real logic manually.
     var screenScroll: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { screenScroll.animateScrollTo(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.

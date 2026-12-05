@@ -3,32 +3,32 @@ import RxRelay
 import RxSwift
 
 struct MessageListViewControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
+    @State var disposeBag = DisposeBag()
     // ONENATIVE-REVIEW (confidence: low): Local value `val viewModel: MessageListViewModel = viewModel(key = if (filtered) "group:${group.orEmpty()}" else null)` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `viewModel` are at least declared; replace its type and add the real logic manually.
     var viewModel: MessageListViewModel!
-    @State private var viewAll: String? = nil
-    @State private var viewAllOpen = false
-    @State private var snackbar = SnackbarHostState()
+    @State var viewAll: String? = nil
+    @State var viewAllOpen = false
+    @State var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
     var uriHandler: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
-    @State private var tableViewDeleted = PublishRelay<Any?>()
-    @State private var tableViewLoadMore = PublishRelay<Void>()
-    @State private var searchBarText = ""
-    @State private var screenTitle = ""
-    @State private var itemDeleteInGroupRelay = PublishRelay<MessageItemModel>()
-    @State private var refreshRelay = PublishRelay<Void>()
-    @State private var initialLoadRelay = PublishRelay<Void>()
-    @State private var reloadRelay = PublishRelay<Void>()
-    @State private var clearRelay = PublishRelay<MessageDeleteTimeRange>()
+    @State var tableViewDeleted = PublishRelay<Any?>()
+    @State var tableViewLoadMore = PublishRelay<Void>()
+    @State var searchBarText = ""
+    @State var screenTitle = ""
+    @State var itemDeleteInGroupRelay = PublishRelay<MessageItemModel>()
+    @State var refreshRelay = PublishRelay<Void>()
+    @State var initialLoadRelay = PublishRelay<Void>()
+    @State var reloadRelay = PublishRelay<Void>()
+    @State var clearRelay = PublishRelay<MessageDeleteTimeRange>()
     // ONENATIVE-REVIEW (confidence: low): Local value `val listState = androidx.compose.foundation.lazy.rememberLazyListState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `listState` are at least declared; replace its type and add the real logic manually.
     var listState: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { listState.animateScrollToItem(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
     var screenScrollToTop: (() -> ())!
-    @State private var hasFinishedInitialLoadingTransition = false
+    @State var hasFinishedInitialLoadingTransition = false
     // ONENATIVE-REVIEW (confidence: low): Local value `val finishInitialLoadingTransition: () -> Unit = { if (!hasFinishedInitialLoadingTransition) hasFinishedInitialLoadingTransition = true }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `finishInitialLoadingTransition` are at least declared; replace its type and add the real logic manually.
     var finishInitialLoadingTransition: (() -> ())!
     // ONENATIVE-REVIEW (confidence: low): Local value `val foregroundOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `foregroundOwner` are at least declared; replace its type and add the real logic manually.
@@ -41,9 +41,9 @@ struct MessageListViewControllerScreenView: View {
     //         UiAlerts.present(sheet)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `messageActions` are at least declared; replace its type and add the real logic manually.
     var messageActions: ((MessageItemModel, () -> ()) -> ())!
-    @State private var groupButtonTap = PublishRelay<Void>()
-    @State private var groupButtonSelected = false
-    @State private var groupButtonHidden = true
+    @State var groupButtonTap = PublishRelay<Void>()
+    @State var groupButtonSelected = false
+    @State var groupButtonHidden = true
     // ONENATIVE-REVIEW (confidence: low): Local value `val clearAlert: (MessageDeleteTimeRange) -> Unit = { range ->
     //         val alert = UIAlertController(null, "${"clearFrom".localized}\n${range.string}", UIAlertControllerStyle.Alert)
     //         alert.addAction(UIAlertAction("clear".localized, UIAlertActionStyle.Destructive) { clearRelay.accept(range) })
@@ -51,14 +51,14 @@ struct MessageListViewControllerScreenView: View {
     //         UiAlerts.present(alert)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `clearAlert` are at least declared; replace its type and add the real logic manually.
     var clearAlert: ((MessageDeleteTimeRange) -> ())!
-    @State private var tableViewSections: [Any?] = []
-    @State private var tableViewRefreshing = false
+    @State var tableViewSections: [Any?] = []
+    @State var tableViewRefreshing = false
     var onBack: () -> ()
     var navigate: (String) -> ()
     var group: String? = nil
     var filtered: Bool = false
 
-    @State private var deleteButtonMenuOpen = false
+    @State var deleteButtonMenuOpen = false
 
     var body: some View {
         VStack {

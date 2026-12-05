@@ -1,0 +1,38 @@
+import SwiftUI
+import Ri22Bark
+
+/// ri-22: the iPhone run of OneNative's remaining-issues ticket 18 (Bark, Bark iOS -> Android -> iOS).
+/// `Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark, untouched (conversion report: `shots/ri-22/conversion-report.md`); `Ri22BarkRoot` (in the framework) is the host that builds its
+/// eight whole screens and answers their navigation. Twelve screens are placeholders ("not ported yet") and are not in the list. Stubs the generator could not translate stop the screen that
+/// reaches them: that is what this run is for. There is no Android side for this feature yet.
+extension Feature {
+    static let ri22Bark = Feature(
+        id: "ri-22",
+        title: "Bark, round trip",
+        ticket: "remaining-issues 18",
+        summary: "Bark (an iOS app) converted to Android and back to SwiftUI by OneNative, untouched. Eight of its screens are translated whole and are listed in the app; the rest are placeholders. Some code is still a stub that stops the app: report where.",
+        steps: [
+            Step(id: "S1 · Opens",
+                 whatToDo: "Open \"Bark\".",
+                 whatYouShouldSee: "A list of eight screens: Home, Message list, Server list, New server, Message settings, Encryption settings, Sounds, Section (iPad). The app does not close."),
+            Step(id: "S2 · Home",
+                 whatToDo: "Open \"Home\" and look at it, then go back.",
+                 whatYouShouldSee: "Bark's home screen draws (or stops: say which). Going back returns to the list."),
+            Step(id: "S3 · Message list",
+                 whatToDo: "Open \"Message list\".",
+                 whatYouShouldSee: "The list screen draws, empty (no messages yet). It may stop: its database queries are stubs; say what you saw."),
+            Step(id: "S4 · Servers",
+                 whatToDo: "Open \"Server list\", then \"New server\".",
+                 whatYouShouldSee: "Both screens draw. Typing an address into New server works; saving it may stop."),
+            Step(id: "S5 · Settings",
+                 whatToDo: "Open \"Message settings\", then \"Encryption settings\".",
+                 whatYouShouldSee: "Both draw. The encryption screen's algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs)."),
+            Step(id: "S6 · Sounds",
+                 whatToDo: "Open \"Sounds\" and \"Section (iPad)\".",
+                 whatYouShouldSee: "Each draws or stops. The sound rows may be blank."),
+        ],
+        entries: [
+            Entry(id: "bark", title: "Bark") { AnyView(Ri22BarkRoot()) },
+        ]
+    )
+}

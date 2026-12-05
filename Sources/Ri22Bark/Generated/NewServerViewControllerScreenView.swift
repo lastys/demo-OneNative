@@ -3,22 +3,22 @@ import RxRelay
 import RxSwift
 
 struct NewServerViewControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
-    @StateObject private var viewModel = NewServerViewModel.make()
-    @State private var snackbar = SnackbarHostState()
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel = NewServerViewModel.make()
+    @State var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
     var scope: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
     var uriHandler: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
     var focusManager: Any?
-    @State private var addressTextFieldText = ""
+    @State var addressTextFieldText = ""
     // ONENATIVE-REVIEW (confidence: low): Local value `val addressTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `addressTextFieldFocus` are at least declared; replace its type and add the real logic manually.
     var addressTextFieldFocus: Any?
-    @State private var noticeLabelTap = PublishRelay<Void>()
-    @State private var doneButtonTap = PublishRelay<Void>()
-    @State private var scanButtonTap = PublishRelay<Void>()
-    @State private var viewDidAppearEvent = PublishRelay<Void>()
+    @State var noticeLabelTap = PublishRelay<Void>()
+    @State var doneButtonTap = PublishRelay<Void>()
+    @State var scanButtonTap = PublishRelay<Void>()
+    @State var viewDidAppearEvent = PublishRelay<Void>()
     // declined: @State private var addressTextFieldField = androidx.compose.ui.text.input.TextFieldValue(addressTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
     var navigate: (String) -> ()
