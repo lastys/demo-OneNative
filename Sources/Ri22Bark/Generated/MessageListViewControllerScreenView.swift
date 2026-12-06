@@ -27,10 +27,14 @@ struct MessageListViewControllerScreenView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val listState = androidx.compose.foundation.lazy.rememberLazyListState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `listState` are at least declared; replace its type and add the real logic manually.
     var listState: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { listState.animateScrollToItem(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
-    var screenScrollToTop: (() -> ())!
+    func screenScrollToTop() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     @State var hasFinishedInitialLoadingTransition = false
     // ONENATIVE-REVIEW (confidence: low): Local value `val finishInitialLoadingTransition: () -> Unit = { if (!hasFinishedInitialLoadingTransition) hasFinishedInitialLoadingTransition = true }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `finishInitialLoadingTransition` are at least declared; replace its type and add the real logic manually.
-    var finishInitialLoadingTransition: (() -> ())!
+    func finishInitialLoadingTransition() {
+        if !hasFinishedInitialLoadingTransition { hasFinishedInitialLoadingTransition = true }
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val foregroundOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `foregroundOwner` are at least declared; replace its type and add the real logic manually.
     var foregroundOwner: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val messageActions: (MessageItemModel, () -> Unit) -> Unit = { message, remove ->

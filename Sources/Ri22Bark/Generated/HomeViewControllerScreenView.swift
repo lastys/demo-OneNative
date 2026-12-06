@@ -23,7 +23,9 @@ struct HomeViewControllerScreenView: View {
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScroll = rememberScrollState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScroll` are at least declared; replace its type and add the real logic manually.
     var screenScroll: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { screenScroll.animateScrollTo(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
-    var screenScrollToTop: (() -> ())!
+    func screenScrollToTop() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val hasNotificationPermission: (UNAuthorizationStatus) -> Boolean = hasNotificationPermission@{ status ->
     //         status == UNAuthorizationStatus.authorized || status == UNAuthorizationStatus.provisional || status == UNAuthorizationStatus.ephemeral
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `hasNotificationPermission` are at least declared; replace its type and add the real logic manually.
@@ -45,7 +47,9 @@ struct HomeViewControllerScreenView: View {
     //             // a view with state is shown once its state is set
     //         }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `refreshNotificationPermission` are at least declared; replace its type and add the real logic manually.
-    var refreshNotificationPermission: (() -> ())!
+    func refreshNotificationPermission() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val enableNotifications: () -> Unit = enableNotifications@{
     //         scope.launch {
     //             val settings = UNUserNotificationCenter.current().notificationSettings()
@@ -65,7 +69,9 @@ struct HomeViewControllerScreenView: View {
     //             refreshNotificationPermission()
     //         }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `enableNotifications` are at least declared; replace its type and add the real logic manually.
-    var enableNotifications: (() -> ())!
+    func enableNotifications() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val updateExample: () -> Unit = updateExample@{
     //         val type = HomeViewModel.ExampleType.values().firstOrNull { rawCase -> rawCase.rawValue == exampleCardSelectedIndex }
     //         if (type == null) {
@@ -73,23 +79,31 @@ struct HomeViewControllerScreenView: View {
     //         }
     //         exampleTypeRelay.accept(type)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `updateExample` are at least declared; replace its type and add the real logic manually.
-    var updateExample: (() -> ())!
+    func updateExample() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyToClipboard: (String) -> Unit = copyToClipboard@{ text ->
     //         Clipboard.text = text
     //         scope.launch { _ = await snackbar.showSnackbar("Copy".localized) }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyToClipboard` are at least declared; replace its type and add the real logic manually.
-    var copyToClipboard: ((String) -> ())!
+    func copyToClipboard(_ text: String) {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyExample: () -> Unit = copyExample@{
     //         copyToClipboard(exampleCardCodeText)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyExample` are at least declared; replace its type and add the real logic manually.
-    var copyExample: (() -> ())!
+    func copyExample() {
+        copyToClipboard(exampleCardCodeText)
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val presentPermissionAlert: () -> Unit = presentPermissionAlert@{
     //         val alert = UIAlertController(title = "notificationPermissionOff".localized, message = "notificationPermissionAlertMessage".localized, preferredStyle = UIAlertControllerStyle.Alert)
     //         alert.addAction(UIAlertAction(title = "goToSettings".localized, style = UIAlertActionStyle.Default, handler = { enableNotifications() }))
     //         alert.addAction(UIAlertAction(title = "Cancel".localized, style = UIAlertActionStyle.Cancel))
     //         UiAlerts.present(alert)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `presentPermissionAlert` are at least declared; replace its type and add the real logic manually.
-    var presentPermissionAlert: (() -> ())!
+    func presentPermissionAlert() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val testExample: () -> Unit = testExample@{
     //         scope.launch {
     //             val settings = UNUserNotificationCenter.current().notificationSettings()
@@ -104,38 +118,56 @@ struct HomeViewControllerScreenView: View {
     //             testExampleRelay.accept(type)
     //         }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `testExample` are at least declared; replace its type and add the real logic manually.
-    var testExample: (() -> ())!
+    func testExample() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openServerList: () -> Unit = openServerList@{
     //         navigate("ServerListViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openServerList` are at least declared; replace its type and add the real logic manually.
-    var openServerList: (() -> ())!
+    func openServerList() {
+        navigate("ServerListViewController")
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openEncryptionSettings: () -> Unit = openEncryptionSettings@{
     //         navigate("CryptoSettingController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openEncryptionSettings` are at least declared; replace its type and add the real logic manually.
-    var openEncryptionSettings: (() -> ())!
+    func openEncryptionSettings() {
+        navigate("CryptoSettingController")
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openSounds: () -> Unit = openSounds@{
     //         navigate("SoundsViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openSounds` are at least declared; replace its type and add the real logic manually.
-    var openSounds: (() -> ())!
+    func openSounds() {
+        navigate("SoundsViewController")
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openDocumentation: () -> Unit = openDocumentation@{
     //         uriHandler.openSafe("paramsUrl".localized)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openDocumentation` are at least declared; replace its type and add the real logic manually.
-    var openDocumentation: (() -> ())!
+    func openDocumentation() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openFAQ: () -> Unit = openFAQ@{
     //         uriHandler.openSafe("faqUrl".localized)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openFAQ` are at least declared; replace its type and add the real logic manually.
-    var openFAQ: (() -> ())!
+    func openFAQ() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyAddressAndKey: () -> Unit = copyAddressAndKey@{
     //         copyToClipboard(ServerManager.shared.currentServer.addressAndKey)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyAddressAndKey` are at least declared; replace its type and add the real logic manually.
-    var copyAddressAndKey: (() -> ())!
+    func copyAddressAndKey() {
+        copyToClipboard(ServerManager.shared.currentServer.addressAndKey)
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyKey: () -> Unit = copyKey@{
     //         copyToClipboard(ServerManager.shared.currentServer.key)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyKey` are at least declared; replace its type and add the real logic manually.
-    var copyKey: (() -> ())!
+    func copyKey() {
+        copyToClipboard(ServerManager.shared.currentServer.key)
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val showQRCode: () -> Unit = showQRCode@{
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `showQRCode` are at least declared; replace its type and add the real logic manually.
-    var showQRCode: (() -> ())!
+    func showQRCode() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val refreshCopyMenu: () -> Unit = refreshCopyMenu@{
     //         val server = ServerManager.shared.currentServer
     //         val hasKey = !server.key.isEmpty()
@@ -144,7 +176,9 @@ struct HomeViewControllerScreenView: View {
     //         exampleCardCopyMenu = if (hasKey) menuItems.map { item -> item.title to { item.action() } } else emptyList()
     //         // the dropdown's items are announced by the dropdown
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `refreshCopyMenu` are at least declared; replace its type and add the real logic manually.
-    var refreshCopyMenu: (() -> ())!
+    func refreshCopyMenu() {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val resumeOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `resumeOwner` are at least declared; replace its type and add the real logic manually.
     var resumeOwner: Any?
     var onBack: () -> ()
