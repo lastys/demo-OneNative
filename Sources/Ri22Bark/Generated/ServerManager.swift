@@ -1,11 +1,11 @@
 import Foundation
 
 extension Server {
-    enum CodingKeys: String {
+    enum CodingKeys: String, CodingKey {
         case id
         case address
         case key
-        case name_ = "name"
+        case name
     }
 }
 

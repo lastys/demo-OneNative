@@ -81,9 +81,9 @@ final class ServerManager: Hashable {
                 let server = Server(id: String(describing: UUID()), address: address, key: key)
                 self.servers = []
                 self.addServer(server)
-                Settings.set(BarkSettingKey.currentServerId, server.id)
-                Settings.set(BarkSettingKey.currentServer, nil)
-                Settings.set(BarkSettingKey.key, nil)
+                Settings.put(BarkSettingKey.currentServerId, server.id)
+                Settings.put(BarkSettingKey.currentServer, nil)
+                Settings.put(BarkSettingKey.key, nil)
             }
         }
         do {
@@ -106,7 +106,7 @@ final class ServerManager: Hashable {
             } else {
             currentServer = servers.first!
         }
-        Settings.set(BarkSettingKey.currentServerId, serverId)
+        Settings.put(BarkSettingKey.currentServerId, serverId)
     }
 
     // from ServerManager.addServer
@@ -140,7 +140,7 @@ final class ServerManager: Hashable {
 
     // from ServerManager.saveServers
     func saveServers() {
-        Settings.set(BarkSettingKey.servers, self.servers)
+        Settings.put(BarkSettingKey.servers, self.servers)
     }
 
     // from ServerManager.register
