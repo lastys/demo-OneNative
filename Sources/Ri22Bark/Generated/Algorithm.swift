@@ -45,7 +45,7 @@ struct AESCryptoModel {
 
     // from AESCryptoModel.validate
     static func validate(cryptoFields: CryptoSettingFields) throws -> String {
-        let algorithm = Algorithm.allCases.first { rawCase in rawCase.rawValue == cryptoFields.algorithm }
+        let algorithm = Algorithm.allCases.first(where: { rawCase in rawCase.rawValue == cryptoFields.algorithm })
         guard let algorithm else {
             throw StringError("Invalid algorithm")
         }

@@ -31,7 +31,7 @@ final class Client: Hashable {
     var currentTabPage: TabPage {
         get {
             guard let tabBarController = self.currentTabBarController else { return TabPage.unknown }
-            return TabPage.allCases.first { $0.rawValue == tabBarController.selectedIndex } ?? TabPage.unknown
+            return TabPage.allCases.first(where: { $0.rawValue == tabBarController.selectedIndex }) ?? TabPage.unknown
         }
         set(value) {
             guard let tabBarController = self.currentTabBarController else { return }

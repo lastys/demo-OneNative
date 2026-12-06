@@ -21,7 +21,7 @@ class Message: Object {
     // from Message.type
     var type: BodyType {
         guard let bodyType = bodyType else { return BodyType.plainText }
-        return BodyType.allCases.first { $0.rawValue == bodyType } ?? BodyType.plainText
+        return BodyType.allCases.first(where: { $0.rawValue == bodyType }) ?? BodyType.plainText
     }
 }
 

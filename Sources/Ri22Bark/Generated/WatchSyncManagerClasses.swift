@@ -41,7 +41,7 @@ final class WatchSyncManager: Hashable {
 
     // from WatchSyncManager.handleCopyAction
     func handleCopyAction(_ message: [String: Any]) -> Bool {
-        if (!(WatchSyncAction.allCases.first { rawCase in rawCase.rawValue == message[Key.type] as? String ?? "" } == WatchSyncAction.copyAddressAndKey)) {
+        if (!(WatchSyncAction.allCases.first(where: { rawCase in rawCase.rawValue == message[Key.type] as? String ?? "" }) == WatchSyncAction.copyAddressAndKey)) {
             return false
         }
         let value = message[Key.payload] as? String

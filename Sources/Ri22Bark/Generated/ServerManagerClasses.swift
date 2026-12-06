@@ -2,7 +2,7 @@ import Foundation
 import RxRelay
 import RxSwift
 
-final class Server: Hashable {
+final class Server: Hashable, Codable {
     static func == (lhs: Server, rhs: Server) -> Bool { lhs === rhs }
     func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
@@ -24,10 +24,8 @@ final class Server: Hashable {
     }
 
     // from Server.host
-    // ONENATIVE-REVIEW (confidence: low): not translated — a JVM/Android-platform-qualified reference (e.g. `java.util.X`, `android.Y`) with no Swift equivalent. Original Kotlin:
-    // android.net.Uri.parse(address).host ?: ""
     var host: String {
-        fatalError("TODO: port from Kotlin")
+        URL(string: address)?.host ?? ""
     }
 
     // from Server.displayName
@@ -63,6 +61,37 @@ final class ServerManager: Hashable {
     static let shared: ServerManager = ServerManager()
 
     init() {
+        var servers: [Server] = []
+        do {
+            let savedServers = Settings.getAs([Server].self, BarkSettingKey.servers)
+            if let savedServers = savedServers {
+                servers = savedServers
+            }
+        }
+        if servers.count <= 0 {
+            servers = [Server(id: String(describing: UUID()), address: defaultServer, key: "")]
+        }
+        self.servers = servers
+        let initialServer = servers[0]
+        self.currentServer = initialServer
+        do {
+            let key = Settings.get(String.self, BarkSettingKey.key)
+            if let key = key {
+                let address = Settings.get(String.self, BarkSettingKey.currentServer) ?? defaultServer
+                let server = Server(id: String(describing: UUID()), address: address, key: key)
+                self.servers = []
+                self.addServer(server)
+                Settings.set(BarkSettingKey.currentServerId, server.id)
+                Settings.set(BarkSettingKey.currentServer, nil)
+                Settings.set(BarkSettingKey.key, nil)
+            }
+        }
+        do {
+            let currentServerId = Settings.get(String.self, BarkSettingKey.currentServerId)
+            if let currentServerId = currentServerId {
+                self.setCurrentServer(currentServerId)
+            }
+        }
     }
 
     // from ServerManager.dispose
@@ -72,15 +101,12 @@ final class ServerManager: Hashable {
 
     // from ServerManager.setCurrentServer
     func setCurrentServer(_ serverId: String) {
-        // declined (no iOS form): `Settings[` has no iOS counterpart. The Swift that was here:
-        // if let server = servers.first { $0.id == serverId } {
-        // currentServer = server
-        // } else {
-        // currentServer = servers.first!
-        // }
-        // Settings[BarkSettingKey.currentServerId] = serverId
-        // 
-        fatalError("declined (no iOS form): Settings[")
+        if let server = servers.first(where: { $0.id == serverId }) {
+            currentServer = server
+            } else {
+            currentServer = servers.first!
+        }
+        Settings.set(BarkSettingKey.currentServerId, serverId)
     }
 
     // from ServerManager.addServer
@@ -114,10 +140,7 @@ final class ServerManager: Hashable {
 
     // from ServerManager.saveServers
     func saveServers() {
-        // declined (no iOS form): `Settings[` has no iOS counterpart. The Swift that was here:
-        // Settings[BarkSettingKey.servers] = self.servers
-        // 
-        fatalError("declined (no iOS form): Settings[")
+        Settings.set(BarkSettingKey.servers, self.servers)
     }
 
     // from ServerManager.register

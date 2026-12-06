@@ -13,7 +13,7 @@ final class CryptoSettingViewModel: ObservableObject {
 
     func transform(input: Input) -> Output {
         let showSnackbar = PublishRelay<String>()
-        let modeList = input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it } }.map { $0.modes }
+        let modeList = input.algorithmChanged.compactMap { it in Algorithm.allCases.first(where: { rawCase in rawCase.rawValue == it }) }.map { $0.modes }
         let paddingList = input.modeChanged.map { mode in
     if (mode == "GCM") {
         return ["noPadding"]
@@ -21,7 +21,7 @@ final class CryptoSettingViewModel: ObservableObject {
         return ["pkcs7"]
     }
 }
-        let keyLength = Observable.merge([Observable.just(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it.algorithm }?.keyLength }.asObservable(), input.algorithmChanged.compactMap { it in Algorithm.allCases.first { rawCase in rawCase.rawValue == it }?.keyLength }.asObservable()])
+        let keyLength = Observable.merge([Observable.just(dependencies.settingFieldRelay.value).compactMap { $0 }.compactMap { it in Algorithm.allCases.first(where: { rawCase in rawCase.rawValue == it.algorithm })?.keyLength }.asObservable(), input.algorithmChanged.compactMap { it in Algorithm.allCases.first(where: { rawCase in rawCase.rawValue == it })?.keyLength }.asObservable()])
         let done = input.done.filter { fields in
     do {
         try AESCryptoModel.validate(cryptoFields: fields)
