@@ -259,6 +259,7 @@ private fun FeatureScreen(feature: FeatureInfo, run: RunResults, onBack: () -> U
             }
         }
         item { SectionLabel("Start") }
+        if (entries.isEmpty()) item { Text("This feature has no Android side yet: the Android app of the round trip (Bark) is not part of this demo, so there is nothing to start here. Run it on the iPhone.", color = c.inkSoft, fontSize = 13.sp) }
         items(entries) { entry ->
             Column(
                 Modifier.fillMaxWidth().background(c.accent, RoundedCornerShape(28.dp)).clickable { onStart(entry) }.padding(horizontal = 20.dp, vertical = 12.dp),
