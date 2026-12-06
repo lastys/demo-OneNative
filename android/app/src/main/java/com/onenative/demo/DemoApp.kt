@@ -77,6 +77,10 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // ri-22: the Bark app keeps its settings and messages in its own storage, and takes pictures of codes and files through activity results registered here
+        com.onenative.barksrc.support.AppStorage.init(applicationContext)
+        com.onenative.barksrc.screens.CodeScanner.attach(this)
+        com.onenative.barksrc.screens.DocumentPicker.attach(this)
         setContent { DemoTheme { DemoApp() } }
     }
 }

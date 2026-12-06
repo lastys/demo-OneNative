@@ -4,7 +4,7 @@ import Ri22Bark
 /// ri-22: the iPhone run of OneNative's remaining-issues ticket 18 (Bark, Bark iOS -> Android -> iOS).
 /// `Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark, untouched (conversion report: `shots/ri-22/conversion-report.md`); `Ri22BarkRoot` (in the framework) is the host that builds its
 /// eight whole screens and answers their navigation. Twelve screens are placeholders ("not ported yet") and are not in the list. Stubs the generator could not translate stop the screen that
-/// reaches them: that is what this run is for. There is no Android side for this feature yet.
+/// reaches them: that is what this run is for. The Android app of the round trip (`android/.../com/onenative/barksrc`, OneNative's Kotlin for Bark; only the `R` imports of three files name this app's resources) runs in the Android demo app: Start Bark.
 extension Feature {
     static let ri22Bark = Feature(
         id: "ri-22",

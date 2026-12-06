@@ -232,7 +232,7 @@ Anything that looks wrong: screenshot it, name the step in Notes and say what yo
 
 ## ri-22 · Bark, round trip (remaining-issues 18)
 
-Start from the launcher: **ri-22 · Bark, round trip**, then **Bark**. `Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched (conversion report: `shots/ri-22/conversion-report.md`); `Ri22BarkRoot` is the host written for the run: a list of the eight screens that were translated whole, each pushed on a navigation stack. Twelve other screens are placeholders and are not listed. The Swift compiled on 2026-12-05 (Xcode 26.6); this is the first run. Some code is still a stub that stops the app when it is reached (`BarkApi.parameters`, the Realm queries, `AESCryptoModel.iv` and `decrypt`, `MarkdownText.configuration`, the DropDown view): when a screen stops, write the step and what you saw in Notes. There is no Android side for this feature yet.
+Start from the launcher: **ri-22 · Bark, round trip**, then **Bark**. `Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS), untouched (conversion report: `shots/ri-22/conversion-report.md`); `Ri22BarkRoot` is the host written for the run: a list of the eight screens that were translated whole, each pushed on a navigation stack. Twelve other screens are placeholders and are not listed. The Swift compiled on 2026-12-05 (Xcode 26.6); this is the first run. Some code is still a stub that stops the app when it is reached (`BarkApi.parameters`, the Realm queries, `AESCryptoModel.iv` and `decrypt`, `MarkdownText.configuration`, the DropDown view): when a screen stops, write the step and what you saw in Notes. The Android app of the round trip runs in the Android demo app (**Start Bark**), to put beside the iPhone: its Service, History and Settings tabs and its server and sound screens.
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
@@ -244,6 +244,8 @@ Start from the launcher: **ri-22 · Bark, round trip**, then **Bark**. `Sources/
 | S6 | Open "Sounds" and "Section (iPad)". | Each draws or stops. Sound rows may be blank. | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+Emulator side (run by Claude on this PC, 2026-12-06): Start Bark in the Android demo app: the Service tab draws (the server title, the notification card, the usage examples with the curl text for the current server, Server List / Encryption Settings / Custom Sounds, Docs) and so does the History tab (empty); no crash in logcat. Screenshots: `shots/ri-22/android-home.png`, `android-history.png`. Not every screen was tapped through. 39 members of the Android app are declined stubs (`shots/ri-22/android-conversion-report.md`).
 
 ## ri-23 · An Android XML sample, converted (remaining-issues 19)
 

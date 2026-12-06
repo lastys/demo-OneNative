@@ -85,6 +85,9 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-20" -> listOf(
         AndroidEntry("Code screen", "The storyboard as OneNative converted it to Compose: a navigation host with Home and Detail; Continue navigates only when the field is not empty, and the field takes only letters and digits.") { com.onenative.ri20.screens.Ri20MainNavScreen() },
     )
+    "ri-22" -> listOf(
+        AndroidEntry("Start Bark", "The Android app of the round trip (OneNative's Kotlin for Bark, Bark iOS -> Android): its tabs Service, History and Settings, the server and sound screens. The iPhone's converted SwiftUI is compared with it.") { com.onenative.barksrc.ui.theme.BarkSrcTheme { com.onenative.barksrc.AppShell() } }
+    )
     "ri-23" -> listOf(
         AndroidEntry("RecyclerViewSimple", "The sample as it is: a RecyclerView of the 13 flower names read from the string-array, each row one TextView at 50 dp (no separators, no insets).") { com.onenative.ri23.Ri23RecyclerViewSimple() }
     )
