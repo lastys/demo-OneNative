@@ -1,8 +1,10 @@
 import SwiftUI
 import RxDataSources
 import RxRelay
+import RxSwift
 
 struct MessageSettingsViewControllerScreenView: View {
+    @State var disposeBag = DisposeBag()
     @StateObject var viewModel = MessageSettingsViewModel.make()
     @State var snackbar = SnackbarHostState()
     // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
@@ -69,7 +71,43 @@ struct MessageSettingsViewControllerScreenView: View {
             }
         }
             .task {
-                // ContentResolver.openInputStream not translated, see the report
+                let actions = (
+            backupOrRestoreActionRelay.asObservable().filter { if case .export = $0 { return true }; return false }.map { _ in () }.asDriver(onErrorDriveWith: .empty()),
+            backupOrRestoreActionRelay.asObservable().compactMap { if case .`import`(let value) = $0 { return value }; return nil }.asDriver(onErrorDriveWith: .empty()),
+        )
+        tableViewSelected.asObservable().filter { if case .backup = $0 { return true }; return false }.asObservable().subscribe(onNext: {
+            let sheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+            sheet.addAction(UIAlertAction(title: "export".localized, style: .default, handler: { _ in backupOrRestoreActionRelay.accept(BackupOrRestoreActionEnum.export) }))
+            sheet.addAction(UIAlertAction(title: "import".localized, style: .default, handler: { _ in Task {
+                    // declined (no iOS form): `DocumentPicker.open`
+                    // let picked = DocumentPicker.open(["application/json"])
+                    // declined (no iOS form): `picked`
+                    // let bytes = (picked == nil ? nil : nil)
+                    // declined (no iOS form): `bytes`
+                    // if bytes != nil { backupOrRestoreActionRelay.accept(BackupOrRestoreActionEnum.import(Data(bytes))) }
+                } }))
+            sheet.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
+            OneNativeAlerts.present(sheet)
+        }).disposed(by: disposeBag)
+        let output = viewModel.transform(input: MessageSettingsViewModel.Input(itemSelected: tableViewSelected.asObservable().compactMap { $0 as? MessageSettingItem }.asDriver(onErrorDriveWith: .empty()), deviceToken: Client.shared.deviceToken.asDriver(onErrorDriveWith: .empty()), backupAction: actions.0, restoreAction: actions.1, viewDidAppear: viewDidAppearEvent.map { _ in () }, archiveSettingRelay: ArchiveSettingRelay.shared.isArchiveRelay))
+        output.settings.drive(onNext: { settings in
+            headers = []
+            footers = []
+            for section in settings {
+                headers = headers + [section.model.header]
+                footers = footers + [section.model.footer]
             }
+        }).disposed(by: disposeBag)
+        output.settings.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
+        output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
+        output.copyDeviceToken.drive(onNext: { deviceToken in
+            Clipboard.text = deviceToken
+            Task { _ = await snackbar.showSnackbar("Copy".localized) }
+        }).disposed(by: disposeBag)
+        // left out (a Kotlin form the Swift translation does not write): output.exportData.drive(onNext: { data in
+        await Task.yield()
+        viewDidAppearEvent.accept(())
+            
+}
     }
 }

@@ -4,7 +4,7 @@ final class CryptoSettingManager: Hashable {
     static func == (lhs: CryptoSettingManager, rhs: CryptoSettingManager) -> Bool { lhs === rhs }
     func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    let defaults: UserDefaults = UserDefaults(suiteName: "group.bark")!
+    let defaults: UserDefaults = (UserDefaults(suiteName: "group.bark") ?? UserDefaults.standard)
     static let shared: CryptoSettingManager = CryptoSettingManager()
 
     init() {

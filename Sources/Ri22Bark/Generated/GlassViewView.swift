@@ -7,7 +7,11 @@ struct GlassViewView<Content: View>: View {
     @ViewBuilder var content: () -> Content
 
     var body: some View {
-        ZStack(alignment: .topLeading) {}
+        ZStack(alignment: .topLeading) {
+            content()
+        }
             .background(legacyBackgroundColor ?? Color(BKColor.background.secondary))
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .overlay(RoundedRectangle(cornerRadius: cornerRadius).stroke(Color(BKColor.home.legacyBorder), lineWidth: 0.5))
     }
 }
