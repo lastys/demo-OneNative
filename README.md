@@ -64,4 +64,4 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 
 ## ri-22 · Bark round trip
 
-`Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS, OneNative c7babd5e, see `shots/ri-22/conversion-report.md`), untouched, in the framework target `Ri22Bark`. It compiled on 2026-12-05 (build #43) and is now an app dependency: the feature ri-22 (`Features/Ri22Bark/`) opens `Ri22BarkRoot`, a host that lists the eight whole screens. Codemagic's step "Probe Ri22Bark" still builds the framework alone.
+`Sources/Ri22Bark/Generated/` is OneNative's Swift for Bark (Bark iOS -> Android -> iOS, OneNative c7babd5e, see `shots/ri-22/conversion-report.md`), untouched, in the framework target `Ri22Bark`. It compiled on 2026-12-05 (build #43) and is now an app dependency: the feature ri-22 (`Features/Ri22Bark/`) opens `Ri22BarkRoot`, a host that lists the eight whole screens. A compiler error in the framework fails the app build itself (there is no separate probe step any more).
