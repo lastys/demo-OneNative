@@ -72,10 +72,10 @@ struct MessageSettingsViewControllerScreenView: View {
         }
             .task {
                 let actions = (
-            backupOrRestoreActionRelay.asObservable().filter { if case .export = $0 { return true }; return false }.map { _ in () }.asDriver(onErrorDriveWith: .empty()),
-            backupOrRestoreActionRelay.asObservable().compactMap { if case .`import`(let value) = $0 { return value }; return nil }.asDriver(onErrorDriveWith: .empty()),
+            backupOrRestoreActionRelay.asObservable().filter { if let item = $0 as? BackupOrRestoreActionEnum, case .export = item { return true }; return false }.map { _ in () }.asDriver(onErrorDriveWith: .empty()),
+            backupOrRestoreActionRelay.asObservable().compactMap { if let item = $0 as? BackupOrRestoreActionEnum, case .`import`(let value) = item { return value }; return nil }.asDriver(onErrorDriveWith: .empty()),
         )
-        tableViewSelected.asObservable().filter { if case .backup = $0 { return true }; return false }.asObservable().subscribe(onNext: {
+        tableViewSelected.asObservable().filter { if let item = $0 as? MessageSettingItem, case .backup = item { return true }; return false }.asObservable().subscribe(onNext: { _ in
             let sheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
             sheet.addAction(UIAlertAction(title: "export".localized, style: .default, handler: { _ in backupOrRestoreActionRelay.accept(BackupOrRestoreActionEnum.export) }))
             sheet.addAction(UIAlertAction(title: "import".localized, style: .default, handler: { _ in Task {
