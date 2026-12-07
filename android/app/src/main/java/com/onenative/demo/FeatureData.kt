@@ -249,12 +249,12 @@ val features: List<FeatureInfo> = listOf(
         passedOn = null,
         iosEntries = listOf("Bark"),
         steps = listOf(
-            StepInfo("S1 · Opens", "Open \"Bark\".", "A list of eight screens: Home, Message list, Server list, New server, Message settings, Encryption settings, Sounds, Section (iPad). The app does not close."),
-            StepInfo("S2 · Home", "Open \"Home\" and look at it, then go back.", "Bark's home screen draws (or stops: say which). Going back returns to the list."),
-            StepInfo("S3 · Message list", "Open \"Message list\".", "The list screen draws, empty (no messages yet). It may stop: its database queries are stubs; say what you saw."),
-            StepInfo("S4 · Servers", "Open \"Server list\", then \"New server\".", "Both screens draw. Typing an address into New server works; saving it may stop."),
-            StepInfo("S5 · Settings", "Open \"Message settings\", then \"Encryption settings\".", "Both draw. The encryption screen's algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs)."),
-            StepInfo("S6 · Sounds", "Open \"Sounds\" and \"Section (iPad)\".", "Each draws or stops. The sound rows may be blank."),
+            StepInfo("S1 · Opens", "Open \"Bark\".", "Bark opens on its Service tab (the server title, the notification card, the usage examples, Server List / Encryption Settings / Custom Sounds, Docs) with the tabs Service, History Message and Settings at the bottom, as the Android app does. The app does not close."),
+            StepInfo("S2 · Home", "Look at the Service tab; tap the GET, POST and JSON examples.", "Bark's home screen draws (or stops: say which). Going back returns to the list."),
+            StepInfo("S3 · Message list", "Open the History Message tab.", "The list screen draws, empty (no messages yet). It may stop: its database queries are stubs; say what you saw."),
+            StepInfo("S4 · Servers", "On the Service tab tap Server List.", "Both screens draw. Typing an address into New server works; saving it may stop."),
+            StepInfo("S5 · Settings", "Open the Settings tab; then, on the Service tab, tap Encryption Settings.", "Both draw. The encryption screen's algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs)."),
+            StepInfo("S6 · Sounds", "On the Service tab tap Custom Sounds.", "Each draws or stops. The sound rows may be blank."),
         ),
     ),
     FeatureInfo(

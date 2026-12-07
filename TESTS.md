@@ -236,12 +236,12 @@ Start from the launcher: **ri-22 · Bark, round trip**, then **Bark**. `Sources/
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| S1 | Open "Bark". | A list of eight screens: Home, Message list, Server list, New server, Message settings, Encryption settings, Sounds, Section (iPad). The app does not close. | | |
-| S2 | Open "Home", look, go back. | Bark's home screen draws (or stops: say which). Back returns to the list. | | |
-| S3 | Open "Message list". | The screen draws, empty. It may stop (database queries are stubs). | | |
-| S4 | Open "Server list", then "New server". | Both draw. Typing an address works; saving may stop. | | |
-| S5 | Open "Message settings", then "Encryption settings". | Both draw. The algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs). | | |
-| S6 | Open "Sounds" and "Section (iPad)". | Each draws or stops. Sound rows may be blank. | | |
+| S1 | Open "Bark". | Bark opens on its Service tab (the server title, the notification card, the usage examples, Server List / Encryption Settings / Custom Sounds, Docs) with the tabs Service, History Message and Settings at the bottom, as the Android app does. The app does not close. | | |
+| S2 | Look at the Service tab; tap the GET, POST and JSON examples. | Bark's home screen draws (or stops: say which). Back returns to the list. | | |
+| S3 | Open the History Message tab. | The screen draws, empty. It may stop (database queries are stubs). | | |
+| S4 | On the Service tab tap Server List. | Both draw. Typing an address works; saving may stop. | | |
+| S5 | Open the Settings tab; then, on the Service tab, tap Encryption Settings. | Both draw. The algorithm, mode and key fields take input; computing the IV or decrypting stops (stubs). | | |
+| S6 | On the Service tab tap Custom Sounds. | Each draws or stops. Sound rows may be blank. | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
 
