@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Memos</string>
+    <string name="new_memo_short">New memo</string>
+    <string name="new_memo_long">Write a new memo</string>
+</resources>

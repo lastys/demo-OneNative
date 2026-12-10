@@ -46,5 +46,6 @@ extension Feature {
         .ri21StoryboardCells,
         .ri22Bark,
         .ri23RecyclerViewSimple,
+        .ri24SwiftInterface,
     ]
 }

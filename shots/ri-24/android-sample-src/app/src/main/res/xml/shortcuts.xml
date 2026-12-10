@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="new_memo" android:enabled="true" android:shortcutShortLabel="@string/new_memo_short" android:shortcutLongLabel="@string/new_memo_long">
+        <intent android:action="android.intent.action.VIEW" android:data="onenativedemo://ri24/new" android:targetPackage="com.onenative.ri24" android:targetClass="com.onenative.ri24.MainActivity" />
+    </shortcut>
+</shortcuts>

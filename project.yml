@@ -45,6 +45,7 @@ targets:
         product: RealmSwift
         embed: true
       - target: Ri23RecyclerViewSimple
+      - target: Ri24SwiftInterface
     info:
       path: Sources/OneNativeDemo/Info.plist
       properties:
@@ -58,6 +59,11 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
+        # ri-24: the App Shortcut "New memo" opens onenativedemo://ri24/new, the URI of the Android shortcut it was converted from.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.onenative.demo
+            CFBundleURLSchemes:
+              - onenativedemo
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo
@@ -81,6 +87,25 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri16jetnews
         PRODUCT_NAME: Ri16JetNews
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  # ri-24: OneNative's Swift for a small Android app (Room, a ViewModel, an App Shortcut), untouched, in a framework of its own (it has its own AppDatabase, ViewModelScope and
+  # AppDependencies, as other converted apps do). Its App Intents are in the app target, where App Shortcuts must be.
+  Ri24SwiftInterface:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri24SwiftInterface
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri24swiftinterface
+        PRODUCT_NAME: Ri24SwiftInterface
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"

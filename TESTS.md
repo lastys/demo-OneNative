@@ -262,3 +262,24 @@ Anything that looks wrong: screenshot it, name the step in Notes and say what yo
 Emulator side (run by Claude on this PC, 2026-12-03): the original in the Android demo app (**RecyclerViewSimple**): the thirteen names in order, one line each at 50 dp, no separators, the text in the sample theme's grey (the iPhone's is the default black: a known colour difference). Screenshot: `shots/ri-23/android-run.png`.
 
 Parity (reported by the user, 2026-12-04): the Android original and the iPhone looked the same.
+
+## ri-24 · SwiftData, App Intents and the macros (remaining-issues 22)
+
+Start from the launcher: **ri-24 · SwiftData, App Intents and the macros**, then **Memos** or **Fonts (UIKit table)**. `Sources/Ri24SwiftInterface/Generated/` and `Sources/OneNativeDemo/Features/Ri24SwiftInterface/Generated/AppIntents.swift` are OneNative's Swift, untouched, for a small Android app written for this run (a Room entity and DAO, a ViewModel, a screen and a static App Shortcut; its files are in `shots/ri-24/android-sample-src/`, the conversion report is `shots/ri-24/conversion-report.md`): Room became SwiftData (`@Model`, `#Predicate`, `FetchDescriptor`), the shortcut an App Intent with an AppShortcutsProvider. Only the generated `@main` app is not copied. `Ri24SwiftInterfaceRoot.swift` (written for the run) adds a lab with `@Query`, `@Observable`, `LabeledContent`, `Section(content:footer:)`, `#Preview` and a UIKit table of font designs.
+
+What this checks: OneNative type-checks generated Swift on Windows against its own interface of Apple's APIs. All of this feature's Swift passed that check with 0 errors before the push; **the Xcode build is the check that Apple's SDK agrees** (a build error here would be an API the interface declares wrongly), and the steps check that the converted SwiftData code behaves as the Android original. The Android original runs in the Android demo app (**Memos**).
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| B | The Codemagic / GitHub Actions build. | The app builds (the framework Ri24SwiftInterface compiles under Apple's compiler). | | |
+| S1 | Open "Memos". Add "Milk", then "Apples". | The field empties after each Add. The list shows Apples, then Milk (sorted by title). Memos 2. | | |
+| S2 | Swipe left on Milk, tap Pin. | An orange pin on Milk. Both Pinned counts show 1. | | |
+| S3 | Swipe left on Apples, tap Delete. | Only Milk is left, pinned. Memos 1, both Pinned counts 1. | | |
+| S4 | Close the app completely, reopen, open "Memos". | Milk is still there and pinned; "Pinned (#Predicate)" 1. "Pinned (the ViewModel's count)" shows 0 until the next Pin or Delete (the ViewModel only counts after those, on Android too). | | |
+| S5 | Tap "Tap" three times. | "Taps (@Observable)" goes 1, 2, 3; the footer says "Numbers: 1 3". | | |
+| S6 | With "Memos" open, go Home, search for "New memo" (or the Shortcuts app under OneNative Demo) and run it. | "New memo" is an action of OneNative Demo; running it returns to "Memos" with a new memo "From the shortcut". | | |
+| U1 | Open "Fonts (UIKit table)". | Four taller rows: "Default 0123", "Serif 0123" (serifs), "Rounded 0123", "Monospaced 0123", semibold; tapping does not highlight. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+Emulator side (run by Claude on this PC, 2026-12-11): the original in the Android demo app (**Memos**): Milk and Apples added and listed by title (Apples first), Milk pinned (Pinned 1, the ViewModel's count 1), Apples deleted (Memos 1); after a force-stop and relaunch Milk is still there and pinned, the ViewModel's count 0 until the next action. Screenshot: `shots/ri-24/android-run.png`.
