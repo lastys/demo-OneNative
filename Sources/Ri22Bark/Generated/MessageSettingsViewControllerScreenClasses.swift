@@ -173,7 +173,7 @@ struct ArchiveSettingCellRow: View {
                 Text("defaultArchiveSettings".localized)
             }
             Spacer()
-            Toggle("", isOn: $checked)
+            Toggle("", isOn: Binding(get: { item.on.value }, set: { item.on.accept($0) }))
         }
     }
 }
