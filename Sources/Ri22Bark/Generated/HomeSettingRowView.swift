@@ -15,7 +15,7 @@ struct HomeSettingRowView: View {
         HStack(alignment: .center, spacing: 0) {
             GlassViewView(cornerRadius: 8, legacyBackgroundColor: legacyBackgroundColor) {
                 ZStack(alignment: .center) {
-                    Image(systemName: "questionmark.circle")
+                    Image(systemName: icon)
                         .frame(width: 18, height: 18)
                 }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)

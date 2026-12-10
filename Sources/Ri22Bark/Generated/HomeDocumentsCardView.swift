@@ -6,7 +6,9 @@ struct HomeDocumentsCardView: View {
 
     var body: some View {
         GlassViewView {
-            Section("documentsAndExamples".localized) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("documentsAndExamples".localized)
+                    .font(.subheadline)
                 Spacer()
                     .frame(height: 6)
                 Text("documentsAndExamplesDetail".localized)

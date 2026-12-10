@@ -22,7 +22,7 @@ struct HomeGlassButtonView: View {
                             .foregroundColor(tintColor)
                     }
                     if let icon = icon {
-                        Image(systemName: "questionmark.circle")
+                        Image(systemName: icon)
                             .accessibilityLabel(title ?? "")
                             .frame(width: 20, height: 20)
                     }

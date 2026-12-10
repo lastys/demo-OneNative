@@ -18,7 +18,9 @@ struct HomePermissionCardView: View {
                     .frame(width: 44, height: 44)
                 Spacer()
                     .frame(width: 12)
-                Section(type.title) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(type.title)
+                        .font(.subheadline)
                     Spacer()
                         .frame(height: 2)
                     Text(type.detail)

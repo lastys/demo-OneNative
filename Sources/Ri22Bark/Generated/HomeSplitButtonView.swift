@@ -32,7 +32,7 @@ struct HomeSplitButtonView: View {
                 .padding(.vertical, 12)
                 .background(Color(BKColor.home.divider))
             ZStack(alignment: .center) {
-                Image(systemName: "questionmark.circle")
+                Image(systemName: "chevron.down")
                     .frame(width: 18, height: 18)
                 EmptyView()
             }

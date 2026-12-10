@@ -50,7 +50,13 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
     var body: some View {
         if case let .label(item_text)? = (item as? MessageSettingItem) {
             let text = item_text
-            EmptyView()
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(text ?? "")")
+                }
+                Spacer()
+            }
+                .onTapGesture { onSelect(item)  }
             Divider()
         }
         else {
@@ -78,7 +84,14 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                         let title = item_title
                         let text = item_text
                         let textColor = item_textColor
-                        EmptyView()
+                        HStack(alignment: .center, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(title ?? "")")
+                            }
+                            Spacer()
+                            Text("\(text ?? "")")
+                        }
+                            .onTapGesture { onSelect(item)  }
                         Divider()
                     }
                     else {
@@ -155,7 +168,13 @@ struct ArchiveSettingCellRow: View {
     @ObservedObject var item: ArchiveSettingCellViewModel
 
     var body: some View {
-        EmptyView()
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("defaultArchiveSettings".localized)
+            }
+            Spacer()
+            Toggle("", isOn: $checked)
+        }
     }
 }
 
@@ -165,7 +184,14 @@ struct MutableTextCellRow: View {
     @ObservedObject var item: MutableTextCellViewModel
 
     var body: some View {
-        EmptyView()
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(item.title ?? "")")
+            }
+            Spacer()
+            // declined (no iOS form): `.observedText()`
+            // Text(item.text.observedText())
+        }
     }
 }
 

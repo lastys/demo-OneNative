@@ -10,7 +10,9 @@ struct HomeExampleCardView: View {
 
     var body: some View {
         GlassViewView {
-            Section("usageExamples".localized) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("usageExamples".localized)
+                    .font(.subheadline)
                 ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
                         ZStack(alignment: .topLeading) {
