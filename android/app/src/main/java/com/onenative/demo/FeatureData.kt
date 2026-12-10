@@ -277,7 +277,7 @@ val features: List<FeatureInfo> = listOf(
         ticket = "remaining-issues 22",
         summary = "A Room database and an App Shortcut converted by OneNative to SwiftData and App Intents, untouched, with a lab screen that uses @Query, #Predicate, @Observable, LabeledContent and a UIKit table of font designs. All of it type-checked on Windows against OneNative's interface; the build checks that Xcode agrees. The Android original runs in the Android demo app.",
         direction = Direction.AndroidToIos,
-        passedOn = null,
+        passedOn = "2026-12-11",
         iosEntries = listOf("Memos", "Fonts (UIKit table)"),
         steps = listOf(
             StepInfo("S1 · Add", "Open \"Memos\". Type \"Milk\" and tap Add, then type \"Apples\" and tap Add.", "The field empties after each Add. Under \"Memos, by title\": Apples, then Milk (sorted by title, not by the order you added them). Memos shows 2."),

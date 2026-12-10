@@ -35,7 +35,7 @@ extension Feature {
         "ri-21": (.iosToAndroid, .passed("2026-12-02")),
         "ri-22": (.androidToIos, .waiting),
         "ri-23": (.androidToIos, .waiting),
-        "ri-24": (.androidToIos, .waiting),
+        "ri-24": (.androidToIos, .passed("2026-12-11")),
     ]
 
     var direction: Direction { Feature.runInfo[id]?.0 ?? .iosToAndroid }
