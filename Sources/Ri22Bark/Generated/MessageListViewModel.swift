@@ -164,7 +164,7 @@ final class MessageListViewModel: ObservableObject {
         })
         let queryState = Observable.combineLatest(filterGroups.asObservable(), searchText.asObservable()) { a, b in (a, b) }
         let initialLoad = input.initialLoad.asObservable().map { _ in () }
-        let messageTypeChanged = input.groupToggleTap.compactMap { 
+        let messageTypeChanged = input.groupToggleTap.compactMap { _ in
     self.type = self.type == MessageListType.group ? MessageListType.list : MessageListType.group
     return self.type
 }

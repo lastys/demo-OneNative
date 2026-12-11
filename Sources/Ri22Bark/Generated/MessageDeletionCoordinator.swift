@@ -5,14 +5,7 @@ enum MessageDeletionCoordinator {
 
     // from MessageDeletionCoordinator.delete
     static func delete(ids: [String]) {
-        if (!(!ids.isEmpty)) {
-            return
-        }
-        let realm = try! Realm()
-        let messages = realm.objects(Message.self).filter("id IN %@", ids)
-        let imageUrls = deleteInCurrentRealm(messages: messages, in: realm)
-        WidgetHistorySnapshotStore.shared.refreshFromRealmAsync()
-        removeImageCaches(imageUrls: imageUrls)
+        fatalError("Port from Swift: delete")
     }
 
     // from MessageDeletionCoordinator.removeImageCaches

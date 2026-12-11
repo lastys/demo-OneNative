@@ -69,7 +69,7 @@ struct CryptoSettingControllerScreenView: View {
                                 // declined (no iOS form): `keyTextFieldField`
                                 // TextField(keyTextFieldPlaceholder, text: $keyTextFieldField)
                                 // .frame(maxWidth: .infinity)
-                                    // dropped (the value was not translated): .focusRequester(keyTextFieldFocus)
+                                    /* declined (no iOS form): .focusRequester(keyTextFieldFocus) */
                                 Button(action: { copyButtonTap.accept(()) }) {
                                     Text("copyExample".localized)
                                 }

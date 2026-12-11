@@ -66,22 +66,20 @@ struct AESCryptoModel {
     }
 
     // from AESCryptoModel.iv
-    // ONENATIVE-REVIEW (confidence: low): not translated — a Kotlin collection-builder call (e.g. `listOf(...)`, `mapOf(...)`) with no Swift equivalent this pass translates. Original Kotlin:
-    // val fields = `for`
-    //             if (!(listOf("CBC", "GCM").contains(fields.mode))) {
-    //                 return ""
-    //             }
-    //             val expectIVLength = mapOf("CBC" to 16, "GCM" to 12)[fields.mode] ?: 0
-    //             val ivField = fields.iv
-    //             if (ivField == null) {
-    //                 throw StringError(swiftFormat("enterIv".localized, expectIVLength))
-    //             }
-    //             if (!(ivField.count == expectIVLength)) {
-    //                 throw StringError(swiftFormat("enterIv".localized, expectIVLength))
-    //             }
-    //             return ivField
-    static func iv(`for`: CryptoSettingFields) -> String {
-        fatalError("TODO: port from Kotlin")
+    static func iv(`for`: CryptoSettingFields) throws -> String {
+        let fields = `for`
+        if (!(["CBC", "GCM"].contains(fields.mode))) {
+            return ""
+        }
+        let expectIVLength = ["CBC": 16, "GCM": 12][fields.mode] ?? 0
+        let ivField = fields.iv
+        guard let ivField else {
+            throw StringError(swiftFormat("enterIv".localized, expectIVLength))
+        }
+        if (!(ivField.count == expectIVLength)) {
+            throw StringError(swiftFormat("enterIv".localized, expectIVLength))
+        }
+        return ivField
     }
 
     // from AESCryptoModel.invoke
@@ -91,7 +89,7 @@ struct AESCryptoModel {
         let selfPadding: Padding
         let selfAes: AES
         let key = try AESCryptoModel.validate(cryptoFields: cryptoFields)
-        let iv = AESCryptoModel.iv(for: cryptoFields)
+        let iv = try AESCryptoModel.iv(for: cryptoFields)
         let mode: BlockMode
         switch cryptoFields.mode {
         case "CBC":

@@ -42,7 +42,7 @@ class StateRestoringTabBarContr: Hashable {
         }
         set(value) {
             // declined (no iOS form): `TabBarState`
-            // if ((0..<TabBarState.count).contains(value) && value != TabBarState.selectedIndex) {
+            // if (value in 0..<TabBarState.count && value != TabBarState.selectedIndex) {
             // TabBarState.select(value)
             // }
         }

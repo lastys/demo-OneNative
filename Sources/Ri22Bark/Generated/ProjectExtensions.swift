@@ -19,23 +19,19 @@ extension BarkApi {
         return URL(string: ServerManager.shared.currentServer.address)!
     }
     var parameters: [String: Any]? {
-        // declined: the body has no Swift form this pass translates
-        // when (this) {
-        // is BarkApi.register -> {
-        // val key = (this as BarkApi.register).key
-        // val devicetoken = (this as BarkApi.register).devicetoken
-        // val deviceType = "ios"
-        // var params: MutableMap<String, Any> = mutableMapOf("devicetoken" to devicetoken, "device_type" to deviceType)
-        // key?.let { key ->
-        // params["key"] = key
-        // }
-        // return params
-        // }
-        // else -> {
-        // return null
-        // }
-        // }
-        fatalError("Port from Kotlin: parameters")
+        switch self {
+        case .register(_, let self_key, let self_devicetoken):
+            let key = self_key
+            let devicetoken = self_devicetoken
+            let deviceType = "ios"
+            var params: [String: Any] = ["devicetoken": devicetoken, "device_type": deviceType]
+            if let key = key {
+                params["key"] = key
+            }
+            return params
+        default:
+            return nil
+        }
     }
     var path: String {
         switch self {
@@ -88,7 +84,29 @@ extension Date {
         return formatter.string(from: self) ?? ""
     }
     func agoFormatString() -> String {
-        fatalError("Port from Swift: agoFormatString")
+        let clendar = NSCalendar(calendarIdentifier: NSCalendar.Identifier.gregorian)
+        let cps = clendar?.components([NSCalendar.Unit.hour, NSCalendar.Unit.minute, NSCalendar.Unit.second, NSCalendar.Unit.day, NSCalendar.Unit.month, NSCalendar.Unit.year], from: self, to: Date(), options: NSCalendar.Options.wrapComponents)
+        let year = cps!.year!
+        let month = cps!.month!
+        let day = cps!.day!
+        let hour = cps!.hour!
+        let minute = cps!.minute!
+        if (year > 0 || month > 0 || day > 0 || hour > 12) {
+            return formatString("yyyy-MM-dd HH:mm")
+        }
+        if (hour > 1) {
+            return formatString("HH:mm")
+        }
+        if (hour > 0) {
+            if (minute > 0) {
+                return "timeMinHourAgo".localized(hour, minute)
+            }
+            return "timeHourAgo".localized
+        }
+        if (minute > 1) {
+            return "timeMinAgo".localized
+        }
+        return "timeJustNow".localized
     }
     var dayBefore: Date {
         return Calendar.current.date(byAdding: Calendar.Component.day, value: -1, to: startOfDay)!
@@ -102,11 +120,20 @@ extension Date {
     var endOfDay: Date {
         return Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: self)!
     }
+    static var yesterday: Date {
+        return Date().dayBefore
+    }
+    static var lastHour: Date {
+        return Calendar.current.date(byAdding: Calendar.Component.hour, value: -1, to: Date())!
+    }
+    static var lastMonth: Date {
+        return Calendar.current.date(byAdding: Calendar.Component.month, value: -1, to: Date())!
+    }
 }
 
 extension Object {
     func toDictionary() -> [String: Any] {
-        // declined: the body has no Swift form this pass translates
+        // declined: the body uses a loop
         // var dicProps = mutableMapOf<String, Any>()
         // this.objectSchema.properties.forEach() { property ->
         // if (property.isArray) {
@@ -114,20 +141,20 @@ extension Object {
         // for (obj in this.dynamicList(property.name)) {
         // arr.add(obj.toDictionary())
         // }
-        // dicProps[property.name] = arr as Any
+        // dicProps[property.name] = arr.asAnyObject()
         // } else {
         // run {
-        // val value = this[property.name] as? Object
+        // val value = this[property.name] as? RealmObject
         // if (value != null) {
-        // dicProps[property.name] = value.toDictionary() as Any
+        // dicProps[property.name] = value.toDictionary().asAnyObject()
         // } else {
         // run {
         // val value = this[property.name] as? Date
         // if (value != null) {
-        // dicProps[property.name] = Int64(value.timeIntervalSince1970) as Any
+        // dicProps[property.name] = Int64(value.timeIntervalSince1970).asAnyObject()
         // } else {
         // val value = this[property.name]
-        // dicProps[property.name] = value as Any
+        // dicProps[property.name] = value.asAnyObject()
         // }
         // }
         // }

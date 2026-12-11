@@ -113,18 +113,16 @@ struct AttributedStringWalker: MarkupWalker {
     }
 
     // from AttributedStringWalker.visitCodeBlock
-    // ONENATIVE-REVIEW (confidence: low): not translated — a Kotlin collection-builder call (e.g. `listOf(...)`, `mapOf(...)`) with no Swift equivalent this pass translates. Original Kotlin:
-    // if (attributedString.length > 0 && !attributedString.string.hasSuffix("\n\n")) {
-    //             attributedString.append(NSAttributedString(string = "\n\n", attributes = attributes))
-    //         }
-    //         var currentAttributes = attributes
-    //         currentAttributes[NSAttributedString.Key.font] = UIFont.monospacedSystemFont(ofSize = configuration.baseFont.pointSize, weight = UIFont.Weight.regular)
-    //         currentAttributes[NSAttributedString.Key.foregroundColor] = configuration.codeBlockTextColor
-    //         currentAttributes[NSAttributedString.Key.backgroundColor] = configuration.codeBackgroundColor
-    //         attributedString.append(NSAttributedString(string = codeBlock.code, attributes = currentAttributes))
-    //         attributedString.append(NSAttributedString(string = "\n", attributes = mapOf(NSAttributedString.Key.font to configuration.baseFont)))
     mutating func visitCodeBlock(_ codeBlock: CodeBlock) {
-        fatalError("TODO: port from Kotlin")
+        if (attributedString.length > 0 && !attributedString.string.hasSuffix("\n\n")) {
+            attributedString.append(NSAttributedString(string: "\n\n", attributes: attributes))
+        }
+        var currentAttributes = attributes
+        currentAttributes[NSAttributedString.Key.font] = UIFont.monospacedSystemFont(ofSize: configuration.baseFont.pointSize, weight: UIFont.Weight.regular)
+        currentAttributes[NSAttributedString.Key.foregroundColor] = configuration.codeBlockTextColor
+        currentAttributes[NSAttributedString.Key.backgroundColor] = configuration.codeBackgroundColor
+        attributedString.append(NSAttributedString(string: codeBlock.code, attributes: currentAttributes))
+        attributedString.append(NSAttributedString(string: "\n", attributes: [NSAttributedString.Key.font: configuration.baseFont]))
     }
 
     // from AttributedStringWalker.visitHeading

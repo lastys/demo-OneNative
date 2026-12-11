@@ -28,7 +28,7 @@ struct HomeFlatButtonView: View {
             }
         }
             .opacity((!enabled ? 0.45 : (pressed ? 0.78 : 1)))
-            .clipShape(shape)
+            /* declined (no iOS form): .clip(shape) */
             .background(Color(BKColor.home.legacyButton))
             .border(Color(BKColor.home.legacyBorder), width: 0.5)
             .onTapGesture { if (enabled) { onClick() } }

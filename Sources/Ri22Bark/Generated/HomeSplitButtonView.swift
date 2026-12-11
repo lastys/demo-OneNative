@@ -42,7 +42,7 @@ struct HomeSplitButtonView: View {
         }
             .fixedSize(horizontal: false, vertical: true)
             .opacity(!enabled ? 0.45 : 1)
-            .clipShape(shape)
+            /* declined (no iOS form): .clip(shape) */
             .background(Color(BKColor.home.legacyButton))
             .border(Color(BKColor.home.legacyBorder), width: 0.5)
     }

@@ -63,7 +63,8 @@ public struct Ri22BarkRoot: View {
             CryptoSettingControllerScreenView(
                 onBack: back, navigate: go,
                 dependencies: CryptoSettingViewModel.Dependencies(
-                    settingFieldRelay: BehaviorRelay<CryptoSettingFields?>(value: CryptoSettingManager.shared.fields),
+                    // The regenerated Bark (2026-12-11) no longer declares Bark's CryptoSettingManager (nothing converted reads it), so the screen starts with no saved fields.
+                    settingFieldRelay: BehaviorRelay<CryptoSettingFields?>(value: nil),
                     deviceKey: Driver.just(""),
                     serverAddress: Driver.just("https://api.day.app")))
         case .sounds: SoundsViewControllerScreenView(onBack: back, navigate: go, dependencies: SoundsViewModel.Dependencies(soundFileStorage: DocumentsSoundStorage()))

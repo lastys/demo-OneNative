@@ -1,5 +1,6 @@
 import Foundation
 import RxRelay
+import UIKit
 import UserNotifications
 
 final class Client: Hashable {
@@ -42,11 +43,17 @@ final class Client: Hashable {
     // from Client.registerForRemoteNotifications
     func registerForRemoteNotifications() {
         let center = UNUserNotificationCenter.current()
-        Task { _ = try? await center.requestAuthorization(options: [UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert]) }
+        center.requestAuthorization(options: [UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert]) { granted, _ in
+            if (granted) {
+                return dispatch_sync_safely_main_queue() { UIApplication.shared.registerForRemoteNotifications() }
+            } else {
+                return print("没有打开推送")
+            }
+        }
     }
 
     // from Client.openUrl
-    // ONENATIVE-REVIEW (confidence: low): not translated — a Kotlin collection-builder call (e.g. `listOf(...)`, `mapOf(...)`) with no Swift equivalent this pass translates. Original Kotlin:
+    // ONENATIVE-REVIEW (confidence: low): not translated — an `if` used as a value with no `else`. Original Kotlin:
     // if (listOf("http", "https").contains(url.scheme?.lowercased() ?: "")) {
     //             UIApplication.shared.open(url, options = mapOf(UIApplication.OpenExternalURLOptionsKey.universalLinksOnly to true)) { success ->
     //                 if (!success) {

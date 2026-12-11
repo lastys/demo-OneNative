@@ -58,6 +58,7 @@ final class ServerManager: Hashable {
     var servers: [Server] = []
     var currentServer: Server!
     let currentServerUpdateRelay: PublishRelay<Server> = PublishRelay<Server>()
+    var dispose: Disposable? = nil
     static let shared: ServerManager = ServerManager()
 
     init() {
@@ -92,11 +93,6 @@ final class ServerManager: Hashable {
                 self.setCurrentServer(currentServerId)
             }
         }
-    }
-
-    // from ServerManager.dispose
-    var dispose: Any? {
-        fatalError("Port from Swift: dispose")
     }
 
     // from ServerManager.setCurrentServer
@@ -151,7 +147,7 @@ final class ServerManager: Hashable {
     // from ServerManager.syncAllServers
     // ONENATIVE-REVIEW (confidence: low): not translated — the body uses `try`/`catch`. Original Kotlin:
     // val token: String?
-    //         val token = token
+    //         token = deviceToken ?: Client.shared.deviceToken.value
     //         if (token == null) {
     //             return
     //         }
@@ -172,7 +168,7 @@ final class ServerManager: Hashable {
     //                 }
     //             }.catch() { flowOf(Pair(server, null)) }
     //         }
-    //         dispose = Observable.merge(apis).subscribe() { result ->
+    //         dispose = Observable.merge(apis).subscribe(onNext = { result ->
     //             run {
     //                 val key = result.second
     //                 if (key != null) {
@@ -182,7 +178,7 @@ final class ServerManager: Hashable {
     //                     }
     //                 }
     //             }
-    //         }
+    //         })
     func syncAllServers(_ deviceToken: String? = nil) {
         fatalError("TODO: port from Kotlin")
     }

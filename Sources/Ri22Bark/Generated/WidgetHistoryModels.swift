@@ -9,7 +9,7 @@ enum WidgetHistoryConstants {
     static let bodyCharacterLimit = 500
 }
 
-struct WidgetHistoryMessage: Hashable, Codable {
+struct WidgetHistoryMessage: Hashable {
     let id: String
     let group: String?
     let title: String?
@@ -19,7 +19,7 @@ struct WidgetHistoryMessage: Hashable, Codable {
     let createDate: Date
 }
 
-struct WidgetHistorySnapshot: Codable {
+struct WidgetHistorySnapshot {
     let messages: [WidgetHistoryMessage]
 
     // from WidgetHistorySnapshot.availableGroups

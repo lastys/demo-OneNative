@@ -5,7 +5,7 @@ enum WatchSyncRequest: String {
     case serverList
 }
 
-enum WatchSyncAction: String, CaseIterable {
+enum WatchSyncAction: String {
     case copyAddressAndKey
 }
 
