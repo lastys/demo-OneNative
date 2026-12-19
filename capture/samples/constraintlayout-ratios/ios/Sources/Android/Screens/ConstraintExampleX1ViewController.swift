@@ -40,11 +40,11 @@ class ConstraintExampleX1ViewController: UIViewController {
     private let button14ViewChain2 = UILayoutGuide()
     private let button14ViewChain3 = UILayoutGuide()
     private let button14ViewChain4 = UILayoutGuide()
-    private let button7ViewChain0 = UILayoutGuide()
-    private let button7ViewChain1 = UILayoutGuide()
-    private let button7ViewChain2 = UILayoutGuide()
-    private let button7ViewChain3 = UILayoutGuide()
-    private let button7ViewChain4 = UILayoutGuide()
+    private let button7ViewVerticalChain0 = UILayoutGuide()
+    private let button7ViewVerticalChain1 = UILayoutGuide()
+    private let button7ViewVerticalChain2 = UILayoutGuide()
+    private let button7ViewVerticalChain3 = UILayoutGuide()
+    private let button7ViewVerticalChain4 = UILayoutGuide()
     private let button8ViewChain0 = UILayoutGuide()
     private let button8ViewChain1 = UILayoutGuide()
     private let button8ViewChain2 = UILayoutGuide()
@@ -164,11 +164,11 @@ class ConstraintExampleX1ViewController: UIViewController {
         view.addLayoutGuide(button14ViewChain2)
         view.addLayoutGuide(button14ViewChain3)
         view.addLayoutGuide(button14ViewChain4)
-        view.addLayoutGuide(button7ViewChain0)
-        view.addLayoutGuide(button7ViewChain1)
-        view.addLayoutGuide(button7ViewChain2)
-        view.addLayoutGuide(button7ViewChain3)
-        view.addLayoutGuide(button7ViewChain4)
+        view.addLayoutGuide(button7ViewVerticalChain0)
+        view.addLayoutGuide(button7ViewVerticalChain1)
+        view.addLayoutGuide(button7ViewVerticalChain2)
+        view.addLayoutGuide(button7ViewVerticalChain3)
+        view.addLayoutGuide(button7ViewVerticalChain4)
         view.addLayoutGuide(button8ViewChain0)
         view.addLayoutGuide(button8ViewChain1)
         view.addLayoutGuide(button8ViewChain2)
@@ -282,20 +282,20 @@ class ConstraintExampleX1ViewController: UIViewController {
             button14ViewChain4.widthAnchor.constraint(equalTo: button14ViewChain0.widthAnchor),
             button14ViewChain4.leftAnchor.constraint(equalTo: button26View.rightAnchor),
             button14ViewChain4.rightAnchor.constraint(equalTo: view.rightAnchor),
-            button7ViewChain0.topAnchor.constraint(equalTo: textView6View.bottomAnchor),
-            button7View.topAnchor.constraint(equalTo: button7ViewChain0.bottomAnchor),
-            button7ViewChain1.heightAnchor.constraint(equalTo: button7ViewChain0.heightAnchor),
-            button7ViewChain1.topAnchor.constraint(equalTo: button7View.bottomAnchor),
-            button5View.topAnchor.constraint(equalTo: button7ViewChain1.bottomAnchor),
-            button7ViewChain2.heightAnchor.constraint(equalTo: button7ViewChain0.heightAnchor),
-            button7ViewChain2.topAnchor.constraint(equalTo: button5View.bottomAnchor),
-            button4View.topAnchor.constraint(equalTo: button7ViewChain2.bottomAnchor),
-            button7ViewChain3.heightAnchor.constraint(equalTo: button7ViewChain0.heightAnchor),
-            button7ViewChain3.topAnchor.constraint(equalTo: button4View.bottomAnchor),
-            button14View.topAnchor.constraint(equalTo: button7ViewChain3.bottomAnchor),
-            button7ViewChain4.heightAnchor.constraint(equalTo: button7ViewChain0.heightAnchor),
-            button7ViewChain4.topAnchor.constraint(equalTo: button14View.bottomAnchor),
-            button7ViewChain4.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            button7ViewVerticalChain0.topAnchor.constraint(equalTo: textView6View.bottomAnchor),
+            button7View.topAnchor.constraint(equalTo: button7ViewVerticalChain0.bottomAnchor),
+            button7ViewVerticalChain1.heightAnchor.constraint(equalTo: button7ViewVerticalChain0.heightAnchor),
+            button7ViewVerticalChain1.topAnchor.constraint(equalTo: button7View.bottomAnchor),
+            button5View.topAnchor.constraint(equalTo: button7ViewVerticalChain1.bottomAnchor),
+            button7ViewVerticalChain2.heightAnchor.constraint(equalTo: button7ViewVerticalChain0.heightAnchor),
+            button7ViewVerticalChain2.topAnchor.constraint(equalTo: button5View.bottomAnchor),
+            button4View.topAnchor.constraint(equalTo: button7ViewVerticalChain2.bottomAnchor),
+            button7ViewVerticalChain3.heightAnchor.constraint(equalTo: button7ViewVerticalChain0.heightAnchor),
+            button7ViewVerticalChain3.topAnchor.constraint(equalTo: button4View.bottomAnchor),
+            button14View.topAnchor.constraint(equalTo: button7ViewVerticalChain3.bottomAnchor),
+            button7ViewVerticalChain4.heightAnchor.constraint(equalTo: button7ViewVerticalChain0.heightAnchor),
+            button7ViewVerticalChain4.topAnchor.constraint(equalTo: button14View.bottomAnchor),
+            button7ViewVerticalChain4.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             button8ViewChain0.topAnchor.constraint(equalTo: textView6View.bottomAnchor),
             button8View.topAnchor.constraint(equalTo: button8ViewChain0.bottomAnchor),
             button8ViewChain1.heightAnchor.constraint(equalTo: button8ViewChain0.heightAnchor),
