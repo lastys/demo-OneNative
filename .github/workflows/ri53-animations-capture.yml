@@ -44,7 +44,7 @@ jobs:
         run: |
           [ -d captures ] || exit 0
           rm -rf captures/ios/frames
-          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='*.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
 
   jetnews:
     runs-on: macos-latest
@@ -69,6 +69,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Python for the measures
+        run: python3 -m pip install pillow numpy > /dev/null
       - name: Build the app
         working-directory: ${{ env.SAMPLE }}/android
         run: |
@@ -91,17 +93,12 @@ jobs:
           script: bash capture/samples/compose-animations/android-capture.sh capture/samples/compose-animations/android/app/build/outputs/apk/debug/app-debug.apk
       - name: Measure the frames
         run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 -m pip install pillow numpy > /dev/null
-          mkdir -p captures/android/frames
-          ffmpeg -loglevel error -i captures/android/recording.mp4 -vf fps=30 captures/android/frames/frame-%05d.png
-          python3 "$SAMPLE/analyze.py" captures/android/frames 3 captures/android/measures.csv | tee captures/android/summary.txt || true
-          rm -rf captures/android/frames
-          # the recording at one pixel per point (dp), kept in the log for measuring elsewhere
-          ffmpeg -loglevel error -i captures/android/recording.mp4 -vf "fps=30,scale=trunc(iw/6)*2:-2" -c:v libx264 -crf 16 -pix_fmt yuv420p -an captures/android/small.mp4
+          python3 "$SAMPLE/analyze.py" captures/android/shots 3 captures/android/measures.csv | tee captures/android/summary.txt || true
+          rm -rf captures/android/shots
       - name: Captures in the log (base64 tar)
         if: always()
         run: |
           [ -d captures ] || exit 0
-          rm -rf captures/android/frames
-          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='*.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          rm -rf captures/android/frames captures/android/shots
+          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"

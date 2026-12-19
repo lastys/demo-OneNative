@@ -3,7 +3,7 @@
 
   analyze.py <frames-dir> <pixels-per-point> <out.csv>
 
-<frames-dir> holds frame-00001.png ... extracted at 30 fps. Each animated thing is drawn in a colour of its own:
+<frames-dir> holds frame-00001.png ... extracted at 30 fps, or <milliseconds>.png screenshots named by the time they were taken. Each animated thing is drawn in a colour of its own:
   red     A: a Transition handed to a child (GrowingBar), its height 20 -> 140 over 1 s, linear
   green   B: an Animatable (ScalingBox), a 40 box scaled 1 -> 3 over 1 s, linear: its side 40 -> 120
   blue    C: keyframes in an infinite transition (SpinningBar), a 120 x 20 bar at 0 -> 90 (0.5 s) -> 135 (1.5 s) -> 180 (2 s), repeated
@@ -45,9 +45,14 @@ def columns(m):
     return out
 
 rows = []
-for i, path in enumerate(sorted(glob.glob(os.path.join(frames_dir, "frame-*.png")))):
+paths = sorted(glob.glob(os.path.join(frames_dir, "frame-*.png")))
+timed = not paths
+if timed:
+    paths = sorted(glob.glob(os.path.join(frames_dir, "*.png")), key=lambda p: int(os.path.basename(p)[:-4]))
+    first = int(os.path.basename(paths[0])[:-4]) if paths else 0
+for i, path in enumerate(paths):
     a = np.asarray(Image.open(path).convert("RGB"))
-    t = i / FPS
+    t = (int(os.path.basename(path)[:-4]) - first) / 1000.0 if timed else i / FPS
     red = bbox(mask(a, (200, 255), (0, 70), (0, 70)))
     green = bbox(mask(a, (0, 70), (140, 225), (0, 70)))
     blue = bbox(mask(a, (0, 70), (0, 70), (200, 255)))
@@ -68,8 +73,11 @@ for i, path in enumerate(sorted(glob.glob(os.path.join(frames_dir, "frame-*.png"
 rest = next((r["red_h"] for r in rows if r["red_h"]), None)
 t0 = next((r["t"] for r in rows if r["red_h"] and rest and r["red_h"] > rest + 1.5), None)
 if t0 is None:
-    print("no start found (the red bar never grew); red heights by second:", [ (round(r["t"], 1), r["red_h"]) for r in rows[::30] ])
+    print("no start found (the red bar never grew); red heights:", [(round(r["t"], 2), r["red_h"]) for r in rows][:60])
     sys.exit(1)
+if timed:
+    first_grown = next(r for r in rows if r["t"] == t0)
+    if first_grown["red_h"] < 139: t0 = first_grown["t"] - (first_grown["red_h"] - 20) / 120.0   # the bar grows 120 in 1 s, linearly
 # the bubbles' top at rest is where their box starts: their y is measured from it
 tops = [min(r[f"bubble{k}_y"] for r in rows if r[f"bubble{k}_y"] is not None and r["t"] >= t0) if any(r[f"bubble{k}_y"] is not None for r in rows) else 0 for k in range(3)]
 
