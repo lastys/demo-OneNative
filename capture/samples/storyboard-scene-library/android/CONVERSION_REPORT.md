@@ -20,19 +20,19 @@ Generated: `LibraryNavScreen.kt`
 
 Generated: `ListViewControllerScreen.kt`
 
-- **[Medium]** ListViewController: safe area — Constraints to the safe area add the window's `WindowInsets.safeContent` of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
+- **[Medium]** ListViewController: safe area — Constraints to the safe area add the window's system bar and display cutout insets (`WindowInsets.systemBars.union(WindowInsets.displayCutout)`, UIKit's safe area; not the gesture areas) of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
 
 ## DetailViewController  _(from `Library.storyboard`)_
 
 Generated: `DetailViewControllerScreen.kt`
 
-- **[Medium]** DetailViewController: safe area — Constraints to the safe area add the window's `WindowInsets.safeContent` of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
+- **[Medium]** DetailViewController: safe area — Constraints to the safe area add the window's system bar and display cutout insets (`WindowInsets.systemBars.union(WindowInsets.displayCutout)`, UIKit's safe area; not the gesture areas) of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
 
 ## AboutViewController  _(from `Library.storyboard`)_
 
 Generated: `AboutViewControllerScreen.kt`
 
-- **[Medium]** AboutViewController: safe area — Constraints to the safe area add the window's `WindowInsets.safeContent` of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
+- **[Medium]** AboutViewController: safe area — Constraints to the safe area add the window's system bar and display cutout insets (`WindowInsets.systemBars.union(WindowInsets.displayCutout)`, UIKit's safe area; not the gesture areas) of that edge to their constant, measured at run time (zero where the activity is not drawn edge-to-edge, as UIKit's are zero without a notch or bar). A constraint to the screen's own edge adds nothing.
 - **[Medium]** Storyboard Library: scene AboutViewController — Library.storyboard names no initial view controller, so it is a library of scenes that the app's code instantiates by storyboard identifier. This scene is joined to no other by a segue, so it is a screen of its own; where the Swift code shows it, call this composable.
 
 ## BadgeView  _(from `BadgeView.xib`)_
