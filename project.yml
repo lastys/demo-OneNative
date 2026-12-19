@@ -47,6 +47,13 @@ targets:
       - target: Ri23RecyclerViewSimple
       - target: Ri24SwiftInterface
       - target: Ri31Logic
+      # ri-29: the notes, models and tabs samples before and after OneNative's round trip (iOS to Android to iOS), one framework each.
+      - target: Ri29NotesOriginal
+      - target: Ri29NotesRoundTrip
+      - target: Ri29ModelsOriginal
+      - target: Ri29ModelsRoundTrip
+      - target: Ri29TabsOriginal
+      - target: Ri29TabsRoundTrip
     info:
       path: Sources/OneNativeDemo/Info.plist
       properties:
@@ -107,6 +114,110 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri31logic
         PRODUCT_NAME: Ri31Logic
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  # ri-29: OneNative's notes, models and tabs samples (A) and what `OneNative roundtrip` wrote back for them (A', iOS to Android to iOS), untouched. Six frameworks: the
+  # samples share names (ContentView, Note, Message, Kind), and A' keeps the models' names (Note, Message, Server, Kind), so each version of each sample is a framework of its own.
+  Ri29NotesOriginal:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/NotesOriginal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29notesoriginal
+        PRODUCT_NAME: Ri29NotesOriginal
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  Ri29NotesRoundTrip:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/NotesRoundTrip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29notesroundtrip
+        PRODUCT_NAME: Ri29NotesRoundTrip
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  Ri29ModelsOriginal:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/ModelsOriginal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29modelsoriginal
+        PRODUCT_NAME: Ri29ModelsOriginal
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  Ri29ModelsRoundTrip:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/ModelsRoundTrip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29modelsroundtrip
+        PRODUCT_NAME: Ri29ModelsRoundTrip
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  Ri29TabsOriginal:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/TabsOriginal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29tabsoriginal
+        PRODUCT_NAME: Ri29TabsOriginal
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  Ri29TabsRoundTrip:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri29/TabsRoundTrip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri29tabsroundtrip
+        PRODUCT_NAME: Ri29TabsRoundTrip
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"

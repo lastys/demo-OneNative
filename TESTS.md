@@ -288,6 +288,24 @@ Emulator side (run by Claude on this PC, 2026-12-11): the original in the Androi
 
 Parity (reported by the user, 2026-12-11): ri-24 passed: the app built under Xcode with the ri-24 framework (Apple's compiler accepts what OneNative's interface accepted), and the steps ran as listed.
 
+## ri-29 · Round trip: iOS to Android and back to iOS (remaining-issues 29)
+
+Start from the launcher: **ri-29 · Round trip: iOS to Android and back to iOS**, then **Notes**, **Models**, **Tabs** or **Structure report**. `OneNative roundtrip <project> --no-build` (OneNative master 67e4111) converted OneNative's notes, models and tabs samples (A, `OneNative.Tests/Fixtures/Projects`) to Android (B) and back to iOS (A'), and compared A with A' by structure: 0 differences for all three (notes 21 facts, models 12, tabs 9). `Sources/Ri29/` holds each sample twice, untouched: `<Sample>Original/Original/` is A and `<Sample>RoundTrip/Generated/` is A', six frameworks (the samples share names). Only their `@main` apps are left out (the tabs original's is cut from `TabsApp.swift`); each framework's one written file is its root, what that app's window showed. Each sample's page has a switch at the top: Original, Round trip, or Both (A above A'). The report page lists every fact the comparison counted, with how many times A, B and A' have it (`Ri29Facts.swift`, the three structure files copied).
+
+What this checks: A' has never been compiled (the PC has no `swiftc`, so the round trip ran with `--no-build`), so **the build is the first type-check of the round-tripped Swift**; the phone is the first time anyone uses it. The structure comparison counts screens, controls, texts, rows, navigation and model fields, not icons, styles or whether a tap works, so R1 to R3 check what it cannot. The Android demo app shows B, the middle step (**Notes**, **Models** and **Tabs** under ri-29, `android/.../ri29notes`, `ri29models`, `ri29tabs`, the Kotlin as OneNative wrote it).
+
+Expected from reading A' (findings if the phone confirms them): on the round-tripped notes, tapping Hello should not open the detail, because `.navigationDestination` is attached to the `NavigationStack` instead of inside it, and the row's tap pushes the route without setting `selectedNote` first (the Kotlin sets it), so the detail would force-unwrap `nil` if it were reached. On tabs, the Settings tab's gear icon is already gone in B (an empty Android icon), the Home icon comes back as `house.fill`, and the Form comes back as one rounded card.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| B | The GitHub Actions build of the IPA. | The app builds: the frameworks Ri29NotesRoundTrip, Ri29ModelsRoundTrip and Ri29TabsRoundTrip compile under Apple's compiler. | | |
+| R1 | Open "Notes". On Original: tap Add, close the sheet, tap Hello, toggle Liked. Switch to Round trip and do the same. | Both: title Notes, Add at the top right, one row (Hello, First note, chevron); Add opens a sheet "New note"; Hello opens Hello (large), First note, a Liked switch, Share. Expected finding: Hello does not open on Round trip (or the app closes). | | |
+| R2 | Open "Models", switch between Original and Round trip. | Both: "Hi", then "plain", centred. | | |
+| R3 | Open "Tabs". On each version look at both tabs and flip Notifications. | Home: a star above Welcome. Settings: Notifications (on), Version 1.0. Expected on Round trip only: no gear on the Settings tab, a filled house, Settings as one rounded card. Anything else is a finding. | | |
+| R4 | Open "Structure report". | notes 21 facts, models 12, tabs 9, each 0 differences. In models, five fields have B 1 and A, A' 0 (Kotlin's computed properties read as fields): not differences. | | |
+| R5 | Tap "Copy results" and paste them to Claude with what you saw in R1 to R3. | Starts with "ri-29 round trip", the iOS version, one line per sample. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
 ## ri-30 · Behaviour checklist on both platforms (remaining-issues 30)
 
 Start from the launcher: **ri-30 · Behaviour checklist on both platforms**, then **Notes** (steps N1 to N9) and **Tabs** (T1 to T3). Do the same steps in the Android demo app (ri-30, **Notes** and **Tabs**) and record both phones. iOS to Android: on the iPhone, OneNative's notes and tabs samples as written (`Features/Ri30BehaviourChecklist/Original/`, types renamed with `Ri30` because the app shares type names, the `@main` App structs left out); on Android, OneNative's converted Compose of the same samples (`android/.../ri30notes`, `android/.../ri30tabs`, OneNative 3a3f5cc, untouched).

@@ -97,6 +97,10 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-21" -> listOf(
         AndroidEntry("Contacts", "The storyboard and XIB as OneNative converted them to Compose: a navigation host with the Contacts list (a custom cell per row), Detail with the tapped name and the badge view from the XIB.") { com.onenative.ri21.screens.Ri21MainNavScreen() },
     )
+    "ri-29" -> listOf(
+        AndroidEntry("Notes", "The middle step of the round trip: OneNative's Kotlin for the notes sample, as it wrote it on the way from iOS to Android (B). The iPhone shows the original next to the Swift that came back from this.") { com.onenative.ri29notes.screens.ContentViewScreen() },
+        AndroidEntry("Models", "The middle step for the models sample: its screen and the models Message, Server and Kind as Kotlin, as OneNative wrote them.") { com.onenative.ri29models.screens.ContentViewScreen() },
+        AndroidEntry("Tabs", "The middle step for the tabs sample: Home and Settings in a bottom bar, as OneNative wrote them. The Settings tab has no icon here: the gear was already lost on this leg.") { com.onenative.ri29tabs.screens.RootViewScreen() },
     "ri-30" -> listOf(
         AndroidEntry("Notes", "OneNative's Compose for the notes sample (OneNative 3a3f5cc), untouched: the Notes list with its Add sheet, and the note's screen with the Liked switch and Share.") {
             com.onenative.ri30notes.ui.theme.Ri30NotesTheme { com.onenative.ri30notes.screens.ContentViewScreen() }
