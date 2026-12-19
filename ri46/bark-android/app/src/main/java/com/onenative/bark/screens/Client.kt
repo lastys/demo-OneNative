@@ -32,15 +32,19 @@ class Client {
             val tabBarController = this.currentTabBarController ?: return
             tabBarController.currentSelectedIndex = value.rawValue
         }
+    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Suspend function 'suspend fun requestAuthorization(options: UNAuthorizationOptions): Boolean' should be called only from a coroutine or another suspend function. Original Kotlin as generated:
+    // fun registerForRemoteNotifications() {
+    // val center = UNUserNotificationCenter.current()
+    // center.requestAuthorization(options = listOf(UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert)) { granted, _ ->
+    // if (granted) {
+    // dispatch_sync_safely_main_queue() { UIApplication.shared.registerForRemoteNotifications() }
+    // } else {
+    // print("没有打开推送")
+    // }
+    // }
+    // }
     fun registerForRemoteNotifications() {
-        val center = UNUserNotificationCenter.current()
-        center.requestAuthorization(options = listOf(UNAuthorizationOptions.alert, UNAuthorizationOptions.sound, UNAuthorizationOptions.badge, UNAuthorizationOptions.criticalAlert)) { granted, _ ->
-            if (granted) {
-                dispatch_sync_safely_main_queue() { UIApplication.shared.registerForRemoteNotifications() }
-            } else {
-                print("没有打开推送")
-            }
-        }
+        TODO("Port from Swift: registerForRemoteNotifications")
     }
     fun openUrl(url: android.net.Uri) {
         if (listOf("http", "https").contains(url.scheme?.lowercased() ?: "")) {

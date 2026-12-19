@@ -15,11 +15,11 @@ enum class MessageListType(val rawValue: Int) {
 }
 
 sealed class MessageSourceType {
-    object all  : MessageSourceType()
+    object all           : MessageSourceType()
     data class group(val value: String?) : MessageSourceType()
 }
 
-class MessageListViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<MessageListViewModel.Input, MessageListViewModel.Output> {
+class MessageListViewModel           : androidx.lifecycle.ViewModel(), ViewModelType<MessageListViewModel.Input, MessageListViewModel.Output> {
     data class Input(val initialLoad: Driver<Unit>, val refresh: Driver<Unit>, val loadMore: Driver<Unit>, val itemDelete: Driver<MessageListCellItem>, val itemDeleteInGroup: Driver<MessageItemModel>, val delete: Driver<MessageDeleteTimeRange>, val groupToggleTap: Driver<Unit>, val searchText: Observable<String?>, val reload: Driver<Unit>)
     data class Output(val messages: Driver<List<MessageSection>>, val refreshAction: Driver<MJRefreshAction>, val type: Driver<MessageListType>, val title: Driver<String>, val groupToggleButtonHidden: Driver<Boolean>, val errorAlert: Driver<String>)
     var type: MessageListType = run {
@@ -95,22 +95,26 @@ class MessageListViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<Mess
         }
         return messages
     }
+    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'reserveCapacity'. Original Kotlin as generated:
+    // fun getOrderedGroupNames(groups: Results<Message>): List<String?> {
+    // var pinnedGroups: MutableList<String?> = mutableListOf()
+    // var normalGroups: MutableList<String?> = mutableListOf()
+    // pinnedGroups.reserveCapacity(groups.count)
+    // normalGroups.reserveCapacity(groups.count)
+    // val pinSettingManager = GroupPinSettingManager.shared
+    // for (message in groups) {
+    // val group = message.group
+    // if (pinSettingManager.isPinned(group)) {
+    // pinnedGroups.add(group)
+    // } else {
+    // normalGroups.add(group)
+    // }
+    // }
+    // pinnedGroups.addAll(normalGroups)
+    // return pinnedGroups
+    // }
     fun getOrderedGroupNames(groups: Results<Message>): List<String?> {
-        var pinnedGroups: MutableList<String?> = mutableListOf()
-        var normalGroups: MutableList<String?> = mutableListOf()
-        pinnedGroups.reserveCapacity(groups.count)
-        normalGroups.reserveCapacity(groups.count)
-        val pinSettingManager = GroupPinSettingManager.shared
-        for (message in groups) {
-            val group = message.group
-            if (pinSettingManager.isPinned(group)) {
-                pinnedGroups.add(group)
-            } else {
-                normalGroups.add(group)
-            }
-        }
-        pinnedGroups.addAll(normalGroups)
-        return pinnedGroups
+        TODO("Port from Swift: getOrderedGroupNames")
     }
     fun getGroupNextPage(page: Int, pageCount: Int): List<MessageListCellItem> {
         val groups = groups

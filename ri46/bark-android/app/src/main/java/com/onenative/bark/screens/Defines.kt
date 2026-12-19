@@ -24,7 +24,9 @@ fun dispatch_sync_safely_main_queue(block: () -> Unit) {
 // }
 // return returnValue
 // }
-fun <T> castOrThrow(resultType: T.Type, object_: Any): T {
-    TODO("Port from Swift: castOrThrow")
-}
+// ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'Type'. Original Kotlin as generated:
+// fun <T> castOrThrow(resultType: T.Type, object_: Any): T {
+// TODO("Port from Swift: castOrThrow")
+// }
+// (no replacement emitted: it clashed with another declaration)
 

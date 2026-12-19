@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class HomeViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<HomeViewModel.Input, HomeViewModel.Output> {
+class HomeViewModel           : androidx.lifecycle.ViewModel(), ViewModelType<HomeViewModel.Input, HomeViewModel.Output> {
     data class Input(val exampleType: Driver<ExampleType>, val testExample: Driver<ExampleType>)
     data class Output(val title: Driver<String>, val exampleText: Driver<String>, val showSnackbar: Driver<String>)
     enum class ExampleType(val rawValue: Int) {
@@ -72,46 +72,50 @@ class HomeViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<HomeViewMod
             awaitClose(Disposables.create() { task.cancel() })
         }
     }
+    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Assignment type mismatch: actual type is 'kotlin.collections.List<com.onenative.bark.screens.URLQueryItem>', but 'kotlin.collections.List<com.onenative.bark.support.URLQueryItem>?' was expected. Original Kotlin as generated:
+    // fun makeTestRequest(`for`: ExampleType, server: Server): URLRequest? {
+    // val components = URLComponents(string = server.address)
+    // if (components == null) {
+    // return null
+    // }
+    // when (val subject0 = `for`) {
+    // HomeViewModel.ExampleType.get -> {
+    // components.path = components.path + "/${server.key}/${ExampleParams.title.urlEncoded()}/${ExampleParams.body.urlEncoded()}"
+    // components.queryItems = listOf(URLQueryItem(name = "group", value = ExampleParams.group), URLQueryItem(name = "ttl", value = swiftString(ExampleParams.ttl)))
+    // val url = components.url
+    // if (url == null) {
+    // return null
+    // }
+    // return URLRequest(url = url)
+    // }
+    // HomeViewModel.ExampleType.post -> {
+    // components.path = components.path + "/${server.key}"
+    // val url = components.url
+    // if (url == null) {
+    // return null
+    // }
+    // var request = URLRequest(url = url)
+    // request.httpMethod = "POST"
+    // request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField = "Content-Type")
+    // request.httpBody = "title=${ExampleParams.title.urlEncoded()}&body=${ExampleParams.body.urlEncoded()}&group=${ExampleParams.group.urlEncoded()}&ttl=${ExampleParams.ttl}".data(using = Charsets.UTF_8)
+    // return request
+    // }
+    // HomeViewModel.ExampleType.json -> {
+    // components.path = components.path + "/push"
+    // val url = components.url
+    // if (url == null) {
+    // return null
+    // }
+    // var request = URLRequest(url = url)
+    // request.httpMethod = "POST"
+    // request.setValue("application/json", forHTTPHeaderField = "Content-Type")
+    // request.httpBody = runCatching { JSONSerialization.data(withJSONObject = mapOf("device_key" to server.key, "title" to ExampleParams.title, "body" to ExampleParams.body, "group" to ExampleParams.group, "ttl" to ExampleParams.ttl)) }.getOrNull()
+    // return request
+    // }
+    // }
+    // }
     fun makeTestRequest(`for`: ExampleType, server: Server): URLRequest? {
-        val components = URLComponents(string = server.address)
-        if (components == null) {
-            return null
-        }
-        when (val subject0 = `for`) {
-            HomeViewModel.ExampleType.get -> {
-                components.path = components.path + "/${server.key}/${ExampleParams.title.urlEncoded()}/${ExampleParams.body.urlEncoded()}"
-                components.queryItems = listOf(URLQueryItem(name = "group", value = ExampleParams.group), URLQueryItem(name = "ttl", value = swiftString(ExampleParams.ttl)))
-                val url = components.url
-                if (url == null) {
-                    return null
-                }
-                return URLRequest(url = url)
-            }
-            HomeViewModel.ExampleType.post -> {
-                components.path = components.path + "/${server.key}"
-                val url = components.url
-                if (url == null) {
-                    return null
-                }
-                var request = URLRequest(url = url)
-                request.httpMethod = "POST"
-                request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField = "Content-Type")
-                request.httpBody = "title=${ExampleParams.title.urlEncoded()}&body=${ExampleParams.body.urlEncoded()}&group=${ExampleParams.group.urlEncoded()}&ttl=${ExampleParams.ttl}".data(using = Charsets.UTF_8)
-                return request
-            }
-            HomeViewModel.ExampleType.json -> {
-                components.path = components.path + "/push"
-                val url = components.url
-                if (url == null) {
-                    return null
-                }
-                var request = URLRequest(url = url)
-                request.httpMethod = "POST"
-                request.setValue("application/json", forHTTPHeaderField = "Content-Type")
-                request.httpBody = runCatching { JSONSerialization.data(withJSONObject = mapOf("device_key" to server.key, "title" to ExampleParams.title, "body" to ExampleParams.body, "group" to ExampleParams.group, "ttl" to ExampleParams.ttl)) }.getOrNull()
-                return request
-            }
-        }
+        TODO("Port from Swift: makeTestRequest")
     }
     fun makeExampleText(`for`: ExampleType): String {
         val server = ServerManager.shared.currentServer
