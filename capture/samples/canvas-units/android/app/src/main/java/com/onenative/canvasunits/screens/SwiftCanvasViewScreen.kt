@@ -92,9 +92,9 @@ fun SwiftCanvasViewScreen() {
     Canvas(modifier = Modifier.size(width = (200).dp, height = (120).dp)) {
         scale(scale = density, pivot = Offset.Zero) {
             val size = this.size / density
-            drawRect(color = Color(0xFFFF9500), topLeft = Offset(20f, 20f), size = Size(100f, 60f))
-            drawRect(color = Color(0xFFAF52DE), topLeft = Offset(0f, size.height - 10), size = Size(size.width, 10f))
-            drawRect(color = Color(0xFF007AFF), topLeft = Offset(140f, 20f), size = Size(40f, 40f), style = Stroke(width = 4f))
+            drawRect(color = Color(0xFFFF8D28), topLeft = Offset(20f, 20f), size = Size(100f, 60f))
+            drawRect(color = Color(0xFFCB30E0), topLeft = Offset(0f, size.height - 10), size = Size(size.width, 10f))
+            drawRect(color = Color(0xFF0088FF), topLeft = Offset(140f, 20f), size = Size(40f, 40f), style = Stroke(width = 4f))
         }
     }
 }
