@@ -13,7 +13,7 @@ struct FlowerItemView: View {
                 .accessibilityLabel("Image of flower")
             Text("\(item.name)")
                 .font(.system(size: 24))
-                .foregroundColor(Color(red: 0, green: 0, blue: 0).opacity(0.541))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0).opacity(0.871))
                 .padding(.top, 2.5)
                 .padding(.bottom, 0.7)
                 .frame(maxHeight: .infinity, alignment: .center)

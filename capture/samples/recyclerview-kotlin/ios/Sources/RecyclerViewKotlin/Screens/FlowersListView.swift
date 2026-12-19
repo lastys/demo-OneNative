@@ -30,6 +30,9 @@ struct FlowersListView: View {
         } else {
             List {
                 HeaderItemView(count: items.count)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                 ForEach(Array(items.enumerated()), id: \.offset) { entry in
                     FlowerItemView(item: entry.element)
                             .onTapGesture { onSelect(entry.element) }
