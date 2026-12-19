@@ -7,7 +7,7 @@ Screens converted: **3**
 
 The App's secondary `WindowGroup(id:)` scenes and the `openWindow(id:)` calls that open them:
 
-- **[Medium]** App icon -> AppIcon — The launcher icon @mipmap/ic_launcher was copied as AppIcon.appiconset/AppIcon.png. @mipmap/ic_launcher is an adaptive icon (background and foreground layers), which cannot be composited into the single PNG iOS wants; the legacy PNG is used instead; the largest @mipmap/ic_launcher PNG is 192x192; iOS expects 1024x1024, so replace AppIcon.appiconset/AppIcon.png before shipping; the @mipmap/ic_launcher PNG has transparency (an alpha channel); an iOS app icon must be opaque.
+- **[Medium]** App icon -> AppIcon — The launcher icon @mipmap/ic_launcher was copied as AppIcon.appiconset/AppIcon.png. @mipmap/ic_launcher is an adaptive icon (background and foreground layers), which cannot be composited into the single PNG iOS wants; the legacy PNG is used instead; the largest @mipmap/ic_launcher PNG is 192x192; it was scaled to the 1024x1024 iOS needs, so replace AppIcon.appiconset/AppIcon.png with a sharp one before shipping; the @mipmap/ic_launcher PNG has transparency (an alpha channel); an iOS app icon must be opaque, so it was laid on white.
 
 ## Deployment target
 

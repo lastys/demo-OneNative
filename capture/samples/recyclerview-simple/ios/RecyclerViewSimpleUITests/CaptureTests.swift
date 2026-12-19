@@ -41,9 +41,12 @@ final class RecyclerViewSimpleCaptureTests: XCTestCase {
     private static func node(_ snapshot: XCUIElementSnapshot) -> [String: Any] {
         let value = (snapshot.value as? String) ?? ""
         let text = snapshot.label.isEmpty ? value : snapshot.label
+        // "type" (XCUIElement.ElementType's raw value) and "frame" (points) are for reading a capture; the parity gate ignores them.
         return [
             "text": text,
             "tappable": tappableTypes.contains(snapshot.elementType),
+            "type": snapshot.elementType.rawValue,
+            "frame": [snapshot.frame.minX, snapshot.frame.minY, snapshot.frame.width, snapshot.frame.height],
             "children": snapshot.children.map { node($0) },
         ]
     }
