@@ -101,6 +101,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
         AndroidEntry("Notes", "The middle step of the round trip: OneNative's Kotlin for the notes sample, as it wrote it on the way from iOS to Android (B). The iPhone shows the original next to the Swift that came back from this.") { com.onenative.ri29notes.screens.ContentViewScreen() },
         AndroidEntry("Models", "The middle step for the models sample: its screen and the models Message, Server and Kind as Kotlin, as OneNative wrote them.") { com.onenative.ri29models.screens.ContentViewScreen() },
         AndroidEntry("Tabs", "The middle step for the tabs sample: Home and Settings in a bottom bar, as OneNative wrote them. The Settings tab has no icon here: the gear was already lost on this leg.") { com.onenative.ri29tabs.screens.RootViewScreen() },
+    )
     "ri-30" -> listOf(
         AndroidEntry("Notes", "OneNative's Compose for the notes sample (OneNative 3a3f5cc), untouched: the Notes list with its Add sheet, and the note's screen with the Liked switch and Share.") {
             com.onenative.ri30notes.ui.theme.Ri30NotesTheme { com.onenative.ri30notes.screens.ContentViewScreen() }
@@ -111,6 +112,11 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     )
     "ri-31" -> listOf(
         AndroidEntry("Run the vectors", "The Kotlin side of the logic vectors the iPhone runs: JetNews's on Google's original models, notes's and models's on OneNative's Kotlin. Each vector builds a model or enum and prints its properties; Copy results gives every line.") { com.onenative.ri31.Ri31LogicScreen() }
+    )
+    "ri-32" -> listOf(
+        AndroidEntry("Recipes", "OneNative's Compose for the recipes list, a project outside the acceptance set, as `OneNative convert --verify` wrote it (OneNative 7f1b078), untouched: the list with its switch and two link rows, and each recipe's screen.") {
+            com.onenative.ri32recipes.ui.theme.Ri32RecipesTheme { com.onenative.ri32recipes.screens.Ri32RecipesViewScreen() }
+        },
     )
     else -> emptyList()
 }

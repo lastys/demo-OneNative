@@ -50,5 +50,6 @@ extension Feature {
         .ri29RoundTrip,
         .ri30BehaviourChecklist,
         .ri31LogicParity,
+        .ri32OneCommand,
     ]
 }

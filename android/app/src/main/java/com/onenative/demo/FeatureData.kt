@@ -344,4 +344,20 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("L3 · Copy", "Tap \"Copy results\" and paste them into the chat with Claude.", "The text starts with \"ri-31 logic parity\", your iOS version and one line per project, then every difference and the iPhone's lines for those vectors."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-32",
+        title = "One command on a project outside the set",
+        ticket = "remaining-issues 32",
+        summary = "iOS to Android: `OneNative convert <project> --verify` on a recipes list that is not in the acceptance set. On the iPhone the original Swift; in the Android demo app OneNative's converted Compose. The command's table said 0 checklist differences and 0 stubs (the compile check could not run on the PC that made it): each step should look the same on both phones. Its first run found that link rows lost their titles on Android (fixed before this build).",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Recipes", "Verify table"),
+        steps = listOf(
+            StepInfo("V1 · The list", "Open \"Recipes\".", "A screen titled \"Recipes\" (large title) with a list: a switch \"Vegetarian only\" (off), then two rows \"Soup\" and \"Salad\", each with a chevron."),
+            StepInfo("V2 · The rows have their names", "Read the two link rows.", "\"Soup\" and \"Salad\" on the left of each row. On Android an empty row with only a chevron is the bug the command found (ticket 65): it should be fixed in this build."),
+            StepInfo("V3 · The switch", "Tap \"Vegetarian only\", then tap it again.", "It turns on, then off. The rows do not change (the original filters nothing)."),
+            StepInfo("V4 · Open a recipe", "Tap \"Soup\", read the screen, go back, then tap \"Salad\".", "Soup: \"Soup\" over \"20 minutes\", with a way back to \"Recipes\". Salad: \"Salad\" over \"10 minutes\". The checklist does not check where a link row goes yet, so a difference here is news."),
+            StepInfo("V5 · The table", "Open \"Verify table\" and compare it with what you saw.", "Checklist differences 0, stubs 0, declined items 0; compile errors and the logic \"not measured\" with the reason. If V1 to V4 differ between the phones, the table was not true: note which step."),
+        ),
+    ),
 )

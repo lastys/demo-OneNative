@@ -345,3 +345,20 @@ What this checks: the Swift vectors have never been type-checked (the PC has no 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
 
 PC side (run by Claude, 2026-12-19): the Kotlin vectors, compiled with the same copied models, print exactly the 344 JetNews lines (and the notes and models lines) that the iPhone compares with.
+
+## ri-32 · One command on a project outside the set (remaining-issues 32)
+
+Start from the launcher: **ri-32 · One command on a project outside the set**, then **Recipes** (steps V1 to V4) and **Verify table** (V5). Do V1 to V4 in the Android demo app too (ri-32, **Recipes**) and record both phones. iOS to Android: on the iPhone, a recipes list written for this run as a project that is not in OneNative's acceptance set (`Features/Ri32OneCommand/Original/`, the same project as OneNative's `VerifyCommandTests`, types renamed with `Ri32`); on Android, the Compose that `OneNative convert Ri32Recipes --verify` wrote for it (`android/.../ri32recipes`, OneNative 7f1b078, untouched).
+
+What this checks: ticket 32's command ends with the scoreboard's table for the user's project and says what the numbers do not prove. For this project it printed checklist differences 0, stubs 0, declined items 0; compile errors not measured (the PC had no Android SDK), round-trip errors not measured with 7 differences (ticket 66), logic not measured. A difference between the phones in V1 to V4 means the table was not true. The command's first run on this project found that a link row's title was dropped on Android (ticket 65, fixed before this build: V2). V4 checks where a link row goes, which the checklist does not check yet.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions build of the IPA (and `./gradlew :app:assembleDebug --offline` for Android). | Both build. The Android build also needed the ri-29 entry list closed in `Entries.kt` (fixed in this commit). | | | |
+| V1 | Open "Recipes". | A screen titled "Recipes" (large title) with a list: a switch "Vegetarian only" (off), then two rows "Soup" and "Salad", each with a chevron. | | | |
+| V2 | Read the two link rows. | "Soup" and "Salad" on the left of each row. An empty row with only a chevron is ticket 65's bug. | | | |
+| V3 | Tap "Vegetarian only", then tap it again. | It turns on, then off. The rows do not change (the original filters nothing). | | | |
+| V4 | Tap "Soup", read the screen, go back, then tap "Salad". | Soup: "Soup" over "20 minutes", with a way back to "Recipes". Salad: "Salad" over "10 minutes". | | | |
+| V5 | iPhone: open "Verify table" and compare it with V1 to V4. | Checklist differences 0, stubs 0, declined items 0; compile errors and logic "not measured" with the reason. | | n/a | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

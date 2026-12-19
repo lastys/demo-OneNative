@@ -62,6 +62,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-20 · A guarded segue and a character filter | remaining-issues 16 | iOS → Android (a storyboard whose Continue segue is guarded by shouldPerformSegue and whose field takes only letters and digits; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
 | ri-21 · A table of custom cells and a XIB view | remaining-issues 17 | iOS → Android (a storyboard whose table has a custom prototype cell with a segue passing the tapped row to Detail, and a reusable view drawn in its own XIB; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
 | ri-30 · Behaviour checklist on both platforms | remaining-issues 30 | iOS → Android (the checklist `OneNative checklist` writes for the notes and tabs samples, done by hand: the original Swift on the iPhone, OneNative's converted Compose in the Android app, the same steps on both) |
+| ri-32 · One command on a project outside the set | remaining-issues 32 | iOS → Android (`OneNative convert --verify` on a recipes list outside the acceptance set: the original Swift on the iPhone, the converted Compose in the Android app, and the table the command printed, to check it is true) |
 
 ## ri-22 · Bark round trip
 
