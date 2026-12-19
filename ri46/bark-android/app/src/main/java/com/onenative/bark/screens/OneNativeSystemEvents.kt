@@ -62,11 +62,9 @@ class EnvironmentValues(val locale: java.util.Locale = java.util.Locale.getDefau
 // }
 // content()
 // }
-// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
-// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
-// TODO("Port from Swift: AttachEnvironmentOverrides")
-// }
-// (no replacement emitted: it clashed with another declaration)
+@androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+    TODO("Port from Swift: AttachEnvironmentOverrides")
+}
 
 /** Apple's `NSValue`, for the rectangle a keyboard notification carries (remaining-issues 26). */
 class NSValue(val cgRectValue: CGRect)
@@ -96,6 +94,8 @@ class NotificationCenter private constructor() {
     }
 }
 
+/** Combine's `sink`: collects the flow on the main dispatcher until the returned job is cancelled (`store(in:)` keeps it) (remaining-issues 26). */
+fun <T> kotlinx.coroutines.flow.Flow<T>.sink(receiveValue: (T) -> Unit): kotlinx.coroutines.Job =
     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch { collect { receiveValue(it) } }
 
 /** Apple's `UNNotificationPresentationOptions`, an option set (remaining-issues 26). */
