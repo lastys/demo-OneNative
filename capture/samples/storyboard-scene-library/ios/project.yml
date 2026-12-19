@@ -1,0 +1,44 @@
+# ri-50 (OneNative remaining-issues 50): the original iOS sample, a UIKit app whose storyboard names no initial view controller.
+# The workflow runs `xcodegen generate` here, then capture/scripts/ios-capture.sh (scheme SceneLibrary, UI test target SceneLibraryUITests).
+name: SceneLibrary
+options:
+  bundleIdPrefix: com.onenative.ri50
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  SceneLibrary:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/SceneLibrary
+      - path: Harness
+    info:
+      path: Sources/SceneLibrary/Info.plist
+      properties:
+        CFBundleDisplayName: SceneLibrary
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.ri50.SceneLibrary
+        GENERATE_INFOPLIST_FILE: NO
+  SceneLibraryUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SceneLibraryUITests
+    dependencies:
+      - target: SceneLibrary
+    settings:
+      base:
+        TEST_TARGET_NAME: SceneLibrary
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SceneLibrary:
+    build:
+      targets:
+        SceneLibrary: all
+        SceneLibraryUITests: [test]
+    test:
+      targets:
+        - SceneLibraryUITests

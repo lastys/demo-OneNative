@@ -1,0 +1,7 @@
+# One line per screen: the capture name (as the iOS UI test writes it) and the Android activity that shows it.
+# Flow is the storyboard's flow (ListViewController in its NavHost); the segue step taps "Open detail" in it and captures FlowAfterTap.
+Flow com.onenative.scenelibrary/.capture.FlowActivity
+ListViewController com.onenative.scenelibrary/.capture.ListActivity
+DetailViewController com.onenative.scenelibrary/.capture.DetailActivity
+AboutViewController com.onenative.scenelibrary/.capture.AboutActivity
+BadgeView com.onenative.scenelibrary/.capture.BadgeActivity

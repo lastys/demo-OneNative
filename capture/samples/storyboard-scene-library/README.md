@@ -1,0 +1,7 @@
+# storyboard-scene-library (ri-50)
+
+OneNative remaining-issues 50: storyboards with several scenes in the shapes real apps write, run on an iPhone simulator (the original UIKit app) and an Android emulator (OneNative's conversion).
+
+- `ios/`: the original, written for this run. `Library.storyboard` names no initial view controller (a library of scenes the app instantiates by storyboard identifier, like Wikipedia's `LibrariesUsed` and `WMFReferencePanels`): `ListViewController` opens `DetailViewController` with a show segue, `AboutViewController` is joined to no scene. `BadgeView.xib` is a view class's own XIB in the `instantiate(withOwner: nil)` shape (the top-level view names the class). `Harness/AppDelegate.swift` and `SceneLibraryUITests` are the capture harness (not converted). The Xcode project is generated with XcodeGen (`project.yml`).
+- `android/`: OneNative's output for `ios/Sources/SceneLibrary` (`OneNative convert ... --platform ios`), untouched, plus the capture harness `capture/CaptureActivities.kt` and its manifest lines. `CONVERSION_REPORT.md` is the converter's report: the storyboard became `LibraryNavScreen` (List and Detail joined by the segue), `ListViewControllerScreen`, `DetailViewControllerScreen`, `AboutViewControllerScreen` (a screen of its own), and the XIB `BadgeViewScreen`.
+- `screens.txt`: the captured screens and the Android activity of each. The workflow `.github/workflows/ri50-storyboard-capture.yml` captures both sides, then follows the segue on each (taps "Open detail" in the flow and captures `FlowAfterTap`).
