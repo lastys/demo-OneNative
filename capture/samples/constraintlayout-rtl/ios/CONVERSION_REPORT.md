@@ -20,11 +20,11 @@ The App's secondary `WindowGroup(id:)` scenes and the `openWindow(id:)` calls th
 
 Generated: `ConstraintExample3ViewController.swift`
 
-- **[Medium]** UIKit/Auto Layout translation of ConstraintExample3 — Translated from an Android XML ConstraintLayout to a programmatic UIKit UIViewController + Auto Layout anchors (ticket 05). Start/End constraints are leading/trailing anchors and Left/Right ones left/right anchors; a margin Android resolves by the layout direction (marginStart/marginEnd) is chosen at run time from the view's direction (remaining-issues 47). Verify the layout visually.
+- **[Medium]** UIKit/Auto Layout translation of ConstraintExample3 — Translated from an Android XML ConstraintLayout to a programmatic UIKit UIViewController + Auto Layout anchors (ticket 05). Start/End constraints are leading/trailing anchors and Left/Right ones left/right anchors; a margin Android resolves by the layout direction (marginStart/marginEnd) is chosen at run time from the view's direction (remaining-issues 47). Verify the layout visually. Lifecycle callbacks (onCreate) are not translated on this Auto Layout path (ticket 24 translates them on the SwiftUI path only).
 
 ## RtlMargins  _(from `app/src/main/res/layout/rtl_margins.xml`)_
 
 Generated: `RtlMarginsViewController.swift`
 
-- **[Medium]** UIKit/Auto Layout translation of RtlMargins — Translated from an Android XML ConstraintLayout to a programmatic UIKit UIViewController + Auto Layout anchors (ticket 05). Start/End constraints are leading/trailing anchors and Left/Right ones left/right anchors; a margin Android resolves by the layout direction (marginStart/marginEnd) is chosen at run time from the view's direction (remaining-issues 47). Verify the layout visually.
+- **[Medium]** UIKit/Auto Layout translation of RtlMargins — Translated from an Android XML ConstraintLayout to a programmatic UIKit UIViewController + Auto Layout anchors (ticket 05). Start/End constraints are leading/trailing anchors and Left/Right ones left/right anchors; a margin Android resolves by the layout direction (marginStart/marginEnd) is chosen at run time from the view's direction (remaining-issues 47). Verify the layout visually. Lifecycle callbacks (onCreate) are not translated on this Auto Layout path (ticket 24 translates them on the SwiftUI path only).
 

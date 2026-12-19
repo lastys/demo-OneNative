@@ -7,5 +7,6 @@ class ConstraintExample3Activity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.constraint_example_3)
+        logFrames("ConstraintExample3")
     }
 }

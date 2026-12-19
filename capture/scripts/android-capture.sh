@@ -58,6 +58,7 @@ while read -r screen component <&3; do
   case "$screen" in ''|'#'*) continue ;; esac
   echo "== $screen ($component)"
   adb shell am force-stop "${component%%/*}" </dev/null
+  adb logcat -c </dev/null || true
   if ! adb shell am start -W -n "$component" </dev/null; then echo "::error::$screen: could not start $component"; status=1; continue; fi
   sleep 3
   for attempt in 1 2 3; do
@@ -75,6 +76,8 @@ while read -r screen component <&3; do
       break
     fi
   done
+  # ri-47: frames an app logs itself (tag OneNativeFrames; views off the screen too), when it does.
+  adb logcat -d -s OneNativeFrames:I </dev/null | grep "OneNativeFrames" > "$out/$screen.frames.txt" || rm -f "$out/$screen.frames.txt"
   [ -s "$out/$screen.png" ] || { echo "::error::$screen: empty screenshot"; status=1; }
   [ -s "$out/$screen.tree.xml" ] || { echo "::error::$screen: no uiautomator dump"; status=1; }
 done 3< "$sample/screens.txt"
