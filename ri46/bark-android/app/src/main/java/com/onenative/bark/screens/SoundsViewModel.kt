@@ -14,7 +14,7 @@ sealed class SoundItem {
     object addSound                          : SoundItem()
 }
 
-class SoundsViewModel(val dependencies: Dependencies) : androidx.lifecycle.ViewModel(), ViewModelType<SoundsViewModel.Input, SoundsViewModel.Output> {
+class SoundsViewModel(val dependencies: Dependencies = Dependencies(soundFileStorage = SoundFileStorage())) : androidx.lifecycle.ViewModel(), ViewModelType<SoundsViewModel.Input, SoundsViewModel.Output> {
     data class Input(val soundSelected: Driver<SoundItem>, val importSound: Driver<android.net.Uri>, val soundDeleted: Driver<SoundItem>)
     data class Output(val audios: Observable<List<SectionModel<String, SoundItem>>>, val copyNameAction: Driver<String>, val playAction: Driver<CFURL>, val pickerFile: Driver<Unit>)
     data class Dependencies(val soundFileStorage: SoundFileStorageProtocol)

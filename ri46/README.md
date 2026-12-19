@@ -4,7 +4,7 @@ Ticket 11 added four things to Bark's Android conversion that were compiled but 
 wide (`AppShell.kt`), the gradient button (`CryptoSettingControllerScreen.kt`, `copyButton`), the spinner dialog (`HudHost` in `support/Alerts.kt`)
 and the generated Home screen (`HomeViewControllerScreen.kt` and its nine card views). `.github/workflows/ri46-bark-run.yml` runs them.
 
-- `bark-android/`: OneNative's Android output for [Finb/Bark](https://github.com/Finb/Bark) (MIT) at 6b1ef7d, converted with OneNative 5840cc7 plus remaining-issues 46 (branch remaining-issues-46-real-sources), the build check run on GitHub Actions as its compiler (22 members declined, listed in its CONVERSION_REPORT.md), untouched after that.
+- `bark-android/`: OneNative's Android output for [Finb/Bark](https://github.com/Finb/Bark) (MIT) at 6b1ef7d, converted with OneNative branch remaining-issues-46-real-sources at 0c694c9, the build check run on GitHub Actions as its compiler (22 members declined, listed in its CONVERSION_REPORT.md), untouched after that.
 - `probe/` (debug builds only, not OneNative output): a broadcast receiver that calls the converted `Hud`, because no screen of the converted app
   reaches the spinner (Bark's one `SVProgressHUD.show()` is behind the donation rows, which are not shown on Android).
 - `scripts/android-run.sh`: phone width (411dp), then 720dp (`wm density 240`) in portrait and landscape: Home, History, Settings, Encryption
