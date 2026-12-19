@@ -15,26 +15,22 @@ class ProviderCache {
     val lock: Any?
         get() = TODO("Port from Swift: lock")
     var providers: MutableMap<String, Any> = mutableMapOf()
-    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'lock'. Original Kotlin as generated:
-    // fun <T> provider(`for`: String, create: () -> T): T {
-    // val key = `for`
-    // lock.lock()
-    // try {
-    // run {
-    // val provider = providers[key] as? T
-    // if (provider != null) {
-    // return provider
-    // }
-    // }
-    // val provider = create()
-    // providers[key] = provider
-    // return provider
-    // } finally {
-    // lock.unlock()
-    // }
-    // }
     fun <T> provider(`for`: String, create: () -> T): T {
-        TODO("Port from Swift: provider")
+        val key = `for`
+        lock.lock()
+        try {
+            run {
+                val provider = providers[key] as? T
+                if (provider != null) {
+                    return provider
+                }
+            }
+            val provider = create()
+            providers[key] = provider
+            return provider
+        } finally {
+            lock.unlock()
+        }
     }
     companion object {
         val shared = ProviderCache()

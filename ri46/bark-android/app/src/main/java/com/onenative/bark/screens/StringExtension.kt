@@ -33,11 +33,9 @@ fun String.colored(with: UIColor): NSAttributedString {
 // func format(_ arguments: any CVarArg...) -> String {
 //     return String(format: self, arguments)
 // }
-// ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'CVarArg'. Original Kotlin as generated:
-// fun String.format(arguments: List<CVarArg>): String {
-// TODO("Port from Swift: format")
-// }
-// (no replacement emitted: it clashed with another declaration)
+fun String.format(arguments: List<CVarArg>): String {
+    TODO("Port from Swift: format")
+}
 
 val String.localized: String
     get() = this
@@ -45,9 +43,7 @@ val String.localized: String
 // func localized(with arguments: CVarArg...) -> String {
 //     return String(format: NSLocalizedString(self, comment: ""), arguments: arguments)
 // }
-// ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'CVarArg'. Original Kotlin as generated:
-// fun String.localized(with: List<CVarArg>): String {
-// TODO("Port from Swift: localized")
-// }
-// (no replacement emitted: it clashed with another declaration)
+fun String.localized(with: List<CVarArg>): String {
+    TODO("Port from Swift: localized")
+}
 

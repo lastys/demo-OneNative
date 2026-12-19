@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class ServerListTableViewCellViewModel(val server: Server,                          state: Boolean? = null) : ViewModel() {
+class ServerListTableViewCellViewModel(val server: Server,  state: Boolean? = null) : ViewModel() {
     lateinit var name: BehaviorRelay<String>
     lateinit var key: BehaviorRelay<String>
     lateinit var state: BehaviorRelay<Boolean?>

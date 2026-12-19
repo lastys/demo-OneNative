@@ -19,21 +19,19 @@ class GroupMuteSettingManager {
     private fun settingsDidSet() {
         defaults?.set(settings, forKey = kGroupMuteSettingKey)
     }
-    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'dictionary'. Original Kotlin as generated:
-    // init {
-    // run {
-    // val settings = defaults?.dictionary(forKey = kGroupMuteSettingKey) as? Map<String, Date>
-    // if (settings != null) {
-    // this.settings = settings
-    // }
-    // }
-    // for (setting in settings) {
-    // if (setting.value < Date()) {
-    // this.settings.removeValue(forKey = setting.key)
-    // }
-    // }
-    // }
-    init { }
+    init {
+        run {
+            val settings = defaults?.dictionary(forKey = kGroupMuteSettingKey) as? Map<String, Date>
+            if (settings != null) {
+                this.settings = settings
+            }
+        }
+        for (setting in settings) {
+            if (setting.value < Date()) {
+                this.settings.removeValue(forKey = setting.key)
+            }
+        }
+    }
 }
 
 val kGroupMuteSettingKey = "groupMuteSettings"
