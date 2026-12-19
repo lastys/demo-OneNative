@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class CryptoSettingViewModel(val dependencies: Dependencies) : androidx.lifecycle.ViewModel(), ViewModelType<CryptoSettingViewModel.Input, CryptoSettingViewModel.Output> {
+class CryptoSettingViewModel(val dependencies: Dependencies = Dependencies(settingFieldRelay = CryptoSettingRelay.shared.fields, deviceKey = flowOf(ServerManager.shared.currentServer.key), serverAddress = flowOf(ServerManager.shared.currentServer.address))) : androidx.lifecycle.ViewModel(), ViewModelType<CryptoSettingViewModel.Input, CryptoSettingViewModel.Output> {
     data class InitialTuple(val algorithmList: List<Algorithm>, val modeList: List<String>, val paddingList: List<String>, val initialFields: CryptoSettingFields?)
     data class Input(val algorithmChanged: Driver<String>, val modeChanged: Driver<String>, val copyScript: Driver<CryptoSettingFields>, val done: Driver<CryptoSettingFields>)
     data class Output(val initial: Driver<InitialTuple>, val modeListChanged: Driver<List<String>>, val paddingListChanged: Driver<List<String>>, val keyLengthChanged: Driver<Int>, val showSnackbar: Driver<String>, val done: Driver<Unit>, val copy: Driver<String>)

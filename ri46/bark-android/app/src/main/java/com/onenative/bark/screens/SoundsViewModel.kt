@@ -11,10 +11,10 @@ import kotlinx.coroutines.launch
 
 sealed class SoundItem {
     data class sound(val model: SoundCellViewModel) : SoundItem()
-    object addSound                          : SoundItem()
+    object addSound  : SoundItem()
 }
 
-class SoundsViewModel(val dependencies: Dependencies) : androidx.lifecycle.ViewModel(), ViewModelType<SoundsViewModel.Input, SoundsViewModel.Output> {
+class SoundsViewModel(val dependencies: Dependencies = Dependencies(soundFileStorage = SoundFileStorage())) : androidx.lifecycle.ViewModel(), ViewModelType<SoundsViewModel.Input, SoundsViewModel.Output> {
     data class Input(val soundSelected: Driver<SoundItem>, val importSound: Driver<android.net.Uri>, val soundDeleted: Driver<SoundItem>)
     data class Output(val audios: Observable<List<SectionModel<String, SoundItem>>>, val copyNameAction: Driver<String>, val playAction: Driver<CFURL>, val pickerFile: Driver<Unit>)
     data class Dependencies(val soundFileStorage: SoundFileStorageProtocol)
@@ -99,7 +99,7 @@ interface SoundFileStorageProtocol {
     fun deleteSound(name: String)
 }
 
-class SoundFileStorage                          : SoundFileStorageProtocol {
+class SoundFileStorage  : SoundFileStorageProtocol {
     val fileManager: FileManager = FileManager()
     override fun saveSound(url: android.net.Uri) {
         val soundsDirectoryUrl = getSoundsDirectory()

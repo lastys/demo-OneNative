@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class HomeViewModel                          : androidx.lifecycle.ViewModel(), ViewModelType<HomeViewModel.Input, HomeViewModel.Output> {
+class HomeViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<HomeViewModel.Input, HomeViewModel.Output> {
     data class Input(val exampleType: Driver<ExampleType>, val testExample: Driver<ExampleType>)
     data class Output(val title: Driver<String>, val exampleText: Driver<String>, val showSnackbar: Driver<String>)
     enum class ExampleType(val rawValue: Int) {
