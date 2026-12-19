@@ -70,8 +70,12 @@ for i, path in enumerate(paths):
         row[f"bubble{k}_y"] = bubbles[k][2] / scale if len(bubbles) == 3 else None
     rows.append(row)
 
-rest = next((r["red_h"] for r in rows if r["red_h"]), None)
-t0 = next((r["t"] for r in rows if r["red_h"] and rest and r["red_h"] > rest + 1.5), None)
+# the app's screen at rest: the green box at its 40 and the red bar at its 20 (a launcher's red and green icons are not it)
+at_rest = [i for i, r in enumerate(rows) if r["green_w"] and abs(r["green_w"] - 40) < 3 and r["red_h"] and abs(r["red_h"] - 20) < 3]
+t0 = None
+if at_rest:
+    rest = rows[at_rest[0]]["red_h"]
+    t0 = next((r["t"] for r in rows[at_rest[0]:] if r["red_h"] and r["red_h"] > rest + 1.5), None)
 if t0 is None:
     print("no start found (the red bar never grew); red heights:", [(round(r["t"], 2), r["red_h"]) for r in rows][:60])
     sys.exit(1)

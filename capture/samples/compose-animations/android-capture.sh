@@ -16,10 +16,16 @@ adb shell settings put global window_animation_scale 1
 sleep 3
 adb install -r "$apk"
 sleep 3
-adb emu screenrecord start --time-limit 12 --fps 30 "$out/recording.webm"
+# a first launch to warm the app up (its first frame took over 10 s on this software GPU in run 4), then the recorded one
+adb shell am start -W -n com.onenative.animations/.MainActivity
+sleep 8
+adb shell am force-stop com.onenative.animations
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb emu screenrecord start --time-limit 30 --fps 30 "$out/recording.webm"
 sleep 2
-adb shell am start -n com.onenative.animations/.MainActivity
-sleep 10
+adb shell am start -W -n com.onenative.animations/.MainActivity
+sleep 12
 adb emu screenrecord stop
 sleep 3
 ls -la "$out"
