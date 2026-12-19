@@ -1,7 +1,10 @@
 package com.onenative.demo.autolayout
 
-/** The attributes an Auto Layout constraint relates (`NSLayoutConstraint.Attribute`). Leading / trailing follow the layout direction, left / right do not. */
-enum class Anchor { Left, Right, Top, Bottom, Leading, Trailing, CenterX, CenterY, Width, Height }
+/**
+ * The attributes an Auto Layout constraint relates (`NSLayoutConstraint.Attribute`). Leading / trailing follow the layout direction, left / right do not. A baseline is its view's
+ * [Content.firstBaseline] / [Content.lastBaseline] below its top, and its bottom for a view without text (as UIKit's is).
+ */
+enum class Anchor { Left, Right, Top, Bottom, Leading, Trailing, CenterX, CenterY, Width, Height, FirstBaseline, LastBaseline }
 
 /**
  * One constraint as Auto Layout states it: `first.firstAnchor <relation> second.secondAnchor * multiplier + constant` at [priority] (1000 is required). [second] is null for a size
@@ -35,8 +38,12 @@ class Content(
      * height does not depend on its width.
      */
     val heightAt: ((Double) -> Double)? = null,
+    /** The baselines of the first and last line of its text, below its top; null for a view without text (its baselines are then its bottom). */
+    val firstBaseline: Double? = null,
+    val lastBaseline: Double? = null,
 ) {
-    fun withHeight(newHeight: Double) = Content(width, newHeight, huggingHorizontal, huggingVertical, compressionHorizontal, compressionVertical, heightAt)
+    fun withHeight(newHeight: Double) = Content(width, newHeight, huggingHorizontal, huggingVertical, compressionHorizontal, compressionVertical, heightAt, firstBaseline, lastBaseline)
+    fun withBaselines(first: Double?, last: Double?) = Content(width, height, huggingHorizontal, huggingVertical, compressionHorizontal, compressionVertical, heightAt, first, last)
 }
 
 /** A content view's hugging and compression resistance priorities when the source sets them (UIKit's defaults otherwise: 250 and 750). */
@@ -84,6 +91,8 @@ object AutoLayout {
     /** UIKit's `fittingSizeLevel` (50): a stack hugs its arranged views across its axis at this priority; and the priority (25) at which it keeps a view without a content size from growing across. */
     private const val FITTING = 50.0
     private const val AMBIGUITY_SUPPRESSION = 25.0
+    /** Below every priority UIKit names: decides only between views whose hugging ties. */
+    private const val TIE_BREAK = 1.0
 
     private class Box(val left: Variable, val top: Variable, val width: Variable, val height: Variable)
 
@@ -91,6 +100,9 @@ object AutoLayout {
      * Solves a screen's layout. [views] maps each view's name to the content it brings (null for none); [parentWidth] and [parentHeight] are the screen's own size. A view with nothing that
      * decides its position keeps the top-left corner, and a size nothing decides is its content's, as UIKit has it. A constraint that cannot hold at required priority is left out and
      * named in [broken] (UIKit would log the conflict and break one of them; which one is not defined, so neither is guessed).
+     *
+     * A [parentWidth] or [parentHeight] of `Double.NaN` is not given: the screen's own view is as small as its constraints let it be on that axis (UIKit's `systemLayoutSizeFitting` at
+     * the fitting size level, as for a self-sizing table cell or a scroll view's content), and the result then holds its frame under [PARENT] too.
      */
     fun solve(
         views: Map<String, Content?>,
@@ -190,7 +202,15 @@ object AutoLayout {
                     c(spacer, length, Relation.Equal, null, null, priority = FITTING)
                 }
             }
-            Distribution.Fill -> {}
+            Distribution.Fill -> {
+                // Equal hugging: Auto Layout alone leaves the split of the extra length open; UIKit's stack resolves it by the views' order ("based on their index in the
+                // arrangedSubviews array"). The runtime lets the first view take it: every later one holds its content's length at the lowest priority, which decides only a tie.
+                for (name in shown.drop(1)) {
+                    val content = views[name] ?: continue
+                    val size = (if (stack.vertical) content.height else content.width) ?: continue
+                    c(name, length, Relation.LessOrEqual, null, null, constant = size, priority = TIE_BREAK)
+                }
+            }
         }
 
         // across the axis
@@ -232,9 +252,10 @@ object AutoLayout {
         box(PARENT)
         views.keys.forEach { box(it) }
         spacers.forEach { box(it) }
+        val fits = parentWidth.isNaN() || parentHeight.isNaN()
         val priority = Strength.ofPriorities(constraints.map { it.priority } + views.values.filterNotNull().flatMap {
             listOf(it.huggingHorizontal, it.huggingVertical, it.compressionHorizontal, it.compressionVertical)
-        })
+        } + (if (fits) listOf(FITTING) else emptyList()))
 
         fun add(constraint: Constraint, source: LayoutConstraint? = null) {
             try { solver.addConstraint(constraint) } catch (e: UnsatisfiableConstraintException) { if (source != null) broken?.add(source) else throw e }
@@ -244,15 +265,20 @@ object AutoLayout {
         val parent = box(PARENT)
         add(Expression(parent.left) eq Expression(listOf(), 0.0))
         add(Expression(parent.top) eq Expression(listOf(), 0.0))
-        add(Expression(parent.width) eq Expression(listOf(), parentWidth))
-        add(Expression(parent.height) eq Expression(listOf(), parentHeight))
+        for ((size, given) in listOf(parent.width to parentWidth, parent.height to parentHeight)) {
+            if (given.isNaN()) {
+                // not given: as small as the constraints allow (a fitting size)
+                add(Expression(size) ge Expression(listOf(), 0.0))
+                add(Constraint(Expression(size) - Expression(listOf(), 0.0), Relation.Equal, priority(FITTING)))
+            } else add(Expression(size) eq Expression(listOf(), given))
+        }
         if (safeArea != null) {
             // the safe area: the screen less its insets (measured at run time)
             val safe = box(SAFE_AREA)
             add(Expression(safe.left) eq Expression(listOf(), safeArea.left))
             add(Expression(safe.top) eq Expression(listOf(), safeArea.top))
-            add(Expression(safe.width) eq Expression(listOf(), Math.max(0.0, parentWidth - safeArea.left - safeArea.right)))
-            add(Expression(safe.height) eq Expression(listOf(), Math.max(0.0, parentHeight - safeArea.top - safeArea.bottom)))
+            add(Expression(safe.width) eq (Expression(parent.width) - (safeArea.left + safeArea.right)))
+            add(Expression(safe.height) eq (Expression(parent.height) - (safeArea.top + safeArea.bottom)))
         }
         for (spacer in spacers) {
             val b = box(spacer)
@@ -297,6 +323,8 @@ object AutoLayout {
                 Anchor.CenterY -> top + height * 0.5
                 Anchor.Width -> width
                 Anchor.Height -> height
+                Anchor.FirstBaseline -> views[name]?.firstBaseline?.let { top + it } ?: (top + height)
+                Anchor.LastBaseline -> views[name]?.lastBaseline?.let { top + it } ?: (top + height)
             }
         }
 
@@ -306,6 +334,7 @@ object AutoLayout {
             add(Constraint(first - second, c.relation, priority(c.priority)), c)
         }
         solver.updateVariables()
-        return views.keys.associateWith { name -> box(name).let { Frame(it.left.value, it.top.value, it.width.value, it.height.value) } }
+        val names = if (fits) views.keys + PARENT else views.keys
+        return names.associateWith { name -> box(name).let { Frame(it.left.value, it.top.value, it.width.value, it.height.value) } }
     }
 }

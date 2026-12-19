@@ -32,6 +32,28 @@ final class Ri45WrappingView: UIView {
     }
 }
 
+/// A view with a content size whose text baseline is `baseline` below its top: UIKit reads a view's baselines from the view it names for baseline layout, here a line of no height
+/// at that depth (a label names itself and measures its font).
+final class Ri45BaselineView: UIView {
+    private let contentSize: CGSize
+    private let line = UIView()
+
+    init(contentSize: CGSize, baseline: CGFloat) {
+        self.contentSize = contentSize
+        super.init(frame: .zero)
+        line.frame = CGRect(x: 0, y: baseline, width: contentSize.width, height: 0)
+        addSubview(line)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("Ri45BaselineView is built in code")
+    }
+
+    override var intrinsicContentSize: CGSize { contentSize }
+    override var forFirstBaselineLayout: UIView { line }
+    override var forLastBaselineLayout: UIView { line }
+}
+
 /// Builds a case with real UIStackViews and real Auto Layout, in a container of a fixed size so that the numbers do not depend on the phone.
 enum Ri45Layout {
     static let containerSize = CGSize(width: 320, height: 480)
@@ -51,6 +73,8 @@ enum Ri45Layout {
                 view = stack
             } else if let width = spec.contentWidth, let line = spec.wrapLine {
                 view = Ri45WrappingView(naturalWidth: width, line: line)
+            } else if let width = spec.contentWidth, let height = spec.contentHeight, let baseline = spec.baseline {
+                view = Ri45BaselineView(contentSize: CGSize(width: width, height: height), baseline: baseline)
             } else if let width = spec.contentWidth, let height = spec.contentHeight {
                 view = Ri09ContentView(contentSize: CGSize(width: width, height: height))
             } else {

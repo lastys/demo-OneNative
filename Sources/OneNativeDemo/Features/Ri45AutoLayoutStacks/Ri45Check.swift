@@ -49,7 +49,7 @@ struct Ri45RunView: View {
                 Text(summary)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(results.allSatisfy { $0.passed } ? Color.green : Color.red)
-                Text("Each card builds real UIStackViews (and, in the last two, a view whose content wraps like a label) with iOS's own Auto Layout in a 320 x 480 container, and lists every view's frame next to the one OneNative's solver gives. Tolerance 0.5 pt.")
+                Text("Each card builds real UIStackViews (a view with a text baseline, and in the last two a view whose content wraps like a label) with iOS's own Auto Layout in a 320 x 480 container, and lists every view's frame next to the one OneNative's solver gives. Tolerance 0.5 pt.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 ForEach(results) { result in

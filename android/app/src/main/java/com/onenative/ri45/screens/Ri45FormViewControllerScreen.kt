@@ -30,9 +30,13 @@ fun Ri45FormViewControllerScreen() {
             LayoutConstraint("stackView1", Anchor.Leading, Relation.Equal, "parent", Anchor.Leading, 1.0, 20.0, 1000.0),
             LayoutConstraint("stackView1", Anchor.Trailing, Relation.Equal, "parent", Anchor.Trailing, 1.0, -20.0, 1000.0),
             LayoutConstraint("stackView1", Anchor.Top, Relation.Equal, "parent", Anchor.Top, 1.0, 40.0, 1000.0),
+            LayoutConstraint("label6", Anchor.Leading, Relation.Equal, "parent", Anchor.Leading, 1.0, 20.0, 1000.0),
+            LayoutConstraint("label7", Anchor.Top, Relation.Equal, "stackView1", Anchor.Bottom, 1.0, 24.0, 1000.0),
+            LayoutConstraint("label7", Anchor.Trailing, Relation.Equal, "parent", Anchor.Trailing, 1.0, -20.0, 1000.0),
+            LayoutConstraint("label6", Anchor.FirstBaseline, Relation.Equal, "label7", Anchor.FirstBaseline, 1.0, 0.0, 1000.0),
         ),
-        contentViews = setOf("label1", "label2", "label3", "label4", "label5", "button1", "button2"),
-        contentPriorities = mapOf("label1" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label2" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label3" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label4" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label5" to ContentPriorities(251.0, 251.0, 750.0, 750.0)),
+        contentViews = setOf("label1", "label2", "label3", "label4", "label5", "button1", "button2", "label6", "label7"),
+        contentPriorities = mapOf("label1" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label2" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label3" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label4" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label5" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label6" to ContentPriorities(251.0, 251.0, 750.0, 750.0), "label7" to ContentPriorities(251.0, 251.0, 750.0, 750.0)),
         stacks = listOf(
             StackArrangement("stackView1", listOf("label1", "label2", "stackView2", "stackView3"), vertical = true, spacing = 12.0, distribution = Distribution.Fill, alignment = StackAlignment.Fill),
             StackArrangement("stackView2", listOf("label3", "label4", "label5"), vertical = false, spacing = 8.0, distribution = Distribution.EqualCentering, alignment = StackAlignment.Fill),
@@ -80,6 +84,17 @@ fun Ri45FormViewControllerScreen() {
         ) {
             Text("Continue")
         }
+        Text(
+            text = "Total due",
+            fontSize = 15.sp,
+            modifier = Modifier.layoutId("label6")
+        )
+        Text(
+            text = "12.00",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.layoutId("label7")
+        )
     }
 }
 

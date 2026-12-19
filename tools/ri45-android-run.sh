@@ -42,5 +42,5 @@ for n in ET.parse(sys.argv[1]).iter('node'):
     if t in ('PASS', 'FAIL') or (t and (t.endswith('match the solver') or t[0].isupper() and len(t) < 40)): print(t)
 PY
 done
-grep -l "13 of 13 cases match the solver" "$out/entry0.tree.xml" >/dev/null || { echo "::error::the stack check does not say 13 of 13"; status=1; }
+grep -l "15 of 15 cases match the solver" "$out/entry0.tree.xml" >/dev/null || { echo "::error::the stack check does not say 15 of 15"; status=1; }
 exit $status
