@@ -375,4 +375,20 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("F3 · Copy", "On each phone tap \"Copy results\" and paste both into the chat with Claude.", "Each starts with \"ri-33 array and data forms\", the platform, the count, then one line per call."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-45",
+        title = "Auto Layout runtime: stacks and wrapping text",
+        ticket = "remaining-issues 45",
+        summary = "Thirteen small layouts of UIStackViews (every distribution, the alignments, a hidden view, a stack in a stack) and of a content that wraps like a label, each built with iOS's own Auto Layout in a 320 x 480 container and compared with OneNative's solver. Then a real form XIB to put beside its converted Compose on Android.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Start the stack check", "Show the original form"),
+        steps = listOf(
+            StepInfo("T1 · All thirteen agree", "Start the stack check. Read the line at the top.", "\"13 of 13 cases match the solver\" in green, and PASS on every card. If a card says FAIL, take a screenshot of it (the numbers are the evidence) and note which case it is."),
+            StepInfo("T2 · The distributions", "Read the cards \"Fill proportionally\", \"Equal spacing\" and \"Equal centering\"; open \"Show the layout\" on each.", "Proportionally: a 96.7 wide, b 193.3. Equal spacing: b at x 130, c at x 270 (the two gaps equal). Equal centering: b at x 125. The boxes sit where the numbers say."),
+            StepInfo("T3 · A text that wraps", "Read the last two cards (\"A text that wraps\").", "Pinned on both sides the text is 280 wide and 40 high (two lines), and the view below starts at y 68. In the stack it is 60 high (three lines) and the button starts at y 88."),
+            StepInfo("T4 · The form", "Open \"Show the original form\" and compare it with the Android app's ri-45 \"Show the converted form\" (or its picture).", "The same arrangement on both: the bold title, the text over two or three lines below it, \"1 Email\", \"2 Code\" and \"3 Done\" spread across with the middle one centred, and Resend and Continue side by side, of equal width. Font and button styles differ by platform; note any view that is missing or out of order."),
+            StepInfo("T5 · The phone does not matter", "Rotate the phone to landscape and back on the stack check.", "The numbers do not change: every case lives in a fixed 320 x 480 container."),
+        ),
+    ),
 )

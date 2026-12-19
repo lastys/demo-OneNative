@@ -64,6 +64,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-30 · Behaviour checklist on both platforms | remaining-issues 30 | iOS → Android (the checklist `OneNative checklist` writes for the notes and tabs samples, done by hand: the original Swift on the iPhone, OneNative's converted Compose in the Android app, the same steps on both) |
 | ri-32 · One command on a project outside the set | remaining-issues 32 | iOS → Android (`OneNative convert --verify` on a recipes list outside the acceptance set: the original Swift on the iPhone, the converted Compose in the Android app, and the table the command printed, to check it is true) |
 | ri-33 · Array and Data forms Telegram uses | remaining-issues 33 | iOS → Android (seventeen calls of `insert(contentsOf:at:)`, `sort(by:)`, `removeSubrange`, `Data(count:)` and `Array(xs[a..<b])`: the original Swift on the iPhone, OneNative's converted Kotlin in the Android app, both against the same expected values) |
+| ri-45 · Auto Layout runtime: stacks and wrapping text | remaining-issues 45 | iOS → Android (thirteen UIStackView and wrapping-text layouts built with UIKit against OneNative's solver; on Android the same table in OneNative's AutoLayoutContainer, and a form XIB converted to Compose with real Text and Button children) |
 
 ## ri-22 · Bark round trip
 

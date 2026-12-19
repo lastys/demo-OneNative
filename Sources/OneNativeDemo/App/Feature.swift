@@ -52,5 +52,6 @@ extension Feature {
         .ri31LogicParity,
         .ri32OneCommand,
         .ri33ArrayForms,
+        .ri45AutoLayoutStacks,
     ]
 }
