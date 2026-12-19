@@ -220,7 +220,7 @@ import com.onenative.bark.screens.MessageSettingsViewController.*
 
 class MessageSettingsViewController {
     sealed class BackupOrRestoreActionEnum {
-        object export : BackupOrRestoreActionEnum()
+        object export         : BackupOrRestoreActionEnum()
         data class import(val data: ByteArray) : BackupOrRestoreActionEnum()
     }
 }
