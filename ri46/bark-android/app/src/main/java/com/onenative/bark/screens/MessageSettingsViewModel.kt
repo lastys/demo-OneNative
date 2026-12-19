@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class MessageSettingsViewModel          : androidx.lifecycle.ViewModel(), ViewModelType<MessageSettingsViewModel.Input, MessageSettingsViewModel.Output> {
+class MessageSettingsViewModel                  : androidx.lifecycle.ViewModel(), ViewModelType<MessageSettingsViewModel.Input, MessageSettingsViewModel.Output> {
     data class Input(val itemSelected: Driver<MessageSettingItem>, val deviceToken: Driver<String?>, val backupAction: Driver<Unit>, val restoreAction: Driver<ByteArray>, val viewDidAppear: Observable<Unit>, val archiveSettingRelay: BehaviorRelay<Boolean>)
     data class Output(val settings: Driver<List<SectionModel<MessageSettingSection, MessageSettingItem>>>, val openUrl: Driver<android.net.Uri>, val copyDeviceToken: Driver<String>, val exportData: Driver<ByteArray>)
     override fun transform(input: Input): Output {
