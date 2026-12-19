@@ -289,4 +289,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("U1 · Fonts (UIKit)", "Go back and open \"Fonts (UIKit table)\".", "An inset grouped table with four rows: \"Default 0123\", \"Serif 0123\" (with serifs), \"Rounded 0123\" (rounded ends), \"Monospaced 0123\" (every character the same width), each in semibold, rows taller than usual. Tapping a row does not highlight it."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-31",
+        title = "Logic parity: the same inputs give the same outputs",
+        ticket = "remaining-issues 31",
+        summary = "The models and enums of JetNews, notes and models built from the same inputs on the iPhone (Swift) and on the PC (Kotlin), every property printed in one format and compared line by line: 133 vectors in all. A Swift trap ends the app: open the page again and tap Run, and it carries on after the vector that stopped it. The Android demo app runs the same vectors on the Kotlin side.",
+        direction = Direction.Both,
+        passedOn = null,
+        iosEntries = listOf("Run the vectors"),
+        steps = listOf(
+            StepInfo("B · Build", "The GitHub Actions build of the IPA.", "The app builds: Apple's compiler accepts the Swift vectors and the copied models in the framework Ri31Logic (nothing type-checked them before; this is the first time)."),
+            StepInfo("L1 · Run", "Open \"Run the vectors\" and tap Run.", "Three rows fill in: JetNews 97 vectors, notes 11, models 25, each with how many agree with Kotlin. The app stays open. If it closes, open the page again and tap Run: the row then says which vector stopped it."),
+            StepInfo("L2 · Differences", "Read the differences under each row.", "Each difference names a property, what the iPhone printed and what Kotlin printed. One is expected in models: Message.isLong for the title of three thumbs-up with a skin tone (Swift counts 3 characters, Kotlin 12 chars, so Swift says false and Kotlin true). Any other difference is a finding for the ticket."),
+            StepInfo("L3 · Copy", "Tap \"Copy results\" and paste them into the chat with Claude.", "The text starts with \"ri-31 logic parity\", your iOS version and one line per project, then every difference and the iPhone's lines for those vectors."),
+        ),
+    ),
 )

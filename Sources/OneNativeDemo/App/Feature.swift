@@ -47,5 +47,6 @@ extension Feature {
         .ri22Bark,
         .ri23RecyclerViewSimple,
         .ri24SwiftInterface,
+        .ri31LogicParity,
     ]
 }

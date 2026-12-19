@@ -97,6 +97,9 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-21" -> listOf(
         AndroidEntry("Contacts", "The storyboard and XIB as OneNative converted them to Compose: a navigation host with the Contacts list (a custom cell per row), Detail with the tapped name and the badge view from the XIB.") { com.onenative.ri21.screens.Ri21MainNavScreen() },
     )
+    "ri-31" -> listOf(
+        AndroidEntry("Run the vectors", "The Kotlin side of the logic vectors the iPhone runs: JetNews's on Google's original models, notes's and models's on OneNative's Kotlin. Each vector builds a model or enum and prints its properties; Copy results gives every line.") { com.onenative.ri31.Ri31LogicScreen() }
+    )
     else -> emptyList()
 }
 

@@ -287,3 +287,20 @@ Anything that looks wrong: screenshot it, name the step in Notes and say what yo
 Emulator side (run by Claude on this PC, 2026-12-11): the original in the Android demo app (**Memos**): Milk and Apples added and listed by title (Apples first), Milk pinned (Pinned 1, the ViewModel's count 1), Apples deleted (Memos 1); after a force-stop and relaunch Milk is still there and pinned, the ViewModel's count 0 until the next action. Screenshot: `shots/ri-24/android-run.png`.
 
 Parity (reported by the user, 2026-12-11): ri-24 passed: the app built under Xcode with the ri-24 framework (Apple's compiler accepts what OneNative's interface accepted), and the steps ran as listed.
+
+## ri-31 · Logic parity: the same inputs give the same outputs (remaining-issues 31)
+
+Start from the launcher: **ri-31 · Logic parity: the same inputs give the same outputs**, then **Run the vectors**. `Sources/Ri31Logic/` is what `OneNative logic <project> --embed <Name>` wrote (OneNative branch `remaining-issues-31-wider-vectors`, draft PR #4), untouched: for each project, a Swift type with its vectors (each builds a model or enum from one set of inputs and prints every property in one format), the measured models (copies of their declarations alone) and `expected`, what the Kotlin side printed for the same vectors on the PC. JetNews (Android to iOS, compose-samples 924e1b5): OneNative's Swift for 10 models and enums, compared with Google's original Kotlin, 97 vectors. notes and models (iOS to Android, OneNative's own samples): the original Swift, compared with OneNative's Kotlin, 11 and 25 vectors. The page runs the Swift side on the phone and compares line by line; a case name is compared as OneNative compares it (`CodeBlock` and `codeBlock` are one case). A Swift trap ends the app: the page saves after every vector, so the next Run carries on after the one that stopped it and lists it.
+
+What this checks: the Swift vectors have never been type-checked (the PC has no `swiftc`), so **the build is the first check**; the run is the first time the two platforms' values are compared. The Android side (`android/.../ri31/`) runs the same vectors on Kotlin (**Run the vectors** in the Android demo app).
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| B | The GitHub Actions build of the IPA. | The app builds (the framework Ri31Logic compiles under Apple's compiler). | | |
+| L1 | Open "Run the vectors", tap Run. | Three rows: JetNews 97 vectors, notes 11, models 25, each with how many agree. The app stays open; if it closes, open the page again and tap Run. | | |
+| L2 | Read the differences under each row. | Each names a property, the iPhone's value and Kotlin's. Expected in models: `Message#11.isLong` (three thumbs-up with a skin tone: Swift counts 3 characters, Kotlin 12 chars). Any other difference is a finding. | | |
+| L3 | Tap "Copy results" and paste them to Claude. | Starts with "ri-31 logic parity", the iOS version, one line per project, then each difference and the iPhone's lines for those vectors. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+PC side (run by Claude, 2026-12-19): the Kotlin vectors, compiled with the same copied models, print exactly the 344 JetNews lines (and the notes and models lines) that the iPhone compares with.

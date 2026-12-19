@@ -46,6 +46,7 @@ targets:
         embed: true
       - target: Ri23RecyclerViewSimple
       - target: Ri24SwiftInterface
+      - target: Ri31Logic
     info:
       path: Sources/OneNativeDemo/Info.plist
       properties:
@@ -87,6 +88,25 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri16jetnews
         PRODUCT_NAME: Ri16JetNews
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  # ri-31: what `OneNative logic --embed` wrote, untouched: the logic vectors of JetNews, notes and models in Swift, with the measured models (copies of their
+  # declarations alone) and what the Kotlin side printed for the same vectors. A framework of its own: its models' names (Metadata, Markup, Message, Kind, Note) stay apart.
+  Ri31Logic:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri31Logic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri31logic
+        PRODUCT_NAME: Ri31Logic
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
