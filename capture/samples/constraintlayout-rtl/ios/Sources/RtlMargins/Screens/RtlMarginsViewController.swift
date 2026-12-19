@@ -11,6 +11,10 @@ class RtlMarginsViewController: UIViewController {
     private let g2View = UIButton(type: .system)
     private let g3View = UIButton(type: .system)
     private let c1View = UIButton(type: .system)
+    private let x1View = UIButton(type: .system)
+    private let s2View = UIButton(type: .system)
+    private let x2View = UIButton(type: .system)
+    private let s3View = UIButton(type: .system)
     private let begin100View = UILayoutGuide()
     private let percent75View = UILayoutGuide()
     private let percent75ViewSpan = UILayoutGuide()
@@ -19,6 +23,15 @@ class RtlMarginsViewController: UIViewController {
     private let l3ViewBiasRight = UILayoutGuide()
     private let c1ViewBiasLeading = UILayoutGuide()
     private let c1ViewBiasTrailing = UILayoutGuide()
+    private let s2ViewBiasBegin = UILayoutGuide()
+    private let s2ViewBiasEnd = UILayoutGuide()
+    private let s2ViewBiasPart1 = UILayoutGuide()
+    private let s2ViewBiasPart2 = UILayoutGuide()
+    private let s3ViewBiasBegin = UILayoutGuide()
+    private let s3ViewBiasEnd = UILayoutGuide()
+    private let s3ViewBiasPart1 = UILayoutGuide()
+    private let s3ViewBiasPart2 = UILayoutGuide()
+    private let s3ViewBiasPoint = UILayoutGuide()
     /// Android resolves marginStart/marginEnd by the layout direction: the constraints that read one pick their constant from this.
     private var isRightToLeft: Bool { view.effectiveUserInterfaceLayoutDirection == .rightToLeft }
 
@@ -33,6 +46,10 @@ class RtlMarginsViewController: UIViewController {
         g2View.setTitle("G2", for: .normal)
         g3View.setTitle("G3", for: .normal)
         c1View.setTitle("C1", for: .normal)
+        x1View.setTitle("X1", for: .normal)
+        s2View.setTitle("S2", for: .normal)
+        x2View.setTitle("X2", for: .normal)
+        s3View.setTitle("S3", for: .normal)
 
         view.addSubview(l1View)
         view.addSubview(l2View)
@@ -43,6 +60,10 @@ class RtlMarginsViewController: UIViewController {
         view.addSubview(g2View)
         view.addSubview(g3View)
         view.addSubview(c1View)
+        view.addSubview(x1View)
+        view.addSubview(s2View)
+        view.addSubview(x2View)
+        view.addSubview(s3View)
 
         l1View.translatesAutoresizingMaskIntoConstraints = false
         l2View.translatesAutoresizingMaskIntoConstraints = false
@@ -53,6 +74,10 @@ class RtlMarginsViewController: UIViewController {
         g2View.translatesAutoresizingMaskIntoConstraints = false
         g3View.translatesAutoresizingMaskIntoConstraints = false
         c1View.translatesAutoresizingMaskIntoConstraints = false
+        x1View.translatesAutoresizingMaskIntoConstraints = false
+        s2View.translatesAutoresizingMaskIntoConstraints = false
+        x2View.translatesAutoresizingMaskIntoConstraints = false
+        s3View.translatesAutoresizingMaskIntoConstraints = false
 
         view.addLayoutGuide(begin100View)
         view.addLayoutGuide(percent75View)
@@ -62,6 +87,15 @@ class RtlMarginsViewController: UIViewController {
         view.addLayoutGuide(l3ViewBiasRight)
         view.addLayoutGuide(c1ViewBiasLeading)
         view.addLayoutGuide(c1ViewBiasTrailing)
+        view.addLayoutGuide(s2ViewBiasBegin)
+        view.addLayoutGuide(s2ViewBiasEnd)
+        view.addLayoutGuide(s2ViewBiasPart1)
+        view.addLayoutGuide(s2ViewBiasPart2)
+        view.addLayoutGuide(s3ViewBiasBegin)
+        view.addLayoutGuide(s3ViewBiasEnd)
+        view.addLayoutGuide(s3ViewBiasPart1)
+        view.addLayoutGuide(s3ViewBiasPart2)
+        view.addLayoutGuide(s3ViewBiasPoint)
 
         NSLayoutConstraint.activate([
             begin100View.topAnchor.constraint(equalTo: view.topAnchor),
@@ -121,7 +155,41 @@ class RtlMarginsViewController: UIViewController {
             NSLayoutConstraint(item: c1ViewBiasLeading, attribute: .width, relatedBy: .equal, toItem: c1ViewBiasTrailing, attribute: .width, multiplier: 0.3333333333333333, constant: 0),
             c1View.widthAnchor.constraint(equalToConstant: 80),
             c1View.topAnchor.constraint(equalTo: view.topAnchor, constant: 488),
-            c1View.heightAnchor.constraint(equalToConstant: 40)
+            c1View.heightAnchor.constraint(equalToConstant: 40),
+            x1View.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 300),
+            x1View.widthAnchor.constraint(equalToConstant: 80),
+            x1View.topAnchor.constraint(equalTo: view.topAnchor, constant: 544),
+            x1View.heightAnchor.constraint(equalToConstant: 40),
+            s2ViewBiasBegin.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            s2ViewBiasBegin.trailingAnchor.constraint(equalTo: view.leadingAnchor),
+            s2ViewBiasEnd.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            s2ViewBiasEnd.trailingAnchor.constraint(equalTo: x1View.leadingAnchor),
+            s2ViewBiasPart1.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            NSLayoutConstraint(item: s2ViewBiasPart1, attribute: .width, relatedBy: .equal, toItem: s2ViewBiasBegin, attribute: .width, multiplier: 0.5, constant: 0),
+            s2ViewBiasPart2.leadingAnchor.constraint(equalTo: s2ViewBiasPart1.trailingAnchor),
+            NSLayoutConstraint(item: s2ViewBiasPart2, attribute: .width, relatedBy: .equal, toItem: s2ViewBiasEnd, attribute: .width, multiplier: 0.5, constant: 0),
+            s2View.centerXAnchor.constraint(equalTo: s2ViewBiasPart2.trailingAnchor),
+            s2View.widthAnchor.constraint(equalToConstant: 80),
+            s2View.topAnchor.constraint(equalTo: view.topAnchor, constant: 544),
+            s2View.heightAnchor.constraint(equalToConstant: 40),
+            x2View.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 100),
+            x2View.widthAnchor.constraint(equalToConstant: 80),
+            x2View.topAnchor.constraint(equalTo: view.topAnchor, constant: 600),
+            x2View.heightAnchor.constraint(equalToConstant: 40),
+            s3ViewBiasBegin.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            s3ViewBiasBegin.trailingAnchor.constraint(equalTo: view.leadingAnchor),
+            s3ViewBiasEnd.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            s3ViewBiasEnd.trailingAnchor.constraint(equalTo: x2View.leadingAnchor),
+            s3ViewBiasPart1.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            NSLayoutConstraint(item: s3ViewBiasPart1, attribute: .width, relatedBy: .equal, toItem: s3ViewBiasBegin, attribute: .width, multiplier: 0.7, constant: 0),
+            s3ViewBiasPart2.leadingAnchor.constraint(equalTo: s3ViewBiasPart1.trailingAnchor),
+            NSLayoutConstraint(item: s3ViewBiasPart2, attribute: .width, relatedBy: .equal, toItem: s3ViewBiasEnd, attribute: .width, multiplier: 0.3, constant: 0),
+            s3ViewBiasPoint.leadingAnchor.constraint(equalTo: s3View.leadingAnchor),
+            NSLayoutConstraint(item: s3ViewBiasPoint, attribute: .width, relatedBy: .equal, toItem: s3View, attribute: .width, multiplier: 0.3, constant: 0),
+            s3ViewBiasPoint.trailingAnchor.constraint(equalTo: s3ViewBiasPart2.trailingAnchor),
+            s3View.widthAnchor.constraint(equalToConstant: 80),
+            s3View.topAnchor.constraint(equalTo: view.topAnchor, constant: 600),
+            s3View.heightAnchor.constraint(equalToConstant: 40)
         ])
     }
 }

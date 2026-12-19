@@ -55,4 +55,20 @@
         app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="488dp"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.25" android:layout_marginStart="20dp" />
 
+    <!-- X1 and S2: S2 is Start to the parent, End to the start of X1, which Left places 300dp from the left in both directions. Under RTL the two anchors cross. -->
+    <Button android:id="@+id/x1" android:layout_width="80dp" android:layout_height="40dp" android:text="X1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="544dp"
+        app:layout_constraintLeft_toLeftOf="parent" android:layout_marginLeft="300dp" />
+    <Button android:id="@+id/s2" android:layout_width="80dp" android:layout_height="40dp" android:text="S2"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="544dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/x1" />
+
+    <!-- X2 and S3: the same with X2 100dp from the left, so the anchors do not cross in either direction. -->
+    <Button android:id="@+id/x2" android:layout_width="80dp" android:layout_height="40dp" android:text="X2"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="600dp"
+        app:layout_constraintLeft_toLeftOf="parent" android:layout_marginLeft="100dp" />
+    <Button android:id="@+id/s3" android:layout_width="80dp" android:layout_height="40dp" android:text="S3"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="600dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/x2" app:layout_constraintHorizontal_bias="0.3" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
