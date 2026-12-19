@@ -7,7 +7,7 @@ set -uo pipefail
 sample="${1:?usage: android-capture.sh <sample-dir> <apk>}"
 apk="${2:?usage: android-capture.sh <sample-dir> <apk>}"
 name="$(basename "$sample")"
-# ri-47: ONENATIVE_DIRECTION=rtl captures the screens laid out right to left (developer option "Force RTL layout direction") into captures/<sample>-rtl/.
+# ri-47: ONENATIVE_DIRECTION=rtl captures the screens laid out right to left (the app's language set to Arabic) into captures/<sample>-rtl/.
 direction="${ONENATIVE_DIRECTION:-ltr}"
 [ "$direction" = rtl ] && name="$name-rtl"
 out="$PWD/captures/$name/android"
@@ -23,12 +23,7 @@ adb wait-for-device
 adb shell wm size 1206x2622
 adb shell wm density 480
 adb shell cmd uimode night no || true
-if [ "$direction" = rtl ]; then
-  # What Settings > Developer options > Force RTL layout direction writes: the setting and the property View reads. Each activity is started fresh below.
-  adb shell settings put global debug.force_rtl 1
-  adb shell setprop debug.force_rtl 1
-  echo "== right to left (debug.force_rtl)"
-fi
+
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -45,6 +40,14 @@ sleep 20
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
 
 adb install -r "$apk"
+if [ "$direction" = rtl ]; then
+  # The app's language set to Arabic (Settings > Apps > Language, Android 13+): a right-to-left locale, so an app with android:supportsRtl="true" is laid out
+  # right to left. (The developer option "Force RTL layout direction" written from the shell does not reach the configuration of a new process.)
+  package="$(sed -n 's/^[^#][^ ]* \([^/]*\)\/.*/\1/p' "$sample/screens.txt" | head -1)"
+  adb shell cmd locale set-app-locales "$package" --locales ar
+  adb shell cmd locale get-app-locales "$package" || true
+  echo "== right to left (app language ar)"
+fi
 
 model="$(adb shell getprop ro.product.model | tr -d '\r')"
 api="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"

@@ -8,12 +8,19 @@ class ConstraintExample3ViewController: UIViewController {
     private let textView3View = UILabel()
     private let button7View = UIButton(type: .system)
     private let button8View = UIButton(type: .system)
-    private let button4ViewBiasLeft = UILayoutGuide()
-    private let button4ViewBiasRight = UILayoutGuide()
-    private let button5ViewBiasLeft = UILayoutGuide()
-    private let button5ViewBiasRight = UILayoutGuide()
-    private let button6ViewBiasLeft = UILayoutGuide()
-    private let button6ViewBiasRight = UILayoutGuide()
+    private let button4ViewBiasBegin = UILayoutGuide()
+    private let button4ViewBiasEnd = UILayoutGuide()
+    private let button4ViewBiasPart1 = UILayoutGuide()
+    private let button4ViewBiasPart2 = UILayoutGuide()
+    private let button4ViewBiasPoint = UILayoutGuide()
+    private let button5ViewBiasBegin = UILayoutGuide()
+    private let button5ViewBiasEnd = UILayoutGuide()
+    private let button5ViewBiasPart1 = UILayoutGuide()
+    private let button5ViewBiasPart2 = UILayoutGuide()
+    private let button6ViewBiasBegin = UILayoutGuide()
+    private let button6ViewBiasEnd = UILayoutGuide()
+    private let button6ViewBiasPart1 = UILayoutGuide()
+    private let button6ViewBiasPart2 = UILayoutGuide()
     private let guidelineView = UILayoutGuide()
     private let guidelineViewSpan = UILayoutGuide()
     private let guideline2View = UILayoutGuide()
@@ -53,12 +60,19 @@ class ConstraintExample3ViewController: UIViewController {
         button7View.translatesAutoresizingMaskIntoConstraints = false
         button8View.translatesAutoresizingMaskIntoConstraints = false
 
-        view.addLayoutGuide(button4ViewBiasLeft)
-        view.addLayoutGuide(button4ViewBiasRight)
-        view.addLayoutGuide(button5ViewBiasLeft)
-        view.addLayoutGuide(button5ViewBiasRight)
-        view.addLayoutGuide(button6ViewBiasLeft)
-        view.addLayoutGuide(button6ViewBiasRight)
+        view.addLayoutGuide(button4ViewBiasBegin)
+        view.addLayoutGuide(button4ViewBiasEnd)
+        view.addLayoutGuide(button4ViewBiasPart1)
+        view.addLayoutGuide(button4ViewBiasPart2)
+        view.addLayoutGuide(button4ViewBiasPoint)
+        view.addLayoutGuide(button5ViewBiasBegin)
+        view.addLayoutGuide(button5ViewBiasEnd)
+        view.addLayoutGuide(button5ViewBiasPart1)
+        view.addLayoutGuide(button5ViewBiasPart2)
+        view.addLayoutGuide(button6ViewBiasBegin)
+        view.addLayoutGuide(button6ViewBiasEnd)
+        view.addLayoutGuide(button6ViewBiasPart1)
+        view.addLayoutGuide(button6ViewBiasPart2)
         view.addLayoutGuide(guidelineView)
         view.addLayoutGuide(guidelineViewSpan)
         view.addLayoutGuide(guideline2View)
@@ -109,27 +123,41 @@ class ConstraintExample3ViewController: UIViewController {
             guideline6ViewSpan.topAnchor.constraint(equalTo: view.topAnchor),
             NSLayoutConstraint(item: guideline6ViewSpan, attribute: .height, relatedBy: .equal, toItem: view, attribute: .height, multiplier: 0.85, constant: 0),
             guideline6View.topAnchor.constraint(equalTo: guideline6ViewSpan.bottomAnchor),
-            button4ViewBiasLeft.leftAnchor.constraint(equalTo: guidelineView.leftAnchor, constant: 8),
-            button4ViewBiasLeft.rightAnchor.constraint(equalTo: button4View.leftAnchor),
-            button4ViewBiasRight.leftAnchor.constraint(equalTo: button4View.rightAnchor),
-            button4ViewBiasRight.rightAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: -8),
-            NSLayoutConstraint(item: button4ViewBiasLeft, attribute: .width, relatedBy: .equal, toItem: button4ViewBiasRight, attribute: .width, multiplier: 9.000000000000002, constant: 0),
+            button4ViewBiasBegin.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button4ViewBiasBegin.rightAnchor.constraint(equalTo: guidelineView.leftAnchor, constant: 8),
+            button4ViewBiasEnd.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button4ViewBiasEnd.rightAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: -8),
+            button4ViewBiasPart1.leftAnchor.constraint(equalTo: view.leftAnchor),
+            NSLayoutConstraint(item: button4ViewBiasPart1, attribute: .width, relatedBy: .equal, toItem: button4ViewBiasBegin, attribute: .width, multiplier: 0.1, constant: 0),
+            button4ViewBiasPart2.leftAnchor.constraint(equalTo: button4ViewBiasPart1.rightAnchor),
+            NSLayoutConstraint(item: button4ViewBiasPart2, attribute: .width, relatedBy: .equal, toItem: button4ViewBiasEnd, attribute: .width, multiplier: 0.9, constant: 0),
+            button4ViewBiasPoint.leftAnchor.constraint(equalTo: button4View.leftAnchor),
+            NSLayoutConstraint(item: button4ViewBiasPoint, attribute: .width, relatedBy: .equal, toItem: button4View, attribute: .width, multiplier: 0.9, constant: 0),
+            button4ViewBiasPoint.rightAnchor.constraint(equalTo: button4ViewBiasPart2.rightAnchor),
             button4View.widthAnchor.constraint(equalToConstant: 88),
             button4View.firstBaselineAnchor.constraint(equalTo: button5View.firstBaselineAnchor),
             button4View.heightAnchor.constraint(equalToConstant: 48),
-            button5ViewBiasLeft.leftAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: 8),
-            button5ViewBiasLeft.rightAnchor.constraint(equalTo: button5View.leftAnchor),
-            button5ViewBiasRight.leftAnchor.constraint(equalTo: button5View.rightAnchor),
-            button5ViewBiasRight.rightAnchor.constraint(equalTo: guideline2View.leftAnchor, constant: -8),
-            button5ViewBiasLeft.widthAnchor.constraint(equalTo: button5ViewBiasRight.widthAnchor),
+            button5ViewBiasBegin.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button5ViewBiasBegin.rightAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: 8),
+            button5ViewBiasEnd.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button5ViewBiasEnd.rightAnchor.constraint(equalTo: guideline2View.leftAnchor, constant: -8),
+            button5ViewBiasPart1.leftAnchor.constraint(equalTo: view.leftAnchor),
+            NSLayoutConstraint(item: button5ViewBiasPart1, attribute: .width, relatedBy: .equal, toItem: button5ViewBiasBegin, attribute: .width, multiplier: 0.5, constant: 0),
+            button5ViewBiasPart2.leftAnchor.constraint(equalTo: button5ViewBiasPart1.rightAnchor),
+            NSLayoutConstraint(item: button5ViewBiasPart2, attribute: .width, relatedBy: .equal, toItem: button5ViewBiasEnd, attribute: .width, multiplier: 0.5, constant: 0),
+            button5View.centerXAnchor.constraint(equalTo: button5ViewBiasPart2.rightAnchor),
             button5View.widthAnchor.constraint(equalToConstant: 88),
             button5View.topAnchor.constraint(equalTo: guideline4View.topAnchor, constant: 16),
             button5View.heightAnchor.constraint(equalToConstant: 48),
-            button6ViewBiasLeft.leftAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: isRightToLeft ? 5 : 8),
-            button6ViewBiasLeft.rightAnchor.constraint(equalTo: button6View.leftAnchor),
-            button6ViewBiasRight.leftAnchor.constraint(equalTo: button6View.rightAnchor),
-            button6ViewBiasRight.rightAnchor.constraint(equalTo: guideline2View.leftAnchor, constant: isRightToLeft ? -8 : -5),
-            button6ViewBiasLeft.widthAnchor.constraint(equalTo: button6ViewBiasRight.widthAnchor),
+            button6ViewBiasBegin.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button6ViewBiasBegin.rightAnchor.constraint(equalTo: guideline3View.leftAnchor, constant: isRightToLeft ? 5 : 8),
+            button6ViewBiasEnd.leftAnchor.constraint(equalTo: view.leftAnchor),
+            button6ViewBiasEnd.rightAnchor.constraint(equalTo: guideline2View.leftAnchor, constant: isRightToLeft ? -8 : -5),
+            button6ViewBiasPart1.leftAnchor.constraint(equalTo: view.leftAnchor),
+            NSLayoutConstraint(item: button6ViewBiasPart1, attribute: .width, relatedBy: .equal, toItem: button6ViewBiasBegin, attribute: .width, multiplier: 0.5, constant: 0),
+            button6ViewBiasPart2.leftAnchor.constraint(equalTo: button6ViewBiasPart1.rightAnchor),
+            NSLayoutConstraint(item: button6ViewBiasPart2, attribute: .width, relatedBy: .equal, toItem: button6ViewBiasEnd, attribute: .width, multiplier: 0.5, constant: 0),
+            button6View.centerXAnchor.constraint(equalTo: button6ViewBiasPart2.rightAnchor),
             button6View.widthAnchor.constraint(equalToConstant: 88),
             button6View.topAnchor.constraint(equalTo: guideline5View.topAnchor, constant: 4),
             button6View.heightAnchor.constraint(equalToConstant: 48),

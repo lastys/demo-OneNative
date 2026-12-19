@@ -2,7 +2,7 @@ name: Right-to-left capture (ri-47)
 
 # OneNative remaining-issues 47: the sample capture/samples/constraintlayout-rtl in both layout directions, on an iPhone simulator and an Android emulator.
 #   ltr: as parity-capture.yml.   rtl: the simulator's text direction forced (AppleTextDirection, NSForceRightToLeftWritingDirection);
-#   the emulator's developer option "Force RTL layout direction" (debug.force_rtl). The app declares android:supportsRtl="true".
+#   the app's language on the emulator set to Arabic (cmd locale set-app-locales). The app declares android:supportsRtl="true".
 # Each job prints its captures (screenshots and trees with frames) as a base64 tar in the log and uploads them.
 
 on:
