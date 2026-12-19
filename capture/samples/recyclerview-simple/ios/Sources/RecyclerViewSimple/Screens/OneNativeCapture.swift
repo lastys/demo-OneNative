@@ -10,7 +10,7 @@ enum OneNativeCapture {
 
     static func view(named name: String) -> AnyView? {
         switch name {
-        case "ActivityMain": return AnyView(ActivityMainView())
+        case "ActivityMain": return AnyView(NavigationStack { ActivityMainView() })
         default: return nil
         }
     }

@@ -11,8 +11,8 @@ out="$PWD/captures/$name/android"
 mkdir -p "$out"
 
 adb wait-for-device
-# The pinned profile: 1080x2340 at density 480 (360x780 dp, the parity gate's canonical aspect), en-US, light.
-adb shell wm size 1080x2340
+# The iPhone 17 Pro's size in points (402x874) at density 480, so the uiautomator bounds read in dp line up with the simulator's points.
+adb shell wm size 1206x2622
 adb shell wm density 480
 adb shell cmd uimode night no || true
 adb shell settings put global window_animation_scale 0
@@ -34,7 +34,7 @@ adb install -r "$apk"
 
 model="$(adb shell getprop ro.product.model | tr -d '\r')"
 api="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-printf '{\n  "device": "%s API %s",\n  "width": 1080,\n  "height": 2340,\n  "density": 480,\n  "locale": "en-US",\n  "night": false\n}\n' "$model" "$api" > "$out/profile.json"
+printf '{\n  "device": "%s API %s",\n  "width": 1206,\n  "height": 2622,\n  "density": 480,\n  "locale": "en-US",\n  "night": false\n}\n' "$model" "$api" > "$out/profile.json"
 
 status=0
 while read -r screen component <&3; do

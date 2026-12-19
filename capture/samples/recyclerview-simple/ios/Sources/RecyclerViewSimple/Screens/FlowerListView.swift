@@ -26,8 +26,12 @@ struct FlowerListView: View {
         } else {
             List(Array(items.enumerated()), id: \.offset) { entry in
                 FlowerItemView(item: entry.element)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
             }
             .listStyle(.plain)
+            .environment(\.defaultMinListRowHeight, 0)
         }
     }
 }

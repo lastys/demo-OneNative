@@ -24,12 +24,14 @@ Generated: `ActivityMainView.swift`
 - **[Medium]** .frame modifier — SwiftUI's frame(width:height:) was translated to size(width = ....dp, height = ....dp) with dp units appended automatically; alignment (if present) has no Modifier.size() equivalent and is dropped with its own note — verify the resulting layout matches.
 - **[Medium]** .frame modifier — SwiftUI's frame(width:height:) was translated to size(width = ....dp, height = ....dp) with dp units appended automatically; alignment (if present) has no Modifier.size() equivalent and is dropped with its own note — verify the resulting layout matches.
 - **[Low]** Parser note — Lifecycle callback onCreate is not translated: onCreate: the expression `Datasource(this).getFlowerList()` is not a literal, a local, getString or a view's text; onCreate: `val recyclerView: RecyclerView = findViewById(R.id.recycler_view)`: a local declared `RecyclerView` is not translated (only Int, String, Boolean, Long, Double and String?); onCreate: `recyclerView.adapter = FlowerAdapter(flowerList)` is outside the translated handler statements (text and checked state, locals, if/else)
+- **[Medium]** Title bar — The Activity's theme shows an action bar titled "RecyclerView Sample": the screen shows it at the start of the navigation bar, in the theme's colorPrimary. Its menu items are not converted here.
 
 ## FlowerItem  _(from `app/src/main/res/layout/flower_item.xml`)_
 
 Generated: `FlowerItemView.swift`
 
 - **[Low]** .font modifier — `.system(size: 50)` is not a recognized Compose typography token (MaterialTheme.typography.titleMedium, etc.) — copied through as-is; find an equivalent SwiftUI Font style manually.
+- **[Medium]** .foregroundColor modifier — SwiftUI applies foregroundColor as a modifier; Compose usually takes color as a direct Text/Icon parameter — verify placement.
 - **[Medium]** .frame modifier — SwiftUI's frame(width:height:) was translated to size(width = ....dp, height = ....dp) with dp units appended automatically; alignment (if present) has no Modifier.size() equivalent and is dropped with its own note — verify the resulting layout matches.
 
 ## FlowerListView  _(from `app/src/main/res/layout/flower_item.xml`)_

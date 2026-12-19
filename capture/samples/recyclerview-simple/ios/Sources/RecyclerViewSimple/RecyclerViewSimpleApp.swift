@@ -7,7 +7,9 @@ struct RecyclerViewSimpleApp: App {
             if let captured = OneNativeCapture.requested {
                             captured
                         } else {
+                            NavigationStack {
                             ActivityMainView() // TODO: wire navigation to the other generated screens — see CONVERSION_REPORT.md
+                        }
                         }
         }
     }
