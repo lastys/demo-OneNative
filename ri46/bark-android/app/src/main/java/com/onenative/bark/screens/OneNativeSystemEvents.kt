@@ -10,10 +10,6 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.map
-/** Apple's `UNAuthorizationStatus` (remaining-issues 26). */
-enum class UNAuthorizationStatus { notDetermined, denied, authorized, provisional, ephemeral }
-
 /** Apple's `UIBackgroundFetchResult` (remaining-issues 26). */
 enum class UIBackgroundFetchResult { newData, noData, failed }
 
@@ -66,23 +62,105 @@ class EnvironmentValues(val locale: java.util.Locale = java.util.Locale.getDefau
 // }
 // content()
 // }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
 @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
     TODO("Port from Swift: AttachEnvironmentOverrides")
 }
-
-class URLQueryItem(val name: String, val value: String?)
-
-/** Foundation's `URLComponents` of a URL: its host and its query items (remaining-issues 26). */
-class URLComponents internal constructor(val host: String?, val queryItems: List<URLQueryItem>?)
-
-/** `URLComponents(url:resolvingAgainstBaseURL:)`, Swift's failable init: null for a URL that is not hierarchical (remaining-issues 26). */
-fun URLComponents(url: android.net.Uri, resolvingAgainstBaseURL: Boolean = true): URLComponents? {
-    if (url.isOpaque) return null
-    val items = url.queryParameterNames.flatMap { name -> url.getQueryParameters(name).map { URLQueryItem(name, it) } }
-    return URLComponents(url.host, if (url.query == null) null else items)
-}
-
-class CGRect(val x: Float, val y: Float, val width: Float, val height: Float)
 
 /** Apple's `NSValue`, for the rectangle a keyboard notification carries (remaining-issues 26). */
 class NSValue(val cgRectValue: CGRect)
@@ -116,16 +194,6 @@ class NotificationCenter private constructor() {
 fun <T> kotlinx.coroutines.flow.Flow<T>.sink(receiveValue: (T) -> Unit): kotlinx.coroutines.Job =
     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch { collect { receiveValue(it) } }
 
-/** Apple's `UNAuthorizationOptions`, an option set: `UNAuthorizationOptions(alert, sound)` is `[.alert, .sound]` (remaining-issues 26). */
-class UNAuthorizationOptions(val rawValue: Int) {
-    constructor(vararg options: UNAuthorizationOptions) : this(options.fold(0) { all, option -> all or option.rawValue })
-    companion object {
-        val badge = UNAuthorizationOptions(1)
-        val sound = UNAuthorizationOptions(2)
-        val alert = UNAuthorizationOptions(4)
-    }
-}
-
 /** Apple's `UNNotificationPresentationOptions`, an option set (remaining-issues 26). */
 class UNNotificationPresentationOptions(val rawValue: Int) {
     constructor(vararg options: UNNotificationPresentationOptions) : this(options.fold(0) { all, option -> all or option.rawValue })
@@ -136,9 +204,6 @@ class UNNotificationPresentationOptions(val rawValue: Int) {
         val banner = UNNotificationPresentationOptions(8)
     }
 }
-
-/** What the user allowed this app to show (remaining-issues 26). */
-class UNNotificationSettings(val authorizationStatus: UNAuthorizationStatus)
 
 class UNNotificationContent(val userInfo: Map<AnyHashable, Any> = emptyMap())
 class UNNotificationRequest(val content: UNNotificationContent = UNNotificationContent())
@@ -155,37 +220,4 @@ interface UNUserNotificationCenterDelegate {
     }
 }
 
-/**
- * Apple's notification center over Android's notification permission (`POST_NOTIFICATIONS`, runtime from Android 13): [notificationSettings] reads it, [requestAuthorization] asks for it
- * through [permissionRequester], which the activity sets (it owns the permission prompt); without one, the answer is whether notifications are enabled (remaining-issues 26).
- */
-class UNUserNotificationCenter private constructor() {
-    var delegate: UNUserNotificationCenterDelegate? = null
 
-    suspend fun notificationSettings(): UNNotificationSettings {
-        val context = OneNativeAppContext.application
-        val enabled = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
-        val asked = context.getSharedPreferences("onenative.notifications", android.content.Context.MODE_PRIVATE).getBoolean("asked", false)
-        return UNNotificationSettings(when {
-            enabled -> UNAuthorizationStatus.authorized
-            asked || android.os.Build.VERSION.SDK_INT < 33 -> UNAuthorizationStatus.denied
-            else -> UNAuthorizationStatus.notDetermined   // POST_NOTIFICATIONS is not asked yet
-        })
-    }
-
-    suspend fun requestAuthorization(options: UNAuthorizationOptions): Boolean {
-        val context = OneNativeAppContext.application
-        context.getSharedPreferences("onenative.notifications", android.content.Context.MODE_PRIVATE).edit().putBoolean("asked", true).apply()
-        val granted = permissionRequester?.invoke() ?: androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
-        return granted
-    }
-
-    companion object {
-        private val shared = UNUserNotificationCenter()
-
-        /** Asks for `POST_NOTIFICATIONS`; the activity sets it (an `ActivityResultContracts.RequestPermission` launcher). */
-        var permissionRequester: (suspend () -> Boolean)? = null
-
-        fun current(): UNUserNotificationCenter = shared
-    }
-}

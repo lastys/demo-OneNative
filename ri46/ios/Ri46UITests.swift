@@ -39,26 +39,34 @@ final class Ri46UITests: XCTestCase {
         return tapText(label)
     }
 
-    func testScreens() {
+    /// Each screen starts from a fresh launch, so a sheet left open by the one before cannot cover it.
+    private func relaunch() {
+        app.terminate()
         app.launch()
-        sleep(4)
+        // the first launch on an iPad simulator can take a while to draw
+        _ = app.staticTexts["Server List"].waitForExistence(timeout: 30) || app.staticTexts["Service"].waitForExistence(timeout: 5)
+        sleep(2)
         app.tap()  // lets the interruption monitor answer a system alert, if one is up
+    }
+
+    func testScreens() {
+        relaunch()
         save("home")
         app.swipeUp(); sleep(1); save("home-scrolled")
-        app.swipeDown(); sleep(1)
 
+        relaunch()
         if tapText("Encryption Settings") {
             sleep(2); save("crypto")
             app.swipeUp(); sleep(1); save("crypto-scrolled")
-            let back = app.navigationBars.buttons.element(boundBy: 0)
-            if back.exists { back.tap() } else { app.terminate(); app.launch() }
-            sleep(1)
         }
+        relaunch()
         if tapTab("Message History") { sleep(2); save("history") }
+        relaunch()
         if tapTab("Settings") {
             sleep(2); save("settings")
             // The one SVProgressHUD.show() of the app: a donation row starts a StoreKit purchase under the spinner.
-            for _ in 0..<6 where !app.staticTexts["One-time donation"].isHittable { app.swipeUp() }
+            for _ in 0..<8 where !app.staticTexts["One-time donation"].isHittable { app.swipeUp() }
+            save("settings-bottom")
             if tapText("One-time donation") {
                 save("spinner")
                 usleep(700_000); save("spinner-2")
@@ -67,7 +75,7 @@ final class Ri46UITests: XCTestCase {
         }
         if UIDevice.current.userInterfaceIdiom == .pad {
             XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
-            app.terminate(); app.launch(); sleep(3); save("home-landscape")
+            relaunch(); save("home-landscape")
         }
     }
 }

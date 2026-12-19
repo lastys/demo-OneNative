@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 sealed class SoundItem {
     data class sound(val model: SoundCellViewModel) : SoundItem()
-    object addSound  : SoundItem()
+    object addSound                          : SoundItem()
 }
 
 class SoundsViewModel(val dependencies: Dependencies) : androidx.lifecycle.ViewModel(), ViewModelType<SoundsViewModel.Input, SoundsViewModel.Output> {
@@ -99,7 +99,7 @@ interface SoundFileStorageProtocol {
     fun deleteSound(name: String)
 }
 
-class SoundFileStorage  : SoundFileStorageProtocol {
+class SoundFileStorage                          : SoundFileStorageProtocol {
     val fileManager: FileManager = FileManager()
     override fun saveSound(url: android.net.Uri) {
         val soundsDirectoryUrl = getSoundsDirectory()

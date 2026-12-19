@@ -1,8 +1,8 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **111**
-Of these, **7** have a screen the app can open; the other **104** are model, helper or controller-class files whose UI was not translated.
+Screens converted: **110**
+Of these, **7** have a screen the app can open; the other **103** are model, helper or controller-class files whose UI was not translated.
 Screens found but not yet supported: **15**
 
 ## Found but not yet supported
@@ -804,12 +804,6 @@ Generated: `OneNativeFoundation.kt`
 - **[Medium]** localizedStandardContains, localizedDescription -> OneNativeFoundation — `localizedStandardContains` ignores case and diacritics (not the user's locale rules); `localizedDescription` is the throwable's message.
 - **[Low]** localizedDescription declined — `localizedDescription` uses `localizedMessage`, which has no Android counterpart in this project, so it was replaced by a TODO stub (the generated code is kept as a comment).
 
-## OneNativeAppContext  _(from ``)_
-
-Generated: `OneNativeAppContext.kt`
-
-- **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
-
 ## ScalarTypes  _(from ``)_
 
 Generated: `ScalarTypes.kt`
@@ -892,3 +886,167 @@ Generated: `DocumentPicker.kt`
 
 - **[Medium]** UIDocumentPickerViewController -> OpenDocument — `DocumentPicker.open(mimeTypes)` is the system document picker on Android (DocumentPicker.kt: `ActivityResultContracts.OpenDocument`, the Storage Access Framework, so no storage permission is needed) and returns a `PickedDocument` (`uri`, `name`, `mimeType`) or null when the user cancels; `DocumentPicker.share(items)` is the `ACTION_SEND` chooser. `MainActivity.onCreate` calls `DocumentPicker.attach(this)`. The file type filter is the MIME types the UTTypes (or `public.*` identifiers) were mapped to. `DocumentPicker.create(name, mimeType, text)` is the system save-as picker (an `ACTION_CREATE_DOCUMENT` intent) writing the text of an exported file. Not translated, reported where they occur: an export other than a text file written to the temporary directory, multiple selection, `directoryURL`, `UIDocumentInteractionController`, and a delegate that does more than show the name of the chosen file.
 
+
+## Members declined by the compiler (--verify-build)
+
+- com/onenative/bark/screens/BarkNavigationController.kt: BarkNavigationController.viewDidLoad declined by the compiler ((the compiler rejected it: Unresolved reference 'navigationBar'))
+- com/onenative/bark/screens/BarkTargetType.kt: ProviderCache.provider declined by the compiler ((the compiler rejected it: Unresolved reference 'lock'))
+- com/onenative/bark/screens/Defines.kt: castOrThrow declined by the compiler ((the compiler rejected it: Unresolved reference 'Type'))
+- com/onenative/bark/screens/GroupMuteSettingManager.kt: GroupMuteSettingManager.init declined by the compiler ((the compiler rejected it: Unresolved reference 'dictionary'))
+- com/onenative/bark/screens/GroupPinSettingManager.kt: GroupPinSettingManager.isPinned declined by the compiler ((the compiler rejected it: Unresolved reference 'Self'))
+- com/onenative/bark/screens/GroupPinSettingManager.kt: GroupPinSettingManager.toggle declined by the compiler ((the compiler rejected it: Unresolved reference 'Self'))
+- com/onenative/bark/screens/GroupPinSettingManager.kt: GroupPinSettingManager..key declined by the compiler ((the compiler rejected it: Conflicting declarations:))
+- com/onenative/bark/screens/HomeViewControllerScreen.kt: 1 unresolved import(s) removed
+- com/onenative/bark/screens/MessageImageCleaner.kt: MessageImageCleaner.imageUrls declined by the compiler ((the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly))
+- com/onenative/bark/screens/MessageItemModel.kt: MessageItemModel.init declined by the compiler ((the compiler rejected it: 'val' cannot be reassigned))
+- com/onenative/bark/screens/MessageListViewControllerScreen.kt: 1 unresolved import(s) removed
+- com/onenative/bark/screens/MessageListViewModel.kt: MessageListViewModel.getOrderedGroupNames declined by the compiler ((the compiler rejected it: Unresolved reference 'reserveCapacity'))
+- com/onenative/bark/screens/RealmConfiguration.kt: kRealmDefaultConfiguration declined by the compiler ((the compiler rejected it: Property type 'Nothing' needs to be specified explicitly))
+- com/onenative/bark/screens/SectionViewModeliPad.kt: SectionViewModel.initSectionItems declined by the compiler ((the compiler rejected it: Unresolved reference 'Icon'))
+- com/onenative/bark/screens/ServerManager.kt: ServerManager.register declined by the compiler ((the compiler rejected it: 2 type arguments expected for class 'Result'))
+- com/onenative/bark/screens/ServerManager.kt: ServerManager.syncAllServers declined by the compiler ((the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly))
+- com/onenative/bark/screens/SoundsViewControllerScreen.kt: 1 unresolved import(s) removed
+- com/onenative/bark/screens/StringExtension.kt: format declined by the compiler ((the compiler rejected it: Unresolved reference 'CVarArg'))
+- com/onenative/bark/screens/StringExtension.kt: localized declined by the compiler ((the compiler rejected it: Unresolved reference 'CVarArg'))
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistoryMessage declined by the compiler ((a compile error in the declaration))
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistorySnapshot.availableGroups declined by the compiler ((the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly))
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistorySnapshot.recentMessages declined by the compiler ((the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly))
+- com/onenative/bark/screens/WidgetHistorySnapshotSupport.kt: widgetSnapshotItems declined by the compiler ((the compiler rejected it: No parameter with name 'message' found))
+- 10 member(s) declined by the type-level cascade in 18 file(s)
+- Gradle exited with code 1 but reported no compile errors, so the build was not verified: /home/claude/scripts/ci-gradlew.sh: line 30: echo: write error: Broken pipe | /home/claude/scripts/ci-gradlew.sh: line 30: echo: write error: Broken pipe | /home/claude/scripts/ci-gradlew.sh: line 30: echo: write error: Broken pipe
+
+## TODO stubs left
+
+18 stub(s), and 16 stub(s) of declined items (counted with the declined items).
+
+| Cause | Count | Example |
+|---|---|---|
+| not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly | 4 | `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:24` imageUrls |
+| not translated — the compiler rejected it: Unresolved reference 'Self' | 2 | `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:24` isPinned |
+| uses `WidgetHistoryMessage`, which has no Android counterpart | 2 | `app/src/main/java/com/onenative/bark/screens/WidgetHistoryModels.kt:71` toJson |
+| not translated — the `X` case `X` binds values in a way that can't be mapped; also not translatable as an expr... | 1 | `app/src/main/java/com/onenative/bark/screens/MessageSection.kt:28` identity |
+| not translated — the compiler rejected it: No parameter with name 'message' found | 1 | `app/src/main/java/com/onenative/bark/screens/WidgetHistorySnapshotSupport.kt:19` widgetSnapshotItems |
+| not translated — the compiler rejected it: Unresolved reference 'lock' | 1 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:37` provider |
+| not translated — the compiler rejected it: Unresolved reference 'reserveCapacity' | 1 | `app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt:117` getOrderedGroupNames |
+| uses `AttachEnvironmentOverrides`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/OneNativeSystemEvents.kt:98` AttachEnvironmentOverrides |
+| uses `CIFilter`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/QRCodeGenerator.kt:36` image |
+| uses `NSLock`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:16` lock |
+| uses `UIWindow`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/Client.kt:21` window |
+| uses `WidgetHistorySnapshotStore`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/MessageDeletionCoordinator.kt:28` delete |
+| uses `localizedMessage`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/OneNativeFoundation.kt:23` localizedDescription |
+
+Stubs of declined items (a non-goal or a third-party SDK, reported as declined items):
+
+| Declined item | Count | Example |
+|---|---|---|
+| Moya target plumbing | 6 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:56` method |
+| SDK DropDown | 2 | `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:21` awakeFromNib |
+| SDK Kingfisher | 2 | `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:17` imageCache |
+| SDK Material | 2 | `app/src/main/java/com/onenative/bark/screens/BarkTabBarController.kt:32` viewDidLoad |
+| system bar appearance | 2 | `app/src/main/java/com/onenative/bark/screens/BarkNavigationController.kt:18` viewDidLoad |
+| IME marked text | 1 | `app/src/main/java/com/onenative/bark/screens/Operators.kt:24` nonMarkedText |
+| SDK CryptoSwift | 1 | `app/src/main/java/com/onenative/bark/screens/Algorithm.kt:98` decrypt |
+
+- `app/src/main/java/com/onenative/bark/screens/Algorithm.kt:98` decrypt: not translated — the body uses a `X`/`X` block that couldn't be translated (a typed or chained `X`, or no `X` ... (declined item: SDK CryptoSwift)
+- `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:21` awakeFromNib: not translated — the body uses a `X` call; also not translatable as an expression tree: `X` (declined item: SDK DropDown)
+- `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:49` setSelected: not translated — part of the body has no direct Kotlin spelling; also not translatable as an expression tree: ... (declined item: SDK DropDown)
+- `app/src/main/java/com/onenative/bark/screens/BarkNavigationController.kt:18` viewDidLoad: not translated — the compiler rejected it: Unresolved reference 'navigationBar' (declined item: system bar appearance)
+- `app/src/main/java/com/onenative/bark/screens/BarkSFSafariViewController.kt:21` preferredStatusBarStyle: uses `UIStatusBarStyle`, which has no Android counterpart (declined item: system bar appearance)
+- `app/src/main/java/com/onenative/bark/screens/BarkTabBarController.kt:32` viewDidLoad: not translated — the body uses an Apple framework type (UIKit / Foundation `X` / `X`); also not translatable a... (declined item: SDK Material)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:16` lock: uses `NSLock`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:37` provider: not translated — the compiler rejected it: Unresolved reference 'lock'
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:56` method: uses `Moya`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:61` parameterEncoding: uses `ParameterEncoding`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:68` task: uses `Task`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:84` requestTaskWithParameters: uses `Task`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:97` willSend: uses `RequestType`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:114` didReceive: uses `TargetType`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/Client.kt:21` window: uses `UIWindow`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:24` isPinned: not translated — the compiler rejected it: Unresolved reference 'Self'
+- `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:37` toggle: not translated — the compiler rejected it: Unresolved reference 'Self'
+- `app/src/main/java/com/onenative/bark/screens/MessageDeletionCoordinator.kt:28` delete: uses `WidgetHistorySnapshotStore`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:17` imageCache: uses `ImageCache`, which has no Android counterpart (declined item: SDK Kingfisher)
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:24` imageUrls: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:64` removeUnreferencedImages: uses `withCheckedContinuation`, which has no Android counterpart (declined item: SDK Kingfisher)
+- `app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt:117` getOrderedGroupNames: not translated — the compiler rejected it: Unresolved reference 'reserveCapacity'
+- `app/src/main/java/com/onenative/bark/screens/MessageSection.kt:28` identity: not translated — the `X` case `X` binds values in a way that can't be mapped; also not translatable as an expr...
+- `app/src/main/java/com/onenative/bark/screens/OneNativeFoundation.kt:23` localizedDescription: uses `localizedMessage`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/OneNativeSystemEvents.kt:98` AttachEnvironmentOverrides: uses `AttachEnvironmentOverrides`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/Operators.kt:24` nonMarkedText: uses `UITextInput`, which has no Android counterpart (declined item: IME marked text)
+- `app/src/main/java/com/onenative/bark/screens/QRCodeGenerator.kt:36` image: uses `CIFilter`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/SectionViewModeliPad.kt:24` initSectionItems: not translated — the compiler rejected it: Unresolved reference 'Icon' (declined item: SDK Material)
+- `app/src/main/java/com/onenative/bark/screens/ServerManager.kt:197` syncAllServers: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
+- `app/src/main/java/com/onenative/bark/screens/WidgetHistoryModels.kt:71` toJson: uses `WidgetHistoryMessage`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/WidgetHistoryModels.kt:85` fromJson: uses `WidgetHistoryMessage`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/WidgetHistoryModels.kt:109` availableGroups: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
+- `app/src/main/java/com/onenative/bark/screens/WidgetHistoryModels.kt:123` recentMessages: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
+- `app/src/main/java/com/onenative/bark/screens/WidgetHistorySnapshotSupport.kt:19` widgetSnapshotItems: not translated — the compiler rejected it: No parameter with name 'message' found
+
+## Members declined by the compiler (--verify-build)
+
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistoryMessageCodec declined by the compiler ((a compile error in the class header))
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistorySnapshot declined by the compiler ((a compile error in the declaration))
+- com/onenative/bark/screens/WidgetHistorySnapshotSupport.kt: widgetSnapshotItems declined by the compiler ((the compiler rejected it: Unresolved reference 'WidgetHistoryMessage'))
+- 10 member(s) declined by the type-level cascade in 18 file(s)
+- com/onenative/bark/screens/WidgetHistoryModels.kt: WidgetHistorySnapshotCodec declined by the compiler ((a compile error in the class header))
+- 8 member(s) declined by the type-level cascade in 17 file(s)
+
+## TODO stubs left
+
+13 stub(s), and 16 stub(s) of declined items (counted with the declined items).
+
+| Cause | Count | Example |
+|---|---|---|
+| not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly | 2 | `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:24` imageUrls |
+| not translated — the compiler rejected it: Unresolved reference 'Self' | 2 | `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:24` isPinned |
+| not translated — the `X` case `X` binds values in a way that can't be mapped; also not translatable as an expr... | 1 | `app/src/main/java/com/onenative/bark/screens/MessageSection.kt:28` identity |
+| not translated — the compiler rejected it: Unresolved reference 'lock' | 1 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:37` provider |
+| not translated — the compiler rejected it: Unresolved reference 'reserveCapacity' | 1 | `app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt:117` getOrderedGroupNames |
+| uses `AttachEnvironmentOverrides`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/OneNativeSystemEvents.kt:162` AttachEnvironmentOverrides |
+| uses `CIFilter`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/QRCodeGenerator.kt:36` image |
+| uses `NSLock`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:16` lock |
+| uses `UIWindow`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/Client.kt:21` window |
+| uses `WidgetHistorySnapshotStore`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/MessageDeletionCoordinator.kt:28` delete |
+| uses `localizedMessage`, which has no Android counterpart | 1 | `app/src/main/java/com/onenative/bark/screens/OneNativeFoundation.kt:23` localizedDescription |
+
+Stubs of declined items (a non-goal or a third-party SDK, reported as declined items):
+
+| Declined item | Count | Example |
+|---|---|---|
+| Moya target plumbing | 6 | `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:56` method |
+| SDK DropDown | 2 | `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:21` awakeFromNib |
+| SDK Kingfisher | 2 | `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:17` imageCache |
+| SDK Material | 2 | `app/src/main/java/com/onenative/bark/screens/BarkTabBarController.kt:32` viewDidLoad |
+| system bar appearance | 2 | `app/src/main/java/com/onenative/bark/screens/BarkNavigationController.kt:18` viewDidLoad |
+| IME marked text | 1 | `app/src/main/java/com/onenative/bark/screens/Operators.kt:24` nonMarkedText |
+| SDK CryptoSwift | 1 | `app/src/main/java/com/onenative/bark/screens/Algorithm.kt:98` decrypt |
+
+- `app/src/main/java/com/onenative/bark/screens/Algorithm.kt:98` decrypt: not translated — the body uses a `X`/`X` block that couldn't be translated (a typed or chained `X`, or no `X` ... (declined item: SDK CryptoSwift)
+- `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:21` awakeFromNib: not translated — the body uses a `X` call; also not translatable as an expression tree: `X` (declined item: SDK DropDown)
+- `app/src/main/java/com/onenative/bark/screens/BKDropDownCell.kt:49` setSelected: not translated — part of the body has no direct Kotlin spelling; also not translatable as an expression tree: ... (declined item: SDK DropDown)
+- `app/src/main/java/com/onenative/bark/screens/BarkNavigationController.kt:18` viewDidLoad: not translated — the compiler rejected it: Unresolved reference 'navigationBar' (declined item: system bar appearance)
+- `app/src/main/java/com/onenative/bark/screens/BarkSFSafariViewController.kt:21` preferredStatusBarStyle: uses `UIStatusBarStyle`, which has no Android counterpart (declined item: system bar appearance)
+- `app/src/main/java/com/onenative/bark/screens/BarkTabBarController.kt:32` viewDidLoad: not translated — the body uses an Apple framework type (UIKit / Foundation `X` / `X`); also not translatable a... (declined item: SDK Material)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:16` lock: uses `NSLock`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:37` provider: not translated — the compiler rejected it: Unresolved reference 'lock'
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:56` method: uses `Moya`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:61` parameterEncoding: uses `ParameterEncoding`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:68` task: uses `Task`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:84` requestTaskWithParameters: uses `Task`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:97` willSend: uses `RequestType`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/BarkTargetType.kt:114` didReceive: uses `TargetType`, which has no Android counterpart (declined item: Moya target plumbing)
+- `app/src/main/java/com/onenative/bark/screens/Client.kt:21` window: uses `UIWindow`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:24` isPinned: not translated — the compiler rejected it: Unresolved reference 'Self'
+- `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt:37` toggle: not translated — the compiler rejected it: Unresolved reference 'Self'
+- `app/src/main/java/com/onenative/bark/screens/MessageDeletionCoordinator.kt:28` delete: uses `WidgetHistorySnapshotStore`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:17` imageCache: uses `ImageCache`, which has no Android counterpart (declined item: SDK Kingfisher)
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:24` imageUrls: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
+- `app/src/main/java/com/onenative/bark/screens/MessageImageCleaner.kt:64` removeUnreferencedImages: uses `withCheckedContinuation`, which has no Android counterpart (declined item: SDK Kingfisher)
+- `app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt:117` getOrderedGroupNames: not translated — the compiler rejected it: Unresolved reference 'reserveCapacity'
+- `app/src/main/java/com/onenative/bark/screens/MessageSection.kt:28` identity: not translated — the `X` case `X` binds values in a way that can't be mapped; also not translatable as an expr...
+- `app/src/main/java/com/onenative/bark/screens/OneNativeFoundation.kt:23` localizedDescription: uses `localizedMessage`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/OneNativeSystemEvents.kt:162` AttachEnvironmentOverrides: uses `AttachEnvironmentOverrides`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/Operators.kt:24` nonMarkedText: uses `UITextInput`, which has no Android counterpart (declined item: IME marked text)
+- `app/src/main/java/com/onenative/bark/screens/QRCodeGenerator.kt:36` image: uses `CIFilter`, which has no Android counterpart
+- `app/src/main/java/com/onenative/bark/screens/SectionViewModeliPad.kt:24` initSectionItems: not translated — the compiler rejected it: Unresolved reference 'Icon' (declined item: SDK Material)
+- `app/src/main/java/com/onenative/bark/screens/ServerManager.kt:197` syncAllServers: not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly
