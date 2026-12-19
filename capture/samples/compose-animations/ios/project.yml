@@ -1,0 +1,24 @@
+# ri-53 (OneNative remaining-issues 53): the animation check, iOS side. Sources/ is OneNative's SwiftUI for android/app/src/main/java/com/onenative/animations,
+# untouched. The workflow runs `xcodegen generate` here, builds for the simulator, launches the app on an iPhone simulator and records it.
+name: ComposeAnimations
+options:
+  bundleIdPrefix: com.onenative.ri53
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  ComposeAnimations:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: ComposeAnimations
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.ri53.ComposeAnimations
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
