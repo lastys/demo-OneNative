@@ -360,4 +360,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("V5 · The table", "Open \"Verify table\" and compare it with what you saw.", "Checklist differences 0, stubs 0, declined items 0; compile errors and the logic \"not measured\" with the reason. If V1 to V4 differ between the phones, the table was not true: note which step."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-33",
+        title = "Array and Data forms Telegram uses",
+        ticket = "remaining-issues 33",
+        summary = "iOS to Android: seventeen calls of insert(contentsOf:at:), sort(by:), removeSubrange, Data(count:) and Array(xs[a..<b]), the forms OneNative wrote with their Swift labels in Telegram's Android code. The iPhone runs the original Swift; the Android demo app runs OneNative's converted Kotlin. Both should give the same seventeen values.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Run the forms"),
+        steps = listOf(
+            StepInfo("B · Build", "The GitHub Actions build of the IPA.", "The app builds: Apple's compiler accepts Original/Ri33Forms.swift."),
+            StepInfo("F1 · iPhone", "Open \"Run the forms\" and tap Run.", "\"17 of 17 give the expected value\", and every row says \"same\" in green. A red row means the expected value written on the PC is not what Swift gives: note its id."),
+            StepInfo("F2 · Android", "In the Android demo app, open ri-33, \"Run the forms\", and tap Run.", "The same: 17 of 17, every row \"same\". This is OneNative's Kotlin; a red row is a conversion that changes the value."),
+            StepInfo("F3 · Copy", "On each phone tap \"Copy results\" and paste both into the chat with Claude.", "Each starts with \"ri-33 array and data forms\", the platform, the count, then one line per call."),
+        ),
+    ),
 )

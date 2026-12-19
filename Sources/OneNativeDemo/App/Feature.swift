@@ -51,5 +51,6 @@ extension Feature {
         .ri30BehaviourChecklist,
         .ri31LogicParity,
         .ri32OneCommand,
+        .ri33ArrayForms,
     ]
 }

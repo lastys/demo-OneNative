@@ -118,6 +118,9 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
             com.onenative.ri32recipes.ui.theme.Ri32RecipesTheme { com.onenative.ri32recipes.screens.Ri32RecipesViewScreen() }
         },
     )
+    "ri-33" -> listOf(
+        AndroidEntry("Run the forms", "The Kotlin side of the iPhone's run: OneNative's conversion of Ri33Forms.swift (OneNative 90e7d83), untouched, called seventeen times (insert(contentsOf:at:), sort(by:), removeSubrange, Data(count:), Array(xs[a..<b])) and compared with the values Swift gives.") { com.onenative.ri33.Ri33FormsScreen() }
+    )
     else -> emptyList()
 }
 

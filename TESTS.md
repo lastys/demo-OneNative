@@ -362,3 +362,18 @@ What this checks: ticket 32's command ends with the scoreboard's table for the u
 | V5 | iPhone: open "Verify table" and compare it with V1 to V4. | Checklist differences 0, stubs 0, declined items 0; compile errors and logic "not measured" with the reason. | | n/a | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-33 · Array and Data forms Telegram uses (remaining-issues 33)
+
+Start from the launcher: **ri-33 · Array and Data forms Telegram uses**, then **Run the forms** (F1). Do the same in the Android demo app (ri-33, **Run the forms**: F2) and record both phones. iOS to Android: on the iPhone, a class written for this run that calls the five Foundation forms ticket 33 fixed (`Features/Ri33ArrayForms/Original/Ri33Forms.swift`, OneNative's test fixture `Forms` renamed `Ri33Forms`); on Android, the Kotlin OneNative wrote for it (`android/.../ri33/Ri33Forms.kt`, OneNative 90e7d83, untouched).
+
+What this checks: Telegram-iOS uses `insert(contentsOf:at:)`, `sort(by:)`, `removeSubrange`, `Data(count:)` and `Array(xs[a..<b])` hundreds of times, and OneNative's UIKit mode wrote them with their Swift labels (`insert(contentsOf = ys, at = 0)`), which does not compile on Android. The new Kotlin compiled on the PC and gave the expected values there; the expected values themselves were written by hand (the PC has no Swift compiler), so F1 checks them against real Swift, and F2 checks OneNative's Kotlin on a phone.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions build of the IPA (and `./gradlew :app:assembleDebug --offline` for Android). | Both build. | | | |
+| F1 | iPhone: open "Run the forms" and tap Run. | "17 of 17 give the expected value"; every row "same" in green. A red row: note its id (the expected value is not what Swift gives). | | n/a | |
+| F2 | Android: open ri-33, "Run the forms", and tap Run. | The same 17 of 17, every row "same". A red row is a conversion that changes the value. | n/a | | |
+| F3 | On each phone tap "Copy results" and paste both into the chat with Claude. | Each starts with "ri-33 array and data forms", the platform, the count, then one line per call. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
