@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OneNative remaining-issues 49: one view per case. R1-R4 one 0dp dimension (a prefix naming it, then a prefix naming the fixed one, which inverts the ratio);
+     R5, R6 both 0dp; Z1 a 0dp width with one side; Z2 a 0dp height beside a baseline; C1-C3 a spread chain of 0dp views without weights. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View android:id="@+id/r1" android:layout_width="0dp" android:layout_height="40dp" android:background="#E57373" android:contentDescription="R1"
+        app:layout_constraintDimensionRatio="w,16:9" android:layout_marginLeft="8dp" android:layout_marginTop="8dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+    <View android:id="@+id/r2" android:layout_width="120dp" android:layout_height="0dp" android:background="#64B5F6" android:contentDescription="R2"
+        app:layout_constraintDimensionRatio="H,16:9" android:layout_marginLeft="8dp" android:layout_marginTop="8dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toBottomOf="@+id/r1" />
+
+    <View android:id="@+id/r3" android:layout_width="0dp" android:layout_height="40dp" android:background="#81C784" android:contentDescription="R3"
+        app:layout_constraintDimensionRatio="H,2:1" android:layout_marginLeft="8dp"
+        app:layout_constraintLeft_toRightOf="@+id/r1" app:layout_constraintTop_toTopOf="@+id/r1" />
+
+    <View android:id="@+id/r4" android:layout_width="120dp" android:layout_height="0dp" android:background="#FFB74D" android:contentDescription="R4"
+        app:layout_constraintDimensionRatio="W,1:2" android:layout_marginLeft="8dp"
+        app:layout_constraintLeft_toRightOf="@+id/r2" app:layout_constraintTop_toTopOf="@+id/r2" />
+
+    <View android:id="@+id/r6" android:layout_width="0dp" android:layout_height="0dp" android:background="#BA68C8" android:contentDescription="R6"
+        app:layout_constraintDimensionRatio="W,1:1" android:layout_marginLeft="8dp"
+        app:layout_constraintLeft_toRightOf="@+id/r4" app:layout_constraintTop_toTopOf="@+id/r4" app:layout_constraintBottom_toBottomOf="@+id/r4" />
+
+    <View android:id="@+id/r5" android:layout_width="0dp" android:layout_height="0dp" android:background="#4DB6AC" android:contentDescription="R5"
+        app:layout_constraintDimensionRatio="H,16:9" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:layout_marginTop="8dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@+id/r2" />
+
+    <TextView android:id="@+id/z1" android:layout_width="0dp" android:layout_height="40dp" android:background="#FFF176" android:text="Z1 wraps"
+        android:textSize="16sp" android:layout_marginLeft="8dp" android:layout_marginTop="8dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toBottomOf="@+id/r5" />
+
+    <TextView android:id="@+id/z2" android:layout_width="100dp" android:layout_height="0dp" android:background="#A1887F" android:text="Z2"
+        android:textSize="16sp" android:layout_marginLeft="16dp"
+        app:layout_constraintLeft_toRightOf="@+id/z1" app:layout_constraintBaseline_toBaselineOf="@+id/z1" />
+
+    <View android:id="@+id/c1" android:layout_width="0dp" android:layout_height="30dp" android:background="#90A4AE" android:contentDescription="C1"
+        android:layout_marginTop="16dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toLeftOf="@+id/c2" app:layout_constraintTop_toBottomOf="@+id/z1" />
+
+    <View android:id="@+id/c2" android:layout_width="0dp" android:layout_height="30dp" android:background="#F06292" android:contentDescription="C2"
+        android:layout_marginLeft="8dp" android:layout_marginTop="16dp"
+        app:layout_constraintLeft_toRightOf="@+id/c1" app:layout_constraintRight_toLeftOf="@+id/c3" app:layout_constraintTop_toBottomOf="@+id/z1" />
+
+    <View android:id="@+id/c3" android:layout_width="0dp" android:layout_height="30dp" android:background="#7986CB" android:contentDescription="C3"
+        android:layout_marginLeft="8dp" android:layout_marginTop="16dp"
+        app:layout_constraintLeft_toRightOf="@+id/c2" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@+id/z1" />
+</androidx.constraintlayout.widget.ConstraintLayout>

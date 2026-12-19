@@ -1,0 +1,434 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000A4 /* AndroidApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A3 /* AndroidApp.swift */; };
+		0000000000000000000000A6 /* ConstraintExample2ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A5 /* ConstraintExample2ViewController.swift */; };
+		0000000000000000000000A8 /* ConstraintExample3ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A7 /* ConstraintExample3ViewController.swift */; };
+		0000000000000000000000AA /* ConstraintExample5ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A9 /* ConstraintExample5ViewController.swift */; };
+		0000000000000000000000AC /* ConstraintExampleX1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AB /* ConstraintExampleX1ViewController.swift */; };
+		0000000000000000000000AE /* ConstraintsetExampleMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AD /* ConstraintsetExampleMainViewController.swift */; };
+		0000000000000000000000B0 /* RatioCasesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AF /* RatioCasesViewController.swift */; };
+		0000000000000000000000B2 /* OneNativeCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* OneNativeCapture.swift */; };
+		0000000000000000000000B4 /* WindowLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* WindowLauncher.swift */; };
+		0000000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A1 /* Assets.xcassets */; };
+		0000000000000000000000C6 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C5 /* CaptureTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000A0 /* Android.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Android.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000A3 /* AndroidApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000A5 /* ConstraintExample2ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintExample2ViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000A7 /* ConstraintExample3ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintExample3ViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000A9 /* ConstraintExample5ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintExample5ViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000AB /* ConstraintExampleX1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintExampleX1ViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000AD /* ConstraintsetExampleMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintsetExampleMainViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000AF /* RatioCasesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatioCasesViewController.swift; sourceTree = "<group>"; };
+		0000000000000000000000B1 /* OneNativeCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeCapture.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* WindowLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowLauncher.swift; sourceTree = "<group>"; };
+		0000000000000000000000C5 /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		0000000000000000000000C7 /* AndroidUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AndroidUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		0000000000000000000000CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0000000000000000000000B5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0000000000000000000000BB;
+			remoteInfo = Android;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		0000000000000000000000CD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0000000000000000000000BB /* Android */;
+			targetProxy = 0000000000000000000000CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000BD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000CB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0000000000000000000000B6 = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B8 /* Sources */,
+				0000000000000000000000C8 /* AndroidUITests */,
+				0000000000000000000000B7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0000000000000000000000B8 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B9 /* Android */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000B9 /* Android */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* AndroidApp.swift */,
+				0000000000000000000000A1 /* Assets.xcassets */,
+				0000000000000000000000BA /* Screens */,
+			);
+			path = Android;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000BA /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A5 /* ConstraintExample2ViewController.swift */,
+				0000000000000000000000A7 /* ConstraintExample3ViewController.swift */,
+				0000000000000000000000A9 /* ConstraintExample5ViewController.swift */,
+				0000000000000000000000AB /* ConstraintExampleX1ViewController.swift */,
+				0000000000000000000000AD /* ConstraintsetExampleMainViewController.swift */,
+				0000000000000000000000AF /* RatioCasesViewController.swift */,
+				0000000000000000000000B1 /* OneNativeCapture.swift */,
+				0000000000000000000000B3 /* WindowLauncher.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000B7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A0 /* Android.app */,
+				0000000000000000000000C7 /* AndroidUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C8 /* AndroidUITests */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C5 /* CaptureTests.swift */,
+			);
+			path = AndroidUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000BB /* Android */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000C2 /* Build configuration list for PBXNativeTarget "Android" */;
+			buildPhases = (
+				0000000000000000000000BC /* Sources */,
+				0000000000000000000000BD /* Frameworks */,
+				0000000000000000000000BE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Android;
+			productName = Android;
+			productReference = 0000000000000000000000A0 /* Android.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0000000000000000000000C9 /* AndroidUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000CE /* Build configuration list for PBXNativeTarget "AndroidUITests" */;
+			buildPhases = (
+				0000000000000000000000CA /* Sources */,
+				0000000000000000000000CB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0000000000000000000000CD /* PBXTargetDependency */,
+			);
+			name = AndroidUITests;
+			productName = AndroidUITests;
+			productReference = 0000000000000000000000C7 /* AndroidUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0000000000000000000000B5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					0000000000000000000000BB = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					0000000000000000000000C9 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 0000000000000000000000BB;
+					};
+				};
+			};
+			buildConfigurationList = 0000000000000000000000BF /* Build configuration list for PBXProject "Android" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0000000000000000000000B6;
+			productRefGroup = 0000000000000000000000B7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0000000000000000000000BB /* Android */,
+				0000000000000000000000C9 /* AndroidUITests */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A4 /* AndroidApp.swift in Sources */,
+				0000000000000000000000A6 /* ConstraintExample2ViewController.swift in Sources */,
+				0000000000000000000000A8 /* ConstraintExample3ViewController.swift in Sources */,
+				0000000000000000000000AA /* ConstraintExample5ViewController.swift in Sources */,
+				0000000000000000000000AC /* ConstraintExampleX1ViewController.swift in Sources */,
+				0000000000000000000000AE /* ConstraintsetExampleMainViewController.swift in Sources */,
+				0000000000000000000000B0 /* RatioCasesViewController.swift in Sources */,
+				0000000000000000000000B2 /* OneNativeCapture.swift in Sources */,
+				0000000000000000000000B4 /* WindowLauncher.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000CA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000C6 /* CaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000000000C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0000000000000000000000C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0000000000000000000000C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.android;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0000000000000000000000C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.android;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0000000000000000000000CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.android.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Android;
+			};
+			name = Debug;
+		};
+		0000000000000000000000D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.android.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Android;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		0000000000000000000000BF /* Build configuration list for PBXProject "Android" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000C0 /* Debug */,
+				0000000000000000000000C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000C2 /* Build configuration list for PBXNativeTarget "Android" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000C3 /* Debug */,
+				0000000000000000000000C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000CE /* Build configuration list for PBXNativeTarget "AndroidUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000CF /* Debug */,
+				0000000000000000000000D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000000000B5 /* Project object */;
+}

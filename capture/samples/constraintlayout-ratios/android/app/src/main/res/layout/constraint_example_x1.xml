@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google's ConstraintLayoutExamples constraint_example_x1 (Apache-2.0): fixed button sizes and own labels; textView6 is 0dp between button7's left and button22's right. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/button4"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="1"
+        app:layout_constraintRight_toLeftOf="@+id/button11"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/button14"
+        app:layout_constraintTop_toBottomOf="@+id/button5"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button5"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="4"
+        app:layout_constraintRight_toLeftOf="@+id/button13"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/button4"
+        app:layout_constraintTop_toBottomOf="@+id/button7"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button6"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="6"
+        app:layout_constraintRight_toLeftOf="@+id/button23"
+        app:layout_constraintLeft_toRightOf="@+id/button13"
+        app:layout_constraintBottom_toTopOf="@+id/button12"
+        app:layout_constraintTop_toBottomOf="@+id/button9"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:text="Advanced chains"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop="20dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button7"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="7"
+        app:layout_constraintRight_toLeftOf="@+id/button8"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/button5"
+        app:layout_constraintTop_toBottomOf="@+id/textView6"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button8"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="8"
+        app:layout_constraintRight_toLeftOf="@+id/button9"
+        app:layout_constraintLeft_toRightOf="@+id/button7"
+        app:layout_constraintBottom_toTopOf="@+id/button13"
+        app:layout_constraintTop_toBottomOf="@+id/textView6"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button9"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="9"
+        app:layout_constraintRight_toLeftOf="@+id/button22"
+        app:layout_constraintLeft_toRightOf="@+id/button8"
+        app:layout_constraintBottom_toTopOf="@+id/button6"
+        app:layout_constraintTop_toBottomOf="@+id/textView6"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button10"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="0"
+        app:layout_constraintRight_toLeftOf="@+id/button25"
+        app:layout_constraintLeft_toRightOf="@+id/button14"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button11"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button11"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="2"
+        app:layout_constraintRight_toLeftOf="@+id/button12"
+        app:layout_constraintLeft_toRightOf="@+id/button4"
+        app:layout_constraintBottom_toTopOf="@+id/button10"
+        app:layout_constraintTop_toBottomOf="@+id/button13"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button12"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="3"
+        app:layout_constraintRight_toLeftOf="@+id/button24"
+        app:layout_constraintLeft_toRightOf="@+id/button11"
+        app:layout_constraintBottom_toTopOf="@+id/button25"
+        app:layout_constraintTop_toBottomOf="@+id/button6"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button13"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="5"
+        app:layout_constraintRight_toLeftOf="@+id/button6"
+        app:layout_constraintLeft_toRightOf="@+id/button5"
+        app:layout_constraintBottom_toTopOf="@+id/button11"
+        app:layout_constraintTop_toBottomOf="@+id/button8"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/textView6"
+        android:layout_width="0dp"
+        android:layout_height="49dp"
+        android:background="#BBBB99"
+        android:text="Display"
+        android:textAlignment="viewEnd"
+        app:layout_constraintLeft_toLeftOf="@+id/button7"
+        app:layout_constraintRight_toRightOf="@+id/button22"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@+id/textView3"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button14"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Dot"
+        app:layout_constraintRight_toLeftOf="@+id/button10"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button4"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button22"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Div"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/button9"
+        app:layout_constraintBottom_toTopOf="@+id/button23"
+        app:layout_constraintTop_toBottomOf="@+id/textView6"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button23"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Mul"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/button6"
+        app:layout_constraintBottom_toTopOf="@+id/button24"
+        app:layout_constraintTop_toBottomOf="@+id/button22"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button24"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Add"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/button12"
+        app:layout_constraintBottom_toTopOf="@+id/button26"
+        app:layout_constraintTop_toBottomOf="@+id/button23"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button25"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Eq"
+        app:layout_constraintRight_toLeftOf="@+id/button26"
+        app:layout_constraintLeft_toRightOf="@+id/button10"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button12"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/button26"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="Sub"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/button25"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button24"
+        android:textSize="14sp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

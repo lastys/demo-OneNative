@@ -21,3 +21,5 @@ OneNative parity captures/<name>/android captures/<name>/ios --report report/<na
 | constraintlayout-rtl | [android/views-widgets-samples](https://github.com/android/views-widgets-samples) `ConstraintLayoutExamples` `constraint_example_3` (fixed button sizes, own labels) and a screen of RTL margin cases (ri-47) | Apache 2.0 (`samples/constraintlayout-rtl/android/LICENSE`) |
 
 ri-47: `ONENATIVE_DIRECTION=rtl` makes either script capture right to left into `captures/<name>-rtl/`; `.github/workflows/ri47-rtl-capture.yml` runs constraintlayout-rtl both ways.
+
+ri-49: `samples/constraintlayout-ratios` (Google's `constraint_example_2`, `_3`, `_5`, `_x1` and `constraintset_example_main` with fixed sizes and own labels, and `ratio_cases`) for OneNative remaining-issues 49; `.github/workflows/ri49-ratios-capture.yml` runs it both ways.

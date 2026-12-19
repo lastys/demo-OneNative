@@ -1,0 +1,7 @@
+# One line per screen: the capture name (OneNative's screen name, as the iOS UI test writes it) and the Android activity that shows it.
+RatioCases com.example.ratios/.RatioCasesActivity
+ConstraintExample2 com.example.ratios/.ConstraintExample2Activity
+ConstraintExample3 com.example.ratios/.ConstraintExample3Activity
+ConstraintExample5 com.example.ratios/.ConstraintExample5Activity
+ConstraintExampleX1 com.example.ratios/.ConstraintExampleX1Activity
+ConstraintsetExampleMain com.example.ratios/.ConstraintsetExampleMainActivity
