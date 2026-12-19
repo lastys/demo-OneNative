@@ -61,6 +61,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-19 · Handler logic: typed vars, Toast queue | remaining-issues 15 | Android → iOS (one Activity whose handlers keep a nullable text, a Long and a Double in local vars, with a ViewModel from ViewModelProvider and three queued Toasts, converted to SwiftUI; the Android original runs in the Android app) |
 | ri-20 · A guarded segue and a character filter | remaining-issues 16 | iOS → Android (a storyboard whose Continue segue is guarded by shouldPerformSegue and whose field takes only letters and digits; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
 | ri-21 · A table of custom cells and a XIB view | remaining-issues 17 | iOS → Android (a storyboard whose table has a custom prototype cell with a segue passing the tapped row to Detail, and a reusable view drawn in its own XIB; the iOS original runs on the iPhone, OneNative's converted Compose in the Android app) |
+| ri-30 · Behaviour checklist on both platforms | remaining-issues 30 | iOS → Android (the checklist `OneNative checklist` writes for the notes and tabs samples, done by hand: the original Swift on the iPhone, OneNative's converted Compose in the Android app, the same steps on both) |
 
 ## ri-22 · Bark round trip
 

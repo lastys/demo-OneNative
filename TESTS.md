@@ -288,6 +288,29 @@ Emulator side (run by Claude on this PC, 2026-12-11): the original in the Androi
 
 Parity (reported by the user, 2026-12-11): ri-24 passed: the app built under Xcode with the ri-24 framework (Apple's compiler accepts what OneNative's interface accepted), and the steps ran as listed.
 
+## ri-30 · Behaviour checklist on both platforms (remaining-issues 30)
+
+Start from the launcher: **ri-30 · Behaviour checklist on both platforms**, then **Notes** (steps N1 to N9) and **Tabs** (T1 to T3). Do the same steps in the Android demo app (ri-30, **Notes** and **Tabs**) and record both phones. iOS to Android: on the iPhone, OneNative's notes and tabs samples as written (`Features/Ri30BehaviourChecklist/Original/`, types renamed with `Ri30` because the app shares type names, the `@main` App structs left out); on Android, OneNative's converted Compose of the same samples (`android/.../ri30notes`, `android/.../ri30tabs`, OneNative 3a3f5cc, untouched).
+
+What this checks: `OneNative checklist` writes each screen's checklist from the source and checks it statically on the converted app; for these two samples it found every check on both sides (notes 17 of 17, tabs 6 of 6). The steps are those checks, done by hand on the running apps, so a difference here is something the static reading missed. T2's tab tap is how you reach Settings; OneNative's checklist does not read tab items yet.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| N1 | Open "Notes". | A screen titled "Notes" with a list of one row. | | | |
+| N2 | Read the row. | "Hello" over "First note"; the whole row is one button. | | | |
+| N3 | Look at the top bar. | A button "Add". | | | |
+| N4 | Tap "Add", then close the sheet. | A sheet that shows "New note"; back on the list after closing it. | | | |
+| N5 | Tap the row. | The note's screen opens, with a way back to "Notes". | | | |
+| N6 | Read the note's screen. | "Hello" (large) and "First note". | | | |
+| N7 | Look under the texts. | A switch "Liked", off. | | | |
+| N8 | Tap the switch, then again. | On, then off; nothing else changes. | | | |
+| N9 | Tap "Share". | A button "Share" under the switch; tapping it does nothing (its action is empty in the original). | | | |
+| T1 | Open "Tabs". | Home: a star and "Welcome", a tab bar of Home and Settings. | | | |
+| T2 | Tap "Settings" in the tab bar. | A list with a switch "Notifications" (on) and "Version 1.0". | | | |
+| T3 | Tap the "Notifications" switch. | It turns off; tap again and it turns on. | | | |
+
+Anything that differs between the phones: screenshot both, name the step in Notes and say what each showed.
+
 ## ri-31 · Logic parity: the same inputs give the same outputs (remaining-issues 31)
 
 Start from the launcher: **ri-31 · Logic parity: the same inputs give the same outputs**, then **Run the vectors**. `Sources/Ri31Logic/` is what `OneNative logic <project> --embed <Name>` wrote (OneNative branch `remaining-issues-31-wider-vectors`, draft PR #4), untouched: for each project, a Swift type with its vectors (each builds a model or enum from one set of inputs and prints every property in one format), the measured models (copies of their declarations alone) and `expected`, what the Kotlin side printed for the same vectors on the PC. JetNews (Android to iOS, compose-samples 924e1b5): OneNative's Swift for 10 models and enums, compared with Google's original Kotlin, 97 vectors. notes and models (iOS to Android, OneNative's own samples): the original Swift, compared with OneNative's Kotlin, 11 and 25 vectors. The page runs the Swift side on the phone and compares line by line; a case name is compared as OneNative compares it (`CodeBlock` and `codeBlock` are one case). A Swift trap ends the app: the page saves after every vector, so the next Run carries on after the one that stopped it and lists it.

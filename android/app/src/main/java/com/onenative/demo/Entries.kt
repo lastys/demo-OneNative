@@ -97,6 +97,14 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-21" -> listOf(
         AndroidEntry("Contacts", "The storyboard and XIB as OneNative converted them to Compose: a navigation host with the Contacts list (a custom cell per row), Detail with the tapped name and the badge view from the XIB.") { com.onenative.ri21.screens.Ri21MainNavScreen() },
     )
+    "ri-30" -> listOf(
+        AndroidEntry("Notes", "OneNative's Compose for the notes sample (OneNative 3a3f5cc), untouched: the Notes list with its Add sheet, and the note's screen with the Liked switch and Share.") {
+            com.onenative.ri30notes.ui.theme.Ri30NotesTheme { com.onenative.ri30notes.screens.ContentViewScreen() }
+        },
+        AndroidEntry("Tabs", "OneNative's Compose for the tabs sample (OneNative 3a3f5cc), untouched: Home and Settings in a bottom bar, Settings with the Notifications switch.") {
+            com.onenative.ri30tabs.ui.theme.Ri30TabsTheme { com.onenative.ri30tabs.screens.RootViewScreen() }
+        },
+    )
     "ri-31" -> listOf(
         AndroidEntry("Run the vectors", "The Kotlin side of the logic vectors the iPhone runs: JetNews's on Google's original models, notes's and models's on OneNative's Kotlin. Each vector builds a model or enum and prints its properties; Copy results gives every line.") { com.onenative.ri31.Ri31LogicScreen() }
     )

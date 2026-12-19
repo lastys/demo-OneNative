@@ -36,6 +36,7 @@ extension Feature {
         "ri-22": (.androidToIos, .waiting),
         "ri-23": (.androidToIos, .waiting),
         "ri-24": (.androidToIos, .passed("2026-12-11")),
+        "ri-30": (.iosToAndroid, .waiting),
         "ri-31": (.both, .waiting),
     ]
 
