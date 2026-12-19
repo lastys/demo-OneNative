@@ -1,0 +1,38 @@
+package com.onenative.bark.screens
+
+import com.onenative.bark.support.*
+import androidx.lifecycle.viewModelScope
+import android.net.Uri as URL
+import java.util.Date
+import java.util.UUID
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.launch
+
+class GroupMuteSettingManager {
+    val defaults = UserDefaults(suiteName = "group.bark")
+    var settings: Map<String, java.util.Date> = emptyMap()
+        set(value) {
+            field = value
+            settingsDidSet()
+        }
+    private fun settingsDidSet() {
+        defaults?.set(settings, forKey = kGroupMuteSettingKey)
+    }
+    init {
+        run {
+            val settings = defaults?.dictionary(forKey = kGroupMuteSettingKey) as? Map<String, Date>
+            if (settings != null) {
+                this.settings = settings
+            }
+        }
+        for (setting in settings) {
+            if (setting.value < Date()) {
+                this.settings.removeValue(forKey = setting.key)
+            }
+        }
+    }
+}
+
+val kGroupMuteSettingKey = "groupMuteSettings"
+

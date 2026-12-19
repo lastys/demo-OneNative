@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ri-46 probe, debug builds only: copied into the converted Bark by ri46/scripts/android-run.sh. Not OneNative output. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name=".Ri46Probe" android:exported="true" />
+    </application>
+</manifest>
