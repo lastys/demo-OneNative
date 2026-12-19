@@ -15,9 +15,13 @@ class MessageImageCleaner {
     // var imageCache: ImageCache? = TODO("Port from Swift: default value")
     val imageCache: Any?
         get() = TODO("Port from Swift: imageCache")
+    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Cannot infer type for this parameter. Please specify it explicitly. Original Kotlin as generated:
+    // fun imageUrls(`in`: Results<Message>): List<String> {
+    // val messages = `in`
+    // return Array(Set(messages.mapNotNull { it.image }))
+    // }
     fun imageUrls(`in`: Results<Message>): List<String> {
-        val messages = `in`
-        return Array(Set(messages.mapNotNull { it.image }))
+        TODO("Port from Swift: imageUrls")
     }
     // ONENATIVE-REVIEW (confidence: low): not translated — it uses `withCheckedContinuation`, which has no Android counterpart in this project. Original Kotlin as generated:
     // suspend fun removeUnreferencedImages(imageUrls: List<String>) {

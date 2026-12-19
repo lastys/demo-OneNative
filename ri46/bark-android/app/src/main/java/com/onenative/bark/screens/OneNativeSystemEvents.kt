@@ -62,9 +62,11 @@ class EnvironmentValues(val locale: java.util.Locale = java.util.Locale.getDefau
 // }
 // content()
 // }
-@androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
-    TODO("Port from Swift: AttachEnvironmentOverrides")
-}
+// ONENATIVE-REVIEW (confidence: low): not translated — it uses `AttachEnvironmentOverrides`, which has no Android counterpart in this project. Original Kotlin as generated:
+// @androidx.compose.runtime.Composable fun AttachEnvironmentOverrides(onChange: (EnvironmentValues.Diff) -> Unit = {}, content: @androidx.compose.runtime.Composable () -> Unit) {
+// TODO("Port from Swift: AttachEnvironmentOverrides")
+// }
+// (no replacement emitted: it clashed with another declaration)
 
 /** Apple's `NSValue`, for the rectangle a keyboard notification carries (remaining-issues 26). */
 class NSValue(val cgRectValue: CGRect)

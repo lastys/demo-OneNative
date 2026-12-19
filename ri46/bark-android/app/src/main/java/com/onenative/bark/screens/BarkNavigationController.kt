@@ -10,8 +10,12 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
 class BarkNavigationController {
+    // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'navigationBar'. Original Kotlin as generated:
+    // fun viewDidLoad() {
+    // this.navigationBar.prefersLargeTitles = true
+    // }
     fun viewDidLoad() {
-        this.navigationBar.prefersLargeTitles = true
+        TODO("Port from Swift: viewDidLoad")
     }
 }
 
