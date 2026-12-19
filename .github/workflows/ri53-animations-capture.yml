@@ -44,7 +44,7 @@ jobs:
         run: |
           [ -d captures ] || exit 0
           rm -rf captures/ios/frames
-          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.*' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
 
   jetnews:
     runs-on: macos-latest
@@ -93,12 +93,17 @@ jobs:
           script: bash capture/samples/compose-animations/android-capture.sh capture/samples/compose-animations/android/app/build/outputs/apk/debug/app-debug.apk
       - name: Measure the frames
         run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 -m pip install pillow numpy > /dev/null
-          python3 "$SAMPLE/analyze.py" captures/android/shots 3 captures/android/measures.csv | tee captures/android/summary.txt || true
-          rm -rf captures/android/shots
+          mkdir -p captures/android/frames
+          ffmpeg -loglevel error -i captures/android/recording.webm -vf fps=30 captures/android/frames/frame-%05d.png
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -of compact captures/android/recording.webm | tee -a captures/android/profile.txt
+          python3 "$SAMPLE/analyze.py" captures/android/frames "$(python3 -c 'from PIL import Image; import glob; print(Image.open(sorted(glob.glob("captures/android/frames/*.png"))[0]).width / 360)')" captures/android/measures.csv | tee captures/android/summary.txt || true
+          rm -rf captures/android/frames
+          ffmpeg -loglevel error -i captures/android/recording.webm -vf "fps=30,scale=360:-2" -c:v libx264 -crf 16 -pix_fmt yuv420p -an captures/android/small.mp4
       - name: Captures in the log (base64 tar)
         if: always()
         run: |
           [ -d captures ] || exit 0
           rm -rf captures/android/frames captures/android/shots
-          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.mp4' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          echo "-----BEGIN CAPTURES-----"; tar czf - --exclude='recording.*' captures | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
