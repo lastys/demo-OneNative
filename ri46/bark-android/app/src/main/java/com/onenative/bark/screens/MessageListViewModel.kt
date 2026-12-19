@@ -15,11 +15,11 @@ enum class MessageListType(val rawValue: Int) {
 }
 
 sealed class MessageSourceType {
-    object all                   : MessageSourceType()
+    object all                           : MessageSourceType()
     data class group(val value: String?) : MessageSourceType()
 }
 
-class MessageListViewModel                   : androidx.lifecycle.ViewModel(), ViewModelType<MessageListViewModel.Input, MessageListViewModel.Output> {
+class MessageListViewModel                           : androidx.lifecycle.ViewModel(), ViewModelType<MessageListViewModel.Input, MessageListViewModel.Output> {
     data class Input(val initialLoad: Driver<Unit>, val refresh: Driver<Unit>, val loadMore: Driver<Unit>, val itemDelete: Driver<MessageListCellItem>, val itemDeleteInGroup: Driver<MessageItemModel>, val delete: Driver<MessageDeleteTimeRange>, val groupToggleTap: Driver<Unit>, val searchText: Observable<String?>, val reload: Driver<Unit>)
     data class Output(val messages: Driver<List<MessageSection>>, val refreshAction: Driver<MJRefreshAction>, val type: Driver<MessageListType>, val title: Driver<String>, val groupToggleButtonHidden: Driver<Boolean>, val errorAlert: Driver<String>)
     var type: MessageListType = run {
