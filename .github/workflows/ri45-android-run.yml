@@ -1,0 +1,50 @@
+name: ri-45 Android run
+
+# remaining-issues 45: runs the Android side of ri-45 on an emulator, so the Compose container's frames are checked on a device without a phone at hand.
+# Opens ri-45's stack check and its converted form directly (MainActivity's `feature` / `entry` extras), then prints the check's summary, each card's verdict and the form's
+# view tree to the log, and the screenshots as base64 (the artifact host may be out of reach for the reader).
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build (debug APK)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run ri-45 on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ri45-android-run.sh android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          [ -d ri45 ] || exit 0
+          echo "-----BEGIN RI45-----"; tar czf - ri45 | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI45-----"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ri45-android
+          path: ri45/
+          if-no-files-found: warn

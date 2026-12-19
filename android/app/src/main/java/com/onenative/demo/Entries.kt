@@ -44,6 +44,10 @@ import com.onenative.demo.autolayout.AutoLayoutContainer
 import com.onenative.demo.autolayout.DemoCase
 import com.onenative.demo.autolayout.demoCases
 import com.onenative.demo.autolayout.realCases
+import com.onenative.demo.autolayout.ContentPriorities
+import com.onenative.demo.autolayout.StackCase
+import com.onenative.demo.autolayout.Wrap
+import com.onenative.demo.autolayout.stackCases
 
 /**
  * What each feature's Start buttons run on Android. An iOS → Android feature runs OneNative's converted Compose (the side the iPhone run is compared with);
@@ -121,7 +125,78 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-33" -> listOf(
         AndroidEntry("Run the forms", "The Kotlin side of the iPhone's run: OneNative's conversion of Ri33Forms.swift (OneNative 90e7d83), untouched, called seventeen times (insert(contentsOf:at:), sort(by:), removeSubrange, Data(count:), Array(xs[a..<b])) and compared with the values Swift gives.") { com.onenative.ri33.Ri33FormsScreen() }
     )
+    "ri-45" -> listOf(
+        AndroidEntry("Start the stack check", "The thirteen stack and wrapping cases with OneNative's AutoLayoutContainer in Compose (stacks, a content that wraps), each frame compared with the solver: the iPhone compares the same table with real UIStackViews.") { StackCases(stackCases) },
+        AndroidEntry("Show the converted form", "OneNative's Compose for Ri45FormViewController.xib (the iPhone's Original/), untouched: a stack of a title, a text that wraps, three centred steps and two equal buttons, with real Text and Button children, in a 360 x 640 box.") {
+            Box(Modifier.fillMaxSize().background(Color(0xFFEEEEEE))) {
+                Box(Modifier.size(360.dp, 640.dp).background(Color.White).border(1.dp, Color(0xFF9E9E9E))) { com.onenative.ri45.screens.Ri45FormViewControllerScreen() }
+            }
+        },
+    )
     else -> emptyList()
+}
+
+// ----- ri-45 -----
+
+/** A content that wraps like the iPhone's Ri45WrappingView: [Wrap.natural] wide on one line; asked its height at a narrower width, it gives the lines that width needs. Laid out at whatever size it is given. */
+@Composable
+private fun WrapBox(wrap: Wrap, modifier: Modifier) {
+    androidx.compose.ui.layout.Layout(content = {}, modifier = modifier, measurePolicy = object : androidx.compose.ui.layout.MeasurePolicy {
+        override fun androidx.compose.ui.layout.MeasureScope.measure(measurables: List<androidx.compose.ui.layout.Measurable>, constraints: androidx.compose.ui.unit.Constraints) =
+            layout(constraints.minWidth, constraints.minHeight) {}
+        private fun androidx.compose.ui.unit.Density.natural() = Math.round(wrap.natural * density).toInt()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) = natural()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) = natural()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(wrap.heightAt(width / density.toDouble()) * density).toInt()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(wrap.heightAt(width / density.toDouble()) * density).toInt()
+    })
+}
+
+/** Each case composed with the real AutoLayoutContainer (stacks as Boxes, their arranged views as children) in a 320 x 480 box; the frames Compose gave are compared with OneNative's solver. */
+@Composable
+private fun StackCases(cases: List<StackCase>) {
+    val density = LocalDensity.current.density
+    val placed = remember { mutableStateMapOf<String, List<Float>>() }
+    val verdicts = cases.associate { case ->
+        val expected = AutoLayout.solve(case.views, case.constraints, 320.0, 480.0, stacks = case.stacks)
+        val tolerance = 1.2 / density
+        case.id to expected.filterKeys { it !in case.notCompared }.all { (name, frame) ->
+            val got = placed["${case.id}/$name"] ?: return@all false
+            listOf(frame.x, frame.y, frame.width, frame.height).withIndex().all { (i, want) -> Math.abs(got[i] / density - want) <= tolerance }
+        }
+    }
+    val passed = verdicts.values.count { it }
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(12.dp)) {
+        Text("$passed of ${cases.size} cases match the solver", color = if (passed == cases.size) Color(0xFF2E7D4F) else Color(0xFFB3261E), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        for (case in cases) {
+            Row(Modifier.padding(top = 16.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (verdicts[case.id] == true) "PASS" else "FAIL", color = if (verdicts[case.id] == true) Color(0xFF2E7D4F) else Color(0xFFB3261E), fontWeight = FontWeight.Bold)
+                Column { Text(case.kind, fontWeight = FontWeight.SemiBold, fontSize = 14.sp); Text(case.title, fontSize = 12.sp, color = Color(0xFF6A625A)) }
+            }
+            val stackNames = case.stacks.map { it.stack }.toSet()
+            AutoLayoutContainer(
+                modifier = Modifier.size(320.dp, 480.dp).background(Color(0xFFEEEEEE)),
+                constraints = case.constraints,
+                contentViews = case.views.filter { it.value != null }.keys,
+                contentPriorities = case.views.mapNotNull { (name, c) -> c?.let { name to ContentPriorities(it.huggingHorizontal, it.huggingVertical, it.compressionHorizontal, it.compressionVertical) } }.toMap(),
+                stacks = case.stacks,
+            ) {
+                for ((index, entry) in case.views.entries.withIndex()) {
+                    val content = entry.value
+                    val wrap = case.wraps[entry.key]
+                    val base = Modifier.layoutId(entry.key)
+                        .onGloballyPositioned { c -> val p = c.positionInParent(); placed["${case.id}/${entry.key}"] = listOf(p.x, p.y, c.size.width.toFloat(), c.size.height.toFloat()) }
+                    when {
+                        entry.key in stackNames -> Box(base.border(1.dp, Color(0xFF9E9E9E)))
+                        wrap != null -> WrapBox(wrap, base.background(palette[index % palette.size].copy(alpha = 0.55f)))
+                        else -> Box((if (content != null) base.size(content.width!!.dp, content.height!!.dp) else base).background(palette[index % palette.size].copy(alpha = 0.55f))) {
+                            Text(entry.key, fontSize = 11.sp, modifier = Modifier.padding(2.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

@@ -81,15 +81,18 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         com.onenative.barksrc.support.AppStorage.init(applicationContext)
         com.onenative.barksrc.screens.CodeScanner.attach(this)
         com.onenative.barksrc.screens.DocumentPicker.attach(this)
-        setContent { DemoTheme { DemoApp() } }
+        // A run on an emulator can open one entry directly: `am start -n com.onenative.demo/.MainActivity --es feature ri-45 --ei entry 0` (ri-45's emulator workflow does).
+        val startFeature = intent?.getStringExtra("feature")
+        val startEntry = intent?.getIntExtra("entry", -1) ?: -1
+        setContent { DemoTheme { DemoApp(startFeature, startEntry) } }
     }
 }
 
 /** The launcher, a feature's page, or the entry being run (full screen, with a pill and the back gesture to return to the feature's page). */
 @Composable
-fun DemoApp() {
-    var featureId by rememberSaveable { mutableStateOf<String?>(null) }
-    var running by remember { mutableStateOf<AndroidEntry?>(null) }
+fun DemoApp(startFeature: String? = null, startEntry: Int = -1) {
+    var featureId by rememberSaveable { mutableStateOf(startFeature?.takeIf { id -> features.any { it.id == id } }) }
+    var running by remember { mutableStateOf(startFeature?.let { androidEntries(it).getOrNull(startEntry) }) }
     val feature = features.firstOrNull { it.id == featureId }
     val c = LocalDemoColors.current
     val appContext = LocalContext.current.applicationContext

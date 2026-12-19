@@ -40,12 +40,17 @@ object Strength {
     const val MEDIUM = 1_000.0
     const val WEAK = 1.0
 
-    /** Priority 1000 (or more) is required; each distinct lower priority present gets a band a thousand times above the one below it, so a higher priority always wins. */
+    /**
+     * Priority 1000 (or more) is required; each distinct lower priority present gets a band a thousand times above the one below it, so a higher priority always wins. With more than four
+     * distinct priorities (a stack adds its own, 25 and 50, to a screen's) the bands are narrowed so that the highest stays below required and none two share a band: each is then
+     * worth as many of the band below as the narrower factor says (at least ten).
+     */
     fun ofPriorities(priorities: Collection<Double>): (Double) -> Double {
         val levels = priorities.filter { it < 1000.0 }.distinct().sorted()
+        val factor = if (levels.size <= 4) 1000.0 else Math.pow(REQUIRED / 1000.0, 1.0 / levels.size).coerceAtLeast(10.0)
         return { priority ->
             if (priority >= 1000.0) REQUIRED
-            else Math.pow(1000.0, (levels.indexOf(priority) + 1).toDouble()).coerceAtMost(REQUIRED / 1000.0)
+            else Math.pow(factor, (levels.indexOf(priority) + 1).toDouble()).coerceAtMost(REQUIRED / 1000.0)
         }
     }
 }
