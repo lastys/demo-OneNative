@@ -29,8 +29,32 @@ xcrun simctl ui "$udid" appearance light || true
 app="$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)"
 xcrun simctl install "$udid" "$app"
 bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
-xcrun simctl launch --console-pty "$udid" "$bundle" > "$out/console.log" 2>&1 &
+start="$(date -u '+%Y-%m-%d %H:%M:%S')"
+xcrun simctl launch "$udid" "$bundle" | tee "$out/launch.txt"
 sleep 12
 xcrun simctl io "$udid" screenshot "$out/home.png"
-if xcrun simctl spawn "$udid" launchctl list | grep -q "$bundle"; then echo "== still running after 12 s" | tee -a "$out/profile.txt"; else echo "::error::the app is not running after 12 s"; fi
+if xcrun simctl spawn "$udid" launchctl list | grep -q "$bundle"; then
+  echo "== still running after 12 s" | tee -a "$out/profile.txt"
+else
+  echo "::error::the app is not running after 12 s"
+  # why: the simulator's log of the process (a Swift runtime trap says "Fatal error") and the crash report the host keeps
+  xcrun simctl spawn "$udid" log show --style compact --start "$start" --predicate 'process == "JetNews"' 2>/dev/null | grep -iE "fatal|error|exception|crash" | head -40 > "$out/log-errors.txt" || true
+  report="$(ls -t ~/Library/Logs/DiagnosticReports/JetNews*.ips 2>/dev/null | head -1)"
+  if [ -n "$report" ]; then
+    python3 - "$report" > "$out/crash.txt" <<'PY'
+import json, sys
+text = open(sys.argv[1]).read()
+head, _, body = text.partition("\n")
+crash = json.loads(body)
+print(crash.get("exception"), crash.get("termination", {}).get("indicator"))
+for line in crash.get("asi", {}).values(): print(line)
+thread = next((t for t in crash.get("threads", []) if t.get("triggered")), None)
+images = crash.get("usedImages", [])
+for frame in (thread or {}).get("frames", [])[:30]:
+    image = images[frame["imageIndex"]].get("name", "?") if frame.get("imageIndex") is not None and frame["imageIndex"] < len(images) else "?"
+    print(image, frame.get("symbol", "?"), frame.get("sourceFile", ""), frame.get("sourceLine", ""))
+PY
+  fi
+  cat "$out/log-errors.txt" "$out/crash.txt" 2>/dev/null | head -60
+fi
 ls -la "$out"
