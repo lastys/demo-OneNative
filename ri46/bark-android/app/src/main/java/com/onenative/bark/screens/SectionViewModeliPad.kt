@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 data class SectionItem(val image: UIImage?, val title: String)
 
-class SectionViewModel           : androidx.lifecycle.ViewModel(), ViewModelType<SectionViewModel.Input, SectionViewModel.Output> {
+class SectionViewModel                   : androidx.lifecycle.ViewModel(), ViewModelType<SectionViewModel.Input, SectionViewModel.Output> {
     class Input
     data class Output(val items: Observable<List<SectionModel<String, SectionItem>>>)
     // ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'Icon'. Original Kotlin as generated:

@@ -15,7 +15,9 @@ import kotlinx.coroutines.launch
 // val now = Date()
 // return objects(Message::class).filter("expireDate == nil OR expireDate > %@", now).sorted(byKeyPath = "createDate", ascending = false).take(limit).map { WidgetHistoryMessage(message = it) }
 // }
-fun Realm.widgetSnapshotItems(limit: Int = WidgetHistoryConstants.snapshotRetentionLimit): List<WidgetHistoryMessage> {
-    TODO("Port from Swift: widgetSnapshotItems")
-}
+// ONENATIVE-REVIEW (confidence: low): not translated — the compiler rejected it: Unresolved reference 'WidgetHistoryMessage'. Original Kotlin as generated:
+// fun Realm.widgetSnapshotItems(limit: Int = WidgetHistoryConstants.snapshotRetentionLimit): List<WidgetHistoryMessage> {
+// TODO("Port from Swift: widgetSnapshotItems")
+// }
+// (no replacement emitted: it clashed with another declaration)
 
