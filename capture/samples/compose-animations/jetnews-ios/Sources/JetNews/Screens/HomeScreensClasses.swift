@@ -182,7 +182,7 @@ struct FullScreenLoading: View {
         ZStack(alignment: .topLeading) {
             ProgressView()
         }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 }

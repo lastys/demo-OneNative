@@ -68,7 +68,8 @@ for i, path in enumerate(sorted(glob.glob(os.path.join(frames_dir, "frame-*.png"
 rest = next((r["red_h"] for r in rows if r["red_h"]), None)
 t0 = next((r["t"] for r in rows if r["red_h"] and rest and r["red_h"] > rest + 1.5), None)
 if t0 is None:
-    print("no start found (the red bar never grew)"); sys.exit(1)
+    print("no start found (the red bar never grew); red heights by second:", [ (round(r["t"], 1), r["red_h"]) for r in rows[::30] ])
+    sys.exit(1)
 # the bubbles' top at rest is where their box starts: their y is measured from it
 tops = [min(r[f"bubble{k}_y"] for r in rows if r[f"bubble{k}_y"] is not None and r["t"] >= t0) if any(r[f"bubble{k}_y"] is not None for r in rows) else 0 for k in range(3)]
 

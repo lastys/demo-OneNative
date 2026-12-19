@@ -26,6 +26,8 @@ func != <Key: Hashable>(lhs: Key, rhs: AnyHashable) -> Bool { AnyHashable(lhs) !
 func != <Key: Hashable>(lhs: AnyHashable, rhs: Key) -> Bool { lhs != AnyHashable(rhs) }
 func == <Key: Hashable>(lhs: AnyHashable?, rhs: Key) -> Bool { lhs == AnyHashable(rhs) }
 func != <Key: Hashable>(lhs: AnyHashable?, rhs: Key) -> Bool { lhs != AnyHashable(rhs) }
+/// Two `NavKey`s (`currentKey != navKey`): Swift's own `!=` of `AnyHashable` is Equatable's generic one, as generic as the three above, so Xcode found the call ambiguous (ri-53).
+func != (lhs: AnyHashable, rhs: AnyHashable) -> Bool { !(lhs == rhs) }
 
 /// Navigation 3's `NavBackStack`: the keys of one back stack, the last one on top.
 final class NavBackStack<Key: Hashable>: RandomAccessCollection {

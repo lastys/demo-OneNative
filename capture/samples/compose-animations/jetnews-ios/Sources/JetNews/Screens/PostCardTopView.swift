@@ -23,7 +23,7 @@ struct PostCardTopView: View {
             Text(OneNativeStrings.format("home_post_min_read", String(describing: post.metadata.date), post.metadata.readTimeMinutes))
                 .font(.footnote)
         }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
     }
 }

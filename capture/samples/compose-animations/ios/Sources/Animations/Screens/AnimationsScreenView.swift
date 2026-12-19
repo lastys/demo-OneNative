@@ -31,7 +31,7 @@ struct AnimationsScreenView: View {
                 }
                     .frame(height: 160)
             }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .padding(24)
         }
             .task {

@@ -86,7 +86,7 @@ struct InterestScreenContent: View {
             ZStack(alignment: .topLeading) {
                 tabContent[selectedTabIndex].content()
             }
-                .frame(maxHeight: .infinity)
+                .frame(maxHeight: .infinity, alignment: .top)
         }
     }
 }

@@ -19,7 +19,7 @@ struct PostCardHistory: View {
                     AuthorAndReadTimeView(post: post)
                         .padding(.top, 4)
                 }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 12)
                 Button(action: { openDialog = true }) {
                     Image("ic_more_vert")
@@ -56,7 +56,7 @@ struct PostCardSimple: View {
                 PostTitle(post: post)
                 AuthorAndReadTimeView(post: post)
             }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 10)
             BookmarkButton(isBookmarked: isFavorite, onClick: onToggleFavorite)
                 .accessibilityHidden(true)
