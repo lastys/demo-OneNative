@@ -8,6 +8,7 @@ name: Parity capture (ri-41)
 
 on:
   push:
+    branches: [main]   # ri-47: a feature branch runs its own workflow
     paths:
       - 'capture/**'
       - '.github/workflows/parity-capture.yml'

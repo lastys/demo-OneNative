@@ -6,6 +6,10 @@ set -uo pipefail
 
 sample="${1:?usage: ios-capture.sh <sample-dir>}"
 name="$(basename "$sample")"
+# ri-47: ONENATIVE_DIRECTION=rtl captures the screens laid out right to left (the simulator's text direction forced, as Xcode's right-to-left
+# pseudolanguage does) into captures/<sample>-rtl/.
+direction="${ONENATIVE_DIRECTION:-ltr}"
+[ "$direction" = rtl ] && name="$name-rtl"
 out="$PWD/captures/$name/ios"
 logs="$PWD/captures/$name/logs"
 mkdir -p "$out" "$logs"
@@ -31,14 +35,19 @@ echo "== $device ($runtime) $udid"
 xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
 xcrun simctl ui "$udid" appearance light || true
+if [ "$direction" = rtl ]; then
+  xcrun simctl spawn "$udid" defaults write -g AppleTextDirection -bool YES
+  xcrun simctl spawn "$udid" defaults write -g NSForceRightToLeftWritingDirection -bool YES
+  echo "== right to left (AppleTextDirection, NSForceRightToLeftWritingDirection)"
+fi
 # A fixed status bar, so two runs differ only where the app does (the parity gate masks the bar anyway).
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 
 # The profile the captures were taken with (OneNative's profile.json: device, size in pixels, scale as density, locale, theme).
 python3 - "$udid" "$device $runtime" "$out" <<'PY'
-import json, subprocess, sys
+import json, os, subprocess, sys
 udid, device, out = sys.argv[1:]
-json.dump({"device": device, "width": 0, "height": 0, "density": 0, "locale": "en-US", "night": False,
+json.dump({"device": device, "width": 0, "height": 0, "density": 0, "locale": "en-US", "night": False, "direction": os.environ.get("ONENATIVE_DIRECTION", "ltr"),
            "note": "iOS simulator; width/height/density are filled from the first screenshot"}, open(f"{out}/profile.json", "w"), indent=2)
 PY
 

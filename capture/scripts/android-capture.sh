@@ -7,6 +7,9 @@ set -uo pipefail
 sample="${1:?usage: android-capture.sh <sample-dir> <apk>}"
 apk="${2:?usage: android-capture.sh <sample-dir> <apk>}"
 name="$(basename "$sample")"
+# ri-47: ONENATIVE_DIRECTION=rtl captures the screens laid out right to left (developer option "Force RTL layout direction") into captures/<sample>-rtl/.
+direction="${ONENATIVE_DIRECTION:-ltr}"
+[ "$direction" = rtl ] && name="$name-rtl"
 out="$PWD/captures/$name/android"
 mkdir -p "$out"
 
@@ -20,6 +23,12 @@ adb wait-for-device
 adb shell wm size 1206x2622
 adb shell wm density 480
 adb shell cmd uimode night no || true
+if [ "$direction" = rtl ]; then
+  # What Settings > Developer options > Force RTL layout direction writes: the setting and the property View reads. Each activity is started fresh below.
+  adb shell settings put global debug.force_rtl 1
+  adb shell setprop debug.force_rtl 1
+  echo "== right to left (debug.force_rtl)"
+fi
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -39,7 +48,7 @@ adb install -r "$apk"
 
 model="$(adb shell getprop ro.product.model | tr -d '\r')"
 api="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-printf '{\n  "device": "%s API %s",\n  "width": 1206,\n  "height": 2622,\n  "density": 480,\n  "locale": "en-US",\n  "night": false\n}\n' "$model" "$api" > "$out/profile.json"
+printf '{\n  "device": "%s API %s",\n  "width": 1206,\n  "height": 2622,\n  "density": 480,\n  "locale": "en-US",\n  "night": false,\n  "direction": "%s"\n}\n' "$model" "$api" "$direction" > "$out/profile.json"
 
 status=0
 while read -r screen component <&3; do

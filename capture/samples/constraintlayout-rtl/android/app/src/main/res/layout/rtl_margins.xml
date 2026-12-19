@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ri-47 (OneNative remaining-issues 47): one case per row of a margin or guideline whose side depends on the layout direction. Every button is 80x40dp, so
+     each row's x compares exactly between Android and the converted iPhone screen, in left to right and in right to left. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline android:id="@+id/begin100" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" app:layout_constraintGuide_begin="100dp" />
+    <androidx.constraintlayout.widget.Guideline android:id="@+id/percent75" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" app:layout_constraintGuide_percent="0.75" />
+    <androidx.constraintlayout.widget.Guideline android:id="@+id/left60" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" app:layout_constraintGuide_begin="60dp" app:guidelineUseRtl="false" />
+
+    <!-- L1: marginStart beside Left: the left margin in LTR only -->
+    <Button android:id="@+id/l1" android:layout_width="80dp" android:layout_height="40dp" android:text="L1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="40dp"
+        app:layout_constraintLeft_toLeftOf="parent" android:layout_marginStart="16dp" />
+
+    <!-- L2: marginLeft and marginEnd beside Left: 8 in LTR (restored), 24 in RTL -->
+    <Button android:id="@+id/l2" android:layout_width="80dp" android:layout_height="40dp" android:text="L2"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="96dp"
+        app:layout_constraintLeft_toLeftOf="parent" android:layout_marginLeft="8dp" android:layout_marginEnd="24dp" />
+
+    <!-- L3: Left and Right, marginStart and marginRight, centred -->
+    <Button android:id="@+id/l3" android:layout_width="80dp" android:layout_height="40dp" android:text="L3"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="152dp"
+        app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" android:layout_marginStart="8dp" android:layout_marginRight="40dp" />
+
+    <!-- S1: Start with marginLeft: the left margin in LTR, none in RTL -->
+    <Button android:id="@+id/s1" android:layout_width="80dp" android:layout_height="40dp" android:text="S1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="208dp"
+        app:layout_constraintStart_toStartOf="parent" android:layout_marginLeft="12dp" />
+
+    <!-- E1: End with marginRight and marginStart: marginRight is dropped -->
+    <Button android:id="@+id/e1" android:layout_width="80dp" android:layout_height="40dp" android:text="E1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="264dp"
+        app:layout_constraintEnd_toEndOf="parent" android:layout_marginRight="8dp" android:layout_marginStart="4dp" />
+
+    <!-- G1: Left to the right of a guideline 100dp from the start, marginStart -->
+    <Button android:id="@+id/g1" android:layout_width="80dp" android:layout_height="40dp" android:text="G1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="320dp"
+        app:layout_constraintLeft_toRightOf="@id/begin100" android:layout_marginStart="10dp" />
+
+    <!-- G2: Right to the left of a guideline at 75%, marginEnd -->
+    <Button android:id="@+id/g2" android:layout_width="80dp" android:layout_height="40dp" android:text="G2"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="376dp"
+        app:layout_constraintRight_toLeftOf="@id/percent75" android:layout_marginEnd="6dp" />
+
+    <!-- G3: Left to a guideline 60dp from the left in both directions (guidelineUseRtl false) -->
+    <Button android:id="@+id/g3" android:layout_width="80dp" android:layout_height="40dp" android:text="G3"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="432dp"
+        app:layout_constraintLeft_toRightOf="@id/left60" />
+
+    <!-- C1: Start and End, bias 0.25, marginStart -->
+    <Button android:id="@+id/c1" android:layout_width="80dp" android:layout_height="40dp" android:text="C1"
+        app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="488dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.25" android:layout_marginStart="20dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

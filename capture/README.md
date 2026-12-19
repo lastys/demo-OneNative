@@ -18,3 +18,6 @@ OneNative parity captures/<name>/android captures/<name>/ios --report report/<na
 | Sample | Upstream | Licence |
 |---|---|---|
 | recyclerview-simple | [android/views-widgets-samples](https://github.com/android/views-widgets-samples) `RecyclerViewSimple` | Apache 2.0 (`samples/recyclerview-simple/android/LICENSE`) |
+| constraintlayout-rtl | [android/views-widgets-samples](https://github.com/android/views-widgets-samples) `ConstraintLayoutExamples` `constraint_example_3` (fixed button sizes, own labels) and a screen of RTL margin cases (ri-47) | Apache 2.0 (`samples/constraintlayout-rtl/android/LICENSE`) |
+
+ri-47: `ONENATIVE_DIRECTION=rtl` makes either script capture right to left into `captures/<name>-rtl/`; `.github/workflows/ri47-rtl-capture.yml` runs constraintlayout-rtl both ways.
