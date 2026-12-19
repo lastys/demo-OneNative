@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class NewServerViewModel  : androidx.lifecycle.ViewModel(), ViewModelType<NewServerViewModel.Input, NewServerViewModel.Output> {
+class NewServerViewModel          : androidx.lifecycle.ViewModel(), ViewModelType<NewServerViewModel.Input, NewServerViewModel.Output> {
     data class Input(val noticeClick: Driver<Unit>, val done: Driver<String>, val viewDidAppear: Driver<Unit>, val didScan: Driver<String>)
     data class Output(val showKeyboard: Driver<Boolean>, val notice: Driver<android.net.Uri>, val urlText: Driver<String>, val showSnackbar: Driver<String>, val pop: Driver<String>)
     var url: String = ""
