@@ -126,7 +126,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
         AndroidEntry("Run the forms", "The Kotlin side of the iPhone's run: OneNative's conversion of Ri33Forms.swift (OneNative 90e7d83), untouched, called seventeen times (insert(contentsOf:at:), sort(by:), removeSubrange, Data(count:), Array(xs[a..<b])) and compared with the values Swift gives.") { com.onenative.ri33.Ri33FormsScreen() }
     )
     "ri-45" -> listOf(
-        AndroidEntry("Start the stack check", "The thirteen stack and wrapping cases with OneNative's AutoLayoutContainer in Compose (stacks, a content that wraps), each frame compared with the solver: the iPhone compares the same table with real UIStackViews.") { StackCases(stackCases) },
+        AndroidEntry("Start the stack check", "The fifteen stack, baseline and wrapping cases with OneNative's AutoLayoutContainer in Compose (stacks, a content that wraps), each frame compared with the solver: the iPhone compares the same table with real UIStackViews.") { StackCases(stackCases) },
         AndroidEntry("Show the converted form", "OneNative's Compose for Ri45FormViewController.xib (the iPhone's Original/), untouched: a stack of a title, a text that wraps, three centred steps and two equal buttons, with real Text and Button children, in a 360 x 640 box.") {
             Box(Modifier.fillMaxSize().background(Color(0xFFEEEEEE))) {
                 Box(Modifier.size(360.dp, 640.dp).background(Color.White).border(1.dp, Color(0xFF9E9E9E))) { com.onenative.ri45.screens.Ri45FormViewControllerScreen() }
@@ -149,6 +149,21 @@ private fun WrapBox(wrap: Wrap, modifier: Modifier) {
         override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) = natural()
         override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(wrap.heightAt(width / density.toDouble()) * density).toInt()
         override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(wrap.heightAt(width / density.toDouble()) * density).toInt()
+    })
+}
+
+/** A box of a content's size whose text baseline (first and last) is [baseline] below its top, as the iPhone's Ri45BaselineView. */
+@Composable
+private fun BaselineBox(width: Double, height: Double, baseline: Double, modifier: Modifier) {
+    androidx.compose.ui.layout.Layout(content = {}, modifier = modifier, measurePolicy = object : androidx.compose.ui.layout.MeasurePolicy {
+        override fun androidx.compose.ui.layout.MeasureScope.measure(measurables: List<androidx.compose.ui.layout.Measurable>, constraints: androidx.compose.ui.unit.Constraints): androidx.compose.ui.layout.MeasureResult {
+            val line = Math.round(baseline * density).toInt()
+            return layout(constraints.minWidth, constraints.minHeight, mapOf(androidx.compose.ui.layout.FirstBaseline to line, androidx.compose.ui.layout.LastBaseline to line)) {}
+        }
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) = Math.round(width * density).toInt()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) = Math.round(width * density).toInt()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(height * density).toInt()
+        override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = Math.round(height * density).toInt()
     })
 }
 
@@ -189,6 +204,7 @@ private fun StackCases(cases: List<StackCase>) {
                     when {
                         entry.key in stackNames -> Box(base.border(1.dp, Color(0xFF9E9E9E)))
                         wrap != null -> WrapBox(wrap, base.background(palette[index % palette.size].copy(alpha = 0.55f)))
+                        content?.firstBaseline != null -> BaselineBox(content.width!!, content.height!!, content.firstBaseline!!, base.background(palette[index % palette.size].copy(alpha = 0.55f)))
                         else -> Box((if (content != null) base.size(content.width!!.dp, content.height!!.dp) else base).background(palette[index % palette.size].copy(alpha = 0.55f))) {
                             Text(entry.key, fontSize = 11.sp, modifier = Modifier.padding(2.dp))
                         }

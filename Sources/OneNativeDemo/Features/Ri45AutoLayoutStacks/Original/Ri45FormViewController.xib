@@ -68,12 +68,28 @@
                         </stackView>
                     </subviews>
                 </stackView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total due" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lto">
+                    <rect key="frame" x="20" y="300" width="80" height="20"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12.00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lpr">
+                    <rect key="frame" x="260" y="290" width="80" height="34"/>
+                    <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
             </subviews>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="st1" firstAttribute="leading" secondItem="v0" secondAttribute="leading" constant="20" id="c1"/>
                 <constraint firstAttribute="trailing" secondItem="st1" secondAttribute="trailing" constant="20" id="c2"/>
                 <constraint firstItem="st1" firstAttribute="top" secondItem="v0" secondAttribute="top" constant="40" id="c3"/>
+                <constraint firstItem="lto" firstAttribute="leading" secondItem="v0" secondAttribute="leading" constant="20" id="c4"/>
+                <constraint firstItem="lpr" firstAttribute="top" secondItem="st1" secondAttribute="bottom" constant="24" id="c5"/>
+                <constraint firstAttribute="trailing" secondItem="lpr" secondAttribute="trailing" constant="20" id="c6"/>
+                <constraint firstItem="lto" firstAttribute="firstBaseline" secondItem="lpr" secondAttribute="firstBaseline" id="c7"/>
             </constraints>
             <point key="canvasLocation" x="0" y="0"/>
         </view>

@@ -3,6 +3,9 @@ package com.onenative.demo.autolayout
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.unit.Constraints
@@ -30,8 +33,11 @@ fun AutoLayoutContainer(
     content: @Composable () -> Unit,
 ) {
     Layout(content = content, modifier = modifier) { measurables, incoming ->
-        val width = if (incoming.hasBoundedWidth) incoming.maxWidth else incoming.minWidth
-        val height = if (incoming.hasBoundedHeight) incoming.maxHeight else incoming.minHeight
+        // an axis with no bound (a table row's height, a scroll view's content) is as small as the constraints let it be, as UIKit sizes a self-sizing cell
+        val width = if (incoming.hasBoundedWidth) incoming.maxWidth else Constraints.Infinity
+        val height = if (incoming.hasBoundedHeight) incoming.maxHeight else Constraints.Infinity
+        val solveWidth = if (incoming.hasBoundedWidth) width.toDouble() else Double.NaN
+        val solveHeight = if (incoming.hasBoundedHeight) height.toDouble() else Double.NaN
         val byName = measurables.mapNotNull { m -> (m.layoutId as? String)?.let { it to m } }.toMap()
 
         // The size of each view's content, from its intrinsic measurements (Compose allows a child to be measured once, so it cannot be measured here and again to place it): its natural width, at most
@@ -56,17 +62,38 @@ fun AutoLayoutContainer(
         val insets = safeArea?.let {
             Insets(it.calculateLeftPadding(layoutDirection).toPx().toDouble(), it.calculateTopPadding().toPx().toDouble(), it.calculateRightPadding(layoutDirection).toPx().toDouble(), it.calculateBottomPadding().toPx().toDouble())
         }
-        val frames = AutoLayout.solve(views, inPixels, width.toDouble(), height.toDouble(), layoutDirection == LayoutDirection.Rtl, stacks = shownStacks, safeArea = insets)
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        var frames = AutoLayout.solve(views, inPixels, solveWidth, solveHeight, rtl, stacks = shownStacks, safeArea = insets)
 
-        // each child is measured once, at the size the solver gave it, then placed
-        val placed = byName.mapNotNull { (name, measurable) ->
+        // each child is measured once, at the size the solver gave it
+        val measured = byName.mapNotNull { (name, measurable) ->
             val frame = frames[name] ?: return@mapNotNull null
             val w = Math.round(frame.width).toInt().coerceAtLeast(0)
             val h = Math.round(frame.height).toInt().coerceAtLeast(0)
-            Triple(measurable.measure(Constraints.fixed(w, h)), Math.round(frame.x).toInt(), Math.round(frame.y).toInt())
+            name to measurable.measure(Constraints.fixed(w, h))
+        }.toMap()
+        // A constraint to a text's baseline needs the baseline, which only measuring gives: the layout is solved again with each measured text's baselines, which moves views and keeps
+        // the sizes they were measured at (a baseline places a view, it does not size it).
+        if (inPixels.any { it.firstAnchor in BASELINES || it.secondAnchor in BASELINES }) {
+            val withBaselines = LinkedHashMap<String, Content?>()
+            for ((name, content) in views) {
+                val placeable = measured[name]
+                val first = placeable?.get(FirstBaseline)?.takeIf { it != AlignmentLine.Unspecified }?.toDouble()
+                val last = placeable?.get(LastBaseline)?.takeIf { it != AlignmentLine.Unspecified }?.toDouble()
+                withBaselines[name] = if (first == null && last == null) content else (content ?: Content()).withBaselines(first, last ?: first)
+            }
+            frames = AutoLayout.solve(withBaselines, inPixels, solveWidth, solveHeight, rtl, stacks = shownStacks, safeArea = insets)
         }
-        layout(width, height) {
-            for ((placeable, x, y) in placed) placeable.place(x, y)
+        val parentFrame = frames[AutoLayout.PARENT]
+        val layoutWidth = if (incoming.hasBoundedWidth) width else Math.round(parentFrame?.width ?: 0.0).toInt().coerceIn(incoming.minWidth, Constraints.Infinity - 1)
+        val layoutHeight = if (incoming.hasBoundedHeight) height else Math.round(parentFrame?.height ?: 0.0).toInt().coerceIn(incoming.minHeight, Constraints.Infinity - 1)
+        layout(layoutWidth, layoutHeight) {
+            for ((name, placeable) in measured) {
+                val frame = frames[name] ?: continue
+                placeable.place(Math.round(frame.x).toInt(), Math.round(frame.y).toInt())
+            }
         }
     }
 }
+
+private val BASELINES = setOf(Anchor.FirstBaseline, Anchor.LastBaseline)

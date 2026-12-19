@@ -385,11 +385,12 @@ Start from the launcher: **ri-45 · Auto Layout runtime: stacks and wrapping tex
 | # | What to do | What you should see | iPhone | Android | Notes |
 |---|---|---|---|---|---|
 | B | The GitHub Actions builds of the IPA and the APK. | Both build. | | | |
-| T1 | iPhone: Start the stack check. Read the line at the top. | "13 of 13 cases match the solver" in green, and PASS on every card. A FAIL card: screenshot it and name the case. | | n/a | |
+| T1 | iPhone: Start the stack check. Read the line at the top. | "15 of 15 cases match the solver" in green, and PASS on every card. A FAIL card: screenshot it and name the case. | | n/a | |
 | T2 | iPhone: read "Fill proportionally", "Equal spacing" and "Equal centering"; open "Show the layout". | Proportionally: a 96.7 wide, b 193.3. Equal spacing: b at x 130, c at x 270. Equal centering: b at x 125. | | n/a | |
 | T3 | iPhone: read the two "A text that wraps" cards. | Pinned: 280 x 40 (two lines), the view below at y 68. In the stack: 60 high (three lines), the button at y 88. | | n/a | |
-| A1 | Android: ri-45, "Start the stack check". | "13 of 13 cases match the solver", PASS on every card (the same table, laid out by the Compose container). | n/a | | |
-| T4 | iPhone "Show the original form" beside Android "Show the converted form". | The same arrangement: the bold title, the text over two or three lines, the three steps spread across with "2 Code" centred, Resend and Continue side by side of equal width. Fonts and button styles differ by platform. | | | |
+| A1 | Android: ri-45, "Start the stack check". | "15 of 15 cases match the solver", PASS on every card (the same table, laid out by the Compose container). | n/a | | |
+| T4 | iPhone "Show the original form" beside Android "Show the converted form". | The same arrangement: the bold title, the text over two or three lines, the three steps spread across with "2 Code" centred, Resend and Continue side by side of equal width, and below them "Total due" and the large "12.00" sitting on one baseline. Fonts and button styles differ by platform. | | | |
 | T5 | iPhone: rotate the phone on the stack check. | The numbers do not change (a fixed 320 x 480 container). | | n/a | |
+| T6 | iPhone: read "Fill, equal hugging" and "A text baseline". | Equal hugging: a 190 wide, b 80 (the first view takes the extra width; if b is the wider one, iOS stretches the last view: say so). Baseline: b's top at y 48. | | n/a | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.

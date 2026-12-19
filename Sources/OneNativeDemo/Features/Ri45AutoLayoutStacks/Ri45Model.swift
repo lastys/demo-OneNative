@@ -8,6 +8,8 @@ struct Ri45View {
     let contentWidth: CGFloat?
     let contentHeight: CGFloat?
     let wrapLine: CGFloat?
+    /// The baseline of its text below its top (both the first and the last line's), for a view that stands for a label; nil for none.
+    let baseline: CGFloat?
     /// horizontal, vertical
     let hugging: [Float]
     let compression: [Float]

@@ -8,9 +8,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "fill-sized", kind: "Fill, sized by its views", title: "a horizontal fill stack with nothing setting its size: as wide as its views and the spacing, as tall as the taller view", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 30, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 30, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: false, spacing: 10, distribution: .fill, alignment: .fill, hidden: []),
@@ -28,9 +28,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "fill-hugging", kind: "Fill, hugging decides", title: "the same in a stack 280 wide: the view that hugs less (b, 250 against a's 251) takes the extra width", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [251, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [251, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: false, spacing: 10, distribution: .fill, alignment: .fill, hidden: []),
@@ -47,12 +47,33 @@ enum Ri45Cases {
             ]
         ),
         Ri45Case(
+            id: "fill-tie", kind: "Fill, equal hugging", title: "the same with equal hugging (both 250): iOS's stack picks a view by its order; the solver stretches the first", note: "If this card fails with b the wider one, UIKit stretches the last view: tell Claude, and the solver follows it.",
+            views: [
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+            ],
+            stacks: [
+                Ri45Stack(name: "s", arranged: ["a", "b"], vertical: false, spacing: 10, distribution: .fill, alignment: .fill, hidden: []),
+            ],
+            constraints: [
+                Ri09Spec(first: "s", firstAttribute: .leading, relation: .equal, second: "parent", secondAttribute: .leading, multiplier: 1, constant: 20, priority: 1000),
+                Ri09Spec(first: "s", firstAttribute: .top, relation: .equal, second: "parent", secondAttribute: .top, multiplier: 1, constant: 20, priority: 1000),
+                Ri09Spec(first: "s", firstAttribute: .width, relation: .equal, second: nil, secondAttribute: .notAnAttribute, multiplier: 1, constant: 280, priority: 1000),
+            ],
+            expected: [
+                "s": [20, 20, 280, 20],
+                "a": [20, 20, 190, 20],
+                "b": [220, 20, 80, 20],
+            ]
+        ),
+        Ri45Case(
             id: "fill-equally", kind: "Fill equally", title: "three plain views in a stack 300 x 40 with spacing 10: each a third of what the spacing leaves", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "c", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "c", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b", "c"], vertical: false, spacing: 10, distribution: .fillEqually, alignment: .fill, hidden: []),
@@ -73,9 +94,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "fill-proportionally", kind: "Fill proportionally", title: "contents 50 and 100 wide in a stack 300 wide with spacing 10: widths in proportion to the content", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 50, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 50, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: false, spacing: 10, distribution: .fillProportionally, alignment: .fill, hidden: []),
@@ -94,10 +115,10 @@ enum Ri45Cases {
         Ri45Case(
             id: "equal-spacing", kind: "Equal spacing", title: "contents 60, 80 and 40 wide in a stack 300 wide: the views keep their widths, the two gaps are equal", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "c", isStack: false, contentWidth: 40, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "c", isStack: false, contentWidth: 40, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b", "c"], vertical: false, spacing: 10, distribution: .equalSpacing, alignment: .fill, hidden: []),
@@ -117,10 +138,10 @@ enum Ri45Cases {
         Ri45Case(
             id: "equal-centering", kind: "Equal centering", title: "the same with equal centering: the distances between the views' centres are equal", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "c", isStack: false, contentWidth: 40, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "c", isStack: false, contentWidth: 40, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b", "c"], vertical: false, spacing: 10, distribution: .equalCentering, alignment: .fill, hidden: []),
@@ -140,9 +161,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "vertical-center", kind: "Alignment centre", title: "a vertical stack 200 wide, its views centred across it, spacing 8", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 30, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 30, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: true, spacing: 8, distribution: .fill, alignment: .center, hidden: []),
@@ -161,9 +182,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "vertical-leading", kind: "Alignment leading", title: "a vertical stack with nothing setting its width, views at its leading edge: as wide as its widest view", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 30, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 100, contentHeight: 30, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: true, spacing: 0, distribution: .fill, alignment: .leading, hidden: []),
@@ -181,9 +202,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "horizontal-bottom", kind: "Alignment bottom", title: "a horizontal stack 50 high, its views at the bottom", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 40, contentHeight: 30, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 40, contentHeight: 30, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b"], vertical: false, spacing: 0, distribution: .fill, alignment: .trailing, hidden: []),
@@ -202,10 +223,10 @@ enum Ri45Cases {
         Ri45Case(
             id: "hidden", kind: "A hidden arranged view", title: "three views, the middle one hidden: it takes no room and no spacing", note: "The hidden view's own frame is not compared.",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 50, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "c", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 50, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "c", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["a", "b", "c"], vertical: false, spacing: 10, distribution: .fill, alignment: .fill, hidden: ["b"]),
@@ -223,11 +244,11 @@ enum Ri45Cases {
         Ri45Case(
             id: "nested", kind: "A stack in a stack", title: "a vertical stack (a title, then a row of two views, a hugging 251) pinned 20 from both sides", note: "",
             views: [
-                Ri45View(name: "outer", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "title", isStack: false, contentWidth: 120, contentHeight: 24, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "row", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, hugging: [251, 250], compression: [750, 750]),
-                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "outer", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "title", isStack: false, contentWidth: 120, contentHeight: 24, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "row", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "a", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [251, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 80, contentHeight: 20, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "outer", arranged: ["title", "row"], vertical: true, spacing: 12, distribution: .fill, alignment: .fill, hidden: []),
@@ -247,10 +268,29 @@ enum Ri45Cases {
             ]
         ),
         Ri45Case(
+            id: "baseline", kind: "A text baseline", title: "b.firstBaseline == a.firstBaseline: a's baseline 24 below its top at y 40, b's 16 below its own, so b's top is at 48", note: "",
+            views: [
+                Ri45View(name: "a", isStack: false, contentWidth: 100, contentHeight: 30, wrapLine: nil, baseline: 24, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "b", isStack: false, contentWidth: 60, contentHeight: 20, wrapLine: nil, baseline: 16, hugging: [250, 250], compression: [750, 750]),
+            ],
+            stacks: [
+            ],
+            constraints: [
+                Ri09Spec(first: "a", firstAttribute: .leading, relation: .equal, second: "parent", secondAttribute: .leading, multiplier: 1, constant: 20, priority: 1000),
+                Ri09Spec(first: "a", firstAttribute: .top, relation: .equal, second: "parent", secondAttribute: .top, multiplier: 1, constant: 40, priority: 1000),
+                Ri09Spec(first: "b", firstAttribute: .leading, relation: .equal, second: "a", secondAttribute: .trailing, multiplier: 1, constant: 8, priority: 1000),
+                Ri09Spec(first: "b", firstAttribute: .firstBaseline, relation: .equal, second: "a", secondAttribute: .firstBaseline, multiplier: 1, constant: 0, priority: 1000),
+            ],
+            expected: [
+                "a": [20, 40, 100, 30],
+                "b": [128, 48, 60, 20],
+            ]
+        ),
+        Ri45Case(
             id: "wrap-pinned", kind: "A text that wraps", title: "a text 500 wide on one line, pinned 20 from both sides: it wraps to two lines at 280, and the view below follows it", note: "",
             views: [
-                Ri45View(name: "label", isStack: false, contentWidth: 500, contentHeight: 20, wrapLine: 20, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "below", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "label", isStack: false, contentWidth: 500, contentHeight: 20, wrapLine: 20, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "below", isStack: false, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
             ],
@@ -271,9 +311,9 @@ enum Ri45Cases {
         Ri45Case(
             id: "wrap-in-stack", kind: "A text that wraps, in a stack", title: "a text 600 wide over a 80 x 44 view in a vertical stack pinned 20 from both sides: three lines, the view below them", note: "",
             views: [
-                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "label", isStack: false, contentWidth: 600, contentHeight: 20, wrapLine: 20, hugging: [250, 250], compression: [750, 750]),
-                Ri45View(name: "button", isStack: false, contentWidth: 80, contentHeight: 44, wrapLine: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "s", isStack: true, contentWidth: nil, contentHeight: nil, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "label", isStack: false, contentWidth: 600, contentHeight: 20, wrapLine: 20, baseline: nil, hugging: [250, 250], compression: [750, 750]),
+                Ri45View(name: "button", isStack: false, contentWidth: 80, contentHeight: 44, wrapLine: nil, baseline: nil, hugging: [250, 250], compression: [750, 750]),
             ],
             stacks: [
                 Ri45Stack(name: "s", arranged: ["label", "button"], vertical: true, spacing: 8, distribution: .fill, alignment: .leading, hidden: []),
