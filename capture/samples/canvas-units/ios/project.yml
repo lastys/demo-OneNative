@@ -1,0 +1,23 @@
+# ri-52 (OneNative remaining-issues 52): the canvas unit check, iOS side. The workflow runs `xcodegen generate` here, builds for the simulator,
+# launches the app on an iPhone simulator (3x) and takes a screenshot.
+name: CanvasUnits
+options:
+  bundleIdPrefix: com.onenative.ri52
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  CanvasUnits:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: CanvasUnits
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.ri52.CanvasUnits
+        GENERATE_INFOPLIST_FILE: NO
