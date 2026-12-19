@@ -1,0 +1,3 @@
+# One line per screen: the capture name (OneNative's screen name, as the iOS UI test writes it) and the Android activity that shows it.
+ActivityMain com.example.recyclersample/.flowerList.FlowersListActivity
+AddFlowerLayout com.example.recyclersample/.addFlower.AddFlowerActivity
