@@ -24,6 +24,12 @@ adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null
 adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941 >/dev/null
 adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false >/dev/null
 
+# Changing the size and density restarts the launcher; on a fresh emulator that can raise "Pixel Launcher isn't responding" over the app.
+# Wait for it to settle, keep error dialogs hidden, and close any dialog still up before each capture (it is checked again in the tree below).
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 20
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
+
 adb install -r "$apk"
 
 model="$(adb shell getprop ro.product.model | tr -d '\r')"
@@ -34,11 +40,24 @@ status=0
 while read -r screen component <&3; do
   case "$screen" in ''|'#'*) continue ;; esac
   echo "== $screen ($component)"
-  adb shell am force-stop "${component%%/*}"
-  if ! adb shell am start -W -n "$component"; then echo "::error::$screen: could not start $component"; status=1; continue; fi
+  adb shell am force-stop "${component%%/*}" </dev/null
+  if ! adb shell am start -W -n "$component" </dev/null; then echo "::error::$screen: could not start $component"; status=1; continue; fi
   sleep 3
-  adb exec-out screencap -p > "$out/$screen.png"
-  adb shell uiautomator dump /sdcard/onenative-tree.xml >/dev/null && adb pull /sdcard/onenative-tree.xml "$out/$screen.tree.xml" >/dev/null
+  for attempt in 1 2 3; do
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null </dev/null || true
+    sleep 1
+    adb exec-out screencap -p > "$out/$screen.png" </dev/null
+    adb shell uiautomator dump /sdcard/onenative-tree.xml >/dev/null </dev/null && adb pull /sdcard/onenative-tree.xml "$out/$screen.tree.xml" >/dev/null </dev/null
+    # A system dialog over the app (an ANR of another app) is not the screen: wait it out and capture again.
+    if grep -q "isn't responding\|has stopped\|keeps stopping" "$out/$screen.tree.xml" 2>/dev/null; then
+      echo "$screen: a system dialog covers the app (attempt $attempt), waiting"
+      adb shell input keyevent KEYCODE_BACK </dev/null; sleep 10
+      adb shell am start -W -n "$component" </dev/null >/dev/null; sleep 3
+      [ "$attempt" = 3 ] && { echo "::error::$screen: a system dialog still covers the app"; status=1; }
+    else
+      break
+    fi
+  done
   [ -s "$out/$screen.png" ] || { echo "::error::$screen: empty screenshot"; status=1; }
   [ -s "$out/$screen.tree.xml" ] || { echo "::error::$screen: no uiautomator dump"; status=1; }
 done 3< "$sample/screens.txt"
