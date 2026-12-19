@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class ServerListViewModel          : androidx.lifecycle.ViewModel(), ViewModelType<ServerListViewModel.Input, ServerListViewModel.Output> {
+class ServerListViewModel                  : androidx.lifecycle.ViewModel(), ViewModelType<ServerListViewModel.Input, ServerListViewModel.Output> {
     data class Input(val selectServer: Driver<Server>, val copyServer: Driver<Server>, val deleteServer: Driver<Server>, val resetServer: Driver<Pair<Server, String?>>, val setServerName: Driver<Pair<Server, String?>>)
     data class Output(val servers: Driver<List<SectionModel<String, ServerListTableViewCellViewModel>>>, val showSnackbar: Driver<String>, val copy: Driver<String>)
     var serverStates: MutableMap<String, Boolean> = mutableMapOf()
