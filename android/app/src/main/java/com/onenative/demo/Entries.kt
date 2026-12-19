@@ -133,6 +133,15 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
             }
         },
     )
+    "ri-50" -> listOf(
+        AndroidEntry("Open the list", "OneNative's Compose for Ri50Library.storyboard (the iPhone's Original/), untouched: the flow the show segue joins, Ri50ListViewController in its NavHost; Open detail opens Ri50DetailViewController.") { com.onenative.ri50.screens.Ri50LibraryNavScreen() },
+        AndroidEntry("Open About", "The scene no segue joins, a screen of its own: OneNative's Ri50AboutViewControllerScreen, untouched.") { com.onenative.ri50.screens.Ri50AboutViewControllerScreen() },
+        AndroidEntry("Show the badge view", "OneNative's Compose for Ri50BadgeView.xib, the view class's own XIB, untouched, at its XIB size (240 x 80) in an outlined box.") {
+            Box(Modifier.fillMaxSize().background(Color(0xFFEEEEEE)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(240.dp, 80.dp).background(Color.White).border(1.dp, Color(0xFF9E9E9E))) { com.onenative.ri50.screens.Ri50BadgeViewScreen() }
+            }
+        },
+    )
     else -> emptyList()
 }
 

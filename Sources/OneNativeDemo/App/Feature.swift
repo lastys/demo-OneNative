@@ -53,5 +53,6 @@ extension Feature {
         .ri32OneCommand,
         .ri33ArrayForms,
         .ri45AutoLayoutStacks,
+        .ri50StoryboardSceneLibrary,
     ]
 }

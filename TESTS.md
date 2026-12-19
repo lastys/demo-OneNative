@@ -394,3 +394,18 @@ Start from the launcher: **ri-45 · Auto Layout runtime: stacks and wrapping tex
 | T6 | iPhone: read "Fill, equal hugging" and "A text baseline". | Equal hugging: a 190 wide, b 80 (the first view takes the extra width; if b is the wider one, iOS stretches the last view: say so). Baseline: b's top at y 48. | | n/a | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-50 · A storyboard of scenes, and a view's own XIB (remaining-issues 50)
+
+Start from the launcher: **ri-50 · A storyboard of scenes, and a view's own XIB**. iOS to Android: `Original/` is the iOS original, written for the run and not touched by OneNative. `Ri50Library.storyboard` names no initial view controller, so it is a library of scenes the app instantiates by storyboard identifier (as Wikipedia's `LibrariesUsed` and `WMFReferencePanels` are): `Ri50ListViewController` opens `Ri50DetailViewController` by a show segue, and `Ri50AboutViewController` is joined to no scene. `Ri50BadgeView.xib` is a view class's own XIB in the `instantiate(withOwner: nil)` shape (its top-level view names the class). On Android the entries are OneNative's Compose for the same files, untouched (report: `shots/ri-50/conversion-report.md`): the flow as a NavHost, About as a screen of its own, the XIB as `Ri50BadgeViewScreen`. The same sample ran on an iPhone 17 Pro simulator and the Android emulator on 2026-12-19 (branch `ri-50`, `capture/samples/storyboard-scene-library`): same x and sizes, the segue works on both.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds of the IPA and the APK. | Both build. | | | |
+| L1 | Open "Open the list". | "Libraries" at the top left, 20 in from the left edge and 20 below the status bar area, and an "Open detail" button 20 below it, at the same left edge. | | | |
+| S1 | Tap "Open detail". | The Detail screen comes in: "Detail" and, 20 below it, "Opened by a show segue", both 40 in from the left edge and starting 40 below the status bar area. | | | |
+| A1 | Back to the launcher; open "Open About". | "About" at the top left and "A scene no segue joins" at the bottom left, 20 above the home indicator area. Nothing opens anything else. | | | |
+| B1 | Open "Show the badge view". | A white box with a grey outline, 240 wide and 80 high, centred: "New" in its top left corner and "3 items" in its bottom right corner, each 12 in from the side. | | | |
+| C1 | Put the iPhone and Android screens side by side. | The same arrangement. The iPhone's views sit lower by its taller status bar area; the Android button is 48 high instead of 44 (known, ticket 81). | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.

@@ -392,4 +392,20 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("T6 · Equal hugging and a baseline", "Read the cards \"Fill, equal hugging\" and \"A text baseline\".", "Equal hugging: a 190 wide, b 80 (the first view takes the extra width). If the card fails with b the wider one instead, iOS stretches the last view: say so, the solver will follow it. Baseline: b's top at y 48."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-50",
+        title = "A storyboard of scenes, and a view's own XIB",
+        ticket = "remaining-issues 50",
+        summary = "iOS to Android: a storyboard with no initial view controller, whose scenes the app instantiates by identifier. Two of them are joined by a show segue, one is joined to none. And a view class's own XIB. The storyboard, the XIB and the Swift are the original on the iPhone; this app shows OneNative's Compose for them.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Open the list", "Open About", "Show the badge view"),
+        steps = listOf(
+            StepInfo("L1 · The list", "Open \"Open the list\".", "\"Libraries\" at the top left, 20 in from the left edge and 20 below the status bar area, and an \"Open detail\" button 20 below it, at the same left edge."),
+            StepInfo("S1 · The segue", "Tap \"Open detail\".", "The Detail screen slides in from the right: \"Detail\" and, 20 below it, \"Opened by a show segue\", both 40 in from the left edge and starting 40 below the status bar area."),
+            StepInfo("A1 · A scene no segue joins", "Go back to the launcher and open \"Open About\".", "\"About\" at the top left and \"A scene no segue joins\" at the bottom left, 20 above the home indicator area. Nothing opens anything else."),
+            StepInfo("B1 · The view's own XIB", "Open \"Show the badge view\".", "A white box with a grey outline, 240 wide and 80 high, centred: \"New\" in its top left corner and \"3 items\" in its bottom right corner, each 12 in from the side."),
+            StepInfo("C1 · Beside Android", "Open the same three entries in the Android demo app's ri-50 (or ask Claude for the emulator pictures).", "The same arrangement on both. The views sit lower on the iPhone by the height of its status bar area, and the Android button is 48 high instead of 44 (a known difference, ticket 81). Note anything else that differs."),
+        ),
+    ),
 )
