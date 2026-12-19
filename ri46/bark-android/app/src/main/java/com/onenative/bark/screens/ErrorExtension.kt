@@ -10,7 +10,7 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
 
-sealed class ApiError                  : Exception() {
+sealed class ApiError                          : Exception() {
     data class Error(val info: String) : ApiError()
     data class AccountBanned(val info: String) : ApiError()
 }

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.launch
 
-class BarkTabBarController                  : StateRestoringTabBarContr() {
+class BarkTabBarController                          : StateRestoringTabBarContr() {
     // ONENATIVE-REVIEW (confidence: low): not translated — the body uses an Apple framework type (UIKit / Foundation `UI…` / `NS…`); also not translatable as an expression tree: `super` - `super.viewDidLoad()`. Original Swift:
     // func viewDidLoad() {
     //     super.viewDidLoad()
