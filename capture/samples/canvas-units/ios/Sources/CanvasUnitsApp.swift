@@ -27,6 +27,12 @@ struct CanvasUnitsApp: App {
                     .background(Color(red: 0.88, green: 0.88, blue: 0.88))
                 ComposeCanvasScreenView()
                     .background(Color(red: 0.88, green: 0.88, blue: 0.88))
+                // SwiftUI's named colours on this iOS, left to right, for OneNative's table of their values (NamedColors).
+                HStack(spacing: 0) {
+                    ForEach(Array([Color.red, .orange, .yellow, .green, .mint, .teal, .cyan, .blue, .indigo, .purple, .pink, .brown, .gray].enumerated()), id: \.offset) { _, color in
+                        color.frame(width: 24, height: 24)
+                    }
+                }
                 Spacer()
             }
             .padding(.leading, 24)
