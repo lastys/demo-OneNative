@@ -31,6 +31,15 @@ final class ViewAttributesCaptureTests: XCTestCase {
                 tree["text"] = ""
                 let json = try JSONSerialization.data(withJSONObject: tree, options: [.prettyPrinted, .sortedKeys])
                 try json.write(to: URL(fileURLWithPath: "\(directory)/\(name).tree.json"))
+                // ri-48 (added by hand, not by OneNative): tap the button whose onClick handler was translated, and capture again.
+                if name == "ViewAttributes" {
+                    app.buttons["Go"].tap()
+                    Thread.sleep(forTimeInterval: 1)
+                    try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(directory)/\(name)-tapped.png"))
+                    var tapped = Self.node(try app.snapshot(), visible: root.frame)
+                    tapped["text"] = ""
+                    try JSONSerialization.data(withJSONObject: tapped, options: [.prettyPrinted, .sortedKeys]).write(to: URL(fileURLWithPath: "\(directory)/\(name)-tapped.tree.json"))
+                }
                 app.terminate()
             } catch {
                 XCTFail("\(name): \(error)")

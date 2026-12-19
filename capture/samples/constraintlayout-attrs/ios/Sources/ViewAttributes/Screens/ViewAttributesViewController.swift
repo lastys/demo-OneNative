@@ -11,6 +11,10 @@ class ViewAttributesViewController: UIViewController {
     private let i3View = UIImageView()
     private let i4View = UIImageView()
     private let b1View = UIButton(type: .custom)
+    private var t2ViewText: String {
+        get { t2View.text ?? "" }
+        set { t2View.text = newValue }
+    }
     /// Android resolves marginStart/marginEnd (and a viewStart/viewEnd text alignment) by the layout direction: what reads one picks its value from this.
     private var isRightToLeft: Bool { view.effectiveUserInterfaceLayoutDirection == .rightToLeft }
 
@@ -74,6 +78,7 @@ class ViewAttributesViewController: UIViewController {
         i4View.translatesAutoresizingMaskIntoConstraints = false
         b1View.translatesAutoresizingMaskIntoConstraints = false
 
+        goView.addTarget(self, action: #selector(greet), for: .touchUpInside)
         NSLayoutConstraint.activate([
             t1View.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 16),
             t1View.widthAnchor.constraint(equalToConstant: 200),
@@ -112,6 +117,10 @@ class ViewAttributesViewController: UIViewController {
             b1View.topAnchor.constraint(equalTo: i3View.bottomAnchor, constant: 8),
             b1View.heightAnchor.constraint(equalToConstant: 56)
         ])
+    }
+
+    @objc private func greet() {
+        t2ViewText = "Tapped"
     }
 }
 
