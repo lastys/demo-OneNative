@@ -166,9 +166,9 @@ import kotlinx.coroutines.launch
 }
 
 sealed class ServerActionType {
-    object select         : ServerActionType()
-    object copy         : ServerActionType()
+    object select                 : ServerActionType()
+    object copy                 : ServerActionType()
     data class reset(val key: String?) : ServerActionType()
-    object delete         : ServerActionType()
+    object delete                 : ServerActionType()
     data class setName(val name: String?) : ServerActionType()
 }
