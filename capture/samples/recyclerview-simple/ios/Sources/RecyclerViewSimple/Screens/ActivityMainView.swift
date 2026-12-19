@@ -8,6 +8,6 @@ struct ActivityMainView: View {
             FlowerListView(items: flowerItems, columns: 1)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }

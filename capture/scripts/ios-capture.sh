@@ -52,15 +52,16 @@ if ! TEST_RUNNER_ONENATIVE_ARTIFACTS="$out" xcodebuild test -project "$proj" -sc
     | while IFS= read -r line; do echo "::error::${line:0:400}"; done
 fi
 
-# Fill the profile's size from the first screenshot.
+# Fill the profile's size from the first screenshot, and its density from the screen's width in points (the tree's root frame): scale x 160.
 first="$(ls "$out"/*.png 2>/dev/null | head -1)"
 if [ -n "$first" ]; then
-  python3 - "$first" "$out/profile.json" <<'PY'
-import json, struct, sys
-png, path = sys.argv[1:]
+  python3 - "$first" "${first%.png}.tree.json" "$out/profile.json" <<'PY'
+import json, os, struct, sys
+png, tree, path = sys.argv[1:]
 w, h = struct.unpack(">II", open(png, "rb").read()[16:24])
-p = json.load(open(path)); p["width"], p["height"] = w, h; p["density"] = round(w / 393 * 160) if w else 0
-p["note"] = "iOS simulator; density is the pixel width over 393 pt, times 160"
+points = json.load(open(tree)).get("frame", [0, 0, 0, 0])[2] if os.path.exists(tree) else 0
+p = json.load(open(path)); p["width"], p["height"] = w, h; p["density"] = round(w / points * 160) if points else 0
+p["note"] = f"iOS simulator, {round(points)} pt wide; density is the scale times 160"
 json.dump(p, open(path, "w"), indent=2)
 PY
 else

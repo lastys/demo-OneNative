@@ -8,6 +8,6 @@ struct FlowerItemView: View {
             Text("\(item)")
                 .font(.system(size: 50))
         }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 }
