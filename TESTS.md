@@ -409,3 +409,18 @@ Start from the launcher: **ri-50 · A storyboard of scenes, and a view's own XIB
 | C1 | Put the iPhone and Android screens side by side. | The same arrangement. The iPhone's views sit lower by its taller status bar area; the Android button is 48 high instead of 44 (known, ticket 81). | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+
+## ri-53 · Compose animations against the originals (remaining-issues 53)
+
+Start from the launcher: **ri-53 · Compose animations against the originals**. Android to iOS: the Android app's ri-53 runs the Compose original (`android/app/src/main/java/com/onenative/ri53/Animations.kt`, written for the run from four animation shapes of Google's compose-samples); the iPhone runs OneNative's SwiftUI for it, untouched (`Sources/Ri53Animations/Generated/`, report: `shots/ri-53/conversion-report.md`), in a framework of its own. Each shape has a colour of its own: red, a Transition handed to a child (JetLagged's sleep bar); green, an Animatable (Jetchat's focus scale); blue, keyframes in an infinite transition (Jetcaster TV's loading indicator); magenta, infinite values per item of a loop (JetLagged's bubbles). Everything starts 1.5 s after the screen opens. The same sample ran on an iPhone 17 Pro simulator on 2026-12-19 (branch `ri-53`, `capture/samples/compose-animations`), measured frame by frame against the Kotlin's values: within 4 points or 4 degrees everywhere.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds of the IPA and the APK. | Both build. | | | |
+| R1 | Open "Start the converted animations" and watch the red bar at the top left. | A short red bar (20 high) for about a second and a half, then it grows downwards at an even speed to 140 high in one second and stays. | | | |
+| G1 | Watch the green square beside it, from the start. | At the same moment as the red bar, the small green square (40) grows evenly from its centre to three times its size (120) in one second and stays. | | | |
+| B1 | Watch the blue bar below, for a few turns. | It appears flat when the others start, turns a quarter turn quickly (half a second), then slowly to 135 degrees (one more second), then to a half turn (half a second), and starts again from flat, without stopping. | | | |
+| M1 | Watch the three magenta squares at the bottom right. | They appear at the top together and move down and up again without stopping: the left one takes 1 s each way, the middle one 1.5 s, the right one 2 s. | | | |
+| C1 | Put the iPhone and Android screens side by side (open both at the same moment). | The same movements at the same speeds. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.

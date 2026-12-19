@@ -142,6 +142,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
             }
         },
     )
+    "ri-53" -> listOf(AndroidEntry("Start the original animations", "The Compose screen the iPhone runs converted: four animation shapes of compose-samples, each in a colour of its own; everything starts 1.5 s after it opens.") { com.onenative.ri53.AnimationsScreen() })
     else -> emptyList()
 }
 

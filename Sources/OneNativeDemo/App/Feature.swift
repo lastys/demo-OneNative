@@ -54,5 +54,6 @@ extension Feature {
         .ri33ArrayForms,
         .ri45AutoLayoutStacks,
         .ri50StoryboardSceneLibrary,
+        .ri53ComposeAnimations,
     ]
 }

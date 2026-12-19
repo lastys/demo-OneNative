@@ -408,4 +408,20 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("C1 · Beside Android", "Open the same three entries in the Android demo app's ri-50 (or ask Claude for the emulator pictures).", "The same arrangement on both. The views sit lower on the iPhone by the height of its status bar area, and the Android button is 48 high instead of 44 (a known difference, ticket 81). Note anything else that differs."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-53",
+        title = "Compose animations against the originals",
+        ticket = "remaining-issues 53",
+        summary = "Android to iOS: four animation shapes from Google's compose-samples, each in a colour of its own. Red: a Transition handed to a child grows a bar. Green: an Animatable scales a square. Blue: keyframes turn a bar. Magenta: three squares, each with its own repeating animation inside a loop. Everything starts 1.5 s after the screen opens. This app runs the Compose original; the iPhone runs OneNative's SwiftUI for it.",
+        direction = Direction.AndroidToIos,
+        passedOn = null,
+        iosEntries = listOf("Start the converted animations"),
+        steps = listOf(
+            StepInfo("R1 · The red bar", "Open \"Start the converted animations\" and watch the red bar at the top left.", "A short red bar (20 high) for about a second and a half, then it grows downwards at an even speed to 140 high in one second and stays."),
+            StepInfo("G1 · The green square", "Watch the green square beside it, from the start.", "At the same moment as the red bar, the small green square (40) grows evenly from its centre to three times its size (120) in one second and stays."),
+            StepInfo("B1 · The blue bar", "Watch the blue bar below, for a few turns.", "It appears flat when the others start, turns a quarter turn quickly (half a second), then slowly to 135 degrees (one more second), then to a half turn (half a second), and starts again from flat, without stopping."),
+            StepInfo("M1 · The magenta squares", "Watch the three magenta squares at the bottom right.", "They appear at the top together and move down and up again without stopping, each at its own pace: the left one takes 1 s each way, the middle one 1.5 s, the right one 2 s. They start together at the top."),
+            StepInfo("C1 · Beside Android", "Open this app's ri-53 entry (the Compose original) beside the iPhone and compare.", "The same movements at the same speeds. Note anything that differs: a bar that jumps, a pause, a square that starts in the middle."),
+        ),
+    ),
 )
