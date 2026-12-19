@@ -4,6 +4,8 @@ name: ri-45 Android run
 # Opens ri-45's stack check and its converted form directly (MainActivity's `feature` / `entry` extras), then prints the check's summary, each card's verdict and the form's
 # view tree to the log, and the screenshots as base64 (the artifact host may be out of reach for the reader).
 on:
+  push:
+    branches: [ri-45]
   workflow_dispatch:
 
 jobs:
