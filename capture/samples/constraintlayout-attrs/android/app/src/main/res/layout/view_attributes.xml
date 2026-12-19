@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ri-48 (OneNative remaining-issues 48): one view per attribute translated to UIKit. Absolute (Left/Top) constraints and fixed sizes, so the
+     frames compare exactly and only the attributes differ: background, textAlignment, textColor (T1/T3 get the AppCompat Light theme's default),
+     scaleType on four images of the same picture, an ImageButton with a vector icon. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/t1"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="16dp"
+        android:background="#AA9"
+        android:text="End"
+        android:textAlignment="viewEnd"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/t2"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:background="#DDE"
+        android:text="Center"
+        android:textAlignment="center"
+        android:textColor="@color/accent"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="@id/t1"
+        app:layout_constraintTop_toBottomOf="@id/t1" />
+
+    <TextView
+        android:id="@+id/t3"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/sand"
+        android:text="Start"
+        android:textAlignment="textStart"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="@id/t1"
+        app:layout_constraintTop_toBottomOf="@id/t2" />
+
+    <Button
+        android:id="@+id/go"
+        android:layout_width="88dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="Go"
+        android:textColor="#3F51B5"
+        app:layout_constraintLeft_toLeftOf="@id/t1"
+        app:layout_constraintTop_toBottomOf="@id/t3" />
+
+    <ImageView
+        android:id="@+id/i1"
+        android:layout_width="150dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:background="#CCC"
+        android:contentDescription="I1"
+        android:scaleType="centerCrop"
+        android:src="@drawable/lake"
+        app:layout_constraintLeft_toLeftOf="@id/t1"
+        app:layout_constraintTop_toBottomOf="@id/go" />
+
+    <ImageView
+        android:id="@+id/i2"
+        android:layout_width="150dp"
+        android:layout_height="80dp"
+        android:layout_marginLeft="8dp"
+        android:background="#CCC"
+        android:contentDescription="I2"
+        android:scaleType="fitXY"
+        android:src="@drawable/lake"
+        app:layout_constraintLeft_toRightOf="@id/i1"
+        app:layout_constraintTop_toTopOf="@id/i1" />
+
+    <ImageView
+        android:id="@+id/i3"
+        android:layout_width="150dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:background="#CCC"
+        android:contentDescription="I3"
+        app:srcCompat="@drawable/lake"
+        app:layout_constraintLeft_toLeftOf="@id/i1"
+        app:layout_constraintTop_toBottomOf="@id/i1" />
+
+    <ImageView
+        android:id="@+id/i4"
+        android:layout_width="150dp"
+        android:layout_height="80dp"
+        android:layout_marginLeft="8dp"
+        android:background="#CCC"
+        android:contentDescription="I4"
+        android:scaleType="center"
+        android:src="@drawable/lake"
+        app:layout_constraintLeft_toRightOf="@id/i3"
+        app:layout_constraintTop_toTopOf="@id/i3" />
+
+    <ImageButton
+        android:id="@+id/b1"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="B1"
+        app:srcCompat="@drawable/ic_android_black_24dp"
+        app:layout_constraintLeft_toLeftOf="@id/t1"
+        app:layout_constraintTop_toBottomOf="@id/i3" />
+</androidx.constraintlayout.widget.ConstraintLayout>

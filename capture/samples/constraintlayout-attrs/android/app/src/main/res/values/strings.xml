@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ViewAttributes</string>
+    <string name="centering">Basic Centering</string>
+    <string name="basic_chains">Basic Chains</string>
+</resources>

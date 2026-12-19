@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- A light AppCompat theme, as Google's sample has: the style pass gives each plain TextView the theme's default text colour (remaining-issues 69). -->
+    <application
+        android:label="ViewAttributes"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity android:name=".ViewAttributesActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ConstraintExample1Activity" />
+        <activity android:name=".ConstraintExample6Activity" />
+    </application>
+</manifest>

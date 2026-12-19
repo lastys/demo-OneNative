@@ -1,0 +1,5 @@
+<resources>
+    <color name="accent">#FF4081</color>
+    <color name="sand_base">#EED</color>
+    <color name="sand">@color/sand_base</color>
+</resources>

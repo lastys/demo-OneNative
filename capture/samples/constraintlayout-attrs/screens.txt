@@ -1,0 +1,4 @@
+# One line per screen: the capture name (OneNative's screen name, as the iOS UI test writes it) and the Android activity that shows it.
+ConstraintExample1 com.example.viewattrs/.ConstraintExample1Activity
+ConstraintExample6 com.example.viewattrs/.ConstraintExample6Activity
+ViewAttributes com.example.viewattrs/.ViewAttributesActivity
