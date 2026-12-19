@@ -13,9 +13,11 @@ tests = project.new_target(:ui_test_bundle, 'Ri46UITests', :ios, '15.0')
 group = project.main_group.new_group('Ri46UITests', 'Ri46UITests')
 tests.add_file_references([group.new_file('Ri46UITests.swift')])
 tests.add_dependency(app)
+tests.product_reference.path = 'Ri46UITests.xctest' if tests.product_reference
 tests.build_configurations.each do |c|
   s = c.build_settings
   s['TEST_TARGET_NAME'] = 'Bark'
+  s['PRODUCT_NAME'] = 'Ri46UITests'
   s['SWIFT_VERSION'] = '5.0'
   s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.onenative.ri46.uitests'
   s['GENERATE_INFOPLIST_FILE'] = 'YES'
