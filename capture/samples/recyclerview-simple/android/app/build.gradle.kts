@@ -10,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "com.example.recyclersample"
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 30   // the sample's own target: 31 and up need android:exported on the launcher activity
         versionCode = 1
         versionName = "1.0"
     }
