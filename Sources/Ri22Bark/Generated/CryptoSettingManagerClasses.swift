@@ -13,7 +13,7 @@ final class CryptoSettingManager: Hashable {
     // from CryptoSettingManager.fields
     var fields: CryptoSettingFields? {
         get {
-            let data = defaults.object(forKey: "cryptoSettingFields") as? ByteArray
+            let data = defaults.object(forKey: "cryptoSettingFields") as? Data
             guard let data else {
                 return nil
             }
