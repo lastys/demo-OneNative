@@ -1,0 +1,35 @@
+name: ri-55 capture
+
+# OneNative remaining-issues 55: ri-22's regenerated Bark on an iPhone simulator, to compare with the Android app (ri-46's run 50500775642).
+# Screens go to the log (base64, one block per file) as well as to the artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-55-capture]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build and capture
+        run: bash ri55/ios-capture.sh
+      - name: Screens in the log
+        if: always()
+        run: |
+          for f in ri55-out/ios/*.png; do
+            [ -f "$f" ] || continue
+            sips -Z 1000 "$f" --out "$f.small.png" >/dev/null 2>&1 || cp "$f" "$f.small.png"
+            echo "-----BEGIN $(basename "$f")-----"; base64 -i "$f.small.png" | tr -d '\n' | fold -w 4000; echo; echo "-----END $(basename "$f")-----"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ri55-ios
+          path: ri55-out/
+          if-no-files-found: warn

@@ -17,7 +17,20 @@ public struct Ri22BarkRoot: View {
     @State private var historyPath: [Destination] = []
     @State private var settingsPath: [Destination] = []
 
-    public init() {}
+    public init() {
+        // ri-55 capture branch only: the tab to open on (service, history, settings) and a screen to push on it
+        switch ProcessInfo.processInfo.environment["RI22_TAB"] {
+        case "history": _tab = State(initialValue: .history)
+        case "settings": _tab = State(initialValue: .settings)
+        default: break
+        }
+        switch ProcessInfo.processInfo.environment["RI22_PUSH"] {
+        case "serverList": _servicePath = State(initialValue: [.serverList])
+        case "cryptoSetting": _servicePath = State(initialValue: [.cryptoSetting])
+        case "sounds": _servicePath = State(initialValue: [.sounds])
+        default: break
+        }
+    }
 
     public var body: some View {
         TabView(selection: $tab) {

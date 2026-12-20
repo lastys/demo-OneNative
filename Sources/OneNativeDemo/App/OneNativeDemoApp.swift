@@ -1,4 +1,5 @@
 import SwiftUI
+import Ri22Bark
 
 @main
 struct OneNativeDemoApp: App {
@@ -9,7 +10,8 @@ struct OneNativeDemoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            // ri-55 capture branch only: RI22_TAB opens ri-22's Bark on that tab, for the simulator screenshots of ri55-capture.yml
+            if ProcessInfo.processInfo.environment["RI22_TAB"] != nil { Ri22BarkRoot() } else { RootView() }
         }
     }
 }
