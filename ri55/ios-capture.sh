@@ -25,10 +25,16 @@ bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist
 status=0
 shot() {  # shot <name> <tab> [push]
   xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1 || true
-  SIMCTL_CHILD_RI22_TAB="$2" SIMCTL_CHILD_RI22_PUSH="${3:-}" xcrun simctl launch "$udid" "$bundle" >/dev/null || status=1
-  sleep 10
+  SIMCTL_CHILD_RI22_TAB="$2" SIMCTL_CHILD_RI22_PUSH="${3:-}" xcrun simctl launch --console-pty "$udid" "$bundle" > "$out/$1.console.txt" 2>&1 &
+  local pid=$!
+  sleep 12
   xcrun simctl io "$udid" screenshot "$out/$1.png" >/dev/null 2>&1 || status=1
-  if ! xcrun simctl spawn "$udid" launchctl list 2>/dev/null | grep -q "$bundle"; then echo "::error::$1: the app is not running (it stopped)"; status=1; fi
+  if ! xcrun simctl spawn "$udid" launchctl list 2>/dev/null | grep -q "$bundle"; then
+    echo "::error::$1: the app is not running (it stopped)"; status=1
+    grep -iE "fatal error|error:|precondition|unexpectedly found nil|terminating|exception" "$out/$1.console.txt" | head -10 | while IFS= read -r l; do echo "::error::$1: ${l:0:300}"; done
+    tail -15 "$out/$1.console.txt"
+  fi
+  kill "$pid" >/dev/null 2>&1 || true
   echo "== $1"
 }
 shot service service
