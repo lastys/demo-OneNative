@@ -7,39 +7,18 @@ struct HomeViewControllerScreenView: View {
     @State var disposeBag = DisposeBag()
     @StateObject var viewModel = HomeViewModel.make()
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var screenTitle = ""
     @State var exampleTypeRelay = PublishRelay<HomeViewModel.ExampleType>()
     @State var testExampleRelay = PublishRelay<HomeViewModel.ExampleType>()
     @State var permissionCardTypeState: PermissionCardType? = nil
     @State var exampleCardCodeText = ""
     @State var exampleCardSelectedIndex = 0
-    @State var exampleCardCopyMenu: [(String, () -> ())] = []
-    // ONENATIVE-REVIEW (confidence: low): Local value `val screenScroll = rememberScrollState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScroll` are at least declared; replace its type and add the real logic manually.
-    var screenScroll: Any?
+    // declined (no iOS form): `String`
+    // @State private var exampleCardCopyMenu: [(String, () -> ())] = []
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { screenScroll.animateScrollTo(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
     func screenScrollToTop() {
         // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
     }
-    // ONENATIVE-REVIEW (confidence: low): Local value `val hasNotificationPermission: (UNAuthorizationStatus) -> Boolean = hasNotificationPermission@{ status ->
-    //         status == UNAuthorizationStatus.authorized || status == UNAuthorizationStatus.provisional || status == UNAuthorizationStatus.ephemeral
-    //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `hasNotificationPermission` are at least declared; replace its type and add the real logic manually.
-    var hasNotificationPermission: ((UNAuthorizationStatus) -> Bool)!
-    // ONENATIVE-REVIEW (confidence: low): Local value `val permissionCardType: (UNNotificationSettings) -> PermissionCardType = permissionCardType@{ settings ->
-    //         if (!hasNotificationPermission(settings.authorizationStatus)) {
-    //             return@permissionCardType PermissionCardType.notification
-    //         }
-    //         if (settings.criticalAlertSetting == UNNotificationSetting.disabled) {
-    //             return@permissionCardType PermissionCardType.criticalAlert
-    //         }
-    //         return@permissionCardType PermissionCardType.granted
-    //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `permissionCardType` are at least declared; replace its type and add the real logic manually.
-    var permissionCardType: ((UNNotificationSettings) -> PermissionCardType)!
     // ONENATIVE-REVIEW (confidence: low): Local value `val refreshNotificationPermission: () -> Unit = refreshNotificationPermission@{
     //         scope.launch {
     //             val settings = UNUserNotificationCenter.current().notificationSettings()
@@ -86,9 +65,10 @@ struct HomeViewControllerScreenView: View {
     //         Clipboard.text = text
     //         scope.launch { _ = await snackbar.showSnackbar("Copy".localized) }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyToClipboard` are at least declared; replace its type and add the real logic manually.
-    func copyToClipboard(_ text: String) {
-        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
-    }
+    // declined (no iOS form): `String`
+    // func copyToClipboard(_ text: String) {
+    // // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    // }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyExample: () -> Unit = copyExample@{
     //         copyToClipboard(exampleCardCodeText)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyExample` are at least declared; replace its type and add the real logic manually.
@@ -125,19 +105,28 @@ struct HomeViewControllerScreenView: View {
     //         navigate("ServerListViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openServerList` are at least declared; replace its type and add the real logic manually.
     func openServerList() {
-        navigate("ServerListViewController")
+        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
+        // navigate("ServerListViewController")
+        // 
+        fatalError("declined (no iOS form): navigate")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openEncryptionSettings: () -> Unit = openEncryptionSettings@{
     //         navigate("CryptoSettingController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openEncryptionSettings` are at least declared; replace its type and add the real logic manually.
     func openEncryptionSettings() {
-        navigate("CryptoSettingController")
+        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
+        // navigate("CryptoSettingController")
+        // 
+        fatalError("declined (no iOS form): navigate")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openSounds: () -> Unit = openSounds@{
     //         navigate("SoundsViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openSounds` are at least declared; replace its type and add the real logic manually.
     func openSounds() {
-        navigate("SoundsViewController")
+        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
+        // navigate("SoundsViewController")
+        // 
+        fatalError("declined (no iOS form): navigate")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openDocumentation: () -> Unit = openDocumentation@{
     //         uriHandler.openSafe("paramsUrl".localized)
@@ -179,10 +168,9 @@ struct HomeViewControllerScreenView: View {
     func refreshCopyMenu() {
         // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
     }
-    // ONENATIVE-REVIEW (confidence: low): Local value `val resumeOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `resumeOwner` are at least declared; replace its type and add the real logic manually.
-    var resumeOwner: Any?
     var onBack: () -> ()
-    var navigate: (String) -> ()
+    // declined (no iOS form): `String`
+    // @Binding var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -205,15 +193,16 @@ struct HomeViewControllerScreenView: View {
                                         if let it = permissionCardTypeState {
                                             HomePermissionCardView(type: it, onButton: { enableNotifications() })
                                         }
-                                        HomeExampleCardView(codeText: exampleCardCodeText, selectedIndex: exampleCardSelectedIndex, onSelectedIndexChange: { exampleCardSelectedIndex = $0; updateExample() }, copyMenu: exampleCardCopyMenu, onCopy: { copyExample() }, onTest: { testExample() })
+                                        // declined (no iOS form): `exampleCardCopyMenu`
+                                        // HomeExampleCardView(codeText: exampleCardCodeText, selectedIndex: exampleCardSelectedIndex, onSelectedIndexChange: { exampleCardSelectedIndex = $0; updateExample() }, copyMenu: exampleCardCopyMenu, onCopy: { copyExample() }, onTest: { testExample() })
                                         HomeSettingsCardView(onServerRow: { openServerList() }, onCryptoRow: { openEncryptionSettings() }, onSoundsRow: { openSounds() })
                                         HomeDocumentsCardView(onParameterButton: { openDocumentation() }, onFaqButton: { openFAQ() })
                                     }
-                                        .frame(maxWidth: .infinity)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                    .frame(maxWidth: .infinity)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                         .padding(.horizontal, 0)
@@ -241,7 +230,7 @@ struct HomeViewControllerScreenView: View {
         let output = viewModel.transform(input: HomeViewModel.Input(exampleType: exampleTypeRelay.asDriver(onErrorDriveWith: .empty()), testExample: testExampleRelay.asDriver(onErrorDriveWith: .empty())))
         output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
         output.exampleText.drive(onNext: { text in exampleCardCodeText = text }).disposed(by: disposeBag)
-        output.showSnackbar.drive(onNext: { text in Task { _ = await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        output.showSnackbar.drive(onNext: { text in Task { await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
             }
     }
 }

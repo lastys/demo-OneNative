@@ -12,8 +12,8 @@ struct HomePermissionCardView: View {
                         Image(systemName: "info.circle")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(12)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 }
                     .frame(width: 44, height: 44)
                 Spacer()

@@ -14,40 +14,21 @@ struct tableViewRow_SoundsViewControllerScreen: View {
                 ZStack(alignment: .topLeading) {
                     SoundCellRow(item: model)
                 }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: { onDelete(item) }) {
                     Image(systemName: "trash")
                 }
                     .frame(width: 48, height: 48)
                     .contentShape(Rectangle())
             }
-                .frame(maxWidth: .infinity)
                 .onTapGesture { onSelect(item)  }
+                .frame(maxWidth: .infinity, alignment: .leading)
             Divider()
         }
         else {
             if case .addSound? = (item as? SoundItem) {
             }
         }
-    }
-}
-
-import SwiftUI
-
-struct tableViewSectionFooter_SoundsViewControllerScreen: View {
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val text = androidx.compose.ui.text.buildAnnotatedString {
-    //         append(full)
-    //         if (start >= 0 && highlight.isNotEmpty()) addStyle(androidx.compose.ui.text.SpanStyle(color = MaterialTheme.colorScheme.primary), start, start + highlight.length)
-    //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `text` are at least declared; replace its type and add the real logic manually.
-    var text: Any?
-    var full: String
-    var highlight: String
-    var url: String
-
-    var body: some View {
-        let start = full.indexOf(highlight)
     }
 }
 
@@ -66,16 +47,16 @@ struct SoundCellRow: View {
                 // Text(item.duration.observed().let { swiftFormat("%.2g second(s)", CMTimeGetSeconds($0)) })
                 // .font(.footnote)
             }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: { item.copyNameAction.accept(item.name.value) }) {
                 Image(systemName: "questionmark.circle")
             }
                 .frame(width: 48, height: 48)
                 .contentShape(Rectangle())
         }
-            .frame(maxWidth: .infinity)
             .padding(.horizontal, 18)
             .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

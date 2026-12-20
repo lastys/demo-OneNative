@@ -1,6 +1,7 @@
 import Foundation
 
 struct AccountBanned: Hashable {
-    let info: String
+    // declined (no iOS form): `String`
+    // let info: String
 }
 

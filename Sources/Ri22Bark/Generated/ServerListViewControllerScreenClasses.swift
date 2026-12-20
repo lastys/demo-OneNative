@@ -3,9 +3,11 @@ import Foundation
 indirect enum ServerActionType: Hashable {
     case select
     case copy
-    case reset(String?)
+    // declined (no iOS form): `String`
+    // case reset(String?)
     case delete
-    case setName(String?)
+    // declined (no iOS form): `String`
+    // case setName(String?)
 }
 
 import SwiftUI
@@ -18,9 +20,10 @@ struct tableViewRow_ServerListViewControllerScreen: View {
             ServerListTableViewCellRow(item: item)
         }
         else {
-            Text(String(describing: item))
-                .frame(maxWidth: .infinity)
-                .padding(16)
+            // declined (no iOS form): `String`
+            // Text(String(describing: item))
+            // .padding(16)
+            // .frame(maxWidth: .infinity)
         }
     }
 }
@@ -36,8 +39,8 @@ struct ServerListTableViewCellRow: View {
         HStack(alignment: .center, spacing: 0) {
             // declined (no iOS form): `androidx.c`
             // Image(painter: androidx.compose.ui.res.painterResource(id: iconImage), contentDescription: nil)
-            // .frame(width: 30, height: 30)
             // .opacity(iconAlpha)
+            // .frame(width: 30, height: 30)
             VStack(alignment: .leading, spacing: 0) {
                 // declined (no iOS form): `.observedText()`
                 // Text(item.name.observedText())
@@ -48,21 +51,21 @@ struct ServerListTableViewCellRow: View {
                 // Text(item.key.observedText())
                 // .font(.footnote)
             }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 8)
                 .padding(.top, 10)
                 .padding(.trailing, 18)
                 .padding(.bottom, 10)
         }
-            .frame(maxWidth: .infinity)
+            .padding(.leading, 13)
+            .border(Color(BKColor.grey.lighten3), width: 1)
+            .background(Color(BKColor.background.secondary))
+            /* declined (no iOS form): .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent = 50)) */
             .padding(.leading, 18)
             .padding(.trailing, 18)
             .padding(.top, 5)
             .padding(.bottom, 5)
-            /* declined (no iOS form): .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent = 50)) */
-            .background(Color(BKColor.background.secondary))
-            .border(Color(BKColor.grey.lighten3), width: 1)
-            .padding(.leading, 13)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

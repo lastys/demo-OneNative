@@ -8,10 +8,6 @@ indirect enum BackupOrRestoreActionEnum {
 import SwiftUI
 
 struct tableViewFooter: View {
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val context = androidx.compose.ui.platform.LocalContext.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `context` are at least declared; replace its type and add the real logic manually.
-    var context: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val version = try { context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName} (${it.longVersionCode})" } } catch (e: Exception) { "" }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `version` are at least declared; replace its type and add the real logic manually.
     var version: Any?
 
@@ -35,8 +31,8 @@ struct tableViewFooter: View {
             }
                 .padding(.top, 6)
         }
-            .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -49,7 +45,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
 
     var body: some View {
         if case let .label(item_text)? = (item as? MessageSettingItem) {
-            let text = item_text
+            // declined (no iOS form): `text`
+            // let text = item_text
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(text ?? "")")
@@ -65,8 +62,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                 ZStack(alignment: .topLeading) {
                     MutableTextCellRow(item: viewModel)
                 }
-                    .frame(maxWidth: .infinity)
                     .onTapGesture { onSelect(item)  }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Divider()
             }
             else {
@@ -75,14 +72,15 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                     ZStack(alignment: .topLeading) {
                         ArchiveSettingCellRow(item: viewModel)
                     }
-                        .frame(maxWidth: .infinity)
                         .onTapGesture { onSelect(item)  }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Divider()
                 }
                 else {
                     if case let .detail(item_title, item_text, item_textColor, item_url)? = (item as? MessageSettingItem) {
                         let title = item_title
-                        let text = item_text
+                        // declined (no iOS form): `text`
+                        // let text = item_text
                         let textColor = item_textColor
                         HStack(alignment: .center, spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
@@ -100,8 +98,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                             ZStack(alignment: .topLeading) {
                                 MutableTextCellRow(item: viewModel)
                             }
-                                .frame(maxWidth: .infinity)
                                 .onTapGesture { onSelect(item)  }
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             Divider()
                         }
                         else {
@@ -109,8 +107,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                                 let height = item_height
                                 let color = item_color
                                 Spacer()
-                                    .frame(maxWidth: .infinity)
                                     .frame(height: CGFloat(height))
+                                    .frame(maxWidth: .infinity)
                             }
                             else {
                                 if case let .donate(item_title, item_productId)? = (item as? MessageSettingItem) {
@@ -128,35 +126,41 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
 
 import SwiftUI
 
-struct tableViewSectionFooter_MessageSettingsViewControllerScreen: View {
-    var text: String
+struct tableViewSectionFooter: View {
+    // declined (no iOS form): `String`
+    // var text: String
 
     var body: some View {
-        Text(text)
-            .frame(maxWidth: .infinity)
-            .padding(.leading, 28)
-            .padding(.trailing, 28)
-            .padding(.top, 8)
-            .padding(.bottom, 6)
-            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
-            .font(.system(size: 12))
+        // declined (no iOS form): `text`
+        // Text(text)
+        // .padding(.leading, 28)
+        // .padding(.trailing, 28)
+        // .padding(.top, 8)
+        // .padding(.bottom, 6)
+        // .frame(maxWidth: .infinity)
+        // .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
+        // .font(.system(size: 12))
+        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
     }
 }
 
 import SwiftUI
 
 struct tableViewSectionHeader: View {
-    var text: String
+    // declined (no iOS form): `String`
+    // var text: String
 
     var body: some View {
-        Text(text)
-            .frame(maxWidth: .infinity)
-            .padding(.leading, 29)
-            .padding(.trailing, 29)
-            .padding(.top, 12)
-            .padding(.bottom, 12)
-            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
-            .font(.system(size: 12))
+        // declined (no iOS form): `text`
+        // Text(text)
+        // .padding(.leading, 29)
+        // .padding(.trailing, 29)
+        // .padding(.top, 12)
+        // .padding(.bottom, 12)
+        // .frame(maxWidth: .infinity)
+        // .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
+        // .font(.system(size: 12))
+        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
     }
 }
 

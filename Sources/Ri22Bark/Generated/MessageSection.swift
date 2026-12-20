@@ -1,7 +1,8 @@
 import Foundation
 
 struct MessageSection {
-    var header: String
+    // declined (no iOS form): `String`
+    // var header: String
     var messages: [MessageListCellItem]
 }
 

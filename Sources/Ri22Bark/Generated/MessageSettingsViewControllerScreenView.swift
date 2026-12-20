@@ -7,20 +7,17 @@ struct MessageSettingsViewControllerScreenView: View {
     @State var disposeBag = DisposeBag()
     @StateObject var viewModel = MessageSettingsViewModel.make()
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var tableViewSelected = PublishRelay<Any?>()
     @State var backupOrRestoreActionRelay = PublishRelay<BackupOrRestoreActionEnum>()
-    @State var headers: [String?] = []
-    @State var footers: [String?] = []
+    // declined (no iOS form): `String`
+    // @State private var headers: [String?] = []
+    // declined (no iOS form): `String`
+    // @State private var footers: [String?] = []
     @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     @State var viewDidAppearEvent = PublishRelay<Void>()
     var onBack: () -> ()
-    var navigate: (String) -> ()
+    // declined (no iOS form): `String`
+    // @Binding var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -40,7 +37,7 @@ struct MessageSettingsViewControllerScreenView: View {
                                     }
                                     let footer = sectionInfo?.footer
                                     if let footer, !footer.isEmpty {
-                                        tableViewSectionFooter_MessageSettingsViewControllerScreen(text: footer)
+                                        tableViewSectionFooter(text: footer)
                                     }
                                 }
                                 tableViewFooter()
@@ -91,18 +88,23 @@ struct MessageSettingsViewControllerScreenView: View {
         }).disposed(by: disposeBag)
         let output = viewModel.transform(input: MessageSettingsViewModel.Input(itemSelected: tableViewSelected.asObservable().compactMap { $0 as? MessageSettingItem }.asDriver(onErrorDriveWith: .empty()), deviceToken: Client.shared.deviceToken.asDriver(onErrorDriveWith: .empty()), backupAction: actions.0, restoreAction: actions.1, viewDidAppear: viewDidAppearEvent.map { _ in () }, archiveSettingRelay: ArchiveSettingRelay.shared.isArchiveRelay))
         output.settings.drive(onNext: { settings in
-            headers = []
-            footers = []
+            // declined (no iOS form): `headers`
+            // headers = []
+            // declined (no iOS form): `footers`
+            // footers = []
             for section in settings {
-                headers = headers + [section.model.header]
-                footers = footers + [section.model.footer]
+                // declined (no iOS form): `headers`
+                // headers = headers + [section.model.header]
+                // declined (no iOS form): `footers`
+                // footers = footers + [section.model.footer]
             }
         }).disposed(by: disposeBag)
         output.settings.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
-        output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
+        // declined (no iOS form): `String`
+        // output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
         output.copyDeviceToken.drive(onNext: { deviceToken in
             Clipboard.text = deviceToken
-            Task { _ = await snackbar.showSnackbar("Copy".localized) }
+            Task { await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         // left out (a Kotlin form the Swift translation does not write): output.exportData.drive(onNext: { data in
         await Task.yield()

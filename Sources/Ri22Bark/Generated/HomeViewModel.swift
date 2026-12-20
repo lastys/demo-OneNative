@@ -1,31 +1,32 @@
 import Foundation
 import Combine
-import RxRelay
-import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `HomeViewModel` (app\src\main\java\com\onenative\barksrc\screens\HomeViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `HomeViewModel` (app/src/main/java/com/onenative/bark/screens/HomeViewModel.kt).
 final class HomeViewModel: ObservableObject {
 
     init() {
     }
 
     func transform(input: Input) -> Output {
-        let title = BehaviorRelay(value: ServerManager.shared.currentServer.displayName)
-        let selectedExample = BehaviorRelay(value: ExampleType.get)
-        let exampleText = BehaviorRelay(value: makeExampleText(HomeViewModel.ExampleType.get))
-        let showSnackbar = PublishRelay<String>()
-        _ = input.exampleType.asObservable().subscribe(onNext: { type in
-            selectedExample.accept(type)
-            exampleText.accept(self.makeExampleText(type))
-        })
-        _ = ServerManager.shared.currentServerUpdateRelay.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { server in
-            title.accept(server.displayName)
-            exampleText.accept(self.makeExampleText(selectedExample.value))
-        })
-        _ = input.testExample.asObservable().flatMapLatest { type in self.sendTestPush(type) }.asObservable().subscribe(onNext: { it in
-            showSnackbar.accept(it)
-        })
-        return Output(title: title.asDriver(onErrorDriveWith: .empty()), exampleText: exampleText.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()))
+        // declined (no iOS form): `String` has no iOS counterpart. The Swift that was here:
+        // let title = BehaviorRelay(value: ServerManager.shared.currentServer.displayName)
+        // let selectedExample = BehaviorRelay(value: ExampleType.get)
+        // let exampleText = BehaviorRelay(value: makeExampleText(for: HomeViewModel.ExampleType.get))
+        // let showSnackbar = PublishRelay<String>()
+        // _ = input.exampleType.asObservable().subscribe(onNext: { type in
+        // selectedExample.accept(type)
+        // exampleText.accept(self.makeExampleText(for: type))
+        // })
+        // _ = ServerManager.shared.currentServerUpdateRelay.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { server in
+        // title.accept(server.displayName)
+        // exampleText.accept(self.makeExampleText(for: selectedExample.value))
+        // })
+        // _ = input.testExample.asObservable().flatMapLatest { type in self.sendTestPush(for: type) }.asObservable().subscribe(onNext: { it in
+        // showSnackbar.accept(it)
+        // })
+        // return Output(title: title.asDriver(onErrorDriveWith: .empty()), exampleText: exampleText.asDriver(onErrorDriveWith: .empty()), showSnackbar: showSnackbar.asDriver(onErrorDriveWith: .empty()))
+        // 
+        fatalError("declined (no iOS form): String")
     }
 
     // TODO(OneNative): `sendTestPush` was not translated — the call `callbackFlow(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function. The Kotlin it came from:
@@ -57,9 +58,10 @@ final class HomeViewModel: ObservableObject {
     //               awaitClose(Disposables.create() { task.cancel() })
     //           }
     //       }
-    func sendTestPush(_ `for`: ExampleType) -> Observable<String> {
-        fatalError("TODO: port sendTestPush from Kotlin")
-    }
+    // declined (no iOS form): `String`
+    // func sendTestPush(_ `for`: ExampleType) -> Observable<String> {
+    // fatalError("TODO: port sendTestPush from Kotlin")
+    // }
 
     // TODO(OneNative): `makeTestRequest` was not translated — an assignment to a property of another object. The Kotlin it came from:
     //   fun makeTestRequest(`for`: ExampleType, server: Server): URLRequest? {
@@ -103,23 +105,25 @@ final class HomeViewModel: ObservableObject {
     //               }
     //           }
     //       }
-    func makeTestRequest(_ `for`: ExampleType, _ server: Server) -> URLRequest? {
-        fatalError("TODO: port makeTestRequest from Kotlin")
-    }
+    // declined (no iOS form): `server`
+    // func makeTestRequest(_ `for`: ExampleType, _ server: Server) -> URLRequest? {
+    // fatalError("TODO: port makeTestRequest from Kotlin")
+    // }
 
-    func makeExampleText(_ `for`: ExampleType) -> String {
-        let server = ServerManager.shared.currentServer!
-        let address = server.cleanAddress
-        let key = server.key.isEmpty ? "YOUR_KEY" : server.key
-        switch `for` {
-        case .get:
-            return "curl -X GET '\(address)/\(key)/\(ExampleParams.title)/\(ExampleParams.body)?group=\(ExampleParams.group)&ttl=\(ExampleParams.ttl)'"
-        case .post:
-            return "curl -X POST \(address)/\(key) \\\n  -d \"title=\(ExampleParams.title)\" \\\n  -d \"body=\(ExampleParams.body)\" \\\n  -d \"group=\(ExampleParams.group)\" \\\n  -d \"ttl=\(ExampleParams.ttl)\""
-        case .json:
-            return "curl -X POST \(address)/push \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"device_key\": \"\(key)\",\n    \"title\": \"\(ExampleParams.title)\",\n    \"body\": \"\(ExampleParams.body)\",\n    \"group\": \"\(ExampleParams.group)\",\n    \"ttl\": \(ExampleParams.ttl)\n  }'"
-        }
-    }
+    // declined (no iOS form): `String`
+    // func makeExampleText(_ `for`: ExampleType) -> String {
+    // let server = ServerManager.shared.currentServer!
+    // let address = server.cleanAddress
+    // let key = server.key.isEmpty ? "YOUR_KEY" : server.key
+    // switch `for` {
+    // case .get:
+    // return "curl -X GET '\(address)/\(key)/\(ExampleParams.title)/\(ExampleParams.body)?group=\(ExampleParams.group)&ttl=\(ExampleParams.ttl)'"
+    // case .post:
+    // return "curl -X POST \(address)/\(key) \\\n  -d \"title=\(ExampleParams.title)\" \\\n  -d \"body=\(ExampleParams.body)\" \\\n  -d \"group=\(ExampleParams.group)\" \\\n  -d \"ttl=\(ExampleParams.ttl)\""
+    // case .json:
+    // return "curl -X POST \(address)/push \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"device_key\": \"\(key)\",\n    \"title\": \"\(ExampleParams.title)\",\n    \"body\": \"\(ExampleParams.body)\",\n    \"group\": \"\(ExampleParams.group)\",\n    \"ttl\": \(ExampleParams.ttl)\n  }'"
+    // }
+    // }
 }
 
 extension HomeViewModel {

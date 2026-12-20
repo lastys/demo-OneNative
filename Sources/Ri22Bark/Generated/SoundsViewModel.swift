@@ -1,10 +1,9 @@
 import Foundation
 import Combine
-import AVFoundation
 import RxDataSources
 import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundsViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app/src/main/java/com/onenative/bark/screens/SoundsViewModel.kt).
 final class SoundsViewModel: ObservableObject {
     let dependencies: Dependencies
 
@@ -13,8 +12,11 @@ final class SoundsViewModel: ObservableObject {
     }
 
     func getSounds(_ urls: [URL]) -> [SoundItem] {
-        let urls = urls.sorted { u1, u2 in (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending ? -1 : (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending ? 1 : 0)) < 0 }
-        return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
+        // declined (no iOS form): `AVURLAsset` has no iOS counterpart. The Swift that was here:
+        // let urls = urls.sorted { u1, u2 in (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending ? -1 : (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending ? 1 : 0)) < 0 }
+        // return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
+        // 
+        fatalError("declined (no iOS form): AVURLAsset")
     }
 
     // TODO(OneNative): `getFilesInDirectory` was not translated — the member call `.mapNotNull(…)` on `List<String>` isn't in the supported subset. The Kotlin it came from:
@@ -32,9 +34,10 @@ final class SoundsViewModel: ObservableObject {
     //               return listOf()
     //           }
     //       }
-    func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
-        fatalError("TODO: port getFilesInDirectory from Kotlin")
-    }
+    // declined (no iOS form): `String`
+    // func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
+    // fatalError("TODO: port getFilesInDirectory from Kotlin")
+    // }
 
     func transform(input: Input) -> Output {
         _ = input.importSound.asObservable().subscribe(onNext: { url in
@@ -55,7 +58,7 @@ final class SoundsViewModel: ObservableObject {
         guard let soundsDirectoryUrl else {
             return [SoundItem.addSound]
         }
-        return self.getSounds(self.getFilesInDirectory(soundsDirectoryUrl, "caf")) + [SoundItem.addSound]
+        return self.getSounds(self.getFilesInDirectory(directory: soundsDirectoryUrl, suffix: "caf")) + [SoundItem.addSound]
     }()
     return (customSounds, defaultSounds)
 }

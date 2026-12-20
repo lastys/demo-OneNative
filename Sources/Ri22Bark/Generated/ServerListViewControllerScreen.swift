@@ -1,10 +1,12 @@
 import Foundation
 
 struct reset: Hashable {
-    let key: String?
+    // declined (no iOS form): `String`
+    // let key: String?
 }
 
 struct setName: Hashable {
-    let name: String?
+    // declined (no iOS form): `String`
+    // let name: String?
 }
 

@@ -1,5 +1,4 @@
 import Foundation
-import Markdown
 
 final class MarkdownParser: Hashable {
     static func == (lhs: MarkdownParser, rhs: MarkdownParser) -> Bool { lhs === rhs }
@@ -16,11 +15,12 @@ final class MarkdownParser: Hashable {
     }
 
     // from MarkdownParser.parse
-    func parse(_ markdown: String) -> NSAttributedString {
-        let document = Document(parsing: markdown)
-        var walker = AttributedStringWalker(configuration: configuration)
-        walker.visit(document)
-        return walker.attributedString
-    }
+    // declined (no iOS form): `String`
+    // func parse(_ markdown: String) -> NSAttributedString {
+    // let document = Document(parsing: markdown)
+    // var walker = AttributedStringWalker(configuration: configuration)
+    // walker.visit(document)
+    // return walker.attributedString
+    // }
 }
 

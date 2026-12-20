@@ -3,33 +3,29 @@ import RxRelay
 import RxSwift
 
 struct CryptoSettingControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
-    @StateObject private var viewModel: CryptoSettingViewModel
-    @State private var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
-    @State private var keyTextFieldText = ""
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel: CryptoSettingViewModel
+    @State var snackbar = SnackbarHostState()
+    @State var keyTextFieldText = ""
     // ONENATIVE-REVIEW (confidence: low): Local value `val keyTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `keyTextFieldFocus` are at least declared; replace its type and add the real logic manually.
     var keyTextFieldFocus: Any?
-    @State private var copyButtonTap = PublishRelay<Void>()
-    @State private var doneButtonTap = PublishRelay<Void>()
-    @State private var keyTextFieldPlaceholder = "enterKey".localized
-    @State private var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
-    @State private var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
-    @State private var paddingField = DropDownFieldState(["pkcs7"])
+    @State var copyButtonTap = PublishRelay<Void>()
+    @State var doneButtonTap = PublishRelay<Void>()
+    @State var keyTextFieldPlaceholder = "enterKey".localized
+    @State var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
+    @State var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
+    @State var paddingField = DropDownFieldState(["pkcs7"])
     // declined: @State private var keyTextFieldField = androidx.compose.ui.text.input.TextFieldValue(keyTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
-    var navigate: (String) -> ()
+    // declined (no iOS form): `String`
+    // @Binding var navigate: (String) -> ()
 
-    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies) {
-        self.onBack = onBack
-        self.navigate = navigate
-        self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))
-    }
+    // declined (no iOS form): `String`
+    // init(onBack: @escaping () -> (), navigate: Binding<(String) -> ()>, dependencies: CryptoSettingViewModel.Dependencies) {
+    // self.onBack = onBack
+    // self._navigate = navigate
+    // self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))
+    // }
 
     var body: some View {
         VStack {
@@ -74,8 +70,10 @@ struct CryptoSettingControllerScreenView: View {
                                     Text("copyExample".localized)
                                 }
                                     .background(Brush.horizontalGradient([Color(red: 36.0 / 255, green: 51.0 / 255, blue: 236.0 / 255), Color(red: 70.0 / 255, green: 44.0 / 255, blue: 233.0 / 255)]), RoundedCornerShape(8))
+                                    .buttonStyle(.borderedProminent)
+                                    .buttonBorderShape(.capsule)
                             }
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                         .padding(.horizontal, 0)

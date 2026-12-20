@@ -1,5 +1,4 @@
 import Foundation
-import RealmSwift
 
 final class MessageImageCleaner: Hashable {
     static func == (lhs: MessageImageCleaner, rhs: MessageImageCleaner) -> Bool { lhs === rhs }
@@ -17,14 +16,16 @@ final class MessageImageCleaner: Hashable {
     }
 
     // from MessageImageCleaner.imageUrls
-    func imageUrls(_ `in`: Results<Message>) -> [String] {
-        let messages = `in`
-        return Array(Set(messages.compactMap { $0.image }))
-    }
+    // declined (no iOS form): `String`
+    // func imageUrls(_ `in`: Results<Message>) -> [String] {
+    // let messages = `in`
+    // return Array(Set(messages.compactMap { $0.image }))
+    // }
 
     // from MessageImageCleaner.removeUnreferencedImages
-    func removeUnreferencedImages(_ imageUrls: [String]) {
-        fatalError("Port from Swift: removeUnreferencedImages")
-    }
+    // declined (no iOS form): `String`
+    // func removeUnreferencedImages(_ imageUrls: [String]) {
+    // fatalError("Port from Swift: removeUnreferencedImages")
+    // }
 }
 

@@ -7,16 +7,11 @@ struct SectionViewControlleriPadScreenView: View {
     @State var disposeBag = DisposeBag()
     @StateObject var viewModel = SectionViewModel.make()
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var tableViewSelected = PublishRelay<Any?>()
     @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     @Binding var onBack: () -> ()
-    @Binding var navigate: (String) -> ()
+    // declined (no iOS form): `String`
+    // @Binding var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -26,12 +21,14 @@ struct SectionViewControlleriPadScreenView: View {
                         List {
                             Group {
                                 ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
-                                    let header = section.model as? String
-                                    if let header, !header.isEmpty {
-                                        Text(header)
-                                            .padding(16)
-                                            .font(.subheadline)
-                                    }
+                                    // declined (no iOS form): `String`
+                                    // let header = section.model as? String
+                                    // declined (no iOS form): `header`
+                                    // if let header, !header.isEmpty {
+                                    // Text(header)
+                                    // .padding(16)
+                                    // .font(.subheadline)
+                                    // }
                                     ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         ZStack(alignment: .topLeading) {
                                             tableViewRow_SectionViewControlleriPadScreen(item: item)

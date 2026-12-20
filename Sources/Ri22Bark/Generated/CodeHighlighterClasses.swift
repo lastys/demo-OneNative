@@ -3,8 +3,9 @@ import Foundation
 enum CodeHighlighter {
 
     // from CodeHighlighter.highlight
-    static func highlight(_ text: String) -> String {
-        return text
-    }
+    // declined (no iOS form): `String`
+    // static func highlight(_ text: String) -> AnnotatedString {
+    // return text
+    // }
 }
 

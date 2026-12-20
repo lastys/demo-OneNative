@@ -1,14 +1,16 @@
 import Foundation
 
 // from global.HUDError
-func HUDError(_ status: String?) {
-    ProgressHUD.error(status ?? "")
-}
+// declined (no iOS form): `String`
+// func HUDError(_ status: String?) {
+// ProgressHUD.error(status ?? "")
+// }
 
 // from global.HUDSuccess
-func HUDSuccess(_ status: String?) {
-    ProgressHUD.success(status ?? "")
-}
+// declined (no iOS form): `String`
+// func HUDSuccess(_ status: String?) {
+// ProgressHUD.success(status ?? "")
+// }
 
 final class ProgressHUD: Hashable {
     static func == (lhs: ProgressHUD, rhs: ProgressHUD) -> Bool { lhs === rhs }
@@ -43,35 +45,39 @@ final class ProgressHUD: Hashable {
     }
 
     // from ProgressHUD.showWithStatus
-    static func showWithStatus(_ status: String?) {
-        // declined (no iOS form): `Hud.showWithStatus` has no iOS counterpart. The Swift that was here:
-        // Hud.showWithStatus(status)
-        // 
-        fatalError("declined (no iOS form): Hud.showWithStatus")
-    }
+    // declined (no iOS form): `String`
+    // static func showWithStatus(_ status: String?) {
+    // // declined (no iOS form): `Hud.showWithStatus` has no iOS counterpart. The Swift that was here:
+    // // Hud.showWithStatus(status)
+    // //
+    // fatalError("declined (no iOS form): Hud.showWithStatus")
+    // }
 
     // from ProgressHUD.success
-    static func success(_ status: String?) {
-        // declined (no iOS form): `Hud.success` has no iOS counterpart. The Swift that was here:
-        // Hud.success(status)
-        // 
-        fatalError("declined (no iOS form): Hud.success")
-    }
+    // declined (no iOS form): `String`
+    // static func success(_ status: String?) {
+    // // declined (no iOS form): `Hud.success` has no iOS counterpart. The Swift that was here:
+    // // Hud.success(status)
+    // //
+    // fatalError("declined (no iOS form): Hud.success")
+    // }
 
     // from ProgressHUD.error
-    static func error(_ status: String?) {
-        // declined (no iOS form): `Hud.error` has no iOS counterpart. The Swift that was here:
-        // Hud.error(status)
-        // 
-        fatalError("declined (no iOS form): Hud.error")
-    }
+    // declined (no iOS form): `String`
+    // static func error(_ status: String?) {
+    // // declined (no iOS form): `Hud.error` has no iOS counterpart. The Swift that was here:
+    // // Hud.error(status)
+    // //
+    // fatalError("declined (no iOS form): Hud.error")
+    // }
 
     // from ProgressHUD.inform
-    static func inform(_ status: String?) {
-        // declined (no iOS form): `Hud.info` has no iOS counterpart. The Swift that was here:
-        // Hud.info(status)
-        // 
-        fatalError("declined (no iOS form): Hud.info")
-    }
+    // declined (no iOS form): `String`
+    // static func inform(_ status: String?) {
+    // // declined (no iOS form): `Hud.info` has no iOS counterpart. The Swift that was here:
+    // // Hud.info(status)
+    // //
+    // fatalError("declined (no iOS form): Hud.info")
+    // }
 }
 

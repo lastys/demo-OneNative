@@ -5,32 +5,42 @@ import RxRelay
 extension CryptoSettingViewModel {
     struct InitialTuple {
         let algorithmList: [Algorithm]
-        let modeList: [String]
-        let paddingList: [String]
+        // declined (no iOS form): `String`
+        // let modeList: [String]
+        // declined (no iOS form): `String`
+        // let paddingList: [String]
         let initialFields: CryptoSettingFields?
     }
 
     struct Input {
-        let algorithmChanged: Driver<String>
-        let modeChanged: Driver<String>
+        // declined (no iOS form): `String`
+        // let algorithmChanged: Driver<String>
+        // declined (no iOS form): `String`
+        // let modeChanged: Driver<String>
         let copyScript: Driver<CryptoSettingFields>
         let done: Driver<CryptoSettingFields>
     }
 
     struct Output {
         let initial: Driver<InitialTuple>
-        let modeListChanged: Driver<[String]>
-        let paddingListChanged: Driver<[String]>
+        // declined (no iOS form): `String`
+        // let modeListChanged: Driver<[String]>
+        // declined (no iOS form): `String`
+        // let paddingListChanged: Driver<[String]>
         let keyLengthChanged: Driver<Int>
-        let showSnackbar: Driver<String>
+        // declined (no iOS form): `String`
+        // let showSnackbar: Driver<String>
         let done: Driver<Void>
-        let copy: Driver<String>
+        // declined (no iOS form): `String`
+        // let copy: Driver<String>
     }
 
     struct Dependencies {
         let settingFieldRelay: BehaviorRelay<CryptoSettingFields?>
-        let deviceKey: Driver<String>
-        let serverAddress: Driver<String>
+        // declined (no iOS form): `String`
+        // let deviceKey: Driver<String>
+        // declined (no iOS form): `String`
+        // let serverAddress: Driver<String>
     }
 }
 

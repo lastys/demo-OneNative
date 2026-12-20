@@ -24,8 +24,8 @@ struct HomeDocumentsCardView: View {
                         .frame(maxWidth: .infinity)
                         .frame(maxHeight: .infinity)
                 }
-                    .frame(maxWidth: .infinity)
                     .frame(height: 44)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
                 .padding(16)
         }

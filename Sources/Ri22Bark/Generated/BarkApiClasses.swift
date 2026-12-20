@@ -1,7 +1,9 @@
 import Foundation
 
 indirect enum BarkApi: Hashable {
-    case ping(String?)
-    case register(String, String?, String)
+    // declined (no iOS form): `String`
+    // case ping(String?)
+    // declined (no iOS form): `String`
+    // case register(String, String?, String)
 }
 

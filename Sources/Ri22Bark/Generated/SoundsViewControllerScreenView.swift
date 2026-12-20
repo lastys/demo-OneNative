@@ -5,30 +5,27 @@ import RxRelay
 import RxSwift
 
 struct SoundsViewControllerScreenView: View {
-    @State private var disposeBag = DisposeBag()
-    @StateObject private var viewModel: SoundsViewModel
-    @State private var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
-    @State private var closeButtonTap = PublishRelay<Void>()
-    @State private var tableViewSelected = PublishRelay<Any?>()
-    @State private var tableViewDeleted = PublishRelay<Any?>()
-    @State private var importSoundActionRelay = PublishRelay<URL>()
-    @State private var currentSoundID: SystemSoundID = 0
-    @State private var playingAudio: CFURL? = nil
-    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel: SoundsViewModel
+    @State var snackbar = SnackbarHostState()
+    @State var closeButtonTap = PublishRelay<Void>()
+    @State var tableViewSelected = PublishRelay<Any?>()
+    @State var tableViewDeleted = PublishRelay<Any?>()
+    // ONENATIVE-REVIEW (confidence: low): Local value `val importSoundActionRelay = remember { PublishRelay<android.net.Uri>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `importSoundActionRelay` are at least declared; replace its type and add the real logic manually.
+    var importSoundActionRelay: Any?
+    @State var currentSoundID: SystemSoundID = 0
+    @State var playingAudio: CFURL? = nil
+    @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     var onBack: () -> ()
-    var navigate: (String) -> ()
+    // declined (no iOS form): `String`
+    // @Binding var navigate: (String) -> ()
 
-    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: SoundsViewModel.Dependencies) {
-        self.onBack = onBack
-        self.navigate = navigate
-        self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
-    }
+    // declined (no iOS form): `String`
+    // init(onBack: @escaping () -> (), navigate: Binding<(String) -> ()>, dependencies: SoundsViewModel.Dependencies) {
+    // self.onBack = onBack
+    // self._navigate = navigate
+    // self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
+    // }
 
     var body: some View {
         VStack {
@@ -37,18 +34,17 @@ struct SoundsViewControllerScreenView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         List {
                             Group {
-                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (sectionIndex, section) in
-                                    let header = section.model as? String
-                                    if let header, !header.isEmpty {
-                                        Text(header)
-                                            .padding(16)
-                                            .font(.subheadline)
-                                    }
+                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
+                                    // declined (no iOS form): `String`
+                                    // let header = section.model as? String
+                                    // declined (no iOS form): `header`
+                                    // if let header, !header.isEmpty {
+                                    // Text(header)
+                                    // .padding(16)
+                                    // .font(.subheadline)
+                                    // }
                                     ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         tableViewRow_SoundsViewControllerScreen(item: item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
-                                    }
-                                    if sectionIndex == 0 {
-                                        tableViewSectionFooter_SoundsViewControllerScreen(full: "uploadSoundNoticeFullText".localized, highlight: "uploadSoundNoticeHighlightText".localized, url: "https://convertio.co/mp3-caf/")
                                     }
                                 }
                             }
@@ -88,10 +84,11 @@ struct SoundsViewControllerScreenView: View {
         output.audios.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in
             Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
-            Task { _ = await snackbar.showSnackbar("Copy".localized) }
+            Task { await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         output.playAction.drive(onNext: { url in
-            AudioServicesDisposeSystemSoundID(currentSoundID)
+            // declined (no iOS form): `AudioServicesDisposeSystemSoundID`
+            // AudioServicesDisposeSystemSoundID(currentSoundID)
             if (playingAudio == url) {
                 playingAudio = nil
                 currentSoundID = 0
@@ -99,15 +96,17 @@ struct SoundsViewControllerScreenView: View {
             }
             playingAudio = url
             var created: SystemSoundID = 0
-            AudioServicesCreateSystemSoundID(url as CFURL, &created)
+            // declined (no iOS form): `AudioServicesCreateSystemSoundID`
+            // AudioServicesCreateSystemSoundID(url as CFURL, &created)
             currentSoundID = created
-            AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
-                if (playingAudio == url) {
-                    AudioServicesDisposeSystemSoundID(currentSoundID)
-                    playingAudio = nil
-                    currentSoundID = 0
-                }
-            }
+            // declined (no iOS form): `AudioServicesPlaySystemSoundWithCompletion`
+            // AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
+            // if (playingAudio == url) {
+            // AudioServicesDisposeSystemSoundID(currentSoundID)
+            // playingAudio = nil
+            // currentSoundID = 0
+            // }
+            // }
         }).disposed(by: disposeBag)
         output.pickerFile.drive(onNext: {
             Task {

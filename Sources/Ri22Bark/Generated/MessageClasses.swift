@@ -4,17 +4,26 @@ import SwiftyJSON
 
 class Message: Object {
 
-    override static func primaryKey() -> String? { "id" }
+    // declined (no iOS form): `String`
+    // override static func primaryKey() -> String? { "id" }
 
 
-    @objc dynamic var id: String = UUID().uuidString
-    @objc dynamic var title: String? = nil
-    @objc dynamic var subtitle: String? = nil
-    @objc dynamic var body: String? = nil
-    @objc dynamic var bodyType: String? = nil
-    @objc dynamic var url: String? = nil
-    @objc dynamic var image: String? = nil
-    @objc dynamic var group: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var id: String = UUID().uuidString
+    // declined (no iOS form): `String`
+    // @objc dynamic var title: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var subtitle: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var body: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var bodyType: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var url: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var image: String? = nil
+    // declined (no iOS form): `String`
+    // @objc dynamic var group: String? = nil
     @objc dynamic var createDate: Date? = nil
     @objc dynamic var expireDate: Date? = nil
 

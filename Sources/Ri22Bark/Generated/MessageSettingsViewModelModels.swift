@@ -6,27 +6,33 @@ import RxSwift
 import UIKit
 
 struct label: Hashable {
-    let text: String
+    // declined (no iOS form): `String`
+    // let text: String
 }
 
 struct archiveSetting {
-    let viewModel: ArchiveSettingCellViewModel
+    // declined (no iOS form): `viewModel`
+    // let viewModel: ArchiveSettingCellViewModel
 }
 
 struct detail {
-    let title: String?
-    let text: String?
+    // declined (no iOS form): `String`
+    // let title: String?
+    // declined (no iOS form): `String`
+    // let text: String?
     let textColor: UIColor?
     let url: URL?
 }
 
 struct backup {
-    let viewModel: MutableTextCellViewModel
+    // declined (no iOS form): `viewModel`
+    // let viewModel: MutableTextCellViewModel
 }
 
-struct deviceToken {
-    let viewModel: MutableTextCellViewModel
-}
+// declined (no iOS form): `deviceToken`
+// struct deviceToken {
+// let viewModel: MutableTextCellViewModel
+// }
 
 struct spacer {
     let height: Float
@@ -34,19 +40,24 @@ struct spacer {
 }
 
 struct donate: Hashable {
-    let title: String
-    let productId: String
+    // declined (no iOS form): `String`
+    // let title: String
+    // declined (no iOS form): `String`
+    // let productId: String
 }
 
 struct MessageSettingSection: Hashable {
-    var header: String? = nil
-    var footer: String? = nil
+    // declined (no iOS form): `String`
+    // var header: String? = nil
+    // declined (no iOS form): `String`
+    // var footer: String? = nil
 }
 
 extension MessageSettingsViewModel {
     struct Input {
         let itemSelected: Driver<MessageSettingItem>
-        let deviceToken: Driver<String?>
+        // declined (no iOS form): `String`
+        // let deviceToken: Driver<String?>
         let backupAction: Driver<Void>
         let restoreAction: Driver<Data>
         let viewDidAppear: Observable<Void>
@@ -56,7 +67,8 @@ extension MessageSettingsViewModel {
     struct Output {
         let settings: Driver<[SectionModel<MessageSettingSection, MessageSettingItem>]>
         let openUrl: Driver<URL>
-        let copyDeviceToken: Driver<String>
+        // declined (no iOS form): `String`
+        // let copyDeviceToken: Driver<String>
         let exportData: Driver<Data>
     }
 }

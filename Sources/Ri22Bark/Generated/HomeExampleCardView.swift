@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct HomeExampleCardView: View {
-    var codeText: String
+    // declined (no iOS form): `String`
+    // @Binding var codeText: String
     var selectedIndex: Int
     var onSelectedIndexChange: (Int) -> ()
-    var copyMenu: [(String, () -> ())] = []
+    // declined (no iOS form): `String`
+    // @Binding var copyMenu: [(String, () -> ())]
     var onCopy: () -> ()
     var onTest: () -> ()
 
@@ -24,30 +26,32 @@ struct HomeExampleCardView: View {
                             HomeExampleSegmentedControlView(selectedIndex: selectedIndex, onSelectedIndexChange: onSelectedIndexChange)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
                         }
-                            .frame(maxWidth: .infinity)
                             .padding(.top, 10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer()
                             .frame(height: 6)
-                        Text(CodeHighlighter.highlight(codeText))
-                            .font(.system(size: 12))
+                        // declined (no iOS form): `codeText`
+                        // Text(CodeHighlighter.highlight(codeText))
+                        // .font(.system(size: 12))
                     }
                         .padding(.leading, 14)
                         .padding(.trailing, 14)
                         .padding(.bottom, 14)
                 }
-                    .frame(maxWidth: .infinity)
-                    .cornerRadius(14)
                     .background(Color(BKColor.home.codePanel))
+                    .cornerRadius(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .top, spacing: 10) {
-                    HomeSplitButtonView(title: "Copy2".localized, menu: copyMenu, onClick: onCopy)
-                        .frame(maxWidth: .infinity)
-                        .frame(maxHeight: .infinity)
+                    // declined (no iOS form): `copyMenu`
+                    // HomeSplitButtonView(title: "Copy2".localized, menu: copyMenu, onClick: onCopy)
+                    // .frame(maxWidth: .infinity)
+                    // .frame(maxHeight: .infinity)
                     HomeFlatButtonView(title: "sendTest".localized, icon: "paperplane", onClick: onTest)
                         .frame(maxWidth: .infinity)
                         .frame(maxHeight: .infinity)
                 }
-                    .frame(maxWidth: .infinity)
                     .frame(height: 44)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
                 .padding(16)
         }
