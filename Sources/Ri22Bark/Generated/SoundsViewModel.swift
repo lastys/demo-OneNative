@@ -8,7 +8,7 @@ import RxSwift
 final class SoundsViewModel: ObservableObject {
     let dependencies: Dependencies
 
-    init(dependencies: Dependencies) {
+    init(dependencies: Dependencies = SoundsViewModel.Dependencies(soundFileStorage: SoundFileStorage())) {
         self.dependencies = dependencies
     }
 
@@ -83,7 +83,7 @@ final class SoundsViewModel: ObservableObject {
 
 extension SoundsViewModel {
     /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
-    static func make(dependencies: Dependencies) -> SoundsViewModel {
+    static func make(dependencies: Dependencies = SoundsViewModel.Dependencies(soundFileStorage: SoundFileStorage())) -> SoundsViewModel {
         SoundsViewModel(dependencies: dependencies)
     }
 }

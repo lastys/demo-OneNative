@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import RxCocoa
 import RxRelay
 import RxSwift
 
@@ -7,7 +8,7 @@ import RxSwift
 final class CryptoSettingViewModel: ObservableObject {
     let dependencies: Dependencies
 
-    init(dependencies: Dependencies) {
+    init(dependencies: Dependencies = CryptoSettingViewModel.Dependencies(settingFieldRelay: CryptoSettingRelay.shared.fields!, deviceKey: Driver.just(ServerManager.shared.currentServer!.key), serverAddress: Driver.just(ServerManager.shared.currentServer!.address))) {
         self.dependencies = dependencies
     }
 
@@ -72,7 +73,7 @@ return Output(initial: Observable.just(InitialTuple(algorithmList: [Algorithm.ae
 
 extension CryptoSettingViewModel {
     /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
-    static func make(dependencies: Dependencies) -> CryptoSettingViewModel {
+    static func make(dependencies: Dependencies = CryptoSettingViewModel.Dependencies(settingFieldRelay: CryptoSettingRelay.shared.fields!, deviceKey: Driver.just(ServerManager.shared.currentServer!.key), serverAddress: Driver.just(ServerManager.shared.currentServer!.address))) -> CryptoSettingViewModel {
         CryptoSettingViewModel(dependencies: dependencies)
     }
 }

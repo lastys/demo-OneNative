@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-struct CryptoSettingFields: Hashable {
+struct CryptoSettingFields: Hashable, Codable {
     var algorithm: String
     var mode: String
     var padding: String

@@ -1,4 +1,5 @@
 import SwiftUI
+import RxCocoa
 import RxRelay
 import RxSwift
 
@@ -18,7 +19,7 @@ struct CryptoSettingControllerScreenView: View {
     var onBack: () -> ()
     var navigate: (String) -> ()
 
-    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies) {
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies = CryptoSettingViewModel.Dependencies(settingFieldRelay: CryptoSettingRelay.shared.fields!, deviceKey: Driver.just(ServerManager.shared.currentServer!.key), serverAddress: Driver.just(ServerManager.shared.currentServer!.address))) {
         self.onBack = onBack
         self.navigate = navigate
         self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))

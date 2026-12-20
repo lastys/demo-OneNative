@@ -9,7 +9,7 @@ final class ServerListTableViewCellViewModel: ObservableObject {
     var key: BehaviorRelay<String>!
     var state: BehaviorRelay<Bool?>!
 
-    init(server: Server, state: Bool?) {
+    init(server: Server, state: Bool? = nil) {
         self.server = server
         self.name = BehaviorRelay<String>(value: { () -> String in
             var serverName = URL(string: server.address)?.host ?? "Invalid Server"
@@ -28,7 +28,7 @@ final class ServerListTableViewCellViewModel: ObservableObject {
 
 extension ServerListTableViewCellViewModel {
     /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
-    static func make(server: Server, state: Bool?) -> ServerListTableViewCellViewModel {
+    static func make(server: Server, state: Bool? = nil) -> ServerListTableViewCellViewModel {
         ServerListTableViewCellViewModel(server: server, state: state)
     }
 }
