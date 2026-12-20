@@ -23,6 +23,27 @@ app="$(ls -d build/Build/Products/Debug-iphonesimulator/OneNativeDemo.app)"
 xcrun simctl install "$udid" "$app"
 bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
 status=0
+rm -f ~/Library/Logs/DiagnosticReports/OneNativeDemo*.ips
+# The newest crash report of the app (the simulator writes them to the Mac's DiagnosticReports): why it stopped and the crashed thread's frames.
+crash_report() {
+  sleep 3
+  local ips; ips="$(ls -t ~/Library/Logs/DiagnosticReports/OneNativeDemo*.ips 2>/dev/null | head -1)"
+  [ -n "$ips" ] || { echo "::error::$1: no crash report"; return; }
+  cp "$ips" "$out/$1.ips"
+  python3 - "$ips" "$1" <<'PY'
+import json, sys
+text = open(sys.argv[1]).read()
+body = json.loads(text[text.index("\n") + 1:])
+images = body.get("usedImages", [])
+print(f"::error::{sys.argv[2]}: {json.dumps(body.get('exception', {}))} {json.dumps(body.get('termination', {}).get('indicator', ''))}")
+for line in body.get("asi", {}).values(): print(f"::error::{sys.argv[2]}: asi {line}"[:400])
+thread = body["threads"][body.get("faultingThread", 0)]
+for f in thread.get("frames", [])[:25]:
+    image = images[f["imageIndex"]].get("name", "?") if f.get("imageIndex") is not None and f["imageIndex"] < len(images) else "?"
+    print(f"  {image}  {f.get('symbol', '?')}  {f.get('sourceFile', '')}:{f.get('sourceLine', '')}")
+PY
+  rm -f "$ips"
+}
 shot() {  # shot <name> <tab> [push]
   xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1 || true
   SIMCTL_CHILD_RI22_TAB="$2" SIMCTL_CHILD_RI22_PUSH="${3:-}" xcrun simctl launch --console-pty "$udid" "$bundle" > "$out/$1.console.txt" 2>&1 &
@@ -33,6 +54,7 @@ shot() {  # shot <name> <tab> [push]
     echo "::error::$1: the app is not running (it stopped)"; status=1
     grep -iE "fatal error|error:|precondition|unexpectedly found nil|terminating|exception" "$out/$1.console.txt" | head -10 | while IFS= read -r l; do echo "::error::$1: ${l:0:300}"; done
     tail -15 "$out/$1.console.txt"
+    crash_report "$1"
   fi
   kill "$pid" >/dev/null 2>&1 || true
   echo "== $1"
