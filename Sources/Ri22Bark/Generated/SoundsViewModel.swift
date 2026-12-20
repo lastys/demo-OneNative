@@ -17,23 +17,19 @@ final class SoundsViewModel: ObservableObject {
         return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
     }
 
-    // TODO(OneNative): `getFilesInDirectory` was not translated — the member call `.mapNotNull(…)` on `List<String>` isn't in the supported subset. The Kotlin it came from:
-    //   fun getFilesInDirectory(directory: String, suffix: String): List<android.net.Uri> {
-    //           val fileManager = FileManager.default
-    //           try {
-    //               val files = fileManager.contentsOfDirectory(atPath = directory)
-    //               return files.mapNotNull { file ->
-    //                   if (file.hasSuffix(suffix) && !file.hasPrefix(kBarkSoundPrefix) && !file.hasPrefix(kBarkRemoteSoundPrefix)) {
-    //                       return@mapNotNull URL(fileURLWithPath = directory).appendingPathComponent(file)
-    //                   }
-    //                   null
-    //               }
-    //           } catch (error: Exception) {
-    //               return listOf()
-    //           }
-    //       }
     func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
-        fatalError("TODO: port getFilesInDirectory from Kotlin")
+        let fileManager = FileManager.default
+        do {
+            let files = try fileManager.contentsOfDirectory(atPath: directory)
+            return files.compactMap { file -> URL? in
+                if file.hasSuffix(suffix), !file.hasPrefix(kBarkSoundPrefix), !file.hasPrefix(kBarkRemoteSoundPrefix) {
+                    return URL(fileURLWithPath: directory).appendingPathComponent(file)
+                }
+                return nil
+            }
+        } catch let error {
+            return []
+        }
     }
 
     func transform(input: Input) -> Output {

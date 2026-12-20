@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **IOS**
-Screens converted: **98**
+Screens converted: **100**
 
 ## Windows (WindowGroup scenes)
 
@@ -640,7 +640,7 @@ Generated: `HomeViewModel.swift`
 
 Generated: `MessageListViewModel.swift`
 
-- **[Low]** MessageListViewModel: ViewModel → ObservableObject — `MessageListViewModel` (from app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt) was translated except: `type (initial value)` (the block that computed its initial value (`the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function`) was not translated: it starts as `MessageListType.list`); `getResults()` (the type `T` isn't a primitive, collection or type declared in the project); `getOrderedGroupNames()` (the member call `.reserveCapacity(…)` on `MutableList<String?>` isn't in the supported subset); `transform()` (a statement that is not a declaration, a subscription or the returned Output: `// ONENATIVE-REVIEW (confidence: low): a statement was not translated ...`). Each is a `fatalError` stub or a TODO comment with the Kotlin kept beside it (never guessed). Implement the dependency protocols and `AppDependencies` too. The class needs Xcode 14.3+ (Swift 5.8).
+- **[Low]** MessageListViewModel: ViewModel → ObservableObject — `MessageListViewModel` (from app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt) was translated except: `type (initial value)` (the block that computed its initial value (`the call `run(…)` isn't a function of this ViewModel, a dependency method, a project type or a supported stdlib function`) was not translated: it starts as `MessageListType.list`). Each is a `fatalError` stub or a TODO comment with the Kotlin kept beside it (never guessed). Implement the dependency protocols and `AppDependencies` too. The class needs Xcode 14.3+ (Swift 5.8).
 
 ## MessageSettingsViewModel  _(from `app/src/main/java/com/onenative/bark/screens/MessageSettingsViewModel.kt`)_
 
@@ -688,7 +688,7 @@ Generated: `SoundCellViewModel.swift`
 
 Generated: `SoundsViewModel.swift`
 
-- **[Low]** SoundsViewModel: ViewModel → ObservableObject — `SoundsViewModel` (from app/src/main/java/com/onenative/bark/screens/SoundsViewModel.kt) was translated except: `getFilesInDirectory()` (the member call `.mapNotNull(…)` on `List<String>` isn't in the supported subset). Each is a `fatalError` stub or a TODO comment with the Kotlin kept beside it (never guessed). Implement the dependency protocols and `AppDependencies` too. The class needs Xcode 14.3+ (Swift 5.8).
+- **[Medium]** SoundsViewModel: ViewModel → ObservableObject — `SoundsViewModel` (from app/src/main/java/com/onenative/bark/screens/SoundsViewModel.kt) was translated statement by statement: state → `@Published`, `viewModelScope.launch` → a tracked `Task`, `suspend` → `async`. Verify behavior, and implement the dependency protocols and `AppDependencies` (Hilt/Koin wiring isn't translated). The class needs Xcode 14.3+ (Swift 5.8: implicit self after `guard let self`).
 
 ## ViewModelTypes  _(from ``)_
 
@@ -999,6 +999,12 @@ Generated: `CodeHighlighterClasses.swift`
 
 - **[Medium]** CodeHighlighter: object → enum of static members — `CodeHighlighter` (from app/src/main/java/com/onenative/bark/screens/CodeHighlighter.kt) was declared in Swift because the generated Swift refers to it.
 
+## GroupPinSettingManager  _(from `app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt`)_
+
+Generated: `GroupPinSettingManagerClasses.swift`
+
+- **[Low]** GroupPinSettingManager: class → class — `GroupPinSettingManager` (from app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt) was declared in Swift because the generated Swift refers to it. Also: a companion object, init block or nested type wasn't carried over.
+
 ## MarkdownParser  _(from `app/src/main/java/com/onenative/bark/screens/MarkdownParser.kt`)_
 
 Generated: `MarkdownParserClasses.swift`
@@ -1110,6 +1116,13 @@ Generated: `SoundsViewControllerScreenClasses.swift`
 - **[Medium]** Icon composable — Not converted: `ContentCopy` has no SF Symbol in OneNative's icon catalog, so a placeholder symbol (`questionmark.circle`) was used instead of the Compose call, which does not compile in Swift; find an equivalent at developer.apple.com/sf-symbols.
 - **[Medium]** .frame modifier — SwiftUI's frame(width:height:) was translated to size(width = ....dp, height = ....dp) with dp units appended automatically; alignment (if present) has no Modifier.size() equivalent and is dropped with its own note — verify the resulting layout matches.
 - **[Medium]** .fillMaxWidth modifier — Compose's Modifier.fillMaxWidth() was translated to SwiftUI's .frame(maxWidth: .infinity, alignment: .leading) — the standard "expand to fill available space" idiom on each platform; verify the surrounding layout (a Row/Column vs HStack/VStack) actually gives this view room to expand into.
+
+## SharedDefines  _(from `app/src/main/java/com/onenative/bark/screens/SharedDefines.kt`)_
+
+Generated: `SharedDefinesClasses.swift`
+
+- **[Medium]** kBarkRemoteSoundPrefix: top-level val → let — `kBarkRemoteSoundPrefix` (from app/src/main/java/com/onenative/bark/screens/SharedDefines.kt) was declared in Swift because the generated Swift refers to it.
+- **[Medium]** kBarkSoundPrefix: top-level val → let — `kBarkSoundPrefix` (from app/src/main/java/com/onenative/bark/screens/SharedDefines.kt) was declared in Swift because the generated Swift refers to it.
 
 ## ArchiveSettingManager  _(from `app/src/main/java/com/onenative/bark/screens/ArchiveSettingManager.kt`)_
 
