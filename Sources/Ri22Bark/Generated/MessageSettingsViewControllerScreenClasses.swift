@@ -45,8 +45,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
 
     var body: some View {
         if case let .label(item_text)? = (item as? MessageSettingItem) {
-            // declined (no iOS form): `text`
-            // let text = item_text
+            let text = item_text
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(text ?? "")")
@@ -79,8 +78,7 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                 else {
                     if case let .detail(item_title, item_text, item_textColor, item_url)? = (item as? MessageSettingItem) {
                         let title = item_title
-                        // declined (no iOS form): `text`
-                        // let text = item_text
+                        let text = item_text
                         let textColor = item_textColor
                         HStack(alignment: .center, spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
@@ -127,40 +125,34 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
 import SwiftUI
 
 struct tableViewSectionFooter: View {
-    // declined (no iOS form): `String`
-    // var text: String
+    var text: String
 
     var body: some View {
-        // declined (no iOS form): `text`
-        // Text(text)
-        // .padding(.leading, 28)
-        // .padding(.trailing, 28)
-        // .padding(.top, 8)
-        // .padding(.bottom, 6)
-        // .frame(maxWidth: .infinity)
-        // .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
-        // .font(.system(size: 12))
-        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
+        Text(text)
+            .padding(.leading, 28)
+            .padding(.trailing, 28)
+            .padding(.top, 8)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity)
+            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
+            .font(.system(size: 12))
     }
 }
 
 import SwiftUI
 
 struct tableViewSectionHeader: View {
-    // declined (no iOS form): `String`
-    // var text: String
+    var text: String
 
     var body: some View {
-        // declined (no iOS form): `text`
-        // Text(text)
-        // .padding(.leading, 29)
-        // .padding(.trailing, 29)
-        // .padding(.top, 12)
-        // .padding(.bottom, 12)
-        // .frame(maxWidth: .infinity)
-        // .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
-        // .font(.system(size: 12))
-        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
+        Text(text)
+            .padding(.leading, 29)
+            .padding(.trailing, 29)
+            .padding(.top, 12)
+            .padding(.bottom, 12)
+            .frame(maxWidth: .infinity)
+            .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
+            .font(.system(size: 12))
     }
 }
 

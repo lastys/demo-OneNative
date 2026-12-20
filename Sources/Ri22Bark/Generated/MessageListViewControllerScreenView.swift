@@ -4,8 +4,9 @@ import RxSwift
 
 struct MessageListViewControllerScreenView: View {
     @State var disposeBag = DisposeBag()
-    // declined (no iOS form): `String`
-    // @State private var viewAll: String? = nil
+    // ONENATIVE-REVIEW (confidence: low): Local value `val viewModel: MessageListViewModel = viewModel(key = if (filtered) "group:${group.orEmpty()}" else null)` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `viewModel` are at least declared; replace its type and add the real logic manually.
+    var viewModel: MessageListViewModel!
+    @State var viewAll: String? = nil
     @State var viewAllOpen = false
     @State var snackbar = SnackbarHostState()
     @State var tableViewDeleted = PublishRelay<Any?>()
@@ -32,10 +33,8 @@ struct MessageListViewControllerScreenView: View {
     @State var tableViewSections: [Any?] = []
     @State var tableViewRefreshing = false
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
-    // declined (no iOS form): `String`
-    // @Binding var group: String?
+    var navigate: (String) -> ()
+    var group: String? = nil
     var filtered: Bool = false
 
     @State var deleteButtonMenuOpen = false
@@ -122,39 +121,29 @@ struct MessageListViewControllerScreenView: View {
             }
             if viewAllOpen {
                 ZStack(alignment: .topLeading) {
-                    // declined (no iOS form): `navigate`
-                    // MessageListViewControllerScreenView(onBack: { viewAllOpen = false }, navigate: navigate, group: viewAll, filtered: true)
+                    MessageListViewControllerScreenView(onBack: { viewAllOpen = false }, navigate: navigate, group: viewAll, filtered: true)
                 }
                     .background(Color(.systemBackground))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
             .task {
-                // declined (no iOS form): `group`
-                // if filtered { viewModel.sourceType = MessageSourceType.group(value: group) }
+                if filtered { viewModel.sourceType = MessageSourceType.group(value: group) }
         (Client.shared.currentTabBarController?.tabBarItemDidClick.asObservable() ?? Observable.empty()).filter { $0 == TabPage.messageHistory }.asObservable().subscribe(onNext: { _ in screenScrollToTop() }).disposed(by: disposeBag)
-        // declined (no iOS form): `String`
-        // let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: Observable.just(searchBarText as! String?), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
-        // declined (no iOS form): `output`
-        // output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.messages.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.messages.asObservable().skip(1).take(1).asObservable().subscribe(onNext: { finishInitialLoadingTransition() }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.errorAlert.drive(onNext: { error in
-        // finishInitialLoadingTransition()
-        // let alertController = UIAlertController(title: "Error", message: error, preferredStyle: .alert)
-        // alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { _ in Clipboard.text = error }))
-        // alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
-        // OneNativeAlerts.present(alertController)
-        // }).disposed(by: disposeBag)
-        // declined (no iOS form): `output`
-        // output.groupToggleButtonHidden.drive(onNext: { isHidden in groupButtonHidden = isHidden }).disposed(by: disposeBag)
+        let output = viewModel.transform(input: MessageListViewModel.Input(initialLoad: initialLoadRelay.asDriver(onErrorDriveWith: .empty()), refresh: refreshRelay.asDriver(onErrorDriveWith: .empty()), loadMore: tableViewLoadMore.asDriver(onErrorDriveWith: .empty()), itemDelete: tableViewDeleted.asObservable().compactMap { $0 as? MessageListCellItem }.asDriver(onErrorDriveWith: .empty()), itemDeleteInGroup: itemDeleteInGroupRelay.asDriver(onErrorDriveWith: .empty()), delete: clearRelay.asDriver(onErrorDriveWith: .empty()), groupToggleTap: groupButtonTap.asDriver(onErrorDriveWith: .empty()).asDriver(onErrorDriveWith: .empty()), searchText: Observable.just(searchBarText as! String?), reload: reloadRelay.asDriver(onErrorDriveWith: .empty())))
+        output.refreshAction.drive(onNext: { action in if action == MJRefreshAction.endRefresh { tableViewRefreshing = false } else if action == MJRefreshAction.begainRefresh { tableViewRefreshing = true } }).disposed(by: disposeBag)
+        output.messages.drive(onNext: { tableViewSections = $0 }).disposed(by: disposeBag)
+        output.messages.asObservable().skip(1).take(1).asObservable().subscribe(onNext: { _ in finishInitialLoadingTransition() }).disposed(by: disposeBag)
+        output.type.drive(onNext: { type in groupButtonSelected = type == MessageListType.group }).disposed(by: disposeBag)
+        output.title.drive(onNext: { screenTitle = $0 }).disposed(by: disposeBag)
+        output.errorAlert.drive(onNext: { error in
+            finishInitialLoadingTransition()
+            let alertController = UIAlertController(title: "Error", message: error, preferredStyle: .alert)
+            alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { _ in Clipboard.text = error }))
+            alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
+            OneNativeAlerts.present(alertController)
+        }).disposed(by: disposeBag)
+        output.groupToggleButtonHidden.drive(onNext: { isHidden in groupButtonHidden = isHidden }).disposed(by: disposeBag)
         DispatchQueue.main.async { initialLoadRelay.accept(()) }
             }
     }

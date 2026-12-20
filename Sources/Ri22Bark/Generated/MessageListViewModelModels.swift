@@ -1,5 +1,6 @@
 import Foundation
 import RxCocoa
+import RxSwift
 
 extension MessageListViewModel {
     struct Input {
@@ -10,8 +11,7 @@ extension MessageListViewModel {
         let itemDeleteInGroup: Driver<MessageItemModel>
         let delete: Driver<MessageDeleteTimeRange>
         let groupToggleTap: Driver<Void>
-        // declined (no iOS form): `String`
-        // let searchText: Observable<String?>
+        let searchText: Observable<String?>
         let reload: Driver<Void>
     }
 
@@ -19,11 +19,9 @@ extension MessageListViewModel {
         let messages: Driver<[MessageSection]>
         let refreshAction: Driver<MJRefreshAction>
         let type: Driver<MessageListType>
-        // declined (no iOS form): `String`
-        // let title: Driver<String>
+        let title: Driver<String>
         let groupToggleButtonHidden: Driver<Bool>
-        // declined (no iOS form): `String`
-        // let errorAlert: Driver<String>
+        let errorAlert: Driver<String>
     }
 }
 

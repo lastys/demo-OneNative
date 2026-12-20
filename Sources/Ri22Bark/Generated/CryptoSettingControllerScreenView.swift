@@ -3,29 +3,27 @@ import RxRelay
 import RxSwift
 
 struct CryptoSettingControllerScreenView: View {
-    @State var disposeBag = DisposeBag()
-    @StateObject var viewModel: CryptoSettingViewModel
-    @State var snackbar = SnackbarHostState()
-    @State var keyTextFieldText = ""
+    @State private var disposeBag = DisposeBag()
+    @StateObject private var viewModel: CryptoSettingViewModel
+    @State private var snackbar = SnackbarHostState()
+    @State private var keyTextFieldText = ""
     // ONENATIVE-REVIEW (confidence: low): Local value `val keyTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `keyTextFieldFocus` are at least declared; replace its type and add the real logic manually.
     var keyTextFieldFocus: Any?
-    @State var copyButtonTap = PublishRelay<Void>()
-    @State var doneButtonTap = PublishRelay<Void>()
-    @State var keyTextFieldPlaceholder = "enterKey".localized
-    @State var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
-    @State var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
-    @State var paddingField = DropDownFieldState(["pkcs7"])
+    @State private var copyButtonTap = PublishRelay<Void>()
+    @State private var doneButtonTap = PublishRelay<Void>()
+    @State private var keyTextFieldPlaceholder = "enterKey".localized
+    @State private var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
+    @State private var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
+    @State private var paddingField = DropDownFieldState(["pkcs7"])
     // declined: @State private var keyTextFieldField = androidx.compose.ui.text.input.TextFieldValue(keyTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    var navigate: (String) -> ()
 
-    // declined (no iOS form): `String`
-    // init(onBack: @escaping () -> (), navigate: Binding<(String) -> ()>, dependencies: CryptoSettingViewModel.Dependencies) {
-    // self.onBack = onBack
-    // self._navigate = navigate
-    // self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))
-    // }
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies) {
+        self.onBack = onBack
+        self.navigate = navigate
+        self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))
+    }
 
     var body: some View {
         VStack {

@@ -26,38 +26,31 @@ extension Array {
     func take(_ n: Int) -> [Element] { Array(prefix(n)) }
 }
 
-// declined (no iOS form): `String`
-// extension String {
-// /// Kotlin's `takeLast(n)`.
-// func takeLast(_ n: Int) -> String { String(suffix(n)) }
-// 
-// /// Kotlin's `take(n)` (the rewrite of the code leaves the ones inside a string interpolation).
-// func take(_ n: Int) -> String { String(prefix(n)) }
-// 
-// /// Kotlin's `indexOf(text)`: -1 when the text is not in the string.
-// func indexOf(_ text: String) -> Int {
-// guard let range = range(of: text) else { return -1 }
-// return distance(from: startIndex, to: range.lowerBound)
-// }
-// }
+extension String {
+    /// Kotlin's `takeLast(n)`.
+    func takeLast(_ n: Int) -> String { String(suffix(n)) }
+
+    /// Kotlin's `take(n)` (the rewrite of the code leaves the ones inside a string interpolation).
+    func take(_ n: Int) -> String { String(prefix(n)) }
+
+    /// Kotlin's `indexOf(text)`: -1 when the text is not in the string.
+    func indexOf(_ text: String) -> Int {
+        guard let range = range(of: text) else { return -1 }
+        return distance(from: startIndex, to: range.lowerBound)
+    }
+}
 
 /// The shared code's own error with a message (`throw StringError("Invalid Mode")`); its text is what `rawString()` shows.
 struct StringError: LocalizedError {
-    // declined (no iOS form): `String`
-    // let text: String
-    // declined (no iOS form): `String`
-    // init(_ text: String) { self.text = text }
-    // declined (no iOS form): `String`
-    // var errorDescription: String? { text }
+    let text: String
+    init(_ text: String) { self.text = text }
+    var errorDescription: String? { text }
 }
 
 /// `String(format:)` as the shared code calls it: `swiftFormat("%d keys", count)`.
-// declined (no iOS form): `String`
-// func swiftFormat(_ format: String, _ arguments: CVarArg...) -> String {
-// // declined (no iOS form): `String` has no iOS counterpart. The Swift that was here:
-// // String(format: format, arguments: arguments)
-// fatalError("declined (no iOS form): String")
-// }
+func swiftFormat(_ format: String, _ arguments: CVarArg...) -> String {
+    String(format: format, arguments: arguments)
+}
 
 /// What Kotlin's scope functions (`takeIf`, `takeUnless`, `also`) are called on.
 protocol KotlinScoped {}
@@ -78,8 +71,7 @@ extension Int: KotlinScoped {}
 extension Int64: KotlinScoped {}
 extension Double: KotlinScoped {}
 extension Bool: KotlinScoped {}
-// declined (no iOS form): `String`
-// extension String: KotlinScoped {}
+extension String: KotlinScoped {}
 extension Array: KotlinScoped {}
 extension Dictionary: KotlinScoped {}
 extension Set: KotlinScoped {}

@@ -8,12 +8,9 @@ extension HomeViewModel {
     }
 
     struct Output {
-        // declined (no iOS form): `String`
-        // let title: Driver<String>
-        // declined (no iOS form): `String`
-        // let exampleText: Driver<String>
-        // declined (no iOS form): `String`
-        // let showSnackbar: Driver<String>
+        let title: Driver<String>
+        let exampleText: Driver<String>
+        let showSnackbar: Driver<String>
     }
 
     enum ExampleType: Int {
@@ -23,8 +20,7 @@ extension HomeViewModel {
     }
 
     enum ExampleParams {
-        // declined (no iOS form): `title`
-        // static let title = "title"
+        static let title = "title"
         static let body = "body"
         static let group = "example"
         static let ttl = 600

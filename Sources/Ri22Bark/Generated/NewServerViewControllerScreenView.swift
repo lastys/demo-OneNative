@@ -15,8 +15,7 @@ struct NewServerViewControllerScreenView: View {
     @State var viewDidAppearEvent = PublishRelay<Void>()
     // declined: @State private var addressTextFieldField = androidx.compose.ui.text.input.TextFieldValue(addressTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -87,7 +86,7 @@ struct NewServerViewControllerScreenView: View {
         // focusManager.clearFocus()
         // }
         // }).disposed(by: disposeBag)
-        // declined (no iOS form): `String`
+        // declined (no iOS form): `output`
         // output.notice.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
         // output.urlText.drive(onNext: { addressTextFieldText = $0 }).disposed(by: disposeBag)

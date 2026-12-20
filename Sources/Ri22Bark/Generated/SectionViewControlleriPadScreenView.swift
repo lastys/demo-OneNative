@@ -10,8 +10,7 @@ struct SectionViewControlleriPadScreenView: View {
     @State var tableViewSelected = PublishRelay<Any?>()
     @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     @Binding var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    @Binding var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -21,14 +20,12 @@ struct SectionViewControlleriPadScreenView: View {
                         List {
                             Group {
                                 ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
-                                    // declined (no iOS form): `String`
-                                    // let header = section.model as? String
-                                    // declined (no iOS form): `header`
-                                    // if let header, !header.isEmpty {
-                                    // Text(header)
-                                    // .padding(16)
-                                    // .font(.subheadline)
-                                    // }
+                                    let header = section.model as? String
+                                    if let header, !header.isEmpty {
+                                        Text(header)
+                                            .padding(16)
+                                            .font(.subheadline)
+                                    }
                                     ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         ZStack(alignment: .topLeading) {
                                             tableViewRow_SectionViewControlleriPadScreen(item: item)

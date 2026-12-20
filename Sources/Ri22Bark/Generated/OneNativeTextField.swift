@@ -4,24 +4,19 @@ import SwiftUI
 
 /// The text a field holds and shows (`rememberTextFieldState()`, or a ViewModel's `TextFieldState()`).
 final class TextFieldState: ObservableObject {
-    // declined (no iOS form): `String`
-    // @Published var text: String
+    @Published var text: String
 
-    // declined (no iOS form): `String`
-    // init(initialText: String = "") {
-    // text = initialText
-    // }
+    init(initialText: String = "") {
+        text = initialText
+    }
 
-    // declined (no iOS form): `text`
-    // func clearText() { text = "" }
-    // declined (no iOS form): `String`
-    // func setTextAndPlaceCursorAtEnd(_ newText: String) { text = newText }
+    func clearText() { text = "" }
+    func setTextAndPlaceCursorAtEnd(_ newText: String) { text = newText }
 }
 
-// declined (no iOS form): `String`
-// func rememberTextFieldState(initialText: String = "") -> TextFieldState {
-// TextFieldState(initialText: initialText)
-// }
+func rememberTextFieldState(initialText: String = "") -> TextFieldState {
+    TextFieldState(initialText: initialText)
+}
 
 struct TextFieldLineLimits {
     let isSingleLine: Bool
@@ -63,15 +58,11 @@ final class FocusManager {
 
 /// A Material icon from an image the app holds, by name.
 struct Icon: View {
-    // declined (no iOS form): `String`
-    // let painter: String
-    // declined (no iOS form): `String`
-    // var contentDescription: String? = nil
+    let painter: String
+    var contentDescription: String? = nil
 
     var body: some View {
-        // declined (no iOS form): `painter`
-        // Image(painter).accessibilityLabel(contentDescription ?? "")
-        fatalError("declined (no iOS form): the getter's Swift is in the comment above")
+        Image(painter).accessibilityLabel(contentDescription ?? "")
     }
 }
 
@@ -99,10 +90,9 @@ struct StateTextField<Placeholder: View, Leading: View>: View {
             leadingIcon
             ZStack(alignment: .leading) {
                 if state.text.isEmpty { placeholder.foregroundColor(.secondary) }
-                // declined (no iOS form): `text`
-                // TextField("", text: $state.text, axis: lineLimits.isSingleLine ? .horizontal : .vertical)
-                // .submitLabel(keyboardOptions.imeAction.key)
-                // .onSubmit(onKeyboardAction)
+                TextField("", text: $state.text, axis: lineLimits.isSingleLine ? .horizontal : .vertical)
+                    .submitLabel(keyboardOptions.imeAction.key)
+                    .onSubmit(onKeyboardAction)
             }
         }
         .padding(8)

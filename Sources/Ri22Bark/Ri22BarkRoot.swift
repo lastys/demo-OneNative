@@ -7,11 +7,11 @@ public struct Ri22BarkRoot: View {
 
     public var body: some View {
         TabView {
-            NavigationStack { HomeViewControllerScreenView(onBack: {}) }
+            NavigationStack { HomeViewControllerScreenView(onBack: {}, navigate: { _ in }) }
                 .tabItem { Label("Service", systemImage: "house") }
-            NavigationStack { MessageListViewControllerScreenView(onBack: {}) }
+            NavigationStack { MessageListViewControllerScreenView(viewModel: MessageListViewModel.make(), onBack: {}, navigate: { _ in }) }
                 .tabItem { Label("History Message", systemImage: "clock.arrow.circlepath") }
-            NavigationStack { MessageSettingsViewControllerScreenView(onBack: {}) }
+            NavigationStack { MessageSettingsViewControllerScreenView(onBack: {}, navigate: { _ in }) }
                 .tabItem { Label("Settings", systemImage: "person.crop.circle.badge.checkmark") }
         }
     }

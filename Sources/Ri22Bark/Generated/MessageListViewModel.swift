@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import RealmSwift
+import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `MessageListViewModel` (app/src/main/java/com/onenative/bark/screens/MessageListViewModel.kt).
 final class MessageListViewModel: ObservableObject {
@@ -10,10 +11,8 @@ final class MessageListViewModel: ObservableObject {
     let pageCount: Int = 20
     var groups: Results<Message>? = nil
     var results: Results<Message>? = nil
-    // declined (no iOS form): `String`
-    // var errorAlert: PublishRelay<String> = PublishRelay()
-    // declined (no iOS form): `String`
-    // var searchText: String = ""
+    var errorAlert: PublishRelay<String> = PublishRelay()
+    var searchText: String = ""
     static let typeKey = "me.fin.messageListType"
 
     init() {
@@ -39,22 +38,20 @@ final class MessageListViewModel: ObservableObject {
     //           }
     //           return null
     //       }
-    // declined (no iOS form): `String`
-    // func getResults(_ filterGroups: [String?], _ searchText: String?) -> Results<Message>? {
-    // fatalError("TODO: port getResults from Kotlin")
-    // }
+    func getResults(_ filterGroups: [String?], _ searchText: String?) -> Results<Message>? {
+        fatalError("TODO: port getResults from Kotlin")
+    }
 
-    // declined (no iOS form): `String`
-    // func reloadResults(_ filterGroups: [String?], _ searchText: String?) {
-    // self.searchText = searchText ?? ""
-    // results = getResults(filterGroups, searchText)
-    // do {
-    // let subject0 = sourceType
-    // if case .all = subject0 {
-    // groups = getGroups()
-    // }
-    // }
-    // }
+    func reloadResults(_ filterGroups: [String?], _ searchText: String?) {
+        self.searchText = searchText ?? ""
+        results = getResults(filterGroups, searchText)
+        do {
+            let subject0 = sourceType
+            if case .all = subject0 {
+                groups = getGroups()
+            }
+        }
+    }
 
     func getGroups() -> Results<Message>? {
         do {
@@ -101,72 +98,64 @@ final class MessageListViewModel: ObservableObject {
     //           pinnedGroups.addAll(normalGroups)
     //           return pinnedGroups
     //       }
-    // declined (no iOS form): `String`
-    // func getOrderedGroupNames(_ groups: Results<Message>) -> [String?] {
-    // fatalError("TODO: port getOrderedGroupNames from Kotlin")
-    // }
-
-    func getGroupNextPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
-        // declined (no iOS form): `group` has no iOS counterpart. The Swift that was here:
-        // let groups = self.groups
-        // guard let groups = groups else {
-        // return []
-        // }
-        // let results = self.results
-        // guard let results = results else {
-        // return []
-        // }
-        // let orderedGroupNames = getOrderedGroupNames(groups)
-        // let startIndex = page * pageCount
-        // let endIndex = min(startIndex + pageCount, orderedGroupNames.count)
-        // if !(endIndex > startIndex) {
-        // return []
-        // }
-        // var items: [MessageListCellItem] = []
-        // for i in startIndex..<endIndex {
-        // let group = orderedGroupNames[i]
-        // let messageResult = getMessages(results, group)
-        // var messages: [MessageItemModel] = []
-        // for i in 0..<min(messageResult.count, 5) {
-        // messages.append(MessageItemModel(message: messageResult[i]))
-        // }
-        // if messages.count == 1 {
-        // items.append(MessageListCellItem.singleGroupMessage(model: messages[0]))
-        // } else if messages.count > 0 {
-        // items.append(MessageListCellItem.messageGroup(name: group ?? "default".localized, totalCount: messageResult.count, messages: messages))
-        // }
-        // }
-        // return items
-        // 
-        fatalError("declined (no iOS form): group")
+    func getOrderedGroupNames(_ groups: Results<Message>) -> [String?] {
+        fatalError("TODO: port getOrderedGroupNames from Kotlin")
     }
 
-    // declined (no iOS form): `String`
-    // func getMessages(_ `in`: Results<Message>, _ group: String?) -> Results<Message> {
-    // do {
-    // let group = group
-    // if let group = group {
-    // return `in`.filter("group == %@", group)
-    // } else {
-    // return `in`.filter("group == nil")
-    // }
-    // }
-    // }
+    func getGroupNextPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
+        let groups = self.groups
+        guard let groups = groups else {
+            return []
+        }
+        let results = self.results
+        guard let results = results else {
+            return []
+        }
+        let orderedGroupNames = getOrderedGroupNames(groups)
+        let startIndex = page * pageCount
+        let endIndex = min(startIndex + pageCount, orderedGroupNames.count)
+        if !(endIndex > startIndex) {
+            return []
+        }
+        var items: [MessageListCellItem] = []
+        for i in startIndex..<endIndex {
+            let group = orderedGroupNames[i]
+            let messageResult = getMessages(results, group)
+            var messages: [MessageItemModel] = []
+            for i in 0..<min(messageResult.count, 5) {
+                messages.append(MessageItemModel(message: messageResult[i]))
+            }
+            if messages.count == 1 {
+                items.append(MessageListCellItem.singleGroupMessage(model: messages[0]))
+            } else if messages.count > 0 {
+                items.append(MessageListCellItem.messageGroup(name: group ?? "default".localized, totalCount: messageResult.count, messages: messages))
+            }
+        }
+        return items
+    }
+
+    func getMessages(_ `in`: Results<Message>, _ group: String?) -> Results<Message> {
+        do {
+            let group = group
+            if let group = group {
+                return `in`.filter("group == %@", group)
+            } else {
+                return `in`.filter("group == nil")
+            }
+        }
+    }
 
     func getPage(_ page: Int, _ pageCount: Int) -> [MessageListCellItem] {
-        // declined (no iOS form): `subject0` has no iOS counterpart. The Swift that was here:
-        // do {
-        // let subject0 = self.sourceType
-        // if case .group = subject0 {
-        // return getListNextPage(page, pageCount)
-        // }
-        // }
-        // if type == MessageListType.list || !searchText.isEmpty {
-        // return getListNextPage(page, pageCount)
-        // }
-        // return getGroupNextPage(page, pageCount)
-        // 
-        fatalError("declined (no iOS form): subject0")
+        do {
+            let subject0 = self.sourceType
+            if case .group = subject0 {
+                return getListNextPage(page, pageCount)
+            }
+        }
+        if type == MessageListType.list || !searchText.isEmpty {
+            return getListNextPage(page, pageCount)
+        }
+        return getGroupNextPage(page, pageCount)
     }
 
     func getNextPage() -> [MessageListCellItem] {

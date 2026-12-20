@@ -9,15 +9,12 @@ struct MessageSettingsViewControllerScreenView: View {
     @State var snackbar = SnackbarHostState()
     @State var tableViewSelected = PublishRelay<Any?>()
     @State var backupOrRestoreActionRelay = PublishRelay<BackupOrRestoreActionEnum>()
-    // declined (no iOS form): `String`
-    // @State private var headers: [String?] = []
-    // declined (no iOS form): `String`
-    // @State private var footers: [String?] = []
+    @State var headers: [String?] = []
+    @State var footers: [String?] = []
     @State var tableViewSections: [SectionModel<Any?, Any?>] = []
     @State var viewDidAppearEvent = PublishRelay<Void>()
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -88,20 +85,15 @@ struct MessageSettingsViewControllerScreenView: View {
         }).disposed(by: disposeBag)
         let output = viewModel.transform(input: MessageSettingsViewModel.Input(itemSelected: tableViewSelected.asObservable().compactMap { $0 as? MessageSettingItem }.asDriver(onErrorDriveWith: .empty()), deviceToken: Client.shared.deviceToken.asDriver(onErrorDriveWith: .empty()), backupAction: actions.0, restoreAction: actions.1, viewDidAppear: viewDidAppearEvent.map { _ in () }, archiveSettingRelay: ArchiveSettingRelay.shared.isArchiveRelay))
         output.settings.drive(onNext: { settings in
-            // declined (no iOS form): `headers`
-            // headers = []
-            // declined (no iOS form): `footers`
-            // footers = []
+            headers = []
+            footers = []
             for section in settings {
-                // declined (no iOS form): `headers`
-                // headers = headers + [section.model.header]
-                // declined (no iOS form): `footers`
-                // footers = footers + [section.model.footer]
+                headers = headers + [section.model.header]
+                footers = footers + [section.model.footer]
             }
         }).disposed(by: disposeBag)
         output.settings.drive(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
-        // declined (no iOS form): `String`
-        // output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
+        output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
         output.copyDeviceToken.drive(onNext: { deviceToken in
             Clipboard.text = deviceToken
             Task { await snackbar.showSnackbar("Copy".localized) }

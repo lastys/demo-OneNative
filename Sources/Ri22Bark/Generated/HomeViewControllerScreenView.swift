@@ -13,8 +13,7 @@ struct HomeViewControllerScreenView: View {
     @State var permissionCardTypeState: PermissionCardType? = nil
     @State var exampleCardCodeText = ""
     @State var exampleCardSelectedIndex = 0
-    // declined (no iOS form): `String`
-    // @State private var exampleCardCopyMenu: [(String, () -> ())] = []
+    @State var exampleCardCopyMenu: [(String, () -> ())] = []
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { screenScroll.animateScrollTo(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
     func screenScrollToTop() {
         // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
@@ -65,10 +64,9 @@ struct HomeViewControllerScreenView: View {
     //         Clipboard.text = text
     //         scope.launch { _ = await snackbar.showSnackbar("Copy".localized) }
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyToClipboard` are at least declared; replace its type and add the real logic manually.
-    // declined (no iOS form): `String`
-    // func copyToClipboard(_ text: String) {
-    // // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
-    // }
+    func copyToClipboard(_ text: String) {
+        // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
+    }
     // ONENATIVE-REVIEW (confidence: low): Local value `val copyExample: () -> Unit = copyExample@{
     //         copyToClipboard(exampleCardCodeText)
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `copyExample` are at least declared; replace its type and add the real logic manually.
@@ -105,28 +103,19 @@ struct HomeViewControllerScreenView: View {
     //         navigate("ServerListViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openServerList` are at least declared; replace its type and add the real logic manually.
     func openServerList() {
-        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
-        // navigate("ServerListViewController")
-        // 
-        fatalError("declined (no iOS form): navigate")
+        navigate("ServerListViewController")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openEncryptionSettings: () -> Unit = openEncryptionSettings@{
     //         navigate("CryptoSettingController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openEncryptionSettings` are at least declared; replace its type and add the real logic manually.
     func openEncryptionSettings() {
-        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
-        // navigate("CryptoSettingController")
-        // 
-        fatalError("declined (no iOS form): navigate")
+        navigate("CryptoSettingController")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openSounds: () -> Unit = openSounds@{
     //         navigate("SoundsViewController")
     //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `openSounds` are at least declared; replace its type and add the real logic manually.
     func openSounds() {
-        // declined (no iOS form): `navigate` has no iOS counterpart. The Swift that was here:
-        // navigate("SoundsViewController")
-        // 
-        fatalError("declined (no iOS form): navigate")
+        navigate("SoundsViewController")
     }
     // ONENATIVE-REVIEW (confidence: low): Local value `val openDocumentation: () -> Unit = openDocumentation@{
     //         uriHandler.openSafe("paramsUrl".localized)
@@ -169,8 +158,7 @@ struct HomeViewControllerScreenView: View {
         // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
     }
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    var navigate: (String) -> ()
 
     var body: some View {
         VStack {
@@ -193,8 +181,7 @@ struct HomeViewControllerScreenView: View {
                                         if let it = permissionCardTypeState {
                                             HomePermissionCardView(type: it, onButton: { enableNotifications() })
                                         }
-                                        // declined (no iOS form): `exampleCardCopyMenu`
-                                        // HomeExampleCardView(codeText: exampleCardCodeText, selectedIndex: exampleCardSelectedIndex, onSelectedIndexChange: { exampleCardSelectedIndex = $0; updateExample() }, copyMenu: exampleCardCopyMenu, onCopy: { copyExample() }, onTest: { testExample() })
+                                        HomeExampleCardView(codeText: exampleCardCodeText, selectedIndex: exampleCardSelectedIndex, onSelectedIndexChange: { exampleCardSelectedIndex = $0; updateExample() }, copyMenu: exampleCardCopyMenu, onCopy: { copyExample() }, onTest: { testExample() })
                                         HomeSettingsCardView(onServerRow: { openServerList() }, onCryptoRow: { openEncryptionSettings() }, onSoundsRow: { openSounds() })
                                         HomeDocumentsCardView(onParameterButton: { openDocumentation() }, onFaqButton: { openFAQ() })
                                     }

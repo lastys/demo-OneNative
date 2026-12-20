@@ -5,27 +5,25 @@ import RxRelay
 import RxSwift
 
 struct SoundsViewControllerScreenView: View {
-    @State var disposeBag = DisposeBag()
-    @StateObject var viewModel: SoundsViewModel
-    @State var snackbar = SnackbarHostState()
-    @State var closeButtonTap = PublishRelay<Void>()
-    @State var tableViewSelected = PublishRelay<Any?>()
-    @State var tableViewDeleted = PublishRelay<Any?>()
+    @State private var disposeBag = DisposeBag()
+    @StateObject private var viewModel: SoundsViewModel
+    @State private var snackbar = SnackbarHostState()
+    @State private var closeButtonTap = PublishRelay<Void>()
+    @State private var tableViewSelected = PublishRelay<Any?>()
+    @State private var tableViewDeleted = PublishRelay<Any?>()
     // ONENATIVE-REVIEW (confidence: low): Local value `val importSoundActionRelay = remember { PublishRelay<android.net.Uri>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `importSoundActionRelay` are at least declared; replace its type and add the real logic manually.
     var importSoundActionRelay: Any?
-    @State var currentSoundID: SystemSoundID = 0
-    @State var playingAudio: CFURL? = nil
-    @State var tableViewSections: [SectionModel<Any?, Any?>] = []
+    @State private var currentSoundID: SystemSoundID = 0
+    @State private var playingAudio: CFURL? = nil
+    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
     var onBack: () -> ()
-    // declined (no iOS form): `String`
-    // @Binding var navigate: (String) -> ()
+    var navigate: (String) -> ()
 
-    // declined (no iOS form): `String`
-    // init(onBack: @escaping () -> (), navigate: Binding<(String) -> ()>, dependencies: SoundsViewModel.Dependencies) {
-    // self.onBack = onBack
-    // self._navigate = navigate
-    // self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
-    // }
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: SoundsViewModel.Dependencies) {
+        self.onBack = onBack
+        self.navigate = navigate
+        self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
+    }
 
     var body: some View {
         VStack {
@@ -35,14 +33,12 @@ struct SoundsViewControllerScreenView: View {
                         List {
                             Group {
                                 ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
-                                    // declined (no iOS form): `String`
-                                    // let header = section.model as? String
-                                    // declined (no iOS form): `header`
-                                    // if let header, !header.isEmpty {
-                                    // Text(header)
-                                    // .padding(16)
-                                    // .font(.subheadline)
-                                    // }
+                                    let header = section.model as? String
+                                    if let header, !header.isEmpty {
+                                        Text(header)
+                                            .padding(16)
+                                            .font(.subheadline)
+                                    }
                                     ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         tableViewRow_SoundsViewControllerScreen(item: item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
                                     }

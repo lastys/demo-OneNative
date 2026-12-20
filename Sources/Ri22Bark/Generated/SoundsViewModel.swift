@@ -34,10 +34,9 @@ final class SoundsViewModel: ObservableObject {
     //               return listOf()
     //           }
     //       }
-    // declined (no iOS form): `String`
-    // func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
-    // fatalError("TODO: port getFilesInDirectory from Kotlin")
-    // }
+    func getFilesInDirectory(_ directory: String, _ suffix: String) -> [URL] {
+        fatalError("TODO: port getFilesInDirectory from Kotlin")
+    }
 
     func transform(input: Input) -> Output {
         _ = input.importSound.asObservable().subscribe(onNext: { url in
@@ -58,7 +57,7 @@ final class SoundsViewModel: ObservableObject {
         guard let soundsDirectoryUrl else {
             return [SoundItem.addSound]
         }
-        return self.getSounds(self.getFilesInDirectory(directory: soundsDirectoryUrl, suffix: "caf")) + [SoundItem.addSound]
+        return self.getSounds(self.getFilesInDirectory(soundsDirectoryUrl, "caf")) + [SoundItem.addSound]
     }()
     return (customSounds, defaultSounds)
 }

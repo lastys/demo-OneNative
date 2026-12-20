@@ -3,11 +3,9 @@ import Foundation
 indirect enum ServerActionType: Hashable {
     case select
     case copy
-    // declined (no iOS form): `String`
-    // case reset(String?)
+    case reset(String?)
     case delete
-    // declined (no iOS form): `String`
-    // case setName(String?)
+    case setName(String?)
 }
 
 import SwiftUI
@@ -20,10 +18,9 @@ struct tableViewRow_ServerListViewControllerScreen: View {
             ServerListTableViewCellRow(item: item)
         }
         else {
-            // declined (no iOS form): `String`
-            // Text(String(describing: item))
-            // .padding(16)
-            // .frame(maxWidth: .infinity)
+            Text(String(describing: item))
+                .padding(16)
+                .frame(maxWidth: .infinity)
         }
     }
 }

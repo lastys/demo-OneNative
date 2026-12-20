@@ -1,12 +1,10 @@
 import SwiftUI
 
 struct HomeExampleCardView: View {
-    // declined (no iOS form): `String`
-    // @Binding var codeText: String
+    var codeText: String
     var selectedIndex: Int
     var onSelectedIndexChange: (Int) -> ()
-    // declined (no iOS form): `String`
-    // @Binding var copyMenu: [(String, () -> ())]
+    var copyMenu: [(String, () -> ())] = []
     var onCopy: () -> ()
     var onTest: () -> ()
 
@@ -30,9 +28,8 @@ struct HomeExampleCardView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer()
                             .frame(height: 6)
-                        // declined (no iOS form): `codeText`
-                        // Text(CodeHighlighter.highlight(codeText))
-                        // .font(.system(size: 12))
+                        Text(CodeHighlighter.highlight(codeText))
+                            .font(.system(size: 12))
                     }
                         .padding(.leading, 14)
                         .padding(.trailing, 14)
@@ -42,10 +39,9 @@ struct HomeExampleCardView: View {
                     .cornerRadius(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .top, spacing: 10) {
-                    // declined (no iOS form): `copyMenu`
-                    // HomeSplitButtonView(title: "Copy2".localized, menu: copyMenu, onClick: onCopy)
-                    // .frame(maxWidth: .infinity)
-                    // .frame(maxHeight: .infinity)
+                    HomeSplitButtonView(title: "Copy2".localized, menu: copyMenu, onClick: onCopy)
+                        .frame(maxWidth: .infinity)
+                        .frame(maxHeight: .infinity)
                     HomeFlatButtonView(title: "sendTest".localized, icon: "paperplane", onClick: onTest)
                         .frame(maxWidth: .infinity)
                         .frame(maxHeight: .infinity)

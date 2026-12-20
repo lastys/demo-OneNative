@@ -1,5 +1,7 @@
 import Foundation
 import RxCocoa
+import RxDataSources
+import RxSwift
 
 extension SoundsViewModel {
     struct Input {
@@ -9,10 +11,8 @@ extension SoundsViewModel {
     }
 
     struct Output {
-        // declined (no iOS form): `String`
-        // let audios: Observable<[SectionModel<String, SoundItem>]>
-        // declined (no iOS form): `String`
-        // let copyNameAction: Driver<String>
+        let audios: Observable<[SectionModel<String, SoundItem>]>
+        let copyNameAction: Driver<String>
         let playAction: Driver<CFURL>
         let pickerFile: Driver<Void>
     }

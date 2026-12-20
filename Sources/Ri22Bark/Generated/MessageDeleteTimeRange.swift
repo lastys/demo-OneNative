@@ -12,29 +12,28 @@ enum MessageDeleteTimeRange {
     case beforeOneMonth
 
     // from MessageDeleteTimeRange.string
-    // declined (no iOS form): `String`
-    // var string: String {
-    // switch self {
-    // case MessageDeleteTimeRange.lastHour:
-    // return "lastHour".localized
-    // case MessageDeleteTimeRange.today:
-    // return "today".localized
-    // case MessageDeleteTimeRange.todayAndYesterday:
-    // return "todayAndYesterday".localized
-    // case MessageDeleteTimeRange.lastMonth:
-    // return "lastMonth".localized
-    // case MessageDeleteTimeRange.allTime:
-    // return "allTime".localized
-    // case MessageDeleteTimeRange.beforeOneHour:
-    // return "beforeAnHour".localized
-    // case MessageDeleteTimeRange.beforeToday:
-    // return "beforeToday".localized
-    // case MessageDeleteTimeRange.beforeYesterday:
-    // return "beforeYesterday".localized
-    // case MessageDeleteTimeRange.beforeOneMonth:
-    // return "beforeAMonth".localized
-    // }
-    // }
+    var string: String {
+        switch self {
+        case MessageDeleteTimeRange.lastHour:
+            return "lastHour".localized
+        case MessageDeleteTimeRange.today:
+            return "today".localized
+        case MessageDeleteTimeRange.todayAndYesterday:
+            return "todayAndYesterday".localized
+        case MessageDeleteTimeRange.lastMonth:
+            return "lastMonth".localized
+        case MessageDeleteTimeRange.allTime:
+            return "allTime".localized
+        case MessageDeleteTimeRange.beforeOneHour:
+            return "beforeAnHour".localized
+        case MessageDeleteTimeRange.beforeToday:
+            return "beforeToday".localized
+        case MessageDeleteTimeRange.beforeYesterday:
+            return "beforeYesterday".localized
+        case MessageDeleteTimeRange.beforeOneMonth:
+            return "beforeAMonth".localized
+        }
+    }
 
     // from MessageDeleteTimeRange.startDate
     var startDate: Date {

@@ -41,11 +41,10 @@ func RoundedCornerShape(_ radius: CGFloat) -> RoundedRectangle { RoundedRectangl
 
 /// The system clipboard as Compose's `Clipboard.text = x` reads and writes it.
 enum Clipboard {
-    // declined (no iOS form): `String`
-    // static var text: String? {
-    // get { UIPasteboard.general.string }
-    // set { UIPasteboard.general.string = newValue }
-    // }
+    static var text: String? {
+        get { UIPasteboard.general.string }
+        set { UIPasteboard.general.string = newValue }
+    }
 }
 
 /// A lazy list's scroll position (`rememberLazyListState()`).
@@ -74,8 +73,7 @@ func rememberLazyListState(initialFirstVisibleItemIndex: Int = 0, initialFirstVi
 
 /// Navigation's controller (`navController: NavHostController`): a screen holds it and calls `navigate`; SwiftUI navigates by its own stack, so these do nothing here (remaining-issues 18).
 final class NavHostController: ObservableObject {
-    // declined (no iOS form): `String`
-    // func navigate(_ route: String) {}
+    func navigate(_ route: String) {}
     func popBackStack() -> Bool { false }
     func navigateUp() -> Bool { false }
 }
@@ -179,18 +177,15 @@ enum SnackbarResult: Hashable {
 
 final class SnackbarHostState: ObservableObject {
     final class Shown: Identifiable {
-        // declined (no iOS form): `String`
-        // let message: String
-        // declined (no iOS form): `String`
-        // let actionLabel: String?
+        let message: String
+        let actionLabel: String?
         private var resume: ((SnackbarResult) -> Void)?
 
-        // declined (no iOS form): `String`
-        // init(message: String, actionLabel: String?, resume: @escaping (SnackbarResult) -> Void) {
-        // self.message = message
-        // self.actionLabel = actionLabel
-        // self.resume = resume
-        // }
+        init(message: String, actionLabel: String?, resume: @escaping (SnackbarResult) -> Void) {
+            self.message = message
+            self.actionLabel = actionLabel
+            self.resume = resume
+        }
 
         /// Ends the message once (a tap on the action, or the timeout, whichever is first).
         func finish(_ result: SnackbarResult) {
@@ -206,24 +201,22 @@ final class SnackbarHostState: ObservableObject {
 
     /// Compose's named form (`showSnackbar(message = m, actionLabel = a)`).
     @discardableResult
-    // declined (no iOS form): `String`
-    // func showSnackbar(message: String, actionLabel: String? = nil) async -> SnackbarResult {
-    // await showSnackbar(message, actionLabel: actionLabel)
-    // }
+    func showSnackbar(message: String, actionLabel: String? = nil) async -> SnackbarResult {
+        await showSnackbar(message, actionLabel: actionLabel)
+    }
 
     @discardableResult
-    // declined (no iOS form): `String`
-    // func showSnackbar(_ message: String, actionLabel: String? = nil) async -> SnackbarResult {
-    // current?.finish(.Dismissed)
-    // return await withCheckedContinuation { continuation in
-    // var made: Shown?
-    // made = Shown(message: message, actionLabel: actionLabel) { [weak self] result in
-    // if let self, self.current === made { self.current = nil }
-    // continuation.resume(returning: result)
-    // }
-    // current = made
-    // }
-    // }
+    func showSnackbar(_ message: String, actionLabel: String? = nil) async -> SnackbarResult {
+        current?.finish(.Dismissed)
+        return await withCheckedContinuation { continuation in
+            var made: Shown?
+            made = Shown(message: message, actionLabel: actionLabel) { [weak self] result in
+                if let self, self.current === made { self.current = nil }
+                continuation.resume(returning: result)
+            }
+            current = made
+        }
+    }
 }
 
 /// Where the snackbars of a `SnackbarHostState` show (`SnackbarHost(hostState)`): a bar at the bottom with the message and its action, gone after four seconds.

@@ -1,4 +1,5 @@
 import Foundation
+import RxRelay
 import UIKit
 import UserNotifications
 
@@ -6,8 +7,7 @@ final class Client: Hashable {
     static func == (lhs: Client, rhs: Client) -> Bool { lhs === rhs }
     func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    // declined (no iOS form): `String`
-    // var deviceToken: BehaviorRelay<String?> = BehaviorRelay<String?>(value: nil)
+    var deviceToken: BehaviorRelay<String?> = BehaviorRelay<String?>(value: nil)
     static let shared: Client = Client()
 
     init() {
