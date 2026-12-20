@@ -1003,8 +1003,7 @@ Generated: `CodeHighlighterClasses.swift`
 
 Generated: `GroupPinSettingManagerClasses.swift`
 
-- **[Low]** GroupPinSettingManager: init { } — The Kotlin `init { }` block of `GroupPinSettingManager` was not translated (`listOf()` without a type argument or a declared type); the Swift `init` does not run it.
-- **[Low]** GroupPinSettingManager: class → class — `GroupPinSettingManager` (from app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt) was declared in Swift because the generated Swift refers to it. Also: `storageKey` wasn't carried over — its type is neither written nor a literal; a companion object, init block or nested type wasn't carried over.
+- **[Low]** GroupPinSettingManager: class → class — `GroupPinSettingManager` (from app/src/main/java/com/onenative/bark/screens/GroupPinSettingManager.kt) was declared in Swift because the generated Swift refers to it. Also: a companion object, init block or nested type wasn't carried over.
 
 ## MarkdownParser  _(from `app/src/main/java/com/onenative/bark/screens/MarkdownParser.kt`)_
 

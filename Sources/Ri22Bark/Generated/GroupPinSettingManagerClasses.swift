@@ -4,10 +4,13 @@ final class GroupPinSettingManager: Hashable {
     static func == (lhs: GroupPinSettingManager, rhs: GroupPinSettingManager) -> Bool { lhs === rhs }
     func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
+    let storageKey: BarkSettingKey = BarkSettingKey.pinnedGroups
     var pinnedGroupNames: Set<String>!
     static let shared: GroupPinSettingManager = GroupPinSettingManager()
 
     init() {
+        let savedNames: [String] = Settings.getAs([String].self, storageKey) ?? []
+        self.pinnedGroupNames = Set(savedNames)
     }
 
     // from GroupPinSettingManager.isPinned
