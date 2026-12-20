@@ -3,7 +3,7 @@ import Combine
 import AVFoundation
 import RxRelay
 
-/// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundCellViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app/src/main/java/com/onenative/bark/screens/SoundCellViewModel.kt).
 final class SoundCellViewModel: ObservableObject {
     let model: AVURLAsset
     let name: BehaviorRelay<String> = BehaviorRelay<String>(value: "")

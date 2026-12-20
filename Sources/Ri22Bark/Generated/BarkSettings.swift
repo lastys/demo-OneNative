@@ -6,5 +6,6 @@ enum BarkSettingKey: String {
     case currentServer = "me.fin.bark.servers.current"
     case currentServerId = "me.fin.bark.servers.currentServerId"
     case selectedViewControllerIndex = "me.fin.bark.selectedViewControllerIndex"
+    case pinnedGroups = "me.fin.bark.pinnedGroups"
 }
 

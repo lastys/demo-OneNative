@@ -8,12 +8,6 @@ struct SoundsViewControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel: SoundsViewModel
     @State private var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State private var closeButtonTap = PublishRelay<Void>()
     @State private var tableViewSelected = PublishRelay<Any?>()
     @State private var tableViewDeleted = PublishRelay<Any?>()
@@ -37,7 +31,7 @@ struct SoundsViewControllerScreenView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         List {
                             Group {
-                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (sectionIndex, section) in
+                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (_, section) in
                                     let header = section.model as? String
                                     if let header, !header.isEmpty {
                                         Text(header)
@@ -46,9 +40,6 @@ struct SoundsViewControllerScreenView: View {
                                     }
                                     ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
                                         tableViewRow_SoundsViewControllerScreen(item: item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
-                                    }
-                                    if sectionIndex == 0 {
-                                        tableViewSectionFooter_SoundsViewControllerScreen(full: "uploadSoundNoticeFullText".localized, highlight: "uploadSoundNoticeHighlightText".localized, url: "https://convertio.co/mp3-caf/")
                                     }
                                 }
                             }
@@ -88,7 +79,7 @@ struct SoundsViewControllerScreenView: View {
         output.audios.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
         output.copyNameAction.drive(onNext: { name in
             Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
-            Task { _ = await snackbar.showSnackbar("Copy".localized) }
+            Task { await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         output.playAction.drive(onNext: { url in
             AudioServicesDisposeSystemSoundID(currentSoundID)

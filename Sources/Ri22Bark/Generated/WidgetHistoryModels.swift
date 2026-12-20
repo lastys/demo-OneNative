@@ -11,11 +11,11 @@ enum WidgetHistoryConstants {
 
 struct WidgetHistoryMessage: Hashable {
     let id: String
-    let group: String?
-    let title: String?
-    let subtitle: String?
-    let body: String?
-    let image: String?
+    var group: String? = nil
+    var title: String? = nil
+    var subtitle: String? = nil
+    var body: String? = nil
+    var image: String? = nil
     let createDate: Date
 }
 

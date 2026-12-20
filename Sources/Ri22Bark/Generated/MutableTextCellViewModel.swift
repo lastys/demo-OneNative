@@ -2,7 +2,7 @@ import Foundation
 import Combine
 import RxCocoa
 
-/// Translated by OneNative from the Kotlin ViewModel `MutableTextCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\MutableTextCellViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `MutableTextCellViewModel` (app/src/main/java/com/onenative/bark/screens/MutableTextCellViewModel.kt).
 final class MutableTextCellViewModel: ObservableObject {
     var title: String
     var text: Driver<String>

@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-/// Translated by OneNative from the Kotlin ViewModel `ServerListTableViewCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\ServerListTableViewCellViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `ServerListTableViewCellViewModel` (app/src/main/java/com/onenative/bark/screens/ServerListTableViewCellViewModel.kt).
 final class ServerListTableViewCellViewModel: ObservableObject {
     let server: Server
 

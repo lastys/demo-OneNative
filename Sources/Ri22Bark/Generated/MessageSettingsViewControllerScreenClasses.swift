@@ -8,10 +8,6 @@ indirect enum BackupOrRestoreActionEnum {
 import SwiftUI
 
 struct tableViewFooter: View {
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val context = androidx.compose.ui.platform.LocalContext.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `context` are at least declared; replace its type and add the real logic manually.
-    var context: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val version = try { context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName} (${it.longVersionCode})" } } catch (e: Exception) { "" }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `version` are at least declared; replace its type and add the real logic manually.
     var version: Any?
 
@@ -35,8 +31,8 @@ struct tableViewFooter: View {
             }
                 .padding(.top, 6)
         }
-            .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -65,8 +61,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                 ZStack(alignment: .topLeading) {
                     MutableTextCellRow(item: viewModel)
                 }
-                    .frame(maxWidth: .infinity)
                     .onTapGesture { onSelect(item)  }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Divider()
             }
             else {
@@ -75,8 +71,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                     ZStack(alignment: .topLeading) {
                         ArchiveSettingCellRow(item: viewModel)
                     }
-                        .frame(maxWidth: .infinity)
                         .onTapGesture { onSelect(item)  }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Divider()
                 }
                 else {
@@ -100,8 +96,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                             ZStack(alignment: .topLeading) {
                                 MutableTextCellRow(item: viewModel)
                             }
-                                .frame(maxWidth: .infinity)
                                 .onTapGesture { onSelect(item)  }
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             Divider()
                         }
                         else {
@@ -109,8 +105,8 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
                                 let height = item_height
                                 let color = item_color
                                 Spacer()
-                                    .frame(maxWidth: .infinity)
                                     .frame(height: CGFloat(height))
+                                    .frame(maxWidth: .infinity)
                             }
                             else {
                                 if case let .donate(item_title, item_productId)? = (item as? MessageSettingItem) {
@@ -128,16 +124,16 @@ struct tableViewRow_MessageSettingsViewControllerScreen: View {
 
 import SwiftUI
 
-struct tableViewSectionFooter_MessageSettingsViewControllerScreen: View {
+struct tableViewSectionFooter: View {
     var text: String
 
     var body: some View {
         Text(text)
-            .frame(maxWidth: .infinity)
             .padding(.leading, 28)
             .padding(.trailing, 28)
             .padding(.top, 8)
             .padding(.bottom, 6)
+            .frame(maxWidth: .infinity)
             .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
             .font(.system(size: 12))
     }
@@ -150,11 +146,11 @@ struct tableViewSectionHeader: View {
 
     var body: some View {
         Text(text)
-            .frame(maxWidth: .infinity)
             .padding(.leading, 29)
             .padding(.trailing, 29)
             .padding(.top, 12)
             .padding(.bottom, 12)
+            .frame(maxWidth: .infinity)
             .foregroundColor((UIColor(named: "grey_darken1").map { Color($0) } ?? Color.secondary))
             .font(.system(size: 12))
     }

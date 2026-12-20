@@ -3,7 +3,7 @@ import Combine
 import RxRelay
 import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `HomeViewModel` (app\src\main\java\com\onenative\barksrc\screens\HomeViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `HomeViewModel` (app/src/main/java/com/onenative/bark/screens/HomeViewModel.kt).
 final class HomeViewModel: ObservableObject {
 
     init() {

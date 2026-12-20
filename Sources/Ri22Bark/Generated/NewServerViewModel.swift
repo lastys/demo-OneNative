@@ -3,7 +3,7 @@ import Combine
 import RxRelay
 import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `NewServerViewModel` (app\src\main\java\com\onenative\barksrc\screens\NewServerViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `NewServerViewModel` (app/src/main/java/com/onenative/bark/screens/NewServerViewModel.kt).
 final class NewServerViewModel: ObservableObject {
     var url: String = ""
     let pop: PublishRelay<String> = PublishRelay<String>()

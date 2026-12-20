@@ -5,12 +5,13 @@ struct CryptoSettingFields: Hashable {
     var algorithm: String
     var mode: String
     var padding: String
-    var key: String?
+    var key: String? = nil
     var iv: String? = nil
 }
 
 enum MessageListCellItem: Hashable {
     case message(model: MessageItemModel)
+    case singleGroupMessage(model: MessageItemModel)
     case messageGroup(name: String, totalCount: Int, messages: [MessageItemModel])
 }
 

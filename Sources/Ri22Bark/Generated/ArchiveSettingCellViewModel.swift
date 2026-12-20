@@ -2,7 +2,7 @@ import Foundation
 import Combine
 import RxRelay
 
-/// Translated by OneNative from the Kotlin ViewModel `ArchiveSettingCellViewModel` (app\src\main\java\com\onenative\barksrc\screens\ArchiveSettingCellViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `ArchiveSettingCellViewModel` (app/src/main/java/com/onenative/bark/screens/ArchiveSettingCellViewModel.kt).
 final class ArchiveSettingCellViewModel: ObservableObject {
     var on: BehaviorRelay<Bool>
 

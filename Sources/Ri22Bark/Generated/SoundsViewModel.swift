@@ -4,7 +4,7 @@ import AVFoundation
 import RxDataSources
 import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app\src\main\java\com\onenative\barksrc\screens\SoundsViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `SoundsViewModel` (app/src/main/java/com/onenative/bark/screens/SoundsViewModel.kt).
 final class SoundsViewModel: ObservableObject {
     let dependencies: Dependencies
 

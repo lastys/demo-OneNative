@@ -6,12 +6,6 @@ struct NewServerViewControllerScreenView: View {
     @State var disposeBag = DisposeBag()
     @StateObject var viewModel = NewServerViewModel.make()
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var addressTextFieldText = ""
     // ONENATIVE-REVIEW (confidence: low): Local value `val addressTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `addressTextFieldFocus` are at least declared; replace its type and add the real logic manually.
     var addressTextFieldFocus: Any?
@@ -38,12 +32,12 @@ struct NewServerViewControllerScreenView: View {
                             // }
                             // declined (no iOS form): `addressTextFieldField`
                             // TextField("ServerAddress".localized, text: $addressTextFieldField)
-                            // .padding(.top, 40)
                             // .frame(maxWidth: .infinity)
+                            // .padding(.top, 40)
                                 /* declined (no iOS form): .focusRequester(addressTextFieldFocus) */
                             Text("DeploymentDocuments".localized)
-                                .padding(.top, 40)
                                 .onTapGesture { noticeLabelTap.accept(())  }
+                                .padding(.top, 40)
                                 .foregroundColor(Color.accentColor)
                                 .font(.system(size: 12))
                         }
@@ -79,7 +73,7 @@ struct NewServerViewControllerScreenView: View {
         // let scannerDidScan = scanButtonTap.asDriver(onErrorDriveWith: .empty()).flatMapLatest {
         // flow {
         // let scanResult = CodeScanner.scan([CodeFormat.Qr])
-        // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { _ = await snackbar.showSnackbar("QR scanning is not available on this device") })
+        // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { await snackbar.showSnackbar("QR scanning is not available on this device") })
         // }
         // }.asDriver(onErrorDriveWith: .empty())
         // declined (no iOS form): `scannerDidScan`
@@ -99,7 +93,7 @@ struct NewServerViewControllerScreenView: View {
         // declined (no iOS form): `output`
         // output.pop.drive(onNext: { onBack() }).disposed(by: disposeBag)
         // declined (no iOS form): `output`
-        // output.showSnackbar.drive(onNext: { text in Task { _ = await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        // output.showSnackbar.drive(onNext: { text in Task { await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
         await Task.yield()
         viewDidAppearEvent.accept(())
             }

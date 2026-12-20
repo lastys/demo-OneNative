@@ -6,7 +6,7 @@ import RxRelay
 import RxSwift
 import SwiftyJSON
 
-/// Translated by OneNative from the Kotlin ViewModel `MessageSettingsViewModel` (app\src\main\java\com\onenative\barksrc\screens\MessageSettingsViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `MessageSettingsViewModel` (app/src/main/java/com/onenative/bark/screens/MessageSettingsViewModel.kt).
 final class MessageSettingsViewModel: ObservableObject {
 
     init() {

@@ -9,12 +9,6 @@ struct MessageListViewControllerScreenView: View {
     @State var viewAll: String? = nil
     @State var viewAllOpen = false
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var tableViewDeleted = PublishRelay<Any?>()
     @State var tableViewLoadMore = PublishRelay<Void>()
     @State var searchBarText = ""
@@ -24,8 +18,6 @@ struct MessageListViewControllerScreenView: View {
     @State var initialLoadRelay = PublishRelay<Void>()
     @State var reloadRelay = PublishRelay<Void>()
     @State var clearRelay = PublishRelay<MessageDeleteTimeRange>()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val listState = androidx.compose.foundation.lazy.rememberLazyListState()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `listState` are at least declared; replace its type and add the real logic manually.
-    var listState: Any?
     // ONENATIVE-REVIEW (confidence: low): Local value `val screenScrollToTop: () -> Unit = { scope.launch { listState.animateScrollToItem(0) } }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `screenScrollToTop` are at least declared; replace its type and add the real logic manually.
     func screenScrollToTop() {
         // not translated (it launches a coroutine, labels a return or calls a Compose state): the Kotlin is in the comment above
@@ -35,26 +27,9 @@ struct MessageListViewControllerScreenView: View {
     func finishInitialLoadingTransition() {
         if !hasFinishedInitialLoadingTransition { hasFinishedInitialLoadingTransition = true }
     }
-    // ONENATIVE-REVIEW (confidence: low): Local value `val foregroundOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `foregroundOwner` are at least declared; replace its type and add the real logic manually.
-    var foregroundOwner: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val messageActions: (MessageItemModel, () -> Unit) -> Unit = { message, remove ->
-    //         val sheet = UIAlertController(null, null, UIAlertControllerStyle.ActionSheet)
-    //         sheet.addAction(UIAlertAction("Copy2".localized) { Clipboard.text = message.attributedText?.string ?: ""; scope.launch { _ = await snackbar.showSnackbar("Copy".localized) } })
-    //         sheet.addAction(UIAlertAction("removeMessage".localized, UIAlertActionStyle.Destructive) { remove() })
-    //         sheet.addAction(UIAlertAction("Cancel".localized, UIAlertActionStyle.Cancel))
-    //         UiAlerts.present(sheet)
-    //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `messageActions` are at least declared; replace its type and add the real logic manually.
-    var messageActions: ((MessageItemModel, () -> ()) -> ())!
     @State var groupButtonTap = PublishRelay<Void>()
     @State var groupButtonSelected = false
     @State var groupButtonHidden = true
-    // ONENATIVE-REVIEW (confidence: low): Local value `val clearAlert: (MessageDeleteTimeRange) -> Unit = { range ->
-    //         val alert = UIAlertController(null, "${"clearFrom".localized}\n${range.string}", UIAlertControllerStyle.Alert)
-    //         alert.addAction(UIAlertAction("clear".localized, UIAlertActionStyle.Destructive) { clearRelay.accept(range) })
-    //         alert.addAction(UIAlertAction("Cancel".localized, UIAlertActionStyle.Cancel))
-    //         UiAlerts.present(alert)
-    //     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `clearAlert` are at least declared; replace its type and add the real logic manually.
-    var clearAlert: ((MessageDeleteTimeRange) -> ())!
     @State var tableViewSections: [Any?] = []
     @State var tableViewRefreshing = false
     var onBack: () -> ()
@@ -79,13 +54,12 @@ struct MessageListViewControllerScreenView: View {
                 ZStack {
                     VStack(alignment: .leading, spacing: 0) {
                         TextField("", text: $searchBarText)
-                            .frame(maxWidth: .infinity)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
+                            .frame(maxWidth: .infinity)
                         VStack(alignment: .leading, spacing: 0) {
                             List {
                                 Group {
-                                    // the loop over tableViewSections was not translated
                                     // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
                                     // .value.forEach { section ->
                                     //                     items((section as MessageSection).messages) { item -> tableViewRow(item, onDelete = { tableViewDeleted.accept(it) }, onSelect = {  }, onMessageTap = { cellItem, message, inGroup -> messageActions(message) { if (inGroup) itemDeleteInGroupRelay.accept(message) else tableViewDeleted.accept(cellItem) } }, onViewAll = { g -> viewAll = g; viewAllOpen = true }) }
@@ -99,7 +73,7 @@ struct MessageListViewControllerScreenView: View {
                             .listStyle(.plain)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
-                            .frame(maxHeight: .infinity)
+                            .frame(maxHeight: .infinity, alignment: .top)
                             .refreshable(action: { tableViewRefreshing = true; refreshRelay.accept(()) })
                     }
                         // declined: `snapshotFlow` has no SwiftUI counterpart yet (`LaunchedEffect` was not converted)
@@ -149,8 +123,8 @@ struct MessageListViewControllerScreenView: View {
                 ZStack(alignment: .topLeading) {
                     MessageListViewControllerScreenView(onBack: { viewAllOpen = false }, navigate: navigate, group: viewAll, filtered: true)
                 }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(.systemBackground))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
             .task {

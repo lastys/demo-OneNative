@@ -6,12 +6,6 @@ struct CryptoSettingControllerScreenView: View {
     @State private var disposeBag = DisposeBag()
     @StateObject private var viewModel: CryptoSettingViewModel
     @State private var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State private var keyTextFieldText = ""
     // ONENATIVE-REVIEW (confidence: low): Local value `val keyTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `keyTextFieldFocus` are at least declared; replace its type and add the real logic manually.
     var keyTextFieldFocus: Any?
@@ -74,8 +68,10 @@ struct CryptoSettingControllerScreenView: View {
                                     Text("copyExample".localized)
                                 }
                                     .background(Brush.horizontalGradient([Color(red: 36.0 / 255, green: 51.0 / 255, blue: 236.0 / 255), Color(red: 70.0 / 255, green: 44.0 / 255, blue: 233.0 / 255)]), RoundedCornerShape(8))
+                                    .buttonStyle(.borderedProminent)
+                                    .buttonBorderShape(.capsule)
                             }
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                         .padding(.horizontal, 0)

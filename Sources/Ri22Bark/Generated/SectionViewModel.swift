@@ -1,10 +1,10 @@
 import Foundation
 import Combine
+import UIKit
 import RxDataSources
 import RxSwift
-import UIKit
 
-/// Translated by OneNative from the Kotlin ViewModel `SectionViewModel` (app\src\main\java\com\onenative\barksrc\screens\SectionViewModeliPad.kt).
+/// Translated by OneNative from the Kotlin ViewModel `SectionViewModel` (app/src/main/java/com/onenative/bark/screens/SectionViewModeliPad.kt).
 final class SectionViewModel: ObservableObject {
 
     init() {

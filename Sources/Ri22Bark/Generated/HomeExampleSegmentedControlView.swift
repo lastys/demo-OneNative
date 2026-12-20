@@ -14,11 +14,12 @@ struct HomeExampleSegmentedControlView: View {
                 Text(title)
                     .fontWeight(Font.Weight.semibold)
                     // dropped (the value was not translated): .foregroundColor(titleColor)
-                    .onTapGesture { if index != selectedIndex { onSelectedIndexChange(index) } }
                     .padding(.leading, 2)
                     .padding(.top, 6)
                     .padding(.trailing, 2)
                     .padding(.bottom, 6)
+                    .contentShape(Rectangle())
+                    .onTapGesture { if index != selectedIndex { onSelectedIndexChange(index) } }
                     .font(.system(size: 11))
             }
         }

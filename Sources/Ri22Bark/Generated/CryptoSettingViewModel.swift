@@ -3,7 +3,7 @@ import Combine
 import RxRelay
 import RxSwift
 
-/// Translated by OneNative from the Kotlin ViewModel `CryptoSettingViewModel` (app\src\main\java\com\onenative\barksrc\screens\CryptoSettingViewModel.kt).
+/// Translated by OneNative from the Kotlin ViewModel `CryptoSettingViewModel` (app/src/main/java/com/onenative/bark/screens/CryptoSettingViewModel.kt).
 final class CryptoSettingViewModel: ObservableObject {
     let dependencies: Dependencies
 

@@ -7,12 +7,6 @@ struct MessageSettingsViewControllerScreenView: View {
     @State var disposeBag = DisposeBag()
     @StateObject var viewModel = MessageSettingsViewModel.make()
     @State var snackbar = SnackbarHostState()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val scope = rememberCoroutineScope()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `scope` are at least declared; replace its type and add the real logic manually.
-    var scope: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val uriHandler = LocalUriHandler.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `uriHandler` are at least declared; replace its type and add the real logic manually.
-    var uriHandler: Any?
-    // ONENATIVE-REVIEW (confidence: low): Local value `val focusManager = LocalFocusManager.current` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `focusManager` are at least declared; replace its type and add the real logic manually.
-    var focusManager: Any?
     @State var tableViewSelected = PublishRelay<Any?>()
     @State var backupOrRestoreActionRelay = PublishRelay<BackupOrRestoreActionEnum>()
     @State var headers: [String?] = []
@@ -40,7 +34,7 @@ struct MessageSettingsViewControllerScreenView: View {
                                     }
                                     let footer = sectionInfo?.footer
                                     if let footer, !footer.isEmpty {
-                                        tableViewSectionFooter_MessageSettingsViewControllerScreen(text: footer)
+                                        tableViewSectionFooter(text: footer)
                                     }
                                 }
                                 tableViewFooter()
@@ -102,7 +96,7 @@ struct MessageSettingsViewControllerScreenView: View {
         output.openUrl.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
         output.copyDeviceToken.drive(onNext: { deviceToken in
             Clipboard.text = deviceToken
-            Task { _ = await snackbar.showSnackbar("Copy".localized) }
+            Task { await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         // left out (a Kotlin form the Swift translation does not write): output.exportData.drive(onNext: { data in
         await Task.yield()

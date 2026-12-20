@@ -140,7 +140,7 @@ final class ServerManager: Hashable {
     }
 
     // from ServerManager.register
-    func register(_ server: Server, _ deviceToken: String) -> Observable<Result<String, ApiError>> {
+    func register(_ server: Server, _ deviceToken: String) -> Observable<Result<String, Error>> {
         fatalError("Port from Swift: register")
     }
 

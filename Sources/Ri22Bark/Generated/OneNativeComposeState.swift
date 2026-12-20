@@ -57,13 +57,13 @@ final class LazyListState: ObservableObject {
         self.firstVisibleItemScrollOffset = firstVisibleItemScrollOffset
     }
 
-    func scrollToItem(_ index: Int, _ scrollOffset: Int = 0) async {
+    func scrollToItem(_ index: Int, _ scrollOffset: Int = 0) {
         firstVisibleItemIndex = index
         firstVisibleItemScrollOffset = scrollOffset
     }
 
-    func animateScrollToItem(_ index: Int, _ scrollOffset: Int = 0) async {
-        await scrollToItem(index, scrollOffset)
+    func animateScrollToItem(_ index: Int, _ scrollOffset: Int = 0) {
+        scrollToItem(index, scrollOffset)
     }
 }
 
@@ -113,6 +113,14 @@ struct ModalNavigationDrawer<Drawer: View, Content: View>: View {
     let content: () -> Content
 
     init(drawerContent: @escaping () -> Drawer, drawerState: DrawerState, gesturesEnabled: Bool = true, @ViewBuilder content: @escaping () -> Content) {
+        self.drawerContent = drawerContent
+        self._drawerState = ObservedObject(wrappedValue: drawerState)
+        self.gesturesEnabled = gesturesEnabled
+        self.content = content
+    }
+
+    /// The order a call is written in when the arguments are named (`drawerState = s, drawerContent = { }`).
+    init(drawerState: DrawerState, gesturesEnabled: Bool = true, drawerContent: @escaping () -> Drawer, @ViewBuilder content: @escaping () -> Content) {
         self.drawerContent = drawerContent
         self._drawerState = ObservedObject(wrappedValue: drawerState)
         self.gesturesEnabled = gesturesEnabled
@@ -191,6 +199,13 @@ final class SnackbarHostState: ObservableObject {
 
     init() {}
 
+    /// Compose's named form (`showSnackbar(message = m, actionLabel = a)`).
+    @discardableResult
+    func showSnackbar(message: String, actionLabel: String? = nil) async -> SnackbarResult {
+        await showSnackbar(message, actionLabel: actionLabel)
+    }
+
+    @discardableResult
     func showSnackbar(_ message: String, actionLabel: String? = nil) async -> SnackbarResult {
         current?.finish(.Dismissed)
         return await withCheckedContinuation { continuation in

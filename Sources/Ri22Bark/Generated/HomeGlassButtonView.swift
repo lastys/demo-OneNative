@@ -1,8 +1,6 @@
 import SwiftUI
 
 struct HomeGlassButtonView: View {
-    // ONENATIVE-REVIEW (confidence: low): Local value `val interaction = remember { MutableInteractionSource() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `interaction` are at least declared; replace its type and add the real logic manually.
-    var interaction: Any?
     // ONENATIVE-REVIEW (confidence: low): Local delegate `val pressed by interaction.collectIsPressedAsState()` was not translated as a real binding — only `by remember { mutableStateOf(...) }}` (or its mutableIntStateOf/mutableLongStateOf/mutableFloatStateOf/mutableDoubleStateOf primitive variants) state round-trips to @State — a placeholder property was declared below so this screen's existing references to `pressed` are at least declared; replace its type and add the real delegate logic manually.
     var pressed: Bool = false
     var title: String? = nil
@@ -33,7 +31,7 @@ struct HomeGlassButtonView: View {
                 .padding(.trailing, 14)
                 .padding(.bottom, 12)
         }
-            .opacity((!enabled ? 0.45 : (pressed ? 0.78 : 1)))
             .onTapGesture { if (enabled) { onClick() } }
+            .opacity((!enabled ? 0.45 : (pressed ? 0.78 : 1)))
     }
 }
