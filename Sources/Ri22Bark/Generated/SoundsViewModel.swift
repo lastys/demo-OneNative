@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import AVFoundation
 import RxDataSources
 import RxSwift
 
@@ -12,11 +13,8 @@ final class SoundsViewModel: ObservableObject {
     }
 
     func getSounds(_ urls: [URL]) -> [SoundItem] {
-        // declined (no iOS form): `AVURLAsset` has no iOS counterpart. The Swift that was here:
-        // let urls = urls.sorted { u1, u2 in (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending ? -1 : (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending ? 1 : 0)) < 0 }
-        // return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
-        // 
-        fatalError("declined (no iOS form): AVURLAsset")
+        let urls = urls.sorted { u1, u2 in (u1.lastPathComponent.localizedStandardCompare(u2.lastPathComponent) == ComparisonResult.orderedAscending ? -1 : (u2.lastPathComponent.localizedStandardCompare(u1.lastPathComponent) == ComparisonResult.orderedAscending ? 1 : 0)) < 0 }
+        return urls.map { AVURLAsset(url: $0) }.map { SoundCellViewModel(model: $0) }.map { SoundItem.sound(model: $0) }
     }
 
     // TODO(OneNative): `getFilesInDirectory` was not translated — the member call `.mapNotNull(…)` on `List<String>` isn't in the supported subset. The Kotlin it came from:

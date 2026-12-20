@@ -58,6 +58,28 @@ struct AnnotatedString: Hashable, ExpressibleByStringLiteral {
     }
 }
 
+/// Kotlin's `IntRange` of a match (`it.range.first`, `it.range.last`, both inclusive), in characters (remaining-issues 55).
+struct OneNativeIntRange: Hashable {
+    var first: Int
+    var last: Int
+}
+
+/// A match of Kotlin's `Regex(pattern).findAll(text)`: its range and its text.
+struct OneNativeRegexMatch: Hashable {
+    var range: OneNativeIntRange
+    var value: String
+}
+
+/// `Regex(pattern).findAll(text)`, with each match's range in characters (what `AnnotatedString`'s spans count); a pattern that does not compile matches nothing.
+func oneNativeRegexMatches(_ pattern: String, in text: String) -> [OneNativeRegexMatch] {
+    guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+    return regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { match in
+        guard let range = Range(match.range, in: text), !range.isEmpty else { return nil }
+        let first = text.distance(from: text.startIndex, to: range.lowerBound)
+        return OneNativeRegexMatch(range: OneNativeIntRange(first: first, last: first + text[range].count - 1), value: String(text[range]))
+    }
+}
+
 extension Text {
     /// `Text(annotatedString)`.
     init(_ annotated: AnnotatedString) {

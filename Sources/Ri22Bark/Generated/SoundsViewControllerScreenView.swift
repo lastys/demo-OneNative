@@ -11,8 +11,7 @@ struct SoundsViewControllerScreenView: View {
     @State private var closeButtonTap = PublishRelay<Void>()
     @State private var tableViewSelected = PublishRelay<Any?>()
     @State private var tableViewDeleted = PublishRelay<Any?>()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val importSoundActionRelay = remember { PublishRelay<android.net.Uri>() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `importSoundActionRelay` are at least declared; replace its type and add the real logic manually.
-    var importSoundActionRelay: Any?
+    @State private var importSoundActionRelay = PublishRelay<URL>()
     @State private var currentSoundID: SystemSoundID = 0
     @State private var playingAudio: CFURL? = nil
     @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
@@ -83,8 +82,7 @@ struct SoundsViewControllerScreenView: View {
             Task { await snackbar.showSnackbar("Copy".localized) }
         }).disposed(by: disposeBag)
         output.playAction.drive(onNext: { url in
-            // declined (no iOS form): `AudioServicesDisposeSystemSoundID`
-            // AudioServicesDisposeSystemSoundID(currentSoundID)
+            AudioServicesDisposeSystemSoundID(currentSoundID)
             if (playingAudio == url) {
                 playingAudio = nil
                 currentSoundID = 0
@@ -92,17 +90,15 @@ struct SoundsViewControllerScreenView: View {
             }
             playingAudio = url
             var created: SystemSoundID = 0
-            // declined (no iOS form): `AudioServicesCreateSystemSoundID`
-            // AudioServicesCreateSystemSoundID(url as CFURL, &created)
+            AudioServicesCreateSystemSoundID(url as CFURL, &created)
             currentSoundID = created
-            // declined (no iOS form): `AudioServicesPlaySystemSoundWithCompletion`
-            // AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
-            // if (playingAudio == url) {
-            // AudioServicesDisposeSystemSoundID(currentSoundID)
-            // playingAudio = nil
-            // currentSoundID = 0
-            // }
-            // }
+            AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
+                if (playingAudio == url) {
+                    AudioServicesDisposeSystemSoundID(currentSoundID)
+                    playingAudio = nil
+                    currentSoundID = 0
+                }
+            }
         }).disposed(by: disposeBag)
         output.pickerFile.drive(onNext: {
             Task {

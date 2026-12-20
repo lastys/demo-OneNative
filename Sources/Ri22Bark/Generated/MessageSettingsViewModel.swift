@@ -32,7 +32,7 @@ final class MessageSettingsViewModel: ObservableObject {
             guard let messageObject else {
                 continue
             }
-            realm.insert(update: UpdatePolicy.modified, at: messageObject)
+            realm.add(messageObject, update: .modified)
         }
     })
     return ()
