@@ -1,33 +1,29 @@
 import Foundation
 import Combine
+import RxRelay
 
 /// Translated by OneNative from the Kotlin ViewModel `ServerListTableViewCellViewModel` (app/src/main/java/com/onenative/bark/screens/ServerListTableViewCellViewModel.kt).
 final class ServerListTableViewCellViewModel: ObservableObject {
     let server: Server
+    var name: BehaviorRelay<String>!
+    var key: BehaviorRelay<String>!
+    var state: BehaviorRelay<Bool?>!
 
     init(server: Server, state: Bool?) {
         self.server = server
+        self.name = BehaviorRelay<String>(value: { () -> String in
+            var serverName = URL(string: server.address)?.host ?? "Invalid Server"
+            do {
+                let name = server.name
+                if let name = name, !name.isEmpty {
+                    serverName = name + "\n" + serverName
+                }
+            }
+            return serverName
+        }())
+        self.key = BehaviorRelay<String>(value: !server.key.isEmpty ? server.key : "none")
+        self.state = BehaviorRelay<Bool?>(value: state)
     }
-
-    // TODO(OneNative): `name` was not translated — a property with no initializer
-
-    // TODO(OneNative): `key` was not translated — a property with no initializer
-
-    // TODO(OneNative): `state` was not translated — a property with no initializer
-
-    // TODO(OneNative): the Kotlin `init { }` block was not translated — `this.name`
-    //   this.name = BehaviorRelay<String>(value = run {
-    //               var serverName = urlOrNull(server.address)?.host ?: "Invalid Server"
-    //               run {
-    //                   val name = server.name
-    //                   if (name != null && !name.isEmpty()) {
-    //                       serverName = name + "\n" + serverName
-    //                   }
-    //               }
-    //               serverName
-    //           })
-    //           this.key = BehaviorRelay<String>(value = if (!server.key.isEmpty()) server.key else "none")
-    //           this.state = BehaviorRelay<Boolean?>(value = state)
 }
 
 extension ServerListTableViewCellViewModel {

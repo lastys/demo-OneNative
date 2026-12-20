@@ -15,7 +15,6 @@ struct CryptoSettingControllerScreenView: View {
     @State private var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
     @State private var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
     @State private var paddingField = DropDownFieldState(["pkcs7"])
-    // declined: @State private var keyTextFieldField = androidx.compose.ui.text.input.TextFieldValue(keyTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
     var navigate: (String) -> ()
 
@@ -53,16 +52,8 @@ struct CryptoSettingControllerScreenView: View {
                                 Text("Key")
                                     .foregroundColor(Color.accentColor)
                                     .font(.system(size: 12))
-                                // declined (no iOS form): `keyTextFieldField`
-                                // if keyTextFieldField.text != keyTextFieldText {
-                                // keyTextFieldField()
-                                // // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
-                                // // = androidx.compose.ui.text.input.TextFieldValue(keyTextFieldText.value, androidx.compose.ui.text.TextRange(keyTextFieldText.value.length))
-                                // EmptyView()
-                                // }
-                                // declined (no iOS form): `keyTextFieldField`
-                                // TextField(keyTextFieldPlaceholder, text: $keyTextFieldField)
-                                // .frame(maxWidth: .infinity)
+                                TextField(keyTextFieldPlaceholder, text: $keyTextFieldText)
+                                    .frame(maxWidth: .infinity)
                                     /* declined (no iOS form): .focusRequester(keyTextFieldFocus) */
                                 Button(action: { copyButtonTap.accept(()) }) {
                                     Text("copyExample".localized)

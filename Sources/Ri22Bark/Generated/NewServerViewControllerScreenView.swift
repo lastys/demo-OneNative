@@ -13,7 +13,6 @@ struct NewServerViewControllerScreenView: View {
     @State var doneButtonTap = PublishRelay<Void>()
     @State var scanButtonTap = PublishRelay<Void>()
     @State var viewDidAppearEvent = PublishRelay<Void>()
-    // declined: @State private var addressTextFieldField = androidx.compose.ui.text.input.TextFieldValue(addressTextFieldText) has no SwiftUI counterpart
     var onBack: () -> ()
     var navigate: (String) -> ()
 
@@ -23,17 +22,9 @@ struct NewServerViewControllerScreenView: View {
                 ZStack {
                     ScrollView(.vertical, showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 0) {
-                            // declined (no iOS form): `addressTextFieldField`
-                            // if addressTextFieldField.text != addressTextFieldText {
-                            // addressTextFieldField()
-                            // // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:
-                            // // = androidx.compose.ui.text.input.TextFieldValue(addressTextFieldText.value, androidx.compose.ui.text.TextRange(addressTextFieldText.value.length))
-                            // EmptyView()
-                            // }
-                            // declined (no iOS form): `addressTextFieldField`
-                            // TextField("ServerAddress".localized, text: $addressTextFieldField)
-                            // .frame(maxWidth: .infinity)
-                            // .padding(.top, 40)
+                            TextField("ServerAddress".localized, text: $addressTextFieldText)
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, 40)
                                 /* declined (no iOS form): .focusRequester(addressTextFieldFocus) */
                             Text("DeploymentDocuments".localized)
                                 .onTapGesture { noticeLabelTap.accept(())  }
