@@ -441,7 +441,7 @@ Start from the launcher: **ri-26 · A real SwiftUI app: Countries**, then **Coun
 
 | # | What to do | What you should see | Result | Notes |
 |---|---|---|---|---|
-| B | The Codemagic / GitHub Actions build. | The app builds (the framework Ri26Countries compiles in Swift 6 mode with the EnvironmentOverrides package). | | |
+| B | The Codemagic / GitHub Actions build. | The app builds (the framework Ri26Countries compiles in Swift 5 mode with the EnvironmentOverrides package). | | |
 | L1 | Open "Countries" (network on, for the flags). | A "Countries" title with a search field, an "Allow Push" button in the bar, a spinner, then the countries in alphabetical order (Afghanistan, Åland Islands, Albania, …). | | |
 | L2 | Type "uni" in the search field, then "zzz". | "uni" narrows the list to names containing it (United Kingdom, United States of America, Tanzania, …). "zzz" shows "No matches found". Clearing brings everything back. | | |
 | D1 | Clear the search, tap Afghanistan. | The flag at the top, "Basic Info" (AFG, the population, the capital Kabul), "Currencies" (the Afghan afghani), "Neighboring countries". | | |
