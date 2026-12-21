@@ -87,7 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun DetailRowScreen(leftLabel: String, rightLabel: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(max = (40).dp).padding(16.dp).fillMaxWidth()) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(max = (40).dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true).padding(16.dp).fillMaxWidth()) {
         Text(leftLabel, style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.weight(1f))
         Text(rightLabel, style = MaterialTheme.typography.bodyMedium)

@@ -89,7 +89,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun CountryCellScreen(country: DBModel_Country) {
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
 
-    Column(horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth().heightIn(max = (60).dp).padding(16.dp)) {
+    Column(horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth().heightIn(max = (60).dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true).padding(16.dp)) {
         Text(country.name(locale = locale), style = MaterialTheme.typography.headlineMedium)
         Text("Population ${country.population}", style = MaterialTheme.typography.labelMedium)
     }
