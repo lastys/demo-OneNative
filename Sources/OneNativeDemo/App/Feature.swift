@@ -55,5 +55,6 @@ extension Feature {
         .ri45AutoLayoutStacks,
         .ri50StoryboardSceneLibrary,
         .ri53ComposeAnimations,
+        .ri26Countries,
     ]
 }

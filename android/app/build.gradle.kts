@@ -52,6 +52,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime")
     implementation("androidx.compose.ui:ui")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")   // ri-26: the countries app reads JSON
     // ri-11: the converted Wikipedia screens use ConstraintLayout Compose; ri-12: Google's original layouts use ConstraintLayout (views).
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.2")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4") { exclude(group = "androidx.appcompat") }   // plain ConstraintLayout needs no AppCompat (and the offline cache has no AppCompat variant of activity)

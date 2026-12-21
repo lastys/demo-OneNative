@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str_2">%s</string>
+    <string name="lld">%d</string>
+    <string name="allow_push">プッシュ通知を許可する</string>
+    <string name="an_error_occured">エラーが発生しました</string>
+    <string name="basic_info">基本情報</string>
+    <string name="cancel_loading">読み込みをキャンセル</string>
+    <string name="canceled_by_user">ユーザーによってキャンセルされました</string>
+    <string name="capital">首都</string>
+    <string name="ri26_close">閉じる</string>
+    <string name="code">コード</string>
+    <string name="countries">国々</string>
+    <string name="currencies">通貨</string>
+    <string name="data_is_missing">データが不足しています</string>
+    <string name="neighboring_countries">隣接する国々</string>
+    <string name="no_matches_found">一致するものが見つかりません</string>
+    <string name="population">人口</string>
+    <string name="population_lld">人口 %d</string>
+    <string name="ri26_retry">再試行</string>
+    <string name="running_unit_tests">ユニットテストを実行中</string>
+    <string name="unable_to_load_image">画像を読み込めません</string>
+    <string name="there_is_an_issue_with_local_database">⚠️ ローカルデータベースに問題があります</string>
+</resources>

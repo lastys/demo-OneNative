@@ -1,6 +1,7 @@
 package com.onenative.demo
 
 import android.animation.ValueAnimator
+import com.onenative.ri26.screens.rootView as ri26RootView   // ri-26: the converted countries app's root view
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -94,6 +95,9 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     )
     "ri-23" -> listOf(
         AndroidEntry("RecyclerViewSimple", "The sample as it is: a RecyclerView of the 13 flower names read from the string-array, each row one TextView at 50 dp (no separators, no insets).") { com.onenative.ri23.Ri23RecyclerViewSimple() }
+    )
+    "ri-26" -> listOf(
+        AndroidEntry("Countries", "The Swift app as OneNative converted it to Kotlin and Compose: 250 countries (bundled data, the original backend is gone) saved in Room, search, details with a flag sheet and neighbours, Allow Push. The flags need the network.") { androidx.compose.runtime.remember { com.onenative.ri26.screens.AppDelegate() }.ri26RootView() }
     )
     "ri-24" -> listOf(
         AndroidEntry("Memos", "The sample's Room entity, DAO and ViewModel, unchanged, in a list with Add, Pin and Delete: what the iPhone's Memos does with OneNative's SwiftData.") { com.onenative.ri24.Ri24Memos() }

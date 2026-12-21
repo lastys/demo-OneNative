@@ -435,3 +435,20 @@ Start from the launcher: **ri-53 · Compose animations against the originals**. 
 | C1 | Put the iPhone and Android screens side by side (open both at the same moment). | The same movements at the same speeds. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw.
+## ri-26 · A real SwiftUI app: Countries (remaining-issues 26)
+
+Start from the launcher: **ri-26 · A real SwiftUI app: Countries**, then **Countries**. `Sources/Ri26Countries/Original/` is nalexn/clean-architecture-swiftui (MIT), unchanged except that the `@main` attribute of `Core/App.swift` is left out and that one line; it is the SwiftUI app OneNative converts to Android in remaining-issues 26 (0 compile errors, 0 stubs, 0 declined on the scoreboard). This run records how iOS really behaves; the Android demo app's ri-26 (OneNative's Kotlin and Compose for the same source) is compared with it. **The data is bundled**: restcountries.com, the original's backend, is gone (v2 and v3 answer "deprecated"; v5 needs an API key), so its list and details come from `Sources/Ri26Countries/Fixtures/` (250 countries, from mledoze/countries and the World Bank; `tools/ri26-fixtures.js`), served in the session the original builds (one line of `AppEnvironment.swift`). The flags still come from flagcdn.com, so they need the network. The app now needs **iOS 18** (the original's `@Entry` environment values), so the demo app's deployment target is 18. The original's app delegate is not wired here: "Allow Push" asks for the permission only.
+
+| # | What to do | What you should see | Result | Notes |
+|---|---|---|---|---|
+| B | The Codemagic / GitHub Actions build. | The app builds (the framework Ri26Countries compiles in Swift 6 mode with the EnvironmentOverrides package). | | |
+| L1 | Open "Countries" (network on, for the flags). | A "Countries" title with a search field, an "Allow Push" button in the bar, a spinner, then the countries in alphabetical order (Afghanistan, Åland Islands, Albania, …). | | |
+| L2 | Type "uni" in the search field, then "zzz". | "uni" narrows the list to names containing it (United Kingdom, United States of America, Tanzania, …). "zzz" shows "No matches found". Clearing brings everything back. | | |
+| D1 | Clear the search, tap Afghanistan. | The flag at the top, "Basic Info" (AFG, the population, the capital Kabul), "Currencies" (the Afghan afghani), "Neighboring countries". | | |
+| D2 | Tap the flag. | A sheet with the larger flag, the country's name as its title and a "Close" button. | | |
+| D3 | Tap "Close" (or swipe the sheet down). | The sheet is gone; the details are as they were. | | |
+| D4 | Tap the first neighbour (China?), then its first neighbour, then go back twice. | Each tap pushes that country's details; each back pops one, back to Afghanistan. | | |
+| P1 | Back to the list, tap "Allow Push". | iOS asks whether OneNative Demo may send notifications; afterwards the "Allow Push" button is gone. | | |
+| K1 | Close the app completely, airplane mode on, open the app and "Countries", open Afghanistan. | The list is there at once (SwiftData). Afghanistan's details open (bundled data); only the flag cannot load without the network. Airplane mode off afterwards. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

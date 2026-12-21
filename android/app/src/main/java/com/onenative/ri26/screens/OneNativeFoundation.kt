@@ -1,0 +1,14 @@
+package com.onenative.ri26.screens
+
+import java.text.Normalizer
+
+private fun String.foldedForSearch(): String = Normalizer.normalize(this, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+
+/** Swift's `localizedStandardContains`: the text contains [other], ignoring case and diacritics (remaining-issues 26). */
+fun String.localizedStandardContains(other: String): Boolean = foldedForSearch().contains(other.foldedForSearch())
+
+/** Swift's `Error.localizedDescription`: the message of the throwable (remaining-issues 26). */
+val Throwable.localizedDescription: String get() = localizedMessage ?: toString()
+
+/** Foundation's `Locale.identifier`: the locale as `en_US` (remaining-issues 26). */
+val java.util.Locale.identifier: String get() = toString()

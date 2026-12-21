@@ -2,7 +2,7 @@ name: OneNativeDemo
 options:
   bundleIdPrefix: com.onenative
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "18.0"
   createIntermediateGroups: true
 
 # ri-13: Bark's original group header uses SnapKit, as Bark does.
@@ -29,6 +29,10 @@ packages:
   SwiftyJSON:
     url: https://github.com/SwiftyJSON/SwiftyJSON
     exactVersion: 5.0.2
+  # ri-26: the original countries app reads the environment with EnvironmentOverrides, as it does.
+  EnvironmentOverrides:
+    url: https://github.com/nalexn/EnvironmentOverrides
+    exactVersion: 0.0.4
 
 targets:
   OneNativeDemo:
@@ -55,6 +59,7 @@ targets:
       - target: Ri29ModelsRoundTrip
       - target: Ri29TabsOriginal
       - target: Ri29TabsRoundTrip
+      - target: Ri26Countries
     info:
       path: Sources/OneNativeDemo/Info.plist
       properties:
@@ -313,6 +318,28 @@ targets:
         MARKETING_VERSION: "1.0"
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
+
+  # ri-26: nalexn/clean-architecture-swiftui, unchanged (the @main attribute of Core/App.swift aside), in a framework of its own: it declares Country, AppState, Store, Loadable, DIContainer and
+  # more, names other features use. It is written in Swift 6 mode, as its package is (tools 6.1), and needs iOS 18 for its @Entry environment values.
+  Ri26Countries:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri26Countries
+    dependencies:
+      - package: EnvironmentOverrides
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri26countries
+        PRODUCT_NAME: Ri26Countries
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
 
 schemes:
   OneNativeDemo:

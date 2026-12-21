@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str"></string>
+    <string name="str_2">%s</string>
+    <string name="lld">%d</string>
+    <string name="allow_push">Allow Push</string>
+    <string name="an_error_occured">An Error Occured</string>
+    <string name="basic_info">Basic Info</string>
+    <string name="cancel_loading">Cancel loading</string>
+    <string name="canceled_by_user">Canceled by user</string>
+    <string name="capital">Capital</string>
+    <string name="ri26_close">Close</string>
+    <string name="code">Code</string>
+    <string name="countries">Countries</string>
+    <string name="currencies">Currencies</string>
+    <string name="data_is_missing">Data is missing</string>
+    <string name="neighboring_countries">Neighboring countries</string>
+    <string name="no_matches_found">No matches found</string>
+    <string name="population">Population</string>
+    <string name="population_lld">Population %d</string>
+    <string name="ri26_retry">Retry</string>
+    <string name="running_unit_tests">Running unit tests</string>
+    <string name="unable_to_load_image">Unable to load image</string>
+    <string name="there_is_an_issue_with_local_database">⚠️ There is an issue with local database</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str_2">%s</string>
+    <string name="lld">%d</string>
+    <string name="allow_push">Push-Benachrichtigungen erlauben</string>
+    <string name="an_error_occured">Ein Fehler ist aufgetreten</string>
+    <string name="basic_info">Grundlegende Informationen</string>
+    <string name="cancel_loading">Laden abbrechen</string>
+    <string name="canceled_by_user">Vom Benutzer abgebrochen</string>
+    <string name="capital">Hauptstadt</string>
+    <string name="ri26_close">Schließen</string>
+    <string name="code">Code</string>
+    <string name="countries">Länder</string>
+    <string name="currencies">Währungen</string>
+    <string name="data_is_missing">Daten fehlen</string>
+    <string name="neighboring_countries">Nachbarländer</string>
+    <string name="no_matches_found">Keine Übereinstimmungen gefunden</string>
+    <string name="population">Bevölkerung</string>
+    <string name="population_lld">Bevölkerung %d</string>
+    <string name="ri26_retry">Erneut versuchen</string>
+    <string name="running_unit_tests">Führen von Unit-Tests</string>
+    <string name="unable_to_load_image">Bild kann nicht geladen werden</string>
+    <string name="there_is_an_issue_with_local_database">⚠️ Es gibt ein Problem mit der lokalen Datenbank</string>
+</resources>
