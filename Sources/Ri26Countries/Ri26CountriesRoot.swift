@@ -14,10 +14,22 @@ import SwiftUI
     let value = AppEnvironment.bootstrap()
 }
 
+/// The original learns that the app is in the foreground from its scene delegate (`sceneDidBecomeActive`, `sceneWillResignActive` set `appState.system.isActive`); `RootViewAppearance`
+/// blurs the whole app while that is false. The demo app has no such delegate, so the scene phase of this view does what the delegate does.
 public struct Ri26CountriesRoot: View {
+    @Environment(\.scenePhase) private var scenePhase
+
     public init() {}
 
     public var body: some View {
-        Ri26Environment.shared.value.rootView
+        let environment = Ri26Environment.shared.value
+        environment.rootView
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active {
+                    environment.systemEventsHandler.sceneDidBecomeActive()
+                } else {
+                    environment.systemEventsHandler.sceneWillResignActive()
+                }
+            }
     }
 }
