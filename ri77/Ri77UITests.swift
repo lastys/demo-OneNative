@@ -37,7 +37,7 @@ final class Ri77UITests: XCTestCase {
 
     /// The end of a break: the duration is set through the launch arguments (the app reads it from UserDefaults).
     func test2Notification() {
-        app.launchArguments = ["-break", "15"]
+        app.launchArguments = ["-Break", "15"]
         app.launch(); allowNotifications()
         tap("Break"); save("break-15s")
         XCUIDevice.shared.press(.home)
