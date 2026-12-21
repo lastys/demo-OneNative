@@ -1,0 +1,42 @@
+name: ri-77 Tomate run
+
+# remaining-issues 77: the original Tomate on an iPhone simulator, for the comparison with its conversion. Screens go to the log as a base64 tar too.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-77]
+    paths: ['ri77/**', '.github/workflows/ri77-tomate-run.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tomate at the converted commit
+        run: |
+          git init -q tomate && cd tomate
+          git remote add origin https://github.com/dasdom/Tomate
+          git fetch -q --depth 1 origin ad0b7a70b229725f59fd23dba1aa122520accda7
+          git checkout -q FETCH_HEAD
+      - name: The UI-test target
+        working-directory: tomate
+        run: |
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          ruby ../ri77/add-uitests.rb ../ri77/Ri77UITests.swift
+      - name: Run on an iPhone simulator
+        run: bash ri77/ios-run.sh "$PWD/tomate"
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          [ -d ri77-out ] || exit 0
+          echo "-----BEGIN RI77-----"; tar czf - ri77-out | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI77-----"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ri77-ios
+          path: ri77-out/
+          if-no-files-found: warn
