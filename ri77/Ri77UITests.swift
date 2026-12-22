@@ -20,8 +20,8 @@ final class Ri77UITests: XCTestCase {
     }
 
     private func allowNotifications() {
-        let allow = springboard.alerts.buttons["Allow"]
-        if allow.waitForExistence(timeout: 8) { allow.tap(); sleep(1) }
+        let allow = springboard.buttons["Allow"].firstMatch
+        if allow.waitForExistence(timeout: 8) { save("permission", springboard); allow.tap(); sleep(1); print("ri77: allowed") } else { print("ri77: no permission prompt") }
     }
 
     func test1Screens() {
@@ -41,8 +41,13 @@ final class Ri77UITests: XCTestCase {
         app.launch(); allowNotifications()
         tap("Break"); save("break-15s")
         XCUIDevice.shared.press(.home)
-        let banner = springboard.staticTexts["Time for Break is up!"].firstMatch
-        guard banner.waitForExistence(timeout: 40) else { print("ri77: no notification"); save("no-notification", springboard); return }
+        let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Time for Break is up'")).firstMatch
+        guard banner.waitForExistence(timeout: 40) else {
+            print("ri77: no banner"); save("no-banner", springboard)
+            let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.0))
+            top.press(forDuration: 0.1, thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.8)))
+            sleep(2); save("notification-centre", springboard); return
+        }
         save("notification", springboard)
         banner.press(forDuration: 1.5); sleep(1); save("notification-actions", springboard)
         let work = springboard.buttons["Start Work"].firstMatch
