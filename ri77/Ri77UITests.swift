@@ -35,24 +35,32 @@ final class Ri77UITests: XCTestCase {
         tap("Break"); save("break")
     }
 
-    /// The end of a break: the duration is set through the launch arguments (the app reads it from UserDefaults).
-    func test2Notification() {
-        app.launchArguments = ["-Break", "15"]
+    /// The end of a break, with the app in the background: the duration is set through the launch arguments (the app reads it from UserDefaults).
+    /// Long enough for a slow simulator to be on the home screen by then: iOS shows nothing while the app is in front (it has no willPresent).
+    func test2Notification() { endOfBreak("background", terminate: false) }
+
+    /// The same with the app closed: the notification is the system's by then, and its button starts the app.
+    func test3NotificationAppClosed() { endOfBreak("closed", terminate: true) }
+
+    private func endOfBreak(_ name: String, terminate: Bool) {
+        app.launchArguments = ["-Break", "45"]
         app.launch(); allowNotifications()
-        tap("Break"); save("break-15s")
+        tap("Break")
         XCUIDevice.shared.press(.home)
+        if terminate { sleep(2); app.terminate() }
+        print("ri77: \(name): app state \(app.state.rawValue)")
         let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Time for Break is up'")).firstMatch
-        guard banner.waitForExistence(timeout: 40) else {
-            print("ri77: no banner"); save("no-banner", springboard)
+        guard banner.waitForExistence(timeout: 70) else {
+            print("ri77: \(name): no banner"); save("\(name)-no-banner", springboard)
             let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.0))
             top.press(forDuration: 0.1, thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.8)))
-            sleep(2); save("notification-centre", springboard); return
+            sleep(2); save("\(name)-centre", springboard); return
         }
-        save("notification", springboard)
-        banner.press(forDuration: 1.5); sleep(1); save("notification-actions", springboard)
+        print("ri77: \(name): banner")
+        banner.press(forDuration: 1.5); sleep(1); save("\(name)-actions", springboard)
         let work = springboard.buttons["Start Work"].firstMatch
-        guard work.waitForExistence(timeout: 5) else { print("ri77: no Start Work"); return }
-        work.tap(); sleep(2); save("after-start-work-home", springboard)
-        app.activate(); sleep(1); save("after-start-work")
+        guard work.waitForExistence(timeout: 5) else { print("ri77: \(name): no Start Work"); return }
+        work.tap(); sleep(2); save("\(name)-after-home", springboard)
+        app.activate(); sleep(1); save("\(name)-after-start-work")
     }
 }
