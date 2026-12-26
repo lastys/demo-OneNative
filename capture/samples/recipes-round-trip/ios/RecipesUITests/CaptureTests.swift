@@ -5,7 +5,8 @@ import XCTest
 final class RecipesCaptureTests: XCTestCase {
     private let screens: [String] = [
         "BoxesViewScreen",
-        "RecipesViewScreen"
+        "RecipesViewScreen",
+        "ShopViewScreen"
     ]
 
     override func setUp() {
@@ -72,6 +73,17 @@ final class RecipesCaptureTests: XCTestCase {
         app.staticTexts["Boxes"].firstMatch.tap()
         try picture("tap-5-boxes")
         XCTAssertTrue(app.staticTexts["120 x 60"].waitForExistence(timeout: 5), "the boxes: \(texts())")
+
+        app.navigationBars.buttons.firstMatch.tap()
+        app.staticTexts["Shop"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Banana"].waitForExistence(timeout: 5), "the shop: \(texts())")
+        try picture("tap-6-shop")
+        let buy = app.buttons["Buy"].firstMatch
+        XCTAssertTrue(buy.isHittable, "Buy is not on the screen")
+        if buy.isHittable { buy.tap() }
+        app.swipeUp()
+        try picture("tap-7-shop-end")
+        XCTAssertTrue(buy.isHittable, "Buy scrolled away")
     }
 
     // Not `.cell`: every row of a SwiftUI List is a cell, with a tap action or without one (remaining-issues 41); a row the user can tap

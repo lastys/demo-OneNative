@@ -95,7 +95,7 @@ fun RecipeViewScreen(recipe: Recipe) {
         Text(recipe.price.formatted(OneNativeNumberStyle.currency("USD").fraction(2, 2)))
         Text(amount.formatted(OneNativeNumberStyle.percent()))
         OneNativeNumberField(value = amount, onValueChange = { amount = it }, format = OneNativeNumberStyle.number().fraction(0, 2), label = { Text("Amount") })
-        OneNativeGeometryReader { proxy ->
+        OneNativeGeometryReader(modifier = Modifier.weight(1f)) { proxy ->
             Text("Wide", modifier = Modifier.position(x = proxy.localFrame.midX, y = proxy.globalFrame.midY))
         }
         TextButton(onClick = { OneNativeHaptics.notification("success") }) {

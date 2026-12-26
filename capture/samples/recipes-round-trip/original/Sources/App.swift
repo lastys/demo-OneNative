@@ -56,6 +56,9 @@ struct RecipesView: View {
                 NavigationLink(destination: BoxesView()) {
                     Text("Boxes")
                 }
+                NavigationLink(destination: ShopView()) {
+                    Text("Shop")
+                }
             }
             .navigationTitle(title)
             .navigationBarItems(trailing: Button("Sort") {
@@ -115,5 +118,36 @@ struct BoxesView: View {
             .padding(.horizontal, 24)
         }
         .padding()
+    }
+}
+
+struct ShopView: View {
+    let fruits = ["Apple", "Banana", "Cherry"]
+    @State private var bought = false
+
+    var body: some View {
+        VStack {
+            List {
+                Section("Fruit") {
+                    ForEach(fruits, id: \.self) { fruit in
+                        Text(fruit)
+                    }
+                }
+                Section {
+                    Toggle("Organic only", isOn: $bought)
+                    Text("Delivered")
+                } header: {
+                    Text("Order")
+                } footer: {
+                    Text("Prices are per kilo")
+                }
+                Section("Numbers") {
+                    ForEach(1..<21) { number in
+                        Text("Row \(number)")
+                    }
+                }
+            }
+            Button("Buy") { bought = true }
+        }
     }
 }

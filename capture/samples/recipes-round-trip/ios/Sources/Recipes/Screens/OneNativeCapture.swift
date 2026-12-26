@@ -12,6 +12,7 @@ enum OneNativeCapture {
         switch name {
         case "BoxesViewScreen": return AnyView(BoxesViewScreenView())
         case "RecipesViewScreen": return AnyView(RecipesViewScreenView())
+        case "ShopViewScreen": return AnyView(ShopViewScreenView())
         default: return nil
         }
     }

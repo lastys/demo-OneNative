@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0000000000000000000000BB"
+               BlueprintIdentifier = "0000000000000000000000BD"
                BuildableName = "Recipes.app"
                BlueprintName = "Recipes"
                ReferencedContainer = "container:Recipes.xcodeproj">
@@ -28,7 +28,7 @@
       buildForAnalyzing = "NO">
       <BuildableReference
          BuildableIdentifier = "primary"
-         BlueprintIdentifier = "0000000000000000000000C9"
+         BlueprintIdentifier = "0000000000000000000000CB"
          BuildableName = "RecipesUITests.xctest"
          BlueprintName = "RecipesUITests"
          ReferencedContainer = "container:Recipes.xcodeproj">
@@ -46,7 +46,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0000000000000000000000C9"
+               BlueprintIdentifier = "0000000000000000000000CB"
                BuildableName = "RecipesUITests.xctest"
                BlueprintName = "RecipesUITests"
                ReferencedContainer = "container:Recipes.xcodeproj">
@@ -59,7 +59,7 @@
       <BuildableProductRunnable>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0000000000000000000000BB"
+            BlueprintIdentifier = "0000000000000000000000BD"
             BuildableName = "Recipes.app"
             BlueprintName = "Recipes"
             ReferencedContainer = "container:Recipes.xcodeproj">

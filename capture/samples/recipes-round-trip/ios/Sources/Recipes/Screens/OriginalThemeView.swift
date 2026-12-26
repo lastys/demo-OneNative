@@ -8,5 +8,6 @@ struct OriginalThemeView<Content: View>: View {
 
     var body: some View {
         let systemBackground = darkTheme ? Color.black : Color.white
+        content()
     }
 }

@@ -156,6 +156,13 @@ fun RecipesViewScreen() {
                                             Icon(imageVector = Icons.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                                         }
                                     }
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                    TextButton(onClick = { navController.navigate("shopView") }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth()) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                            Text("Shop", modifier = Modifier.weight(1f))
+                                            Icon(imageVector = Icons.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -207,6 +214,28 @@ fun RecipesViewScreen() {
             ) { innerPadding ->
                 Box(modifier = Modifier.padding(innerPadding).fillMaxSize(), contentAlignment = Alignment.Center) {
                     BoxesViewScreen()
+                }
+            }
+        }
+        composable("shopView") {
+            val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+            Scaffold(
+                topBar = {
+                    CenterAlignedTopAppBar(
+                        title = { Text("") },
+                        navigationIcon = {
+                            TextButton(onClick = { backDispatcher?.onBackPressed() }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Icon(imageVector = Icons.Default.KeyboardArrowLeft, contentDescription = null)
+                                Text(LocalOneNativeBackLabel.current)
+                            }
+                        },
+                        actions = {
+                        }
+                    )
+                }
+            ) { innerPadding ->
+                Box(modifier = Modifier.padding(innerPadding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    ShopViewScreen()
                 }
             }
         }

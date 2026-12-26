@@ -2,3 +2,4 @@
 RecipesViewScreen com.onenative.original/.MainActivity
 BoxesViewScreen com.onenative.original/.BoxesActivity
 RecipeViewScreen com.onenative.original/.RecipeActivity
+ShopViewScreen com.onenative.original/.ShopActivity

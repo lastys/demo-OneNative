@@ -10,5 +10,6 @@
         </activity>
         <activity android:name=".BoxesActivity" android:exported="true" />
         <activity android:name=".RecipeActivity" android:exported="true" />
+        <activity android:name=".ShopActivity" android:exported="true" />
     </application>
 </manifest>

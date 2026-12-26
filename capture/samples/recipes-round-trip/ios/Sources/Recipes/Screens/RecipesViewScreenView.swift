@@ -13,28 +13,11 @@ struct RecipesViewScreenView: View {
             ZStack(alignment: .top) {
                 List {
                     Group {
-                        VStack(alignment: .leading, spacing: 0) {
-                            ForEach(cheapest, id: \.self) { recipe in
-                                Button(action: { selectedRecipe = recipe; navigationPath.append(RecipesViewScreenRoute.recipeView) }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        Text(recipe.title)
-                                            .foregroundColor(Color.brandGold)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                        Image(systemName: "chevron.right")
-                                            .frame(width: 16, height: 16)
-                                    }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.horizontal, 18)
-                                    .padding(.vertical, 14)
-                                    .buttonStyle(.plain)
-                            }
-                            Divider()
-                                .foregroundColor(Color(.separator))
-                            Button(action: { navigationPath.append(RecipesViewScreenRoute.boxesView) }) {
+                        ForEach(cheapest, id: \.self) { recipe in
+                            Button(action: { selectedRecipe = recipe; navigationPath.append(RecipesViewScreenRoute.recipeView) }) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    Text("Boxes")
+                                    Text(recipe.title)
+                                        .foregroundColor(Color.brandGold)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                     Image(systemName: "chevron.right")
                                         .frame(width: 16, height: 16)
@@ -46,16 +29,36 @@ struct RecipesViewScreenView: View {
                                 .padding(.vertical, 14)
                                 .buttonStyle(.plain)
                         }
+                        Button(action: { navigationPath.append(RecipesViewScreenRoute.boxesView) }) {
+                            HStack(alignment: .center, spacing: 0) {
+                                Text("Boxes")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Image(systemName: "chevron.right")
+                                    .frame(width: 16, height: 16)
+                            }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                            .frame(maxWidth: .infinity)
                             .padding(.horizontal, 18)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color(.systemBackground))
-                            .clipShape(RoundedRectangle(cornerRadius: 18))
+                            .padding(.vertical, 14)
+                            .buttonStyle(.plain)
+                        Button(action: { navigationPath.append(RecipesViewScreenRoute.shopView) }) {
+                            HStack(alignment: .center, spacing: 0) {
+                                Text("Shop")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Image(systemName: "chevron.right")
+                                    .frame(width: 16, height: 16)
+                            }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 14)
+                            .buttonStyle(.plain)
                     }
                     .listRowInsets(EdgeInsets())
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
                 }
-                .listStyle(.plain)
+                .listStyle(.insetGrouped)
                 Color.clear.frame(width: 0, height: 0)
                     .actionSheet(isPresented: $isSorting) {
                         ActionSheet.sorts { sort = $0 }
@@ -78,6 +81,9 @@ struct RecipesViewScreenView: View {
                 case .boxesView:
                     BoxesViewScreenView()
                         .navigationBarTitleDisplayMode(.inline)
+                case .shopView:
+                    ShopViewScreenView()
+                        .navigationBarTitleDisplayMode(.inline)
                 }
             }
         }
@@ -95,4 +101,5 @@ struct RecipesViewScreenView: View {
 enum RecipesViewScreenRoute: Hashable {
     case recipeView
     case boxesView
+    case shopView
 }
