@@ -5,10 +5,9 @@ Screens converted: **7**
 
 ## Deployment target
 
-`IPHONEOS_DEPLOYMENT_TARGET = 17.0`.
+`IPHONEOS_DEPLOYMENT_TARGET = 16.0`.
 
 - The source declares `minSdk = 24`, which maps to iOS 10 by release year; `IPHONEOS_DEPLOYMENT_TARGET` stays at the 16.0 default.
-- `IPHONEOS_DEPLOYMENT_TARGET` raised from 16.0 to 17.0: the generated code uses the two-parameter `.onChange` closure, which needs iOS 17.
 - `DEVELOPMENT_TEAM` is not set because the source project declares none: choose a Team under Signing & Capabilities in Xcode before a device or CI build.
 
 ## BoxesViewScreen  _(from `app/src/main/java/com/onenative/original/screens/BoxesViewScreen.kt`)_
@@ -28,7 +27,7 @@ Generated: `BoxesViewScreenView.swift`
 
 Generated: `RecipesViewScreenView.swift`
 
-- **[Medium]** NavHost back stack -> @SceneStorage path restoration — Navigation Compose restores the back stack after process death by itself; SwiftUI does not, so the path of this stack was persisted in a `@SceneStorage` Data? (navigationPathData), restored in `.onAppear` while the stack is still empty and saved in `.onChange`, and `RecipesViewScreenRoute` became `Codable`. A route enum case added later must keep Codable payloads; the `.onChange(of:) { _, newValue in }` form needs iOS 17. Pass `--no-state-restoration` to leave the stack unrestored.
+- **[Medium]** navigation state not restored — The Android NavHost restored its back stack after the app was killed in the background (Navigation Compose saves it by default), but the NavigationStack for `RecipesViewScreenRoute` is not restored on iOS: a destination reads `selectedRecipe!`, a state of the root screen that is not kept, so a restored path would close the app. After a relaunch the app opens on the root screen; make the payload Codable and persist the path in a `@SceneStorage` Data? by hand to match Android.
 - **[Medium]** recipes initial value — Swift has no `listOf(...)`/`arrayOf(...)` collection syntax — rewrote Kotlin's factory call to a bracket array literal `[e1, e2, ...]`; verify the element type is inferred correctly.
 - **[Medium]** NavHost -> NavigationStack — Compose's NavHost route graph was translated into a NavigationStack with a generated Route enum and one .navigationDestination(for:) case per composable("...") route — verify the graph shape (start route, nesting) matches; navigate()/popBackStack() calls are reported separately.
 - **[Medium]** Scaffold(topBar = TopAppBar) -> NavigationStack + .navigationTitle/.toolbar — Compose's Scaffold with a top TopAppBar (this tool's own forward-direction shape for a NavigationStack with .navigationTitle/.toolbar) was rewritten back to SwiftUI's real .navigationTitle/.toolbar { ToolbarItem(placement:) { ... } } — verify each toolbar item's icon/action and the title's styling; multiple original leading/trailing items were bucketed into ONE ToolbarItem per placement each, matching the forward direction's own bucketing.

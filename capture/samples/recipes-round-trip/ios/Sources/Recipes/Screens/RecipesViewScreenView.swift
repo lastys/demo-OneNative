@@ -2,7 +2,6 @@ import SwiftUI
 
 struct RecipesViewScreenView: View {
     @State private var navigationPath = NavigationPath()
-    @SceneStorage("RecipesViewScreen.navigationPath") private var navigationPathData: Data?
     @State private var recipes = [Recipe(id: 1, title: "Bread", cookedAt: Date(timeIntervalSince1970: 1700000000), price: 3.5), Recipe(id: 2, title: "Apple pie", cookedAt: Date(timeIntervalSince1970: 1710000000), price: 12.0), Recipe(id: 3, title: "Curry", cookedAt: Date(timeIntervalSince1970: 1720000000), price: 8.25)]
     @State private var sort = RecipeSort.byTitle
     @State private var isSorting = false
@@ -70,22 +69,16 @@ struct RecipesViewScreenView: View {
 }
     .buttonStyle(.plain)
  } })
-        }
-        .navigationDestination(for: RecipesViewScreenRoute.self) { route in
-            switch route {
-            case .recipeView:
-                RecipeViewScreenView(recipe: selectedRecipe!)
-                    .navigationBarTitleDisplayMode(.inline)
-            case .boxesView:
-                BoxesViewScreenView()
-                    .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: RecipesViewScreenRoute.self) { route in
+                switch route {
+                case .recipeView:
+                    RecipeViewScreenView(recipe: selectedRecipe!)
+                        .navigationBarTitleDisplayMode(.inline)
+                case .boxesView:
+                    BoxesViewScreenView()
+                        .navigationBarTitleDisplayMode(.inline)
+                }
             }
-        }
-        .onAppear {
-            if navigationPath.isEmpty, let saved = navigationPathData, let representation = try? JSONDecoder().decode(NavigationPath.CodableRepresentation.self, from: saved) { navigationPath = NavigationPath(representation) }
-        }
-        .onChange(of: navigationPath) { _, newValue in
-            navigationPathData = newValue.codable.flatMap { try? JSONEncoder().encode($0) }
         }
     }
 
@@ -98,7 +91,7 @@ struct RecipesViewScreenView: View {
     }
 }
 
-enum RecipesViewScreenRoute: Hashable, Codable {
+enum RecipesViewScreenRoute: Hashable {
     case recipeView
     case boxesView
 }
