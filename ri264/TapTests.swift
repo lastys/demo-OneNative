@@ -49,9 +49,14 @@ final class Ri264TapTests: XCTestCase {
         see("film Alien")
         app.buttons["open sheet"].firstMatch.tap()
         see("in sheet")
-        app.staticTexts["film Sheet"].firstMatch.tap()
+        shot("tap-2-sheet")
+        let link = app.buttons["film Sheet"].firstMatch
+        print("RI264 in the sheet, buttons: \(app.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | ")); texts: \(app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | "))")
+        (link.exists ? link : app.staticTexts["film Sheet"].firstMatch).tap()
         see("detail Sheet")
         gone("in sheet")
-        shot("tap-2-sheet")
+        shot("tap-3-sheet-detail")
+        back()
+        see("in sheet")
     }
 }
