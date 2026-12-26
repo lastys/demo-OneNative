@@ -1,0 +1,41 @@
+name: ri-299 iOS run
+
+# OneNative remaining-issues 299: a small app and the Swift generated from it, side by side on an iPhone simulator (ri299/README.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-299]
+    paths: ['ri299/**', '.github/workflows/ri299-ios-run.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [original, generated]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the app together
+        run: |
+          mkdir -p sample/${{ matrix.app }} && cp -R ri299/ios sample/${{ matrix.app }}/ios
+          cp ri299/CaptureTests.swift sample/${{ matrix.app }}/ios/Be299UITests/CaptureTests.swift
+          if [ "${{ matrix.app }}" = original ]; then
+            find sample/original/ios/Sources -name '*.swift' | while read -r f; do echo 'import SwiftUI' > "$f"; done
+            cp ri299/original/App.swift sample/original/ios/Sources/Be299/Be299App.swift
+          fi
+      - name: Build and test on the iPhone simulator
+        run: bash capture/scripts/ios-capture.sh sample/${{ matrix.app }}
+      - name: What was seen
+        if: always()
+        run: |
+          d=captures/${{ matrix.app }}
+          grep -hE "^RI299|error:|Test Case .*(passed|failed)|\*\* " $d/logs/xcodebuild-test.log | uniq | head -250 || true
+          if [ -d $d/ios ]; then
+            for f in $d/ios/*.png; do sips -Z 1100 "$f" >/dev/null; done
+            echo "-----BEGIN CAPTURES-----"; tar czf - $d/ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          fi
