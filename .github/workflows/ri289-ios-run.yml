@@ -1,0 +1,32 @@
+name: ri-289 iOS run
+
+# OneNative remaining-issues 289: the generated Swift of a small app on an iPhone simulator, every button tapped (ri289/README.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-289]
+    paths: ['ri289/**', '.github/workflows/ri289-ios-run.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the taps to the UI tests
+        run: |
+          mkdir -p sample/j1 && cp -R ri289/ios sample/j1/ios
+          cat ri289/TapTests.swift >> "$(ls -d sample/j1/ios/*UITests)/CaptureTests.swift"
+      - name: Build and test on the iPhone simulator
+        run: bash capture/scripts/ios-capture.sh sample/j1
+      - name: What was seen
+        if: always()
+        run: |
+          grep -hE "^RI289|error:|Test Case .*(passed|failed)|\*\* " captures/j1/logs/xcodebuild-test.log | sort -u | head -80 || true
+          if [ -d captures/j1/ios ]; then
+            for f in captures/j1/ios/*.png; do sips -Z 1100 "$f" >/dev/null; done
+            echo "-----BEGIN CAPTURES-----"; tar czf - captures/j1/ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          fi
