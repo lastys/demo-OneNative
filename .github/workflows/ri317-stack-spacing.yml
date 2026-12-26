@@ -1,0 +1,25 @@
+name: Stack spacing (ri-317)
+# OneNative remaining-issues 317: prints the space SwiftUI's stacks put between two views by themselves, measured on an iPhone simulator.
+on:
+  push:
+    branches: [ri-317]
+jobs:
+  measure:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir -p Probe.app
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator ri317/Probe.swift -o Probe.app/Probe
+          /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string com.onenative.probe" -c "Add :CFBundleExecutable string Probe" -c "Add :CFBundleName string Probe" -c "Add :CFBundlePackageType string APPL" -c "Add :CFBundleVersion string 1" -c "Add :CFBundleShortVersionString string 1" -c "Add :UILaunchScreen dict" -c "Add :MinimumOSVersion string 17.0" Probe.app/Info.plist
+          codesign -s - Probe.app
+      - name: Measure
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" Probe.app
+          xcrun simctl launch --console "$id" com.onenative.probe > out.txt 2>&1 & p=$!
+          for i in $(seq 240); do grep -q END317 out.txt && break; kill -0 $p 2>/dev/null || break; sleep 1; done
+          cat out.txt; grep -q END317 out.txt
