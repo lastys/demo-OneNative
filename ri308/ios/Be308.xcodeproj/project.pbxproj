@@ -1,0 +1,452 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000A4 /* Be308App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A3 /* Be308App.swift */; };
+		0000000000000000000000A6 /* CardViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A5 /* CardViewScreenView.swift */; };
+		0000000000000000000000A8 /* ControlsViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A7 /* ControlsViewScreenView.swift */; };
+		0000000000000000000000AA /* DetailViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A9 /* DetailViewScreenView.swift */; };
+		0000000000000000000000AC /* LinkRowScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AB /* LinkRowScreenView.swift */; };
+		0000000000000000000000AE /* LinksViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AD /* LinksViewScreenView.swift */; };
+		0000000000000000000000B0 /* MovieRowScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AF /* MovieRowScreenView.swift */; };
+		0000000000000000000000B2 /* PlainViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* PlainViewScreenView.swift */; };
+		0000000000000000000000B4 /* SwitchRowScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* SwitchRowScreenView.swift */; };
+		0000000000000000000000B6 /* TheAppRootViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B5 /* TheAppRootViewScreenView.swift */; };
+		0000000000000000000000B8 /* E308ThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B7 /* E308ThemeView.swift */; };
+		0000000000000000000000BA /* MovieRowScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B9 /* MovieRowScreen.swift */; };
+		0000000000000000000000BC /* MovieRowScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BB /* MovieRowScreenClasses.swift */; };
+		0000000000000000000000BE /* OneNativeCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BD /* OneNativeCapture.swift */; };
+		0000000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A1 /* Assets.xcassets */; };
+		0000000000000000000000D0 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CF /* CaptureTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000A0 /* Be308.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Be308.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000A3 /* Be308App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Be308App.swift; sourceTree = "<group>"; };
+		0000000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000A5 /* CardViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A7 /* ControlsViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A9 /* DetailViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AB /* LinkRowScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkRowScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AD /* LinksViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinksViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AF /* MovieRowScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRowScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B1 /* PlainViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlainViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* SwitchRowScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchRowScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B5 /* TheAppRootViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheAppRootViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B7 /* E308ThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E308ThemeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B9 /* MovieRowScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRowScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000BB /* MovieRowScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRowScreenClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000BD /* OneNativeCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeCapture.swift; sourceTree = "<group>"; };
+		0000000000000000000000CF /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		0000000000000000000000D1 /* Be308UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Be308UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		0000000000000000000000D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0000000000000000000000BF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0000000000000000000000C5;
+			remoteInfo = Be308;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		0000000000000000000000D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0000000000000000000000C5 /* Be308 */;
+			targetProxy = 0000000000000000000000D6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0000000000000000000000C0 = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C2 /* Sources */,
+				0000000000000000000000D2 /* Be308UITests */,
+				0000000000000000000000C1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C3 /* Be308 */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C3 /* Be308 */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* Be308App.swift */,
+				0000000000000000000000A1 /* Assets.xcassets */,
+				0000000000000000000000C4 /* Screens */,
+			);
+			path = Be308;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C4 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A5 /* CardViewScreenView.swift */,
+				0000000000000000000000A7 /* ControlsViewScreenView.swift */,
+				0000000000000000000000A9 /* DetailViewScreenView.swift */,
+				0000000000000000000000AB /* LinkRowScreenView.swift */,
+				0000000000000000000000AD /* LinksViewScreenView.swift */,
+				0000000000000000000000AF /* MovieRowScreenView.swift */,
+				0000000000000000000000B1 /* PlainViewScreenView.swift */,
+				0000000000000000000000B3 /* SwitchRowScreenView.swift */,
+				0000000000000000000000B5 /* TheAppRootViewScreenView.swift */,
+				0000000000000000000000B7 /* E308ThemeView.swift */,
+				0000000000000000000000B9 /* MovieRowScreen.swift */,
+				0000000000000000000000BB /* MovieRowScreenClasses.swift */,
+				0000000000000000000000BD /* OneNativeCapture.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A0 /* Be308.app */,
+				0000000000000000000000D1 /* Be308UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000D2 /* Be308UITests */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000CF /* CaptureTests.swift */,
+			);
+			path = Be308UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000C5 /* Be308 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000CC /* Build configuration list for PBXNativeTarget "Be308" */;
+			buildPhases = (
+				0000000000000000000000C6 /* Sources */,
+				0000000000000000000000C7 /* Frameworks */,
+				0000000000000000000000C8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Be308;
+			productName = Be308;
+			productReference = 0000000000000000000000A0 /* Be308.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0000000000000000000000D3 /* Be308UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000D8 /* Build configuration list for PBXNativeTarget "Be308UITests" */;
+			buildPhases = (
+				0000000000000000000000D4 /* Sources */,
+				0000000000000000000000D5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0000000000000000000000D7 /* PBXTargetDependency */,
+			);
+			name = Be308UITests;
+			productName = Be308UITests;
+			productReference = 0000000000000000000000D1 /* Be308UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0000000000000000000000BF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					0000000000000000000000C5 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					0000000000000000000000D3 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 0000000000000000000000C5;
+					};
+				};
+			};
+			buildConfigurationList = 0000000000000000000000C9 /* Build configuration list for PBXProject "Be308" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0000000000000000000000C0;
+			productRefGroup = 0000000000000000000000C1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0000000000000000000000C5 /* Be308 */,
+				0000000000000000000000D3 /* Be308UITests */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000C6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A4 /* Be308App.swift in Sources */,
+				0000000000000000000000A6 /* CardViewScreenView.swift in Sources */,
+				0000000000000000000000A8 /* ControlsViewScreenView.swift in Sources */,
+				0000000000000000000000AA /* DetailViewScreenView.swift in Sources */,
+				0000000000000000000000AC /* LinkRowScreenView.swift in Sources */,
+				0000000000000000000000AE /* LinksViewScreenView.swift in Sources */,
+				0000000000000000000000B0 /* MovieRowScreenView.swift in Sources */,
+				0000000000000000000000B2 /* PlainViewScreenView.swift in Sources */,
+				0000000000000000000000B4 /* SwitchRowScreenView.swift in Sources */,
+				0000000000000000000000B6 /* TheAppRootViewScreenView.swift in Sources */,
+				0000000000000000000000B8 /* E308ThemeView.swift in Sources */,
+				0000000000000000000000BA /* MovieRowScreen.swift in Sources */,
+				0000000000000000000000BC /* MovieRowScreenClasses.swift in Sources */,
+				0000000000000000000000BE /* OneNativeCapture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000D0 /* CaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000000000CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0000000000000000000000CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0000000000000000000000CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.be308;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0000000000000000000000CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.be308;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0000000000000000000000D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.be308.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Be308;
+			};
+			name = Debug;
+		};
+		0000000000000000000000DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.be308.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Be308;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		0000000000000000000000C9 /* Build configuration list for PBXProject "Be308" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000CA /* Debug */,
+				0000000000000000000000CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000CC /* Build configuration list for PBXNativeTarget "Be308" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000CD /* Debug */,
+				0000000000000000000000CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000D8 /* Build configuration list for PBXNativeTarget "Be308UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000D9 /* Debug */,
+				0000000000000000000000DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000000000BF /* Project object */;
+}

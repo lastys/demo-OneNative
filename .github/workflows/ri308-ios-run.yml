@@ -1,0 +1,43 @@
+name: ri-308 iOS run
+
+# OneNative remaining-issues 308: a small app and the Swift generated from it, side by side on an iPhone simulator (ri308/README.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-308]
+    paths: ['ri308/**', '.github/workflows/ri308-ios-run.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [original, generated]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the app together
+        run: |
+          mkdir -p sample/${{ matrix.app }} && cp -R ri308/ios sample/${{ matrix.app }}/ios
+          cp ri308/CaptureTests.swift sample/${{ matrix.app }}/ios/Be308UITests/CaptureTests.swift
+          if [ "${{ matrix.app }}" = original ]; then
+            find sample/original/ios/Sources -name '*.swift' | while read -r f; do echo 'import SwiftUI' > "$f"; done
+            cp ri308/original/App.swift sample/original/ios/Sources/Be308/Be308App.swift
+          fi
+      - name: Build and test on the iPhone simulator
+        run: bash capture/scripts/ios-capture.sh sample/${{ matrix.app }}
+      - name: What was seen
+        if: always()
+        run: |
+          d=captures/${{ matrix.app }}
+          grep -hE "^RI308|error:|Test Case .*(passed|failed)|\*\* " $d/logs/xcodebuild-test.log | uniq | head -250 || true
+          echo "== end of the log"; grep -vE "^\s*$|^    /|builtin-|^RI308" $d/logs/xcodebuild-test.log | tail -90 | cut -c1-400
+          for c in $d/logs/*.ips; do [ -f "$c" ] && { echo "== $c"; head -c 9000 "$c"; echo; }; done
+          if [ -d $d/ios ]; then
+            for f in $d/ios/*.png; do sips -Z 1100 "$f" >/dev/null; done
+            echo "-----BEGIN CAPTURES-----"; tar czf - $d/ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          fi
