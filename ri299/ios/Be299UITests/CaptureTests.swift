@@ -1,63 +1,46 @@
 import XCTest
 
-/// Ticket 18: one launch per screen; writes `<screen>.png` and `<screen>.tree.json` into `ONENATIVE_ARTIFACTS`
-/// (pass it to xcodebuild as `TEST_RUNNER_ONENATIVE_ARTIFACTS`).
-final class Be299CaptureTests: XCTestCase {
-    private let screens: [String] = [
-        "FormViewScreen",
-        "HomeViewScreen",
-        "PlainViewScreen",
-        "SecondViewScreen",
-        "TheAppRootViewScreen"
-    ]
+/// remaining-issues 299: the rows of the grouped lists, looked at in the original app and in the one that went to Android and back.
+final class Ri299Tests: XCTestCase {
+    private let app = XCUIApplication()
 
-    override func setUp() {
-        continueAfterFailure = true
-    }
-
-    func testCaptureEveryScreen() throws {
+    private func shot(_ name: String) {
         let directory = ProcessInfo.processInfo.environment["ONENATIVE_ARTIFACTS"] ?? NSTemporaryDirectory()
-        try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
-        for name in screens {
-            // One broken screen must not stop the rest: record the failure and go on.
-            do {
-                let app = XCUIApplication()
-                app.launchArguments = ["-OneNativeScreen", name]
-                app.launch()
-                XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15), "\(name) did not reach the foreground")
-                Thread.sleep(forTimeInterval: 1.5)
-                try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(directory)/\(name).png"))
-                let root = try app.snapshot()
-                // The application element's label is the app's name, not screen content (Android's tree has no such node).
-                var tree = Self.node(root, visible: root.frame)
-                tree["text"] = ""
-                let json = try JSONSerialization.data(withJSONObject: tree, options: [.prettyPrinted, .sortedKeys])
-                try json.write(to: URL(fileURLWithPath: "\(directory)/\(name).tree.json"))
-                app.terminate()
-            } catch {
-                XCTFail("\(name): \(error)")
-            }
+        try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(directory)/\(name).png"))
+        for text in app.staticTexts.allElementsBoundByIndex.prefix(40) where text.exists {
+            let f = text.frame
+            print("RI299 \(name): \"\(text.label)\" x \(Int(f.minX)) y \(Int(f.minY)) w \(Int(f.width)) h \(Int(f.height))")
         }
     }
 
-    // Not `.cell`: every row of a SwiftUI List is a cell, with a tap action or without one (remaining-issues 41); a row the user can tap
-    // shows as a button, as a clickable row does in uiautomator.
-    private static let tappableTypes: Set<XCUIElement.ElementType> = [
-        .button, .link, .switch, .toggle, .textField, .secureTextField, .searchField, .slider, .stepper, .segmentedControl, .tab, .menuItem,
-    ]
+    func testRows() {
+        continueAfterFailure = true
+        app.launch()
+        let found = app.staticTexts["a view"].firstMatch.waitForExistence(timeout: 20)
+        print("RI299 \(found ? "ok  " : "FAIL") a view")
+        XCTAssertTrue(found)
+        shot("1-home")
+        app.buttons["a button view"].firstMatch.tap()
+        app.swipeUp()
+        let count = app.staticTexts["count 1"].firstMatch.waitForExistence(timeout: 10)
+        print("RI299 \(count ? "ok  " : "FAIL") count 1")
+        XCTAssertTrue(count)
+        Thread.sleep(forTimeInterval: 1)
+        shot("2-home-end")
+    }
 
-    /// The neutral tree: visible text, whether it can be tapped, and the children, in accessibility order. Like `uiautomator dump`,
-    /// it keeps only what is on screen: a list's rows that are loaded but scrolled out of the window are left out.
-    private static func node(_ snapshot: XCUIElementSnapshot, visible: CGRect) -> [String: Any] {
-        let value = (snapshot.value as? String) ?? ""
-        let text = snapshot.label.isEmpty ? value : snapshot.label
-        // "type" (XCUIElement.ElementType's raw value) and "frame" (points) are for reading a capture; the parity gate ignores them.
-        return [
-            "text": text,
-            "tappable": tappableTypes.contains(snapshot.elementType),
-            "type": snapshot.elementType.rawValue,
-            "frame": [snapshot.frame.minX, snapshot.frame.minY, snapshot.frame.width, snapshot.frame.height],
-            "children": snapshot.children.filter { $0.frame.intersects(visible) }.map { node($0, visible: visible) },
-        ]
+    func testForm() { open("Form", "3-form") }
+    func testSecond() { open("Second", "4-second") }
+    func testPlain() { open("Plain", "5-plain") }
+
+    private func open(_ tab: String, _ name: String) {
+        continueAfterFailure = true
+        app.launch()
+        app.tabBars.buttons[tab].firstMatch.tap()
+        print("RI299 tapped \(tab)")
+        Thread.sleep(forTimeInterval: 1)
+        print("RI299 \(tab) state \(app.state.rawValue)")
+        shot(name)
     }
 }

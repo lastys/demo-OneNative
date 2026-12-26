@@ -28,10 +28,19 @@ final class Ri299Tests: XCTestCase {
         XCTAssertTrue(count)
         Thread.sleep(forTimeInterval: 1)
         shot("2-home-end")
-        for tab in ["Form", "Second"] {
-            app.tabBars.buttons[tab].firstMatch.tap()
-            Thread.sleep(forTimeInterval: 1)
-            shot(tab == "Form" ? "3-form" : "4-second")
-        }
+    }
+
+    func testForm() { open("Form", "3-form") }
+    func testSecond() { open("Second", "4-second") }
+    func testPlain() { open("Plain", "5-plain") }
+
+    private func open(_ tab: String, _ name: String) {
+        continueAfterFailure = true
+        app.launch()
+        app.tabBars.buttons[tab].firstMatch.tap()
+        print("RI299 tapped \(tab)")
+        Thread.sleep(forTimeInterval: 1)
+        print("RI299 \(tab) state \(app.state.rawValue)")
+        shot(name)
     }
 }

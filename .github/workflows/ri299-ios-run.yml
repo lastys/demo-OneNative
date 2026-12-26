@@ -35,6 +35,8 @@ jobs:
         run: |
           d=captures/${{ matrix.app }}
           grep -hE "^RI299|error:|Test Case .*(passed|failed)|\*\* " $d/logs/xcodebuild-test.log | uniq | head -250 || true
+          echo "== end of the log"; grep -vE "^\s*$|^    /|builtin-|^RI299" $d/logs/xcodebuild-test.log | tail -90 | cut -c1-400
+          for c in $d/logs/*.ips; do [ -f "$c" ] && { echo "== $c"; head -c 9000 "$c"; echo; }; done
           if [ -d $d/ios ]; then
             for f in $d/ios/*.png; do sips -Z 1100 "$f" >/dev/null; done
             echo "-----BEGIN CAPTURES-----"; tar czf - $d/ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
