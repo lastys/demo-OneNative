@@ -8,6 +8,7 @@ struct RecipesViewScreenView: View {
     @State private var selectedRecipe: Recipe? = nil
 
     var body: some View {
+        let _ = selectedRecipe   // the screen it opens reads it: SwiftUI passes on only what the body reads
         NavigationStack(path: $navigationPath) {
             ZStack(alignment: .top) {
                 List {

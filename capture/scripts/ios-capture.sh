@@ -62,6 +62,8 @@ if [ "$passed" = 0 ] && grep -q "test runner failed to initialize for UI testing
 fi
 if [ "$passed" = 0 ]; then
   status=1
+  # An app that closed itself: its crash reports say where.
+  find "$HOME/Library/Logs/DiagnosticReports" -name "$scheme*.ips" -mmin -60 -exec cp {} "$logs/" \; 2>/dev/null || true
   echo "::error::xcodebuild test failed for $name"
   grep -E "error:|\*\* TEST FAILED|\*\* BUILD FAILED|Test Case .* failed|XCTAssert|: error" "$logs/xcodebuild-test.log" | sort -u | head -30 \
     | while IFS= read -r line; do echo "::error::${line:0:400}"; done
