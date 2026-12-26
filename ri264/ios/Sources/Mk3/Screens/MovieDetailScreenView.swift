@@ -17,12 +17,12 @@ struct MovieDetailScreenView: View {
             }
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationTitle("Film")
-        }
-        .navigationDestination(for: MovieDetailScreenRoute.self) { route in
-            switch route {
-            case .castView:
-                CastViewScreenView(name: movie.title)
-                    .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: MovieDetailScreenRoute.self) { route in
+                switch route {
+                case .castView:
+                    CastViewScreenView(name: movie.title)
+                        .navigationBarTitleDisplayMode(.inline)
+                }
             }
         }
         .onAppear {

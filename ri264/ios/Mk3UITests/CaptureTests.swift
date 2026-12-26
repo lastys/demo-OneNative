@@ -4,6 +4,7 @@ import XCTest
 /// (pass it to xcodebuild as `TEST_RUNNER_ONENATIVE_ARTIFACTS`).
 final class Mk3CaptureTests: XCTestCase {
     private let screens: [String] = [
+        "AloneTabScreen",
         "HomeViewScreen",
         "ListTabScreen",
         "PagesTabScreen"

@@ -17,12 +17,12 @@ struct AloneTabScreenView: View {
                 }
             }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .navigationDestination(for: AloneTabScreenRoute.self) { route in
-            switch route {
-            case .castView:
-                CastViewScreenView(name: "nobody")
-                    .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: AloneTabScreenRoute.self) { route in
+                switch route {
+                case .castView:
+                    CastViewScreenView(name: "nobody")
+                        .navigationBarTitleDisplayMode(.inline)
+                }
             }
         }
         .onAppear {
