@@ -42,10 +42,25 @@ json.dump({"device": device, "width": 0, "height": 0, "density": 0, "locale": "e
            "note": "iOS simulator; width/height/density are filled from the first screenshot"}, open(f"{out}/profile.json", "w"), indent=2)
 PY
 
-status=0
-if ! TEST_RUNNER_ONENATIVE_ARTIFACTS="$out" xcodebuild test -project "$proj" -scheme "$scheme" \
+run_tests() {
+  TEST_RUNNER_ONENATIVE_ARTIFACTS="$out" xcodebuild test -project "$proj" -scheme "$scheme" \
     -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "build/$name" CODE_SIGNING_ALLOWED=NO \
-    >"$logs/xcodebuild-test.log" 2>&1; then
+    >"$logs/xcodebuild-test.log" 2>&1
+}
+
+status=0
+passed=0
+run_tests && passed=1
+# A slow runner's simulator can time out before any test starts. That says nothing about the app, so it is tried once more; a test that fails is not.
+if [ "$passed" = 0 ] && grep -q "test runner failed to initialize for UI testing" "$logs/xcodebuild-test.log"; then
+  echo "== the simulator was not ready for UI tests; once more"
+  cp "$logs/xcodebuild-test.log" "$logs/xcodebuild-test-1.log"
+  xcrun simctl shutdown "$udid" || true
+  xcrun simctl boot "$udid" || true
+  xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
+  run_tests && passed=1
+fi
+if [ "$passed" = 0 ]; then
   status=1
   echo "::error::xcodebuild test failed for $name"
   grep -E "error:|\*\* TEST FAILED|\*\* BUILD FAILED|Test Case .* failed|XCTAssert|: error" "$logs/xcodebuild-test.log" | sort -u | head -30 \
