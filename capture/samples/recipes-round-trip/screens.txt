@@ -1,0 +1,4 @@
+# One line per screen: the capture name (OneNative's screen name, as the iOS UI test writes it) and the Android activity that shows it.
+RecipesViewScreen com.onenative.original/.MainActivity
+BoxesViewScreen com.onenative.original/.BoxesActivity
+RecipeViewScreen com.onenative.original/.RecipeActivity

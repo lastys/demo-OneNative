@@ -18,3 +18,4 @@ OneNative parity captures/<name>/android captures/<name>/ios --report report/<na
 | Sample | Upstream | Licence |
 |---|---|---|
 | recyclerview-simple | [android/views-widgets-samples](https://github.com/android/views-widgets-samples) `RecyclerViewSimple` | Apache 2.0 (`samples/recyclerview-simple/android/LICENSE`) |
+| recipes-round-trip | made up for this repo: SwiftUI to Android and back ([README](samples/recipes-round-trip/README.md)) | |
