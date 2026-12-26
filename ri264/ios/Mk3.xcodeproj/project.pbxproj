@@ -1,0 +1,448 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000A4 /* Mk3App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A3 /* Mk3App.swift */; };
+		0000000000000000000000A6 /* AloneTabScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A5 /* AloneTabScreenView.swift */; };
+		0000000000000000000000A8 /* CastViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A7 /* CastViewScreenView.swift */; };
+		0000000000000000000000AA /* HomeViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A9 /* HomeViewScreenView.swift */; };
+		0000000000000000000000AC /* ListTabScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AB /* ListTabScreenView.swift */; };
+		0000000000000000000000AE /* MovieDetailScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AD /* MovieDetailScreenView.swift */; };
+		0000000000000000000000B0 /* MovieRowScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AF /* MovieRowScreenView.swift */; };
+		0000000000000000000000B2 /* MoviesListScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* MoviesListScreenView.swift */; };
+		0000000000000000000000B4 /* PagesTabScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* PagesTabScreenView.swift */; };
+		0000000000000000000000B6 /* SheetViewScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B5 /* SheetViewScreenView.swift */; };
+		0000000000000000000000B8 /* K3ThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B7 /* K3ThemeView.swift */; };
+		0000000000000000000000BA /* MovieDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B9 /* MovieDetailScreen.swift */; };
+		0000000000000000000000BC /* OneNativeCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BB /* OneNativeCapture.swift */; };
+		0000000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A1 /* Assets.xcassets */; };
+		0000000000000000000000CE /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CD /* CaptureTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000A0 /* Mk3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mk3.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000A3 /* Mk3App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mk3App.swift; sourceTree = "<group>"; };
+		0000000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000A5 /* AloneTabScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AloneTabScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A7 /* CastViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A9 /* HomeViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AB /* ListTabScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListTabScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AD /* MovieDetailScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AF /* MovieRowScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRowScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B1 /* MoviesListScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesListScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* PagesTabScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagesTabScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B5 /* SheetViewScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetViewScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B7 /* K3ThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = K3ThemeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B9 /* MovieDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000BB /* OneNativeCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeCapture.swift; sourceTree = "<group>"; };
+		0000000000000000000000CD /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		0000000000000000000000CF /* Mk3UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Mk3UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		0000000000000000000000D4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0000000000000000000000BD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0000000000000000000000C3;
+			remoteInfo = Mk3;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		0000000000000000000000D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0000000000000000000000C3 /* Mk3 */;
+			targetProxy = 0000000000000000000000D4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0000000000000000000000BE = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C0 /* Sources */,
+				0000000000000000000000D0 /* Mk3UITests */,
+				0000000000000000000000BF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C0 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C1 /* Mk3 */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C1 /* Mk3 */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* Mk3App.swift */,
+				0000000000000000000000A1 /* Assets.xcassets */,
+				0000000000000000000000C2 /* Screens */,
+			);
+			path = Mk3;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C2 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A5 /* AloneTabScreenView.swift */,
+				0000000000000000000000A7 /* CastViewScreenView.swift */,
+				0000000000000000000000A9 /* HomeViewScreenView.swift */,
+				0000000000000000000000AB /* ListTabScreenView.swift */,
+				0000000000000000000000AD /* MovieDetailScreenView.swift */,
+				0000000000000000000000AF /* MovieRowScreenView.swift */,
+				0000000000000000000000B1 /* MoviesListScreenView.swift */,
+				0000000000000000000000B3 /* PagesTabScreenView.swift */,
+				0000000000000000000000B5 /* SheetViewScreenView.swift */,
+				0000000000000000000000B7 /* K3ThemeView.swift */,
+				0000000000000000000000B9 /* MovieDetailScreen.swift */,
+				0000000000000000000000BB /* OneNativeCapture.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000BF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A0 /* Mk3.app */,
+				0000000000000000000000CF /* Mk3UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000D0 /* Mk3UITests */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000CD /* CaptureTests.swift */,
+			);
+			path = Mk3UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000C3 /* Mk3 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000CA /* Build configuration list for PBXNativeTarget "Mk3" */;
+			buildPhases = (
+				0000000000000000000000C4 /* Sources */,
+				0000000000000000000000C5 /* Frameworks */,
+				0000000000000000000000C6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Mk3;
+			productName = Mk3;
+			productReference = 0000000000000000000000A0 /* Mk3.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0000000000000000000000D1 /* Mk3UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000D6 /* Build configuration list for PBXNativeTarget "Mk3UITests" */;
+			buildPhases = (
+				0000000000000000000000D2 /* Sources */,
+				0000000000000000000000D3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0000000000000000000000D5 /* PBXTargetDependency */,
+			);
+			name = Mk3UITests;
+			productName = Mk3UITests;
+			productReference = 0000000000000000000000CF /* Mk3UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0000000000000000000000BD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					0000000000000000000000C3 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					0000000000000000000000D1 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 0000000000000000000000C3;
+					};
+				};
+			};
+			buildConfigurationList = 0000000000000000000000C7 /* Build configuration list for PBXProject "Mk3" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0000000000000000000000BE;
+			productRefGroup = 0000000000000000000000BF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0000000000000000000000C3 /* Mk3 */,
+				0000000000000000000000D1 /* Mk3UITests */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A4 /* Mk3App.swift in Sources */,
+				0000000000000000000000A6 /* AloneTabScreenView.swift in Sources */,
+				0000000000000000000000A8 /* CastViewScreenView.swift in Sources */,
+				0000000000000000000000AA /* HomeViewScreenView.swift in Sources */,
+				0000000000000000000000AC /* ListTabScreenView.swift in Sources */,
+				0000000000000000000000AE /* MovieDetailScreenView.swift in Sources */,
+				0000000000000000000000B0 /* MovieRowScreenView.swift in Sources */,
+				0000000000000000000000B2 /* MoviesListScreenView.swift in Sources */,
+				0000000000000000000000B4 /* PagesTabScreenView.swift in Sources */,
+				0000000000000000000000B6 /* SheetViewScreenView.swift in Sources */,
+				0000000000000000000000B8 /* K3ThemeView.swift in Sources */,
+				0000000000000000000000BA /* MovieDetailScreen.swift in Sources */,
+				0000000000000000000000BC /* OneNativeCapture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000CE /* CaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000000000C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0000000000000000000000C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0000000000000000000000CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.mk3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0000000000000000000000CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.mk3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0000000000000000000000D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.mk3.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Mk3;
+			};
+			name = Debug;
+		};
+		0000000000000000000000D8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.mk3.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Mk3;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		0000000000000000000000C7 /* Build configuration list for PBXProject "Mk3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000C8 /* Debug */,
+				0000000000000000000000C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000CA /* Build configuration list for PBXNativeTarget "Mk3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000CB /* Debug */,
+				0000000000000000000000CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000D6 /* Build configuration list for PBXNativeTarget "Mk3UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000D7 /* Debug */,
+				0000000000000000000000D8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000000000BD /* Project object */;
+}

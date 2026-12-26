@@ -1,0 +1,32 @@
+name: ri-264 iOS run
+
+# OneNative remaining-issues 264: the generated Swift of a small app on an iPhone simulator, every button tapped (ri264/README.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ri-264]
+    paths: ['ri264/**', '.github/workflows/ri264-ios-run.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the taps to the UI tests
+        run: |
+          mkdir -p sample/k3 && cp -R ri264/ios sample/k3/ios
+          cat ri264/TapTests.swift >> "$(ls -d sample/k3/ios/*UITests)/CaptureTests.swift"
+      - name: Build and test on the iPhone simulator
+        run: bash capture/scripts/ios-capture.sh sample/k3
+      - name: What was seen
+        if: always()
+        run: |
+          grep -hE "^RI264|error:|Test Case .*(passed|failed)|\*\* " captures/k3/logs/xcodebuild-test.log | sort -u | head -80 || true
+          if [ -d captures/k3/ios ]; then
+            for f in captures/k3/ios/*.png; do sips -Z 1100 "$f" >/dev/null; done
+            echo "-----BEGIN CAPTURES-----"; tar czf - captures/k3/ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END CAPTURES-----"
+          fi
