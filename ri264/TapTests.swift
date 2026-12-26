@@ -46,8 +46,8 @@ final class Ri264TapTests: XCTestCase {
     func testRowInASheet() {
         continueAfterFailure = true
         app.launch()
-        see("open sheet")
-        app.staticTexts["open sheet"].firstMatch.tap()
+        see("film Alien")
+        app.buttons["open sheet"].firstMatch.tap()
         see("in sheet")
         app.staticTexts["film Sheet"].firstMatch.tap()
         see("detail Sheet")

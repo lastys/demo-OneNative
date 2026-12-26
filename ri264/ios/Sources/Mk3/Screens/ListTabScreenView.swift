@@ -8,32 +8,18 @@ struct ListTabScreenView: View {
         VStack {
             NavigationStack {
                 List {
-                    Group {
-                        VStack(alignment: .leading, spacing: 0) {
-                            ForEach(movies, id: \.self) { movie in
-                                MovieRowScreenView(movie: movie)
-                            }
-                            Divider()
-                                .foregroundColor(Color(.separator))
-                            Button(action: { showSheet = true }) {
-                                Text("open sheet")
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                                .frame(maxWidth: .infinity)
-                                .padding(.horizontal, 18)
-                                .padding(.vertical, 14)
-                                .buttonStyle(.plain)
+                    Section {
+                        ForEach(movies, id: \.self) { movie in
+                            MovieRowScreenView(movie: movie)
                         }
-                            .padding(.horizontal, 18)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color(.systemBackground))
-                            .clipShape(RoundedRectangle(cornerRadius: 18))
+                        Button(action: { showSheet = true }) {
+                            Text("open sheet")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                            .frame(maxWidth: .infinity)
+                            .buttonStyle(.plain)
                     }
-                    .listRowInsets(EdgeInsets())
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
                 }
-                .listStyle(.plain)
                     .navigationBarTitleDisplayMode(.large)
                     .navigationTitle("Films")
             }
