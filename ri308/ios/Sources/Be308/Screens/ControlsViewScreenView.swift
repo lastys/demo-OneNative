@@ -50,20 +50,12 @@ struct ControlsViewScreenView: View {
                             HStack(alignment: .center, spacing: 0) {
                                 Button(action: { count += 10 }) {
                                     Text("one")
-                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.horizontal, 18)
-                                    .padding(.vertical, 14)
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(.borderless)
                                 Button(action: { count += 100 }) {
                                     Text("two")
-                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.horizontal, 18)
-                                    .padding(.vertical, 14)
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(.borderless)
                             }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
