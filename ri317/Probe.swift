@@ -50,20 +50,22 @@ func f(_ x: CGFloat) -> String { String(format: "%.2f", x) }
 
 @MainActor func measure() {
     print("BEGIN317 \(UIDevice.current.systemVersion)")
-    for (axis, name) in [(Axis.horizontal, "H"), (Axis.vertical, "V")] {
+    for (axis, name) in [(Axis, String)]() {
         print("\(name)\t-\t" + views.map(\.0).joined(separator: "\t"))
         for (a, va) in views { print("\(name)\t\(a)\t" + views.map { f(gap(axis, va, $0.1)) }.joined(separator: "\t")) }
     }
-    print("plain H text text", f(gap(.horizontal, Text("ab"), Text("ab"))), "V", f(gap(.vertical, Text("ab"), Text("ab"))), "V symbol", f(gap(.vertical, Image(systemName: "star"), Image(systemName: "star"))))
-    print("stack V text", size(VStack { Text("a"); Text("b") }), "0:", size(VStack(spacing: 0) { Text("a"); Text("b") }))
-    print("stack H text", size(HStack { Text("a"); Text("b") }), "0:", size(HStack(spacing: 0) { Text("a"); Text("b") }))
-    print("stack V color", size(VStack { Color.red.frame(width: 9, height: 9); Color.red.frame(width: 9, height: 9) }))
-    print("stack H text spacer text", size(HStack { Text("a"); Spacer(); Text("b") }.fixedSize()), "spacer min0:", size(HStack { Text("a"); Spacer(minLength: 0); Text("b") }.fixedSize()))
-    print("stack V text spacer20 text", size(VStack { Text("a"); Spacer().frame(height: 20); Text("b") }.fixedSize()))
-    for s in [10, 14, 17, 20, 28, 34, 40, 60] as [CGFloat] {
-        let t = Text("a").font(.system(size: s)); let c = Color.red.frame(width: 9, height: 9)
-        print("font \(s) VV", f(gap(.vertical, t, t)), "text-color", f(gap(.vertical, t, c)), "color-text", f(gap(.vertical, c, t)), "height", f(size(t).height), "lineHeight", f(UIFont.systemFont(ofSize: s).lineHeight), "body-t", f(gap(.vertical, Text("a"), t)), "t-body", f(gap(.vertical, t, Text("a"))))
-    }
+    let box = Color.red.frame(width: 9, height: 9)
+    print("lazyV boxes", size(LazyVStack { Color.red.frame(width: 9, height: 9); Color.red.frame(width: 9, height: 9) }), "texts", size(LazyVStack { Text("a"); Text("b") }), "one text", size(Text("a")))
+    print("lazyH boxes", size(LazyHStack { Color.red.frame(width: 9, height: 9); Color.red.frame(width: 9, height: 9) }))
+    print("gridV boxes", size(LazyVGrid(columns: [GridItem()]) { Color.red.frame(width: 9, height: 9); Color.red.frame(width: 9, height: 9) }), "texts", size(LazyVGrid(columns: [GridItem()]) { Text("a"); Text("b") }))
+    let more: [(String, AnyView)] = [
+        ("h text+box", AnyView(HStack { Text("a"); Color.red.frame(width: 9, height: 9) })), ("h text+symbol", AnyView(HStack { Text("a"); Image(systemName: "star") })), ("h text+tallbox", AnyView(HStack { Text("a"); Color.red.frame(width: 60, height: 60) })),
+        ("h text+spacer", AnyView(HStack { Text("a"); Spacer() })), ("v box,text", AnyView(VStack { Color.red.frame(width: 9, height: 9); Text("a") })), ("v text,box", AnyView(VStack { Text("a"); Color.red.frame(width: 9, height: 9) })),
+        ("z text+box", AnyView(ZStack { Color.red.frame(width: 9, height: 9); Text("a") })), ("menu", AnyView(Menu("a") { Button("b") {} })), ("button hstack", AnyView(Button {} label: { HStack { Image(systemName: "star"); Text("a") } })),
+        ("button box", AnyView(Button {} label: { Color.red.frame(width: 9, height: 9) })), ("text padTop0", AnyView(Text("a").padding(.top, 0))), ("text minHeight", AnyView(Text("a").frame(minHeight: 40))), ("text scale", AnyView(Text("a").offset(y: 3).opacity(0.5))),
+        ("group", AnyView(Group { Text("a") })), ("foreach", AnyView(VStack { ForEach(0..<2) { _ in Text("a") } })), ("bordered", AnyView(Button("a") {}.buttonStyle(.bordered))), ("spacerV", AnyView(VStack { Spacer(); Text("a") })), ("symbol resizable", AnyView(Image(systemName: "star").resizable())),
+    ]
+    for (n, v) in more { print("more \(n)\ttext>x", f(gap(.vertical, Text("a"), v)), "x>text", f(gap(.vertical, v, Text("a"))), "box>x", f(gap(.vertical, box, v)), "x>box", f(gap(.vertical, v, box)), "H", f(gap(.horizontal, v, v))) }
     print("END317")
 }
 
