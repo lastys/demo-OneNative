@@ -137,6 +137,7 @@ Generated: `K3ThemeView.swift`
         else -> LightColorScheme
     }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `colorScheme` are at least declared; replace its type and add the real logic manually.
 - **[Medium]** MaterialTheme wrapper — Compose's MaterialTheme has no SwiftUI equivalent wrapping view, so its content was unwrapped as-is — recreate its color scheme/typography with environment modifiers (.tint(), custom Font) manually.
+- **[Low]** content view — Not in OneNative's component catalog — copied through as-is.
 - **[Low]** WindowColors: composable not written — The composable `WindowColors` was not written as a view: no view the conversion wrote calls it (its callers are @Preview functions, which are not converted, or code the conversion left as a review comment, or there are none), so the iOS app has no `WindowColors`. Write it by hand if the app should show it.
 
 ## MovieDetailScreen  _(from `app/src/main/java/com/onenative/k3/screens/MovieDetailScreen.kt`)_

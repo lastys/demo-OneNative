@@ -8,16 +8,22 @@ struct ListTabScreenView: View {
         VStack {
             NavigationStack {
                 List {
-                    ForEach(movies, id: \.self) { movie in
-                        MovieRowScreenView(movie: movie)
+                    Group {
+                        ForEach(movies, id: \.self) { movie in
+                            MovieRowScreenView(movie: movie)
+                        }
+                        Button(action: { showSheet = true }) {
+                            Text("open sheet")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 14)
+                            .buttonStyle(.plain)
                     }
-                    Button(action: { showSheet = true }) {
-                        Text("open sheet")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                        .frame(maxWidth: .infinity)
-                        .buttonStyle(.plain)
+                    .listRowInsets(EdgeInsets())
                 }
+                .listStyle(.insetGrouped)
                     .navigationBarTitleDisplayMode(.large)
                     .navigationTitle("Films")
             }
