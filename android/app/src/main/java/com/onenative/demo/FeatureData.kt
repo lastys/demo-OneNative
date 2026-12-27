@@ -646,4 +646,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("S6 · Grid", "Go back to the menu and open \"Grid\".", "Two columns of rows about 80 points high: One and Two, Three and Four, then Five alone on the left. Each text is at the left of its cell with a small margin."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-329",
+        title = "A web socket's delegate in a UIKit app",
+        ticket = "remaining-issues 329",
+        summary = "iOS to Android: a UIKit app's web socket telling its delegate, the session's (on the main queue) or its own, when it opens, closes, is refused or is cancelled. On the iPhone the original Swift; in the Android demo app OneNative's Kotlin, converted in UIKit app mode. The phone needs the internet. The iPhone is the reference: Android should read the same.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Socket delegates"),
+        steps = listOf(
+            StepInfo("D1 · The session's delegate", "Open \"Socket delegates\". Tap \"Open with the session's delegate\" and wait a few seconds.", "The text at the top reads \"Opened\"."),
+            StepInfo("D2 · Close", "Tap \"Close\" and wait a few seconds.", "Two more lines: \"Closed 1001\", then \"Ended\". The iPhone is the reference: if it shows another code or \"Ended with an error\", Android should show the same."),
+            StepInfo("D3 · Refused", "Tap \"Clear\", then \"Open a socket that is refused\" and wait a few seconds.", "One line, \"Ended with an error\", and no \"Opened\"."),
+            StepInfo("D4 · Its own delegate", "Tap \"Clear\", then \"Open with its own delegate\" and wait a few seconds. Then tap \"Cancel it\".", "\"Own delegate: opened\", then after the cancel \"Own delegate: ended with an error\"."),
+        ),
+    ),
 )

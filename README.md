@@ -69,6 +69,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-325 · Device features in a UIKit app | remaining-issues 325 | iOS → Android (a UIKit app's composers, contact picker, calendar, contacts and Bluetooth, a weekly event and its later weeks, and the calendar's and contacts' own screens; on Android the whole converted app, an APK of its own built by `ri325-android-build.yml`) |
 | ri-327 · Web socket, upload, network and web login in a UIKit app | remaining-issues 327 | iOS → Android (a UIKit app's service classes, converted in UIKit app mode, under a screen written for the run) |
 | ri-261 · Table view controllers in an app built in code | remaining-issues 261 | iOS → Android (OneNative's UIKit probe: table view controllers, swipe actions, pull to refresh, the photo picker, a page view controller, a search and a segmented control; on Android the whole converted app, an APK of its own built by `ri261-android-build.yml`) |
+| ri-329 · A web socket's delegate in a UIKit app | remaining-issues 329 | iOS → Android (a UIKit app's socket delegates, the session's and the socket's own, converted in UIKit app mode, under a screen written for the run) |
 
 ## ri-22 · Bark round trip
 

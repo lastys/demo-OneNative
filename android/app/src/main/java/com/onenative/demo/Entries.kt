@@ -166,6 +166,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-326" -> listOf(AndroidEntry("Delegates", "OneNative's Kotlin for the delegates screen, untouched apart from its package: what a session's delegate is told when a web socket opens, closes or fails, a web socket's own delegate, and an upload's progress and end.") { com.onenative.ri326.ui.theme.Ri326Theme { com.onenative.ri326.screens.Ri326DelegatesViewScreen() } })
     "ri-327" -> listOf(AndroidEntry("UIKit services", "A screen written for the run over OneNative's Kotlin for a UIKit app's service classes, converted in UIKit app mode and untouched: a web socket's messages, ping, state and close, an upload, the network status, and a web login in a Custom Tab of the phone's browser.") { Ri327Lab() })
     "ri-225" -> listOf(AndroidEntry("UIKit screens", "OneNative's Compose for the five UIKit controllers built in code (the iPhone's Original/), untouched: the menu's NavHost, the search over the fruit, the screen of controls, the three pages and the two-column grid.") { com.onenative.ri225.screens.Ri225MenuControllerNavScreen() })
+    "ri-329" -> listOf(AndroidEntry("Socket delegates", "A screen written for the run over OneNative's Kotlin for a UIKit app's socket delegates, converted in UIKit app mode and untouched apart from their package: what a session's delegate is told on the main queue when a socket opens, closes or is refused, and a socket's own delegate.") { Ri329Lab() })
     else -> emptyList()
 }
 

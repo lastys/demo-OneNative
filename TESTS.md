@@ -710,4 +710,18 @@ What this checks: code outside a screen (`Ri256Router`, like Odysee's `Helper` a
 | N2 · Back from a helper | Tap "Go back from a helper". | The main screen again. Android's Back from Help does the same. | | |
 | N3 · A screen given a value | Tap "Open Help with a topic". | Nothing opens, and a short message reads "Not translated yet: openTopic" (this one gives the screen a value first, which is ticket 331). The app goes on. | | |
 
+## ri-329 · A web socket's delegate in a UIKit app (remaining-issues 329)
+
+Start from the launcher: **ri-329 · A web socket's delegate in a UIKit app**, then **Socket delegates**. iOS to Android: on the iPhone, two classes as a UIKit app writes them (`Features/Ri329SocketDelegates/Original/`, written for this run): one is the delegate of its session (`URLSession(configuration:delegate:delegateQueue: .main)`), one sets a socket's own `delegate` on the shared session. On Android, OneNative's Kotlin for those classes, converted in UIKit app mode and untouched apart from their package, with the socket and session runtimes the conversion wrote (`android/.../ri329`, OneNative branch `remaining-issues-329-uikit-socket-delegate`; the support library is ri-327's, which is the same). The screen on both sides is written for the run and only calls those classes. The phone needs the internet.
+
+What this checks: that a UIKit app's socket tells its delegate what iOS tells it, with real OkHttp: when it opens, when the closing handshake is over (with its code) and when it ends, a refused socket's end with an error, and a socket's own delegate. **B** is the build: nothing of this was compiled on the cloud computer, which has no Android SDK, so the Android build is the first compile of this Kotlin. The order of what is told was checked on the cloud computer against a stand-in network (OneNative `SessionDelegatesTests`), not against a real server.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| D1 · The session's delegate | Open "Socket delegates". Tap "Open with the session's delegate" and wait a few seconds. | The text at the top reads "Opened". | | | |
+| D2 · Close | Tap "Close" and wait a few seconds. | Two more lines: "Closed 1001", then "Ended". The iPhone is the reference: if it shows another code or "Ended with an error", Android should show the same. | | | |
+| D3 · Refused | Tap "Clear", then "Open a socket that is refused" and wait a few seconds. | One line, "Ended with an error", and no "Opened". | | | |
+| D4 · Its own delegate | Tap "Clear", then "Open with its own delegate" and wait a few seconds. Then tap "Cancel it". | "Own delegate: opened", then after the cancel "Own delegate: ended with an error". | | | |
+
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
