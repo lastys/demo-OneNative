@@ -77,6 +77,8 @@ targets:
         NSContactsUsageDescription: "ri-249 saves, reads and deletes a test contact."
         NSCalendarsUsageDescription: "ri-249 counts today's events."
         NSCalendarsFullAccessUsageDescription: "ri-249 counts today's events."
+        # ri-325: a UIKit screen that scans for Bluetooth devices
+        NSBluetoothAlwaysUsageDescription: "ri-325 lists the Bluetooth devices near the phone."
         # ri-24: the App Shortcut "New memo" opens onenativedemo://ri24/new, the URI of the Android shortcut it was converted from.
         CFBundleURLTypes:
           - CFBundleURLName: com.onenative.demo

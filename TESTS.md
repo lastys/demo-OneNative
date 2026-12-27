@@ -583,3 +583,24 @@ What this checks: what a session's delegate (`URLSession(configuration:delegate:
 | D5 · Upload | Tap "Upload 300 KB", wait until it has had time to go (a few seconds), then tap "Show what the delegates were told". | "Upload: Sent, 100%, told more than once". Right after the tap it can read "Sending" with a lower number: tap Show again. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-325 · Device features in a UIKit app (remaining-issues 325)
+
+Start from the launcher: **ri-325 · Device features in a UIKit app**, then **UIKit screens**. iOS to Android: on the iPhone, a small UIKit app written for this run (`Features/Ri325UIKitDevices/Original/`); on Android, OneNative's whole converted app, untouched, as an APK of its own: install `ri325-debug.apk` from the **ri-325 Android APK** build (artifact `ri325-android-apk`, `ri325/android`, OneNative branch `remaining-issues-325-uikit-device-features`). It opens on the same home screen. Bluetooth is needed for U9; delete "ri-325 weekly" from your calendar at the end.
+
+What this checks: UIKit view controllers that use the phone's mail, messages, contact picker, calendar, contacts and Bluetooth (before ticket 325 every such method was a `TODO` stub in a converted UIKit app); a repeating event saved with its rule and a change of its later weeks (`.futureEvents`, which threw before); and the calendar's and the contacts' own screens (`EKEventEditViewController`, `CNContactViewController`), which open the other app on Android. **B** is the builds: the Android one is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA, and the ri-325 Android APK). | Both build. | | | |
+| U1 · Mail | Open "UIKit screens", then "Mail, messages and contacts". Tap "Send mail", look at the mail, then cancel it or go back. | The mail app opens with ri325@example.com, the subject "ri-325" and the text "Sent from a UIKit screen". Back in the app the top text reads "Mail finished: 0" on the iPhone and "Mail finished: -1" on Android (Android does not say what the user did). Without a mail app: "No mail app". | | | |
+| U2 · Message | Tap "Send message", look at the message, then cancel it or go back. | The messages app opens to 5550325 with "Hello from ri-325". Back in the app: "Message finished: 0" on the iPhone, "Message finished: -1" on Android. | | | |
+| U3 · Pick a contact | Tap "Pick a contact" and choose one. Then tap it again and go back without choosing. | The phone's contact picker; then "Picked Given Family" for the contact (on Android the app asks for the contacts after the choice); going back gives "Picker cancelled". | | | |
+| U4 · Calendar | Go back and open "Calendar and contacts". Tap "Count this week's events" and allow the calendar. | The calendar dialog, then "N events this week, M repeating" with the numbers your calendar shows for the next seven days. | | | |
+| U5 · A weekly event | Tap "Save a weekly event". Open the phone's calendar app and look at the next weeks, then come back and tap "Count this week's events" again. | "Saved, repeats: true". In the calendar app "ri-325 weekly" starts in an hour, lasts half an hour and repeats every week, four times in all. The count has one more event, and it is counted as repeating. | | | |
+| U6 · Change the later weeks | Tap "Move it and the later ones an hour". Look at the four weeks in the calendar app. | "Moved from the second week on". The first week stays at its time; the second, third and fourth are an hour later. Still four in all. | | | |
+| U7 · The calendar's own screen | Tap "New event in the calendar app". Look at the new event, then cancel it. | The calendar's new event screen with "ri-325 from the edit screen", in two hours, an hour long. After cancelling: "Calendar app closed: 0" on the iPhone, "Calendar app closed: -1" on Android. | | | |
+| U8 · The contacts' own screens | Tap "Count the contacts" (allow the contacts). Tap "New contact in the contacts app", look, cancel. Then tap "Show a contact in the contacts app" and go back. | "N contacts". The contacts app's new contact with Ri Threetwofive and the mobile number 5550325; after cancelling, "Contacts app closed" and the Calendar screen again. Then the first contact's own page ("Showing Name"); back gives the Calendar screen. | | | |
+| U9 · Bluetooth | Go back and open "Bluetooth" with Bluetooth on, and allow it. Wait a few seconds. Then turn Bluetooth off. | "Scanning", then "N found, last Name at -NN dBm" as devices near the phone are found. With Bluetooth off: "Bluetooth is off". The app does not crash. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

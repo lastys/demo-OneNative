@@ -63,6 +63,7 @@ extension Feature {
         .ri253HeldService,
         .ri249DeviceServices,
         .ri247ConnectedServices,
+        .ri325UIKitDevices,
         .ri326Delegates,
     ]
 }
