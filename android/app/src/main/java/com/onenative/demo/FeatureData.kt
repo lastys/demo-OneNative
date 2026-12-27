@@ -458,4 +458,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("P4 · The pictures", "Compare the pictures of \"Posters\" on the two phones.", "The same 24 pictures in the same places, three to a row, none missing."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-242",
+        title = "Plain Codable numbers are read as Swift reads them",
+        ticket = "remaining-issues 242",
+        summary = "Swift's JSONDecoder takes \"1\" for no Int, 1.0 for one, 1.5 for none, and \"true\" for no Bool; kotlinx.serialization took \"1\" for an Int. OneNative's runtime now reads a plain Codable type as Swift does. The page reads 33 JSON texts with Swift's decoder and compares each line with what the converted Kotlin printed on the PC; the Android demo app runs the same texts through OneNative's converted Kotlin.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Read the JSON texts"),
+        steps = listOf(
+            StepInfo("B · Build", "The GitHub Actions build of the IPA, and of the Android app.", "Both build: the Android app compiles OneNative's converted models and runtime with the serialization plugin and kotlinx.serialization 1.7.3 (the PC had neither)."),
+            StepInfo("N1 · Run", "Open \"Read the JSON texts\" and tap Run.", "\"33 of 33 agree with Kotlin\". A difference shows the iPhone's line in red over Kotlin's: Swift reads that text another way than OneNative's runtime does, which is a finding for the ticket."),
+            StepInfo("N2 · Android", "In the Android demo app, open ri-242, \"Read the JSON texts\", and tap Run.", "\"33 of 33 agree with the PC\": the converted Kotlin reads each text on the phone as it did on the PC."),
+            StepInfo("N3 · Copy", "Tap \"Copy results\" on each phone and paste them into the chat with Claude.", "The text starts with \"ri-242 plain numbers\", the system version and how many lines agree, then each difference."),
+        ),
+    ),
 )
