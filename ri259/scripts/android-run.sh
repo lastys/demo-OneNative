@@ -93,17 +93,35 @@ fi
 
 # 3: typing and the keyboard's search button ask the iTunes search (SearchEndpoint, Draft) and list the podcasts
 if tap_node 02-search content-desc '^Search$'; then
-  sleep 1
+  sleep 2
   adb shell input text "$QUERY"
-  sleep 1
-  adb shell input keyevent 66
-  sleep 10
-  shot 03-typed; tree 03-typed; show 03-typed
-  if wait_for 03-results 45 text "$QUERY" 0.12 0.95; then
-    shot 03-results
-    note "PASS 3 the search lists podcasts for '$QUERY'"
+  sleep 3
+  shot 03a-typed; tree 03a-typed; show 03a-typed
+  # the keyboard's own action key (bottom right): the field's search action is an IME action, which a hardware Enter may not send
+  frame=$(adb shell dumpsys window InputMethod | tr -d '\r' | grep -oE "(mFrame|frame)=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1)
+  echo "  keyboard window: ${frame:-unknown}"
+  if [ -n "$frame" ]; then
+    read -r left top right bottom <<< "$(echo "$frame" | grep -oE "[0-9]+" | tr '\n' ' ')"
+    x=$(( right - (right - left) * 9 / 100 ))
+    y=$(( bottom - (bottom - top) * 22 / 100 ))
+    echo "  tapping the keyboard's action key at $x,$y"
+    adb shell input tap "$x" "$y"
+  fi
+  if wait_for 03-results 36 text "$QUERY" 0.12 0.95; then
+    shot 03-results; show 03-results
+    note "PASS 3 the search lists podcasts for '$QUERY' (keyboard's search key)"
   else
-    shot 03-results; show 03-results; note "FAIL 3 no result for '$QUERY' after 45 s"; failed=1
+    shot 03b-after-key; show 03-results
+    echo "  no result after the keyboard's key; trying a hardware Enter in the field"
+    tree 03c; if ! find_node 03c content-desc '^Search$' >/dev/null; then tap_node 01-home content-desc '^add$'; sleep 4; fi
+    tree 03c; tap_node 03c content-desc '^Search$' && sleep 2 && adb shell input text "$QUERY" && sleep 2 && adb shell input keyevent 66
+    sleep 6; shot 03d-after-enter; tree 03d; show 03d
+    if wait_for 03-results 30 text "$QUERY" 0.12 0.95; then
+      shot 03-results; show 03-results
+      note "PASS 3 the search lists podcasts for '$QUERY' (hardware Enter)"
+    else
+      note "FAIL 3 no result for '$QUERY'"; failed=1
+    fi
   fi
 else
   note "FAIL 3 no search field to type in"; failed=1
