@@ -443,4 +443,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("K1 · Kept offline", "Close the app completely, turn on airplane mode, open the app and \"Countries\" again, then open Afghanistan.", "The list is there at once (SwiftData kept it) and Afghanistan's details open (the data is bundled); only the flag cannot load without the network and shows no picture or an error in its place. Turn airplane mode off afterwards."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-270",
+        title = "Pictures decoded off the main thread",
+        ticket = "remaining-issues 270",
+        summary = "iOS to Android: a page of 24 large pictures loaded with Combine, as MovieSwiftUI does. On the iPhone the original Swift; in the Android demo app OneNative's converted Kotlin, once with ticket 270's fix and once without it. The Ticks counter stops while the main thread is busy: with the fix it should keep counting on Android, as on the iPhone. Needs the network (picsum.photos).",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Posters"),
+        steps = listOf(
+            StepInfo("P1 · iPhone", "On the iPhone, open \"Posters\" and watch Ticks while the pictures come in, then scroll down and up.", "Ticks counts up about ten a second and does not stop while the 24 pictures appear. Scrolling is smooth."),
+            StepInfo("P2 · Android before the fix", "In the Android demo app, open \"Posters, before the fix\" and watch Ticks while the pictures come in, then scroll down and up.", "This is the bug: Ticks stops or jumps while pictures are decoded, and scrolling stutters. Note in Notes about how long it stopped. If it never stops, the phone is fast enough to hide the bug: say so."),
+            StepInfo("P3 · Android with the fix", "Close the Android demo app (swipe it away), open it again, open \"Posters\" and watch Ticks while the pictures come in, then scroll down and up.", "Ticks counts up about ten a second without stopping while the pictures appear, as on the iPhone. Scrolling is smooth."),
+            StepInfo("P4 · The pictures", "Compare the pictures of \"Posters\" on the two phones.", "The same 24 pictures in the same places, three to a row, none missing."),
+        ),
+    ),
 )

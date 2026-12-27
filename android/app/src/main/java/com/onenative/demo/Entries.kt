@@ -95,6 +95,14 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-23" -> listOf(
         AndroidEntry("RecyclerViewSimple", "The sample as it is: a RecyclerView of the 13 flower names read from the string-array, each row one TextView at 50 dp (no separators, no insets).") { com.onenative.ri23.Ri23RecyclerViewSimple() }
     )
+    "ri-270" -> listOf(
+        AndroidEntry("Posters", "OneNative's Kotlin for the poster page with ticket 270's fix (OneNative PR 139), untouched: the pictures are fetched and decoded on a background dispatcher and stored on the main thread. Ticks should keep counting while they come in.") {
+            com.onenative.ri270posters.ui.theme.Ri270PostersTheme { com.onenative.ri270posters.screens.Ri270PostersViewScreen() }
+        },
+        AndroidEntry("Posters, before the fix", "The same page converted by OneNative master without the fix, untouched: the pictures are decoded on the main thread, so Ticks stops while they come in.") {
+            com.onenative.ri270before.ui.theme.Ri270BeforeTheme { com.onenative.ri270before.screens.Ri270PostersViewScreen() }
+        },
+    )
     "ri-26" -> listOf(
         AndroidEntry("Countries", "The Swift app as OneNative converted it to Kotlin and Compose: 250 countries (bundled data, the original backend is gone) saved in Room, search, details with a flag sheet and neighbours, Allow Push. The flags need the network.") { com.onenative.ri26.screens.Ri26Entry() }
     )

@@ -56,5 +56,6 @@ extension Feature {
         .ri50StoryboardSceneLibrary,
         .ri53ComposeAnimations,
         .ri26Countries,
+        .ri270PicturesOffMain,
     ]
 }

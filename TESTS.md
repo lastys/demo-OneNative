@@ -452,3 +452,19 @@ Start from the launcher: **ri-26 · A real SwiftUI app: Countries**, then **Coun
 | K1 | Close the app completely, airplane mode on, open the app and "Countries", open Afghanistan. | The list is there at once (SwiftData). Afghanistan's details open (bundled data); only the flag cannot load without the network. Airplane mode off afterwards. | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-270 · Pictures decoded off the main thread (remaining-issues 270)
+
+Start from the launcher: **ri-270 · Pictures decoded off the main thread**, then **Posters** on the iPhone, and **Posters, before the fix** and **Posters** in the Android demo app. iOS to Android: on the iPhone, a page of 24 large pictures written for this run in MovieSwiftUI's shape (`Features/Ri270PicturesOffMain/Original/`: `dataTaskPublisher` and `tryMap` in the service, `receive(on: DispatchQueue.main)` in the loader, a cache that makes the loaders); on Android, the Kotlin that `OneNative convert` wrote for it, untouched: `android/.../ri270posters` with ticket 270's fix (OneNative PR 139, `.flowOn(Dispatchers.Default)`) and `android/.../ri270before` from OneNative master without it. The two Kotlin folders differ only in that line and its imports.
+
+What this checks: ticket 270 found that the converted app decoded every picture on the main thread, so MovieSwiftUI's movie page stayed white for minutes on the emulator. "Ticks" counts ten times a second on the main thread, so it stops whenever the main thread is busy. The pictures come from picsum.photos: the network must be on.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| P1 | iPhone: open "Posters", watch Ticks while the pictures come in, then scroll down and up. | Ticks counts up about ten a second and does not stop while the 24 pictures appear. Scrolling is smooth. | | n/a | |
+| P2 | Android: open "Posters, before the fix", watch Ticks, then scroll down and up. | The bug: Ticks stops or jumps while pictures are decoded, scrolling stutters. Note about how long it stopped; if it never stops, the phone hides the bug. | n/a | | |
+| P3 | Android: close the app (swipe it away), open it again, open "Posters", watch Ticks, then scroll down and up. | Ticks counts up about ten a second without stopping while the pictures appear, as on the iPhone. Scrolling is smooth. | n/a | | |
+| P4 | Compare the pictures of "Posters" on the two phones. | The same 24 pictures in the same places, three to a row, none missing. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
