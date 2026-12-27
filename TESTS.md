@@ -652,7 +652,7 @@ What this checks: before ticket 320 a UIKit app at night had a white page with b
 
 | # | What to do | What you should see | Android | Notes |
 |---|---|---|---|---|
-| B | The GitHub Actions build "ri-320 Android APKs". | Both APKs build. | | |
+| B | The GitHub Actions build "ri-320 Android APKs". | Both APKs build. | pass | run 52129408792, 2026-12-27 (both jobs) |
 | H1 · By day | Phone in light mode. Open Ri320. | "Home" at the top, a white page, "Count: 1" in black, and the buttons Add, Buy, Help and Fixed colours. The status bar icons are dark. | | |
 | H2 · At night | Switch the phone to dark mode and go back to Ri320 (or open it again). | The page and the top bar are black, "Count: 1" is white, the status bar icons are light. No white area is left behind the screen. | | |
 | H3 · Switch while open | With Ri320 open, switch between light and dark mode twice. | The page, the bar and the text change each time, without closing the app. | | |
