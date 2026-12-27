@@ -22,7 +22,7 @@ class Ri261DetailController(val name: String) : UIViewController() {
         label.text = name
         button.setTitle("Delete", `for` = UIControl.State.normal)
         button.addTarget(this, action = { this.deleteTapped() }, `for` = UIControl.Event.touchUpInside)
-        slider.addTarget(this, action = { sender -> this.slid(sender.asSender()) }, `for` = UIControl.Event.valueChanged)
+        slider.addTarget(this, action = senderAction() { sender -> this.slid(sender.asSender()) }, `for` = UIControl.Event.valueChanged)
         segments.selectedSegmentIndex = 0
         val stack = UIStackView(arrangedSubviews = listOf(label, slider, segments, spinner, button))
         stack.axis = UIStackView.Axis.vertical

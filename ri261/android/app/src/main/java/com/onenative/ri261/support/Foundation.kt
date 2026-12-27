@@ -125,6 +125,9 @@ open class URLSession {
     /** `URLSession.shared.dataTask(with:completionHandler:)`: the callback runs on a worker thread, as on iOS. */
     fun dataTask(with: URLRequest, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = transfer(with, { with.httpBody }, completionHandler)
 
+    /** `dataTask(with: url)` (remaining-issues 261): a GET of the address. */
+    fun dataTask(with: android.net.Uri, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = dataTask(URLRequest(with), completionHandler)
+
     /** `uploadTask(with:from:completionHandler:)` (remaining-issues 327): a data task that sends these bytes; as on iOS, the request's own `httpBody` is not sent. */
     fun uploadTask(with: URLRequest, from: ByteArray?, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = transfer(with, { from ?: ByteArray(0) }, completionHandler)
 

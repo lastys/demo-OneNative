@@ -95,6 +95,12 @@ object UIApplication {
     /** The app's notification settings page (what `UIApplication.openSettingsURLString` opens on iOS). */
     const val openSettingsURLString = "app-settings:"
 
+    /** The app's own notifications (remaining-issues 261): MainActivity posts them on `NotificationCenter.default` as the activity resumes, pauses, stops and starts again. */
+    const val didBecomeActiveNotification = "UIApplicationDidBecomeActiveNotification"
+    const val willResignActiveNotification = "UIApplicationWillResignActiveNotification"
+    const val didEnterBackgroundNotification = "UIApplicationDidEnterBackgroundNotification"
+    const val willEnterForegroundNotification = "UIApplicationWillEnterForegroundNotification"
+
     /** The options of `open(_:options:completionHandler:)`. Android has no universal links: `universalLinksOnly` is accepted and the address opens in whatever app handles it. */
     enum class OpenExternalURLOptionsKey { universalLinksOnly }
 }

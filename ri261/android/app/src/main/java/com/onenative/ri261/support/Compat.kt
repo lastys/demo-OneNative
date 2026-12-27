@@ -300,6 +300,9 @@ val String.utf8: ByteArray get() = toByteArray(Charsets.UTF_8)
 @Suppress("UNCHECKED_CAST")
 inline fun <reified T> Any?.asSender(): T = this as T
 
+/** The action of `#selector(name(_:))`, which takes its sender (the control or the recognizer that calls it): its parameter's type is this function's (remaining-issues 261). */
+fun senderAction(action: (Any?) -> Unit): (Any?) -> Unit = action
+
 /** Swift `#if DEBUG`: whether this is a debug build. */
 val isDebugBuild: Boolean get() = AppStorage.applicationContext().applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
 
