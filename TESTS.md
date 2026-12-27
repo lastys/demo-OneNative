@@ -527,3 +527,23 @@ What this checks: a SwiftUI view that holds an object of a class of the app keep
 | S3 · Android with the change | Open "Speaker" and do the same: Say, Redraw three times, Check, Stop, Check. | As on the iPhone: Redraws: 3, the first Check reads "speaking: yes", Stop ends the voice at once, and the second Check reads "speaking: no" with the same service number. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-249 · Contacts, calendar and mail on a phone (remaining-issues 249)
+
+Start from the launcher: **ri-249 · Contacts, calendar and mail on a phone**, then **Devices**. iOS to Android: on the iPhone, a screen written for this run (`Features/Ri249DeviceServices/Original/`); on Android, the Kotlin that OneNative converted it to, untouched apart from its package (`android/.../ri249/screens`, OneNative branch `remaining-issues-249-device-apis-what-234-left`). Use a phone you can add a test contact to: D4 deletes it at the end.
+
+What this checks: the permission dialogs of the contacts and the calendar seen by hand (ticket 234 gave the permissions with `adb install -g`, so nobody saw them), a contact saved, changed and deleted (`CNMutableContact`, `CNSaveRequest`), the contact picker for a contact and for one number, and a mail with an attachment. **B** is the build.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| D1 · Contacts dialog, refuse | Open "Devices". Tap "Ask for the contacts" and refuse in the dialog. | The system's contacts dialog. After refusing, the top text reads "Access: no". On Android a second tap may show the dialog once more; after a second refusal Android shows none. | | | |
+| D2 · Contacts dialog, allow | Allow the contacts in the phone's settings for the demo app (or reinstall it), open "Devices" again and tap "Ask for the contacts"; allow. | "Access: yes". | | | |
+| D3 · Turn the phone with a dialog open | With the contacts not yet allowed (or with the calendar in D5), tap the ask button and turn the phone while the dialog is open, then answer it. | The dialog stays or comes back once; the answer is shown in the text above the button. The app does not crash. | | | |
+| D4 · Save, count, rename, delete | Tap "Save a test contact", then "Count the test contacts", then "Rename the test contact", then "Count" again, then "Delete the test contacts" and "Count" once more. | "Saved, identifier set: true"; Count reads "Ri249 Tester 1 numbers"; after Rename, Count reads "Ri249 Renamed 1 numbers" (the number is kept); "Deleted 1"; the last Count reads an empty text. On Android the first Save asks to write the contacts. | | | |
+| D5 · Calendar dialog | Tap "Ask for the calendar": refuse once, then allow (in the settings if no dialog shows), then tap "Count today's events". | "Calendar access: no", then "Calendar access: yes", then "Events in the next day: N" with the number your calendar shows for the next 24 hours. | | | |
+| D6 · Pick a contact | Tap "Pick a contact" and choose a contact with a phone number. Then open it again and go back without choosing. | The phone's contact picker; then "Given Family, N numbers" for the contact; going back gives "Cancelled". | | | |
+| D7 · Pick a number | Tap "Pick a number" and choose one phone number. | The picker shows phone numbers (on Android the list of numbers), and the text reads "Given: the number" you chose. | | | |
+| D8 · Mail a report | Tap "Mail a report" (it is grey without a mail account). Look at the mail, then cancel it. | The mail app opens with ri249@example.com, the subject "ri-249 report", the text, and ri249-report.csv attached (two lines). On Android only mail apps are offered. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

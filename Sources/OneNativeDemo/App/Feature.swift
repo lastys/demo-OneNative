@@ -61,5 +61,6 @@ extension Feature {
         .ri242PlainNumbers,
         .ri241StructChanges,
         .ri253HeldService,
+        .ri249DeviceServices,
     ]
 }

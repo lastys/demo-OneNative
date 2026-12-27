@@ -86,6 +86,9 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         // ri-253: the speech runtime of the two converted speaker screens starts Android's TextToSpeech with the application context
         com.onenative.ri253.screens.OneNativeAppContext.application = applicationContext
         com.onenative.ri253before.screens.OneNativeAppContext.application = applicationContext
+        // ri-249: the contacts, calendar and mail runtimes ask for permissions and open other apps through activity results registered here
+        com.onenative.ri249.screens.OneNativeAppContext.application = applicationContext
+        com.onenative.ri249.screens.OneNativeActivity.attach(this)
         // A run on an emulator can open one entry directly: `am start -n com.onenative.demo/.MainActivity --es feature ri-45 --ei entry 0` (ri-45's emulator workflow does).
         val startFeature = intent?.getStringExtra("feature")
         val startEntry = intent?.getIntExtra("entry", -1) ?: -1
