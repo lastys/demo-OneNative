@@ -120,8 +120,10 @@ private fun lines(): List<String> {
     read("paths", listOf("""{"box":{"list":[1,2]}}""")) { reader.paths(it).let { p -> "[${p.outer}] [${p.inner}] [${p.first}] [${p.second}]" } }
     read("checked", listOf("""{"id":1}""", """{"id":-1}""", "{}", "[]")) { reader.checked(it).id.toString() }
     read("slot", listOf("""{"value":3}""", "{}", """{"value":"3"}""")) {
-        val slot = reader.slot(it)
-        (if (slot is Ri242Slot.one) "one(${slot.value})" else "none") + " " + reader.written(slot).decodeToString()
+        // without the class's annotation (see Ri242Models.kt) the serializer is named, as the plugin would find it
+        val ints = Ri242SlotSerializer(kotlinx.serialization.serializer<Int>())
+        val slot = SwiftJson.decodeFromString(ints, it.decodeToString())
+        (if (slot is Ri242Slot.one) "one(${slot.value})" else "none") + " " + SwiftJsonOutput.encodeToString(ints, slot)
     }
     return lines
 }

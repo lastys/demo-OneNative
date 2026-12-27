@@ -124,7 +124,8 @@ object Ri242CheckedSerializer : kotlinx.serialization.KSerializer<Ri242Checked> 
         throw kotlinx.serialization.SerializationException("Ri242Checked is only Decodable")
 }
 
-@kotlinx.serialization.Serializable(with = Ri242SlotSerializer::class)
+// ri-242 demo: the annotation OneNative writes here, @kotlinx.serialization.Serializable(with = Ri242SlotSerializer::class), is left out: kapt (ri-17) cannot write
+// a Java stub of it for a generic serializer, and the build fails. The screen names the serializer instead (a finding for OneNative ticket 242).
 sealed class Ri242Slot<out T> {
     data class one<T>(val value: T) : Ri242Slot<T>()
     object none : Ri242Slot<Nothing>()
