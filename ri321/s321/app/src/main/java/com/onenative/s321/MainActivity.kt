@@ -9,7 +9,6 @@ import com.onenative.s321.screens.DetailViewScreen
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        com.onenative.s321.support.NotTranslated.context = applicationContext
         enableEdgeToEdge()
         addOnConfigurationChangedListener { enableEdgeToEdge() }   // the theme can change while the activity is kept
         setContent {

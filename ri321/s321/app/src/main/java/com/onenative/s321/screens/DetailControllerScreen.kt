@@ -1,7 +1,5 @@
 package com.onenative.s321.screens
 
-import com.onenative.s321.support.untilNotTranslated
-
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,17 +21,13 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 
 @Composable
-fun DetailControllerScreen(name: String = "") {
+fun DetailControllerScreen(name: String = "", onDetailControllerDidPick: (String) -> Unit = {}, onDetailControllerDidCancel: () -> Unit = {}) {
     var labelText by remember { mutableStateOf("") }
     fun picked() {
-        // ONENATIVE-REVIEW (confidence: low): not translated: `delegate?.detailController(...)`: no controller of the storyboard sets this controller's delegate to itself (`let x = segue.destination as! Class` or `let x = Class()`, then `x.delegate = self`), so the result has no receiver; only the screens of a storyboard app are linked this way
-        // delegate?.detailController(self, didPick: name)
-        TODO("Port from Swift: picked")
+        onDetailControllerDidPick(name)
     }
     fun cancelled() {
-        // ONENATIVE-REVIEW (confidence: low): not translated: `delegate?.detailControllerDidCancel(...)`: no controller of the storyboard sets this controller's delegate to itself (`let x = segue.destination as! Class` or `let x = Class()`, then `x.delegate = self`), so the result has no receiver; only the screens of a storyboard app are linked this way
-        // delegate?.detailControllerDidCancel(self)
-        TODO("Port from Swift: cancelled")
+        onDetailControllerDidCancel()
     }
     LaunchedEffect(Unit) {
         fun viewDidLoad() {
@@ -55,7 +49,7 @@ fun DetailControllerScreen(name: String = "") {
         }
         )
         Button(
-            onClick = { untilNotTranslated { picked() } },
+            onClick = { picked() },
             modifier = Modifier.constrainAs(pick) {
             top.linkTo(label.bottom)
             start.linkTo(parent.start)
@@ -64,7 +58,7 @@ fun DetailControllerScreen(name: String = "") {
             Text("Pick")
         }
         Button(
-            onClick = { untilNotTranslated { cancelled() } },
+            onClick = { cancelled() },
             modifier = Modifier.constrainAs(cancel) {
             top.linkTo(pick.bottom)
             start.linkTo(parent.start)

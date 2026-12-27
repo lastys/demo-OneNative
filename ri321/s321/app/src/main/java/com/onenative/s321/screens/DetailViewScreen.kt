@@ -92,7 +92,7 @@ fun DetailViewScreen() {
     Box(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(picked)
-            DetailWrap(name = "Ada", picked = picked)
+            DetailWrapScreen(name = "Ada", picked = picked, onPickedChange = { picked = it })
         }
     }
 }

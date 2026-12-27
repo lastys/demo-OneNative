@@ -92,7 +92,7 @@ fun SplitViewScreen() {
     Row {
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(contentPadding = PaddingValues(vertical = 10.dp)) {
-                oneNativeCardRows((["A", "B"]).toList()) { item ->
+                oneNativeCardRows(listOf("A", "B")) { item ->
                     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
                         Text(item)
                     }

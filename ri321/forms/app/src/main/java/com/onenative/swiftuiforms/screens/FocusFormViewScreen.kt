@@ -96,6 +96,10 @@ enum class FocusFormViewField {
 fun FocusFormViewScreen() {
     var user by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
+    var focus: FocusFormViewField? by remember { mutableStateOf(null) }
+    val focusFocusRequesters = remember { mutableMapOf<FocusFormViewField, androidx.compose.ui.focus.FocusRequester>() }
+    val focusFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    LaunchedEffect(focus) { focus.let { wanted -> if (wanted == null) focusFocusManager.clearFocus() else focusFocusRequesters[wanted]?.requestFocus() } }
 
     Scaffold(
     ) { innerPadding ->
@@ -107,11 +111,11 @@ fun FocusFormViewScreen() {
                         Column {
                             Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
                                 OutlinedTextField(value = user, onValueChange = { user = it }, label = { Text("User") }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next), keyboardActions = KeyboardActions(onNext = {  focus = FocusFormViewField.pass
-                  }), singleLine = true)
+                  }), singleLine = true, modifier = Modifier.focusRequester(focusFocusRequesters.getOrPut(FocusFormViewField.user) { FocusRequester() }).onFocusChanged { if (it.isFocused) focus = FocusFormViewField.user else if (focus == FocusFormViewField.user) focus = null })
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
-                                OutlinedTextField(value = pass, onValueChange = { pass = it }, label = { Text("Password") }, visualTransformation = PasswordVisualTransformation())
+                                OutlinedTextField(value = pass, onValueChange = { pass = it }, label = { Text("Password") }, visualTransformation = PasswordVisualTransformation(), modifier = Modifier.focusRequester(focusFocusRequesters.getOrPut(FocusFormViewField.pass) { FocusRequester() }).onFocusChanged { if (it.isFocused) focus = FocusFormViewField.pass else if (focus == FocusFormViewField.pass) focus = null })
                             }
                         }
                     }
