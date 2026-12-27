@@ -621,3 +621,25 @@ What this checks: ticket 235's runtimes in a UIKit app, where the calls keep Swi
 | U7 · Web login closed | Turn airplane mode on, tap "Sign in", and close the browser page (the X, or back) without waiting. Turn airplane mode off. | The text under "Sign in" reads "Cancelled". | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-261 · Table view controllers in an app built in code (remaining-issues 261)
+
+Start from the launcher: **ri-261 · Table view controllers in an app built in code**, then **UIKit probe**. iOS to Android: on the iPhone, OneNative's UIKit probe (`Features/Ri261TableControllers/Original/`, its classes named `Ri261…`); on Android, OneNative's whole converted app, untouched, as an APK of its own: install `ri261-debug.apk` from the **ri-261 Android APK** build (artifact `ri261-android-apk`, `ri261/android`, OneNative branch `remaining-issues-261-table-view-controllers-in-code`). It opens on the same menu. The photo step needs a photo on the phone.
+
+What this checks: an app built in code whose controllers run as they are written (ADR 0035), now with `UITableViewController` and `UIPageViewController` as base classes (before ticket 261 they were lost, and the app did not compile), constraints made with anchors, a segmented control, swipe actions, a refresh control, the photo picker, and the search bar of a navigation item. **B** is the builds: the Android one is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA, and the ri-261 Android APK). | Both build. | | | |
+| M1 · Menu | Open "UIKit probe". | A screen titled "Menu" with six rows: Counter, Fruit, Form, Pages, Welcome, Grid. | | | |
+| M2 · Counter | Tap "Counter". Tap "Tap" twice, then go back. | "Hello" in the middle of the screen with "Tap" under it; the text becomes "Tapped 1", then "Tapped 2". | | | |
+| M3 · Search | Tap "Fruit". Type "an" in the search bar under the title, then clear it. | The rows Apple and Banana; with "an" only Banana; both again when the search is empty. | | | |
+| M4 · Detail | Tap "Banana". Move the slider, tap "B", put the app in the background and open it again. | A column with "Banana", a slider, the segments A and B (A chosen), and "Delete". The text shows the slider's value as "NN%". B becomes the chosen segment. Back in the app a spinner turns above "Delete". | | | |
+| M5 · Delete | Tap "Delete", then "No"; tap it again, then "Yes". | An alert "Delete?" with Yes and No. No closes it; Yes closes it and goes back to the fruit list. | | | |
+| M6 · Form | Go back to the menu and tap "Form". Tap the camera button at the top right and pick a photo. | A screen titled "Form" with two rows. The phone's photo picker opens; after the choice the photo is in the second row. On Android the first row's text field is not drawn (a known gap of the runtime). | | | |
+| M7 · Swipe | Swipe the first row of the form to the left, then tap "Clear". | A red "Clear" button at the right end of the row; tapping it closes the row. | | | |
+| M8 · Pull to refresh | Pull the form down at its top and let go. | A spinner at the top of the table. It keeps turning on both phones: the probe asks example.com for a list, which it does not get, and then never stops the spinner. | | | |
+| M9 · Pages | Go back to the menu and tap "Pages". Swipe to the left, then to the right. | A detail screen with "1"; the swipe to the left shows "2", the swipe to the right "1" again. On Android the page changes at once, without the scroll animation. | | | |
+| M10 · Welcome and Grid | Go back and tap "Welcome", then go back and tap "Grid". | "Welcome" in the middle of the screen. The grid shows two cells, "a" and "b", side by side on the iPhone; on Android it is empty: its diffable data source is not translated (the conversion report names it). | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

@@ -1,0 +1,43 @@
+name: ri-261 Android APK
+
+# OneNative remaining-issues 261: the converted UIKit app of ri-261 (ri261/android, OneNative's output, untouched), built as an APK of its own.
+# This build is also the compiler check the conversion could not run. Install the APK on a phone and follow TESTS.md, section ri-261.
+on:
+  push:
+    branches: [main]
+    paths: ['ri261/**', '.github/workflows/ri261-android-build.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ri261/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build (debug APK)
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon --stacktrace 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo ""
+            echo "===== Compiler errors ====="
+            grep -E "^e: |error:" build.log | sort -u | head -80
+            echo "==========================="
+          fi
+          exit $status
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk ri261-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ri261-android-apk
+          path: ri261/android/ri261-debug.apk

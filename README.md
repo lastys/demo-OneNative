@@ -68,6 +68,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-26 · A real SwiftUI app: Countries | remaining-issues 26 | iOS → Android (nalexn/clean-architecture-swiftui, as the original, with its dead restcountries.com backend replaced by bundled data: 250 countries saved in SwiftData, search, details with a flag sheet, neighbours, push permission; the Android app is its OneNative Kotlin) |
 | ri-325 · Device features in a UIKit app | remaining-issues 325 | iOS → Android (a UIKit app's composers, contact picker, calendar, contacts and Bluetooth, a weekly event and its later weeks, and the calendar's and contacts' own screens; on Android the whole converted app, an APK of its own built by `ri325-android-build.yml`) |
 | ri-327 · Web socket, upload, network and web login in a UIKit app | remaining-issues 327 | iOS → Android (a UIKit app's service classes, converted in UIKit app mode, under a screen written for the run) |
+| ri-261 · Table view controllers in an app built in code | remaining-issues 261 | iOS → Android (OneNative's UIKit probe: table view controllers, swipe actions, pull to refresh, the photo picker, a page view controller, a search and a segmented control; on Android the whole converted app, an APK of its own built by `ri261-android-build.yml`) |
 
 ## ri-22 · Bark round trip
 
