@@ -63,6 +63,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
     // ri-22: the Android app of the Bark round trip (OneNative's Kotlin for Bark): HTTP, Markdown, QR code scanning, images, Room.
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.browser:browser:1.8.0")   // ri-247: the web login's Custom Tab
+    implementation("androidx.work:work-runtime-ktx:2.9.1")   // ri-247: the refresh task (compiled, not run)
     implementation("org.commonmark:commonmark:0.21.0")
     implementation("org.commonmark:commonmark-ext-gfm-strikethrough:0.21.0")
     implementation("org.commonmark:commonmark-ext-task-list-items:0.21.0")

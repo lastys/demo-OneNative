@@ -162,6 +162,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
         AndroidEntry("Speaker, before the change", "The same screen converted by OneNative master, untouched apart from its package: a new speech service each time the screen is drawn, so after Redraw Stop does not reach the voice.") { com.onenative.ri253before.screens.Ri253SpeakerViewScreen() },
     )
     "ri-249" -> listOf(AndroidEntry("Devices", "OneNative's Kotlin for the devices screen, untouched apart from its package: the contacts and calendar dialogs, a test contact saved, renamed and deleted, the contact picker for a contact and for one number, and a mail with an attachment.") { com.onenative.ri249.screens.Ri249DevicesViewScreen() })
+    "ri-247" -> listOf(AndroidEntry("Services", "OneNative's Kotlin for the services screen, untouched apart from its package: a web socket's ping and state, the network status as a flow, SwiftUI's web login in a Custom Tab of the phone's browser, and a list of closures.") { com.onenative.ri247.ui.theme.Ri247Theme { com.onenative.ri247.screens.Ri247ServicesViewScreen() } })
     else -> emptyList()
 }
 

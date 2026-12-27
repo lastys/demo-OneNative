@@ -547,3 +547,20 @@ What this checks: the permission dialogs of the contacts and the calendar seen b
 | D8 · Mail a report | Tap "Mail a report" (it is grey without a mail account). Look at the mail, then cancel it. | The mail app opens with ri249@example.com, the subject "ri-249 report", the text, and ri249-report.csv attached (two lines). On Android only mail apps are offered. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-247 · Web socket, network and web login on a phone (remaining-issues 247)
+
+Start from the launcher: **ri-247 · Web socket, network and web login on a phone**, then **Services**. iOS to Android: on the iPhone, a screen written for this run (`Features/Ri247ConnectedServices/Original/`); on Android, the Kotlin that OneNative converted it to, untouched apart from its package (`android/.../ri247/screens`, OneNative branch `remaining-issues-247-connected-services`). The phone needs the internet, and on Android a browser such as Chrome.
+
+What this checks: a web socket's `sendPing` and `state` against the public echo server `wss://echo.websocket.org`, the network status read with `for await path in monitor`, SwiftUI's `@Environment(\.webAuthenticationSession)` login in the phone's real browser (ticket 235's emulator had only a WebView shell, so a Custom Tab of a real browser was never seen), and an array of closures given to a call in a view. **B** is the build: on Android it also compiles what OneNative wrote for the converted App's delegate (the notification center's delegate) and its `.backgroundTask(.appRefresh)` closure, which the demo app does not start.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| W1 · Open the socket | Open "Services". Tap "Open the socket" and wait a few seconds. | The top text ends as "Received: ri-247 hello" (the echo server may first send a line of its own, "Request served by …"). | | | |
+| W2 · Ping and state | Tap "Ping", then "Read the state". | "Ping: open" and "State: running". | | | |
+| W3 · Close | Tap "Close the socket", then "Read the state" and "Ping". | The top text reads "Closed", "State: completed" (on the iPhone it can read "State: other" for a moment: tap again) and "Ping: failed". | | | |
+| W4 · Network | Look at the text under "Close the socket". Turn airplane mode on, wait, then off. | "Online" at first, "Offline" with airplane mode on, "Online" again after it. | | | |
+| W5 · Web login | Tap "Sign in". On the iPhone allow the sign-in dialog. | The phone's browser opens over the app for a moment (on Android a Custom Tab of Chrome or the default browser, not a page inside the app), closes by itself, and the text under "Sign in" reads "code=SECRET42". | | | |
+| W6 · Web login closed | Turn airplane mode on, tap "Sign in", and close the browser page (the X, or back) without waiting. Turn airplane mode off. | The text under "Sign in" reads "Cancelled". | | | |
+| W7 · A list of closures | Tap "Run two jobs". | "Jobs: 12" (each job adds 1, the end adds 10); "Jobs: 24" after a second tap. | | | |

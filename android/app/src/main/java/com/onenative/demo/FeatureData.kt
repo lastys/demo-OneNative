@@ -536,4 +536,22 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("D8 · Mail a report", "Tap \"Mail a report\" (it is grey without a mail account). Look at the mail, then cancel it.", "The mail app opens with ri249@example.com, the subject \"ri-249 report\", the text, and ri249-report.csv attached (two lines). On Android only mail apps are offered."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-247",
+        title = "Web socket, network and web login on a phone",
+        ticket = "remaining-issues 247",
+        summary = "iOS to Android: a web socket's ping and state against a public echo server, the network status as a sequence (airplane mode on and off), SwiftUI's web login in the phone's own browser, and a list of closures given to a call. On the iPhone the original Swift; in the Android demo app OneNative's converted Kotlin. The phone needs the internet, and on Android a browser such as Chrome.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Services"),
+        steps = listOf(
+            StepInfo("W1 · Open the socket", "Open \"Services\". Tap \"Open the socket\" and wait a few seconds.", "The top text ends as \"Received: ri-247 hello\" (the echo server may first send a line of its own, \"Request served by …\")."),
+            StepInfo("W2 · Ping and state", "Tap \"Ping\", then \"Read the state\".", "\"Ping: open\" and \"State: running\"."),
+            StepInfo("W3 · Close", "Tap \"Close the socket\", then \"Read the state\" and \"Ping\".", "The top text reads \"Closed\", \"State: completed\" (on the iPhone it can read \"State: other\" for a moment: tap again) and \"Ping: failed\"."),
+            StepInfo("W4 · Network", "Look at the text under \"Close the socket\". Turn airplane mode on, wait, then off.", "\"Online\" at first, \"Offline\" with airplane mode on, \"Online\" again after it."),
+            StepInfo("W5 · Web login", "Tap \"Sign in\". On the iPhone allow the sign-in dialog.", "The phone's browser opens over the app for a moment (on Android a Custom Tab of Chrome or the default browser, not a page inside the app), closes by itself, and the text under \"Sign in\" reads \"code=SECRET42\"."),
+            StepInfo("W6 · Web login closed", "Turn airplane mode on, tap \"Sign in\", and close the browser page (the X, or back) without waiting. Turn airplane mode off.", "The text under \"Sign in\" reads \"Cancelled\"."),
+            StepInfo("W7 · A list of closures", "Tap \"Run two jobs\".", "\"Jobs: 12\" (each job adds 1, the end adds 10); \"Jobs: 24\" after a second tap."),
+        ),
+    ),
 )

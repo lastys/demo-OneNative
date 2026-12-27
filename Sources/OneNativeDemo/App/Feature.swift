@@ -62,5 +62,6 @@ extension Feature {
         .ri241StructChanges,
         .ri253HeldService,
         .ri249DeviceServices,
+        .ri247ConnectedServices,
     ]
 }
