@@ -87,7 +87,19 @@ private val pc = listOf(
     """coder {"userID":1,"score":1.5,"on":true,"name":"a","tags":[1],"byName":{"x":3},"pet":null} => 1 1.5 true [1] {x=3} null""",
     """own {"pet":{"age":2}} => 2""",
     """own {"pet":{"age":"2"}} => ERR""",
-    """own {"pet":{"age":2.0}} => 2"""
+    """own {"pet":{"age":2.0}} => 2""",
+    """caught {"id":1} => 1 read""",
+    """caught {} => -1 missing id""",
+    """caught {"id":"1"} => -2 mismatch""",
+    """caught {"id":null} => -3 null""",
+    """paths {"box":{"list":[1,2]}} => [] [box] [box/list/Index 0] [box/list/Index 1]""",
+    """checked {"id":1} => 1""",
+    """checked {"id":-1} => ERR dataCorrupted""",
+    """checked {} => ERR keyNotFound""",
+    """checked [] => ERR typeMismatch""",
+    """slot {"value":3} => one(3) {"value":3}""",
+    """slot {} => none {}""",
+    """slot {"value":"3"} => ERR typeMismatch"""
 )
 
 private fun shown(u: Ri242User) = "${u.userID} ${u.score} ${u.on} ${u.tags} ${u.byName.toSortedMap()} ${u.pet?.age}"
@@ -100,6 +112,17 @@ private fun lines(): List<String> {
         lines += "coder $text => " + (runCatching { shown(reader.coder(text.toByteArray())) }.getOrNull() ?: "ERR")
     }
     for (text in own) lines += "own $text => " + (runCatching { reader.own(text.toByteArray()).pet.age.toString() }.getOrNull() ?: "ERR")
+    // the cases of DecodingError, codingPath and a generic enum: a failure names its case
+    fun read(label: String, texts: List<String>, made: (ByteArray) -> String) {
+        for (text in texts) lines += "$label $text => " + try { made(text.toByteArray()) } catch (e: DecodingError) { "ERR ${e::class.simpleName}" } catch (e: Exception) { "ERR other" }
+    }
+    read("caught", listOf("""{"id":1}""", "{}", """{"id":"1"}""", """{"id":null}""")) { reader.caught(it).let { c -> "${c.id} ${c.note}" } }
+    read("paths", listOf("""{"box":{"list":[1,2]}}""")) { reader.paths(it).let { p -> "[${p.outer}] [${p.inner}] [${p.first}] [${p.second}]" } }
+    read("checked", listOf("""{"id":1}""", """{"id":-1}""", "{}", "[]")) { reader.checked(it).id.toString() }
+    read("slot", listOf("""{"value":3}""", "{}", """{"value":"3"}""")) {
+        val slot = reader.slot(it)
+        (if (slot is Ri242Slot.one) "one(${slot.value})" else "none") + " " + reader.written(slot).decodeToString()
+    }
     return lines
 }
 

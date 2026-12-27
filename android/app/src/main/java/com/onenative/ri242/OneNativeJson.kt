@@ -182,3 +182,45 @@ fun swiftValues(element: kotlinx.serialization.json.JsonElement, model: kotlinx.
 
 private fun java.math.BigDecimal.toBigIntegerExactOrNull(): java.math.BigInteger? = try { toBigIntegerExact() } catch (e: ArithmeticException) { null }
 
+/** Swift's `JSONEncoder` writes every property, and leaves out an optional one that is nil (remaining-issues 140). */
+val SwiftJsonOutput = kotlinx.serialization.json.Json { encodeDefaults = true; explicitNulls = false }
+
+/** `JSONEncoder().encode(value)`. */
+inline fun <reified T> swiftEncode(value: T): ByteArray = SwiftJsonOutput.encodeToString(kotlinx.serialization.serializer<T>(), value).encodeToByteArray()
+
+/** Swift's `JSONEncoder` as a value, with the strategies it can be given (remaining-issues 242): the counterpart of [JSONDecoder]. */
+class JSONEncoder {
+    enum class KeyEncodingStrategy { useDefaultKeys, convertToSnakeCase }
+
+    object DateEncodingStrategy {
+        val deferredToDate = SwiftDateForm.deferredToDate
+        val secondsSince1970 = SwiftDateForm.secondsSince1970
+        val millisecondsSince1970 = SwiftDateForm.millisecondsSince1970
+        val iso8601 = SwiftDateForm.iso8601
+        fun formatted(dateFormat: String, timeZone: String = "") = SwiftDateForm.formatted(dateFormat, timeZone)
+    }
+
+    var keyEncodingStrategy = KeyEncodingStrategy.useDefaultKeys
+    var dateEncodingStrategy = DateEncodingStrategy.deferredToDate
+
+    inline fun <reified T> encode(value: T): ByteArray = encode(kotlinx.serialization.serializer<T>(), value)
+
+    fun <T> encode(model: kotlinx.serialization.KSerializer<T>, value: T): ByteArray {
+        if (keyEncodingStrategy == KeyEncodingStrategy.useDefaultKeys && dateEncodingStrategy == DateEncodingStrategy.deferredToDate) return SwiftJsonOutput.encodeToString(model, value).encodeToByteArray()
+        val json = kotlinx.serialization.json.Json(SwiftJsonOutput) { serializersModule = kotlinx.serialization.modules.SerializersModule { contextual(JSONEncoder::class, Writing(this@JSONEncoder)) } }
+        return adapted(json.encodeToJsonElement(model, value), model.descriptor).toString().encodeToByteArray()
+    }
+
+    /** Tells a type that writes itself (`OneNativeCoding.kt`) which encoder writes it. */
+    class Writing(val encoder: JSONEncoder) : kotlinx.serialization.KSerializer<JSONEncoder> {
+        override val descriptor = kotlinx.serialization.descriptors.PrimitiveSerialDescriptor("JSONEncoder", kotlinx.serialization.descriptors.PrimitiveKind.STRING)
+        override fun deserialize(decoder: kotlinx.serialization.encoding.Decoder): JSONEncoder = encoder
+        override fun serialize(encoder: kotlinx.serialization.encoding.Encoder, value: JSONEncoder) = encoder.encodeString("JSONEncoder")
+    }
+
+    /** The name a key of the model has in the JSON. */
+    fun name(key: String): String = if (keyEncodingStrategy == KeyEncodingStrategy.convertToSnakeCase) SwiftKeyForm.snakeCase(key) else key
+
+    fun adapted(element: kotlinx.serialization.json.JsonElement, model: kotlinx.serialization.descriptors.SerialDescriptor): kotlinx.serialization.json.JsonElement =
+        swiftShaped(element, model, false, ::name) { swiftDateWritten(it, dateEncodingStrategy) }
+}

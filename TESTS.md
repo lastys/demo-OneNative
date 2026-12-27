@@ -471,13 +471,13 @@ What this checks: ticket 270 found that the converted app decoded every picture 
 
 Start from the launcher: **ri-242 · Plain Codable numbers are read as Swift reads them**, then **Read the JSON texts**. iOS to Android: on the iPhone, `Features/Ri242PlainNumbers/Ri242Models.swift` (a plain `Codable` struct, a type with its own `init(from:)` that reads one, and three readers: `JSONDecoder()`, one with `convertFromSnakeCase`, and the own type); on Android, what OneNative wrote for that file (`android/.../ri242`: `Ri242Models.kt` and the runtime files, untouched apart from their package; OneNative branch `claude/ticket-242`, PR #142).
 
-What this checks: Swift's `JSONDecoder` takes `"1"` for no `Int`, `1.0` for one, `1.5` for none, and `"true"` for no `Bool`. kotlinx.serialization took `"1"` for an `Int`; OneNative's runtime now reads a plain type's members as Swift does, as it already did for a type with its own coding code (ADR 0032). The PC has no Swift and no serialization plugin: the expected lines come from the converted Kotlin on the JVM, with the models' serializers written by hand as the plugin writes them. **N1** is the first time Swift reads these texts; **B** and **N2** the first time the converted Kotlin is built with the plugin and kotlinx.serialization 1.7.3.
+What this checks: Swift's `JSONDecoder` takes `"1"` for no `Int`, `1.0` for one, `1.5` for none, and `"true"` for no `Bool`. kotlinx.serialization took `"1"` for an `Int`; OneNative's runtime now reads a plain type's members as Swift does, as it already did for a type with its own coding code (ADR 0032). The last 12 lines check item 3 (OneNative PR #147, branch `claude/ticket-242-more`): a type with its own `init(from:)` catches and throws the cases of `DecodingError`, reads its `codingPath` (an array's value is `Index 0`), and a generic enum codes itself. The PC has no Swift and no serialization plugin: the expected lines come from the converted Kotlin on the JVM, with the models' serializers written by hand as the plugin writes them. **N1** is the first time Swift reads these texts; **B** and **N2** the first time the converted Kotlin is built with the plugin and kotlinx.serialization 1.7.3.
 
 | # | What to do | What you should see | iPhone | Android | Notes |
 |---|---|---|---|---|---|
 | B | The GitHub Actions builds of the IPA and of the Android app. | Both build. | | | |
-| N1 | iPhone: open "Read the JSON texts", tap Run. | "33 of 33 agree with Kotlin". A red line is a text Swift reads another way than OneNative's runtime: a finding for ticket 242. | | | |
-| N2 | Android: open ri-242, "Read the JSON texts", tap Run. | "33 of 33 agree with the PC". | | | |
+| N1 | iPhone: open "Read the JSON texts", tap Run. | "45 of 45 agree with Kotlin". A red line is a text Swift reads another way than OneNative's runtime: a finding for ticket 242. | | | |
+| N2 | Android: open ri-242, "Read the JSON texts", tap Run. | "45 of 45 agree with the PC". | | | |
 | N3 | Tap "Copy results" on each phone and paste them to Claude. | Starts with "ri-242 plain numbers", the system version and how many lines agree, then each difference. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

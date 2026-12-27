@@ -35,33 +35,54 @@ fun <K, V> Iterable<Pair<K, V>>.swiftDictionary(combine: ((V, V) -> V)? = null):
     return made
 }
 
-/** Swift's `DecodingError`: the text of its `debugDescription`. */
-class DecodingError(message: String) : kotlinx.serialization.SerializationException(message)
+/** A key of Swift's `codingPath`: a key's text, or the place of a value in an array (`Index 2`). */
+class SwiftCodingKey(val stringValue: String, val intValue: Int? = null) {
+    override fun toString() = stringValue
+    override fun equals(other: Any?) = other is SwiftCodingKey && other.stringValue == stringValue && other.intValue == intValue
+    override fun hashCode() = stringValue.hashCode()
+}
+
+/** Swift's `DecodingError`, with its cases (remaining-issues 242: `catch DecodingError.keyNotFound(let key, let context)`); a body's own `throw` keeps the text of its `debugDescription`. */
+open class DecodingError(message: String, val context: Context = Context(emptyList(), message)) : kotlinx.serialization.SerializationException(message) {
+    class Context(val codingPath: List<SwiftCodingKey>, val debugDescription: String)
+
+    /** [type] is the name of the type that was expected. */
+    class typeMismatch(val type: String, context: Context) : DecodingError(context.debugDescription, context) { constructor(message: String) : this("", Context(emptyList(), message)) }
+    class valueNotFound(val type: String, context: Context) : DecodingError(context.debugDescription, context) { constructor(message: String) : this("", Context(emptyList(), message)) }
+    class keyNotFound(val key: SwiftCodingKey, context: Context) : DecodingError(context.debugDescription, context) { constructor(message: String) : this(SwiftCodingKey(""), Context(emptyList(), message)) }
+    class dataCorrupted(context: Context) : DecodingError(context.debugDescription, context) { constructor(message: String) : this(Context(emptyList(), message)) }
+}
 
 /** Swift's `EncodingError`. */
-class EncodingError(message: String) : kotlinx.serialization.SerializationException(message)
+open class EncodingError(message: String) : kotlinx.serialization.SerializationException(message) {
+    class Context(val codingPath: List<SwiftCodingKey>, val debugDescription: String)
+    class invalidValue(val value: Any?, val context: Context) : EncodingError(context.debugDescription) { constructor(message: String) : this(null, Context(emptyList(), message)) }
+}
 
-/** Swift's `Decoder`: one JSON value, and the containers it is read through. */
-class SwiftDecoder(val element: kotlinx.serialization.json.JsonElement, private val json: kotlinx.serialization.json.Json) {
+/** Swift's `Decoder`: one JSON value, where it is ([codingPath]), and the containers it is read through. */
+class SwiftDecoder(val element: kotlinx.serialization.json.JsonElement, private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     constructor(decoder: kotlinx.serialization.encoding.Decoder) : this(
-        (decoder as? kotlinx.serialization.json.JsonDecoder ?: throw DecodingError("only JSON is read")).decodeJsonElement(), decoder.json)
+        (decoder as? kotlinx.serialization.json.JsonDecoder ?: throw DecodingError.dataCorrupted("only JSON is read")).decodeJsonElement(), decoder.json)
 
-    fun container(): SwiftKeyedDecodingContainer = SwiftKeyedDecodingContainer(element as? kotlinx.serialization.json.JsonObject ?: throw DecodingError("not an object: $element"), json)
-    fun unkeyedContainer(): SwiftUnkeyedDecodingContainer = SwiftUnkeyedDecodingContainer(element as? kotlinx.serialization.json.JsonArray ?: throw DecodingError("not an array: $element"), json)
+    fun container(): SwiftKeyedDecodingContainer = SwiftKeyedDecodingContainer(element as? kotlinx.serialization.json.JsonObject
+        ?: throw DecodingError.typeMismatch("Dictionary", DecodingError.Context(codingPath, "Expected to decode Dictionary but found $element instead.")), json, codingPath)
+    fun unkeyedContainer(): SwiftUnkeyedDecodingContainer = SwiftUnkeyedDecodingContainer(element as? kotlinx.serialization.json.JsonArray
+        ?: throw DecodingError.typeMismatch("Array", DecodingError.Context(codingPath, "Expected to decode Array but found $element instead.")), json, codingPath)
     fun singleValueContainer(): SwiftDecoder = this
 
     inline fun <reified T> decode(): T = decode(swiftSerializer<T>())
-    fun <T> decode(serializer: kotlinx.serialization.KSerializer<T>): T = swiftDecode(serializer, element, json)
+    fun <T> decode(serializer: kotlinx.serialization.KSerializer<T>): T = swiftDecode(serializer, element, json, codingPath)
     fun decodeNil(): Boolean = element is kotlinx.serialization.json.JsonNull
 }
 
 /** Swift's `KeyedDecodingContainer`: a key is its text. */
-class SwiftKeyedDecodingContainer(members: kotlinx.serialization.json.JsonObject, private val json: kotlinx.serialization.json.Json) {
+class SwiftKeyedDecodingContainer(members: kotlinx.serialization.json.JsonObject, private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     private val members: Map<String, kotlinx.serialization.json.JsonElement> = swiftKeys(members, json)
 
     val allKeys: List<String> get() = members.keys.toList()
     fun contains(key: String): Boolean = key in members
-    fun element(key: String): kotlinx.serialization.json.JsonElement = members[key] ?: throw DecodingError("missing key $key")
+    fun element(key: String): kotlinx.serialization.json.JsonElement = members[key]
+        ?: throw DecodingError.keyNotFound(SwiftCodingKey(key), DecodingError.Context(codingPath, "No value associated with key $key."))
 
     inline fun <reified T> decode(key: String): T = decode(swiftSerializer<T>(), key)
     fun <T> decode(serializer: kotlinx.serialization.KSerializer<T>, key: String): T = superDecoder(key).decode(serializer)
@@ -73,19 +94,19 @@ class SwiftKeyedDecodingContainer(members: kotlinx.serialization.json.JsonObject
     fun decodeNil(key: String): Boolean = element(key) is kotlinx.serialization.json.JsonNull
     fun nestedContainer(key: String): SwiftKeyedDecodingContainer = superDecoder(key).container()
     fun nestedUnkeyedContainer(key: String): SwiftUnkeyedDecodingContainer = superDecoder(key).unkeyedContainer()
-    fun superDecoder(key: String = "super"): SwiftDecoder = SwiftDecoder(element(key), json)
+    fun superDecoder(key: String = "super"): SwiftDecoder = SwiftDecoder(element(key), json, codingPath + SwiftCodingKey(key))
 }
 
 /** Swift's `UnkeyedDecodingContainer`: a value that is not read stays the next one. */
-class SwiftUnkeyedDecodingContainer(private val items: List<kotlinx.serialization.json.JsonElement>, private val json: kotlinx.serialization.json.Json) {
+class SwiftUnkeyedDecodingContainer(private val items: List<kotlinx.serialization.json.JsonElement>, private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     var currentIndex = 0
         private set
     val count: Int get() = items.size
     val isAtEnd: Boolean get() = currentIndex >= items.size
 
     private fun <T> next(read: (SwiftDecoder) -> T): T {
-        if (isAtEnd) throw DecodingError("the array has no more values")
-        return read(SwiftDecoder(items[currentIndex], json)).also { currentIndex += 1 }
+        if (isAtEnd) throw DecodingError.valueNotFound("", DecodingError.Context(codingPath + SwiftCodingKey("Index $currentIndex", currentIndex), "Unkeyed container is at end."))
+        return read(SwiftDecoder(items[currentIndex], json, codingPath + SwiftCodingKey("Index $currentIndex", currentIndex))).also { currentIndex += 1 }
     }
 
     inline fun <reified T> decode(): T = decode(swiftSerializer<T>())
@@ -98,13 +119,13 @@ class SwiftUnkeyedDecodingContainer(private val items: List<kotlinx.serializatio
     fun superDecoder(): SwiftDecoder = next { it }
 }
 
-/** Swift's `Encoder`: the containers a value is written through, and the JSON they make. */
-class SwiftEncoder(private val json: kotlinx.serialization.json.Json) {
+/** Swift's `Encoder`: the containers a value is written through, where it is ([codingPath]), and the JSON they make. */
+class SwiftEncoder(private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     private var written: Any? = null
     val element: kotlinx.serialization.json.JsonElement get() = swiftElement(written)
 
-    fun container(): SwiftKeyedEncodingContainer = written as? SwiftKeyedEncodingContainer ?: SwiftKeyedEncodingContainer(json).also { written = it }
-    fun unkeyedContainer(): SwiftUnkeyedEncodingContainer = written as? SwiftUnkeyedEncodingContainer ?: SwiftUnkeyedEncodingContainer(json).also { written = it }
+    fun container(): SwiftKeyedEncodingContainer = written as? SwiftKeyedEncodingContainer ?: SwiftKeyedEncodingContainer(json, codingPath).also { written = it }
+    fun unkeyedContainer(): SwiftUnkeyedEncodingContainer = written as? SwiftUnkeyedEncodingContainer ?: SwiftUnkeyedEncodingContainer(json, codingPath).also { written = it }
     fun singleValueContainer(): SwiftEncoder = this
 
     inline fun <reified T> encode(value: T) = encode(swiftSerializer<T>(), value)
@@ -119,7 +140,7 @@ class SwiftEncoder(private val json: kotlinx.serialization.json.Json) {
 }
 
 /** Swift's `KeyedEncodingContainer`. */
-class SwiftKeyedEncodingContainer(private val json: kotlinx.serialization.json.Json) {
+class SwiftKeyedEncodingContainer(private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     internal val members = LinkedHashMap<String, Any?>()
 
     /** Writes `null` for nil, which `encodeIfPresent` leaves out. */
@@ -128,13 +149,13 @@ class SwiftKeyedEncodingContainer(private val json: kotlinx.serialization.json.J
     inline fun <reified T : Any> encodeIfPresent(value: T?, key: String) = encodeIfPresent(swiftSerializer<T>(), value, key)
     fun <T : Any> encodeIfPresent(serializer: kotlinx.serialization.KSerializer<T>, value: T?, key: String) { if (value != null) encode(serializer, value, key) }
     fun encodeNil(key: String) { members[swiftWrittenKey(key, json)] = kotlinx.serialization.json.JsonNull }
-    fun nestedContainer(key: String): SwiftKeyedEncodingContainer = members[swiftWrittenKey(key, json)] as? SwiftKeyedEncodingContainer ?: SwiftKeyedEncodingContainer(json).also { members[swiftWrittenKey(key, json)] = it }
-    fun nestedUnkeyedContainer(key: String): SwiftUnkeyedEncodingContainer = members[swiftWrittenKey(key, json)] as? SwiftUnkeyedEncodingContainer ?: SwiftUnkeyedEncodingContainer(json).also { members[swiftWrittenKey(key, json)] = it }
-    fun superEncoder(key: String = "super"): SwiftEncoder = SwiftEncoder(json).also { members[swiftWrittenKey(key, json)] = it }
+    fun nestedContainer(key: String): SwiftKeyedEncodingContainer = members[swiftWrittenKey(key, json)] as? SwiftKeyedEncodingContainer ?: SwiftKeyedEncodingContainer(json, codingPath + SwiftCodingKey(key)).also { members[swiftWrittenKey(key, json)] = it }
+    fun nestedUnkeyedContainer(key: String): SwiftUnkeyedEncodingContainer = members[swiftWrittenKey(key, json)] as? SwiftUnkeyedEncodingContainer ?: SwiftUnkeyedEncodingContainer(json, codingPath + SwiftCodingKey(key)).also { members[swiftWrittenKey(key, json)] = it }
+    fun superEncoder(key: String = "super"): SwiftEncoder = SwiftEncoder(json, codingPath + SwiftCodingKey(key)).also { members[swiftWrittenKey(key, json)] = it }
 }
 
 /** Swift's `UnkeyedEncodingContainer`. */
-class SwiftUnkeyedEncodingContainer(private val json: kotlinx.serialization.json.Json) {
+class SwiftUnkeyedEncodingContainer(private val json: kotlinx.serialization.json.Json, val codingPath: List<SwiftCodingKey> = emptyList()) {
     internal val items = mutableListOf<Any?>()
     val count: Int get() = items.size
 
@@ -142,9 +163,10 @@ class SwiftUnkeyedEncodingContainer(private val json: kotlinx.serialization.json
     fun <T> encode(serializer: kotlinx.serialization.KSerializer<T>, value: T) { items += swiftEncoded(serializer, value, json) }
     inline fun <reified T> encodeAll(values: Iterable<T>) = values.forEach { encode(it) }
     fun encodeNil() { items += kotlinx.serialization.json.JsonNull }
-    fun nestedContainer(): SwiftKeyedEncodingContainer = SwiftKeyedEncodingContainer(json).also { items += it }
-    fun nestedUnkeyedContainer(): SwiftUnkeyedEncodingContainer = SwiftUnkeyedEncodingContainer(json).also { items += it }
-    fun superEncoder(): SwiftEncoder = SwiftEncoder(json).also { items += it }
+    private fun next() = codingPath + SwiftCodingKey("Index ${items.size}", items.size)
+    fun nestedContainer(): SwiftKeyedEncodingContainer = SwiftKeyedEncodingContainer(json, next()).also { items += it }
+    fun nestedUnkeyedContainer(): SwiftUnkeyedEncodingContainer = SwiftUnkeyedEncodingContainer(json, next()).also { items += it }
+    fun superEncoder(): SwiftEncoder = SwiftEncoder(json, next()).also { items += it }
 }
 
 private fun swiftElement(written: Any?): kotlinx.serialization.json.JsonElement = when (written) {
@@ -156,11 +178,24 @@ private fun swiftElement(written: Any?): kotlinx.serialization.json.JsonElement 
 }
 
 private fun <T> swiftEncoded(serializer: kotlinx.serialization.KSerializer<T>, value: T, json: kotlinx.serialization.json.Json): kotlinx.serialization.json.JsonElement =
-    swiftWritten(SwiftCodingJson.encodeToJsonElement(serializer, value), serializer.descriptor, json)
+    swiftWritten((if (writing(json) != null) json else SwiftCodingJson).encodeToJsonElement(serializer, value), serializer.descriptor, json)
 
-private fun <T> swiftDecode(serializer: kotlinx.serialization.KSerializer<T>, element: kotlinx.serialization.json.JsonElement, json: kotlinx.serialization.json.Json): T {
-    if (element is kotlinx.serialization.json.JsonNull && !serializer.descriptor.isNullable) throw DecodingError("null instead of a ${serializer.descriptor.serialName}")
-    return (if (reading(json) != null) json else SwiftCodingJson).decodeFromJsonElement(serializer, swiftNumbers(swiftRead(element, serializer.descriptor, json), serializer.descriptor))
+/** A failure of kotlinx.serialization is a case of Swift's `DecodingError`: a missing key is `keyNotFound`, anything else `dataCorrupted`. */
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+private fun <T> swiftDecode(serializer: kotlinx.serialization.KSerializer<T>, element: kotlinx.serialization.json.JsonElement, json: kotlinx.serialization.json.Json, codingPath: List<SwiftCodingKey> = emptyList()): T {
+    if (element is kotlinx.serialization.json.JsonNull && !serializer.descriptor.isNullable)
+        throw DecodingError.valueNotFound(serializer.descriptor.serialName, DecodingError.Context(codingPath, "Expected ${serializer.descriptor.serialName} value but found null instead."))
+    return try {
+        (if (reading(json) != null) json else SwiftCodingJson).decodeFromJsonElement(serializer, swiftNumbers(swiftRead(element, serializer.descriptor, json), serializer.descriptor))
+    } catch (e: DecodingError) {
+        throw e
+    } catch (e: kotlinx.serialization.MissingFieldException) {
+        throw DecodingError.keyNotFound(SwiftCodingKey(e.missingFields.firstOrNull() ?: ""), DecodingError.Context(codingPath, e.message ?: "a key is missing"))
+    } catch (e: kotlinx.serialization.SerializationException) {
+        throw DecodingError.dataCorrupted(DecodingError.Context(codingPath, e.message ?: "The given data was not valid JSON."))
+    } catch (e: IllegalArgumentException) {
+        throw DecodingError.dataCorrupted(DecodingError.Context(codingPath, e.message ?: "The given data was not valid JSON."))
+    }
 }
 
 /** Swift reads `"5"` as a String only, and `5.0` as an Int too; kotlinx.serialization does neither. A plain type's members are read the same way (remaining-issues 242). */
@@ -173,7 +208,7 @@ private fun swiftNumbers(element: kotlinx.serialization.json.JsonElement, model:
     element is kotlinx.serialization.json.JsonObject && model.kind == kotlinx.serialization.descriptors.StructureKind.CLASS && model.elementsCount > 0 ->
         kotlinx.serialization.json.JsonObject(element.mapValues { (key, value) -> model.getElementIndex(key).let { index -> if (index >= 0) swiftNumbers(value, model.getElementDescriptor(index)) else value } })
     element !is kotlinx.serialization.json.JsonPrimitive || model.kind !is kotlinx.serialization.descriptors.PrimitiveKind || model.kind == kotlinx.serialization.descriptors.PrimitiveKind.STRING -> element
-    element.isString -> throw DecodingError("text instead of a ${model.serialName}: $element")
+    element.isString -> throw DecodingError.typeMismatch("text instead of a ${model.serialName}: $element")
     model.kind == kotlinx.serialization.descriptors.PrimitiveKind.INT || model.kind == kotlinx.serialization.descriptors.PrimitiveKind.LONG ->
         if (element.content.any { it in ".eE" }) element.content.toBigDecimalOrNull()?.toBigIntegerExactOrNull()?.let { kotlinx.serialization.json.JsonPrimitive(it) } ?: element else element
     else -> element
@@ -189,7 +224,13 @@ private fun swiftKeys(members: kotlinx.serialization.json.JsonObject, json: kotl
 
 private fun swiftRead(element: kotlinx.serialization.json.JsonElement, model: kotlinx.serialization.descriptors.SerialDescriptor, json: kotlinx.serialization.json.Json): kotlinx.serialization.json.JsonElement =
     reading(json)?.adapted(element, model) ?: element
-private fun swiftWrittenKey(key: String, json: kotlinx.serialization.json.Json): String = key
-private fun swiftWritten(element: kotlinx.serialization.json.JsonElement, model: kotlinx.serialization.descriptors.SerialDescriptor, json: kotlinx.serialization.json.Json): kotlinx.serialization.json.JsonElement = element
 
+/** The strategies of the `JSONEncoder` that writes also act on what a type writes itself. */
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+private fun writing(json: kotlinx.serialization.json.Json): JSONEncoder? = (json.serializersModule.getContextual(JSONEncoder::class) as? JSONEncoder.Writing)?.encoder
+
+private fun swiftWrittenKey(key: String, json: kotlinx.serialization.json.Json): String = writing(json)?.name(key) ?: key
+
+private fun swiftWritten(element: kotlinx.serialization.json.JsonElement, model: kotlinx.serialization.descriptors.SerialDescriptor, json: kotlinx.serialization.json.Json): kotlinx.serialization.json.JsonElement =
+    writing(json)?.adapted(element, model) ?: element
 
