@@ -167,6 +167,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-327" -> listOf(AndroidEntry("UIKit services", "A screen written for the run over OneNative's Kotlin for a UIKit app's service classes, converted in UIKit app mode and untouched: a web socket's messages, ping, state and close, an upload, the network status, and a web login in a Custom Tab of the phone's browser.") { Ri327Lab() })
     "ri-225" -> listOf(AndroidEntry("UIKit screens", "OneNative's Compose for the five UIKit controllers built in code (the iPhone's Original/), untouched: the menu's NavHost, the search over the fruit, the screen of controls, the three pages and the two-column grid.") { com.onenative.ri225.screens.Ri225MenuControllerNavScreen() })
     "ri-329" -> listOf(AndroidEntry("Socket delegates", "A screen written for the run over OneNative's Kotlin for a UIKit app's socket delegates, converted in UIKit app mode and untouched apart from their package: what a session's delegate is told on the main queue when a socket opens, closes or is refused, and a socket's own delegate.") { Ri329Lab() })
+    "ri-323" -> listOf(AndroidEntry("Tip screen", "The storyboard as OneNative converted it to Compose, untouched apart from its package: the segment's action runs at the start, Other shows the amount field, the button's title comes from the project's number formatter, Breakdown and the optional fields show and hide.") { com.onenative.ri323.screens.Ri323TipViewControllerScreen() })
     else -> emptyList()
 }
 

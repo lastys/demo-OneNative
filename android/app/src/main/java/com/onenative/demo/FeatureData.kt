@@ -661,4 +661,22 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("D4 · Its own delegate", "Tap \"Clear\", then \"Open with its own delegate\" and wait a few seconds. Then tap \"Cancel it\".", "\"Own delegate: opened\", then after the cancel \"Own delegate: ended with an error\"."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-323",
+        title = "Handlers that hide views and format a number",
+        ticket = "remaining-issues 323",
+        summary = "iOS to Android: a storyboard Tip screen whose handlers show and hide views (isHidden), switch over a segment, keep the controller's own Decimal, and write the button's title through the project's number formatter; viewDidLoad runs the segment's action. On the iPhone the original storyboard and Swift; in the Android demo app OneNative's Compose, untouched apart from its package. The iPhone is the reference: Android should show the same.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Tip screen"),
+        steps = listOf(
+            StepInfo("T1 · At the start", "Open \"Tip screen\" and look at it before touching anything.", "The segment shows 5; the button reads \"Tip 5.00 credits\"; there is no amount field; under \"Breakdown\" the text \"more\"; the stack shows only \"After the optional fields\"."),
+            StepInfo("T2 · The amounts", "Tap 25, then 1000, then 5.", "The button reads \"Tip 25.00 credits\", then \"Tip 1,000.00 credits\", then \"Tip 5.00 credits\". No field appears."),
+            StepInfo("T3 · Other", "Tap Other.", "The amount field appears under the segment and takes the keyboard (the cursor is in it); the button reads \"Tip credits\"."),
+            StepInfo("T4 · Typing an amount", "Type 1, then make it 12.5, then 12.5x.", "\"Tip 1.00 credit\" (one credit, no s), then \"Tip 12.50 credits\"; with the x the title stays \"Tip 12.50 credits\"."),
+            StepInfo("T5 · Back to an amount", "Tap 25.", "The field disappears and is emptied (tap Other again: it is empty); the button reads \"Tip 25.00 credits\"."),
+            StepInfo("T6 · Breakdown", "Tap \"Breakdown\" twice.", "The first tap shows \"Breakdown: 70% to the creator, 30% to the network\" and \"more\" becomes \"less\"; the second hides it again and shows \"more\". Nothing else moves."),
+            StepInfo("T7 · Optional fields", "Tap \"Show optional fields\" twice.", "The first tap shows \"Optional field: a note to the creator\" above \"After the optional fields\", which moves down, and the button reads \"Hide optional fields\"; the second takes it away, the line moves back up, and the button reads \"Show optional fields\"."),
+        ),
+    ),
 )

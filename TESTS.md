@@ -727,3 +727,19 @@ What this checks: that a UIKit app's socket tells its delegate what iOS tells it
 | D4 · Its own delegate | Tap "Clear", then "Open with its own delegate" and wait a few seconds. Then tap "Cancel it". | "Own delegate: opened", then after the cancel "Own delegate: ended with an error". | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+## ri-323 · Handlers that hide views and format a number (remaining-issues 323)
+
+Start from the launcher: **ri-323 · Handlers that hide views and format a number**, then **Tip screen**. iOS to Android: on the iPhone, `Features/Ri323HandlerValues/Original/` (a storyboard and its controller, written for the run, in the shapes of Odysee's Support, Wallet and Channel editor handlers); on Android, OneNative's Compose for the same storyboard (`android/.../com/onenative/ri323/`), untouched apart from its package, converted with OneNative branch `remaining-issues-323-handler-values`.
+
+What this checks: a view shown and hidden by a handler (`isHidden`), one of them an arranged view of a stack; a Boolean local, a `switch` over the segment and the controller's own `Decimal` (`tipCreditAmount`); the button's title written with the project's number formatter (`Ri323Helper.currencyFormatter`, en_US) in `String(format:)`, with a ternary format; `if let` over the field's text and `Decimal(string:)`; and `viewDidLoad` running the segment's action, so both phones open on the same title. Before ticket 323 the four handlers were `TODO` stubs.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA, Android APK). | Both build. | | | |
+| T1 · At the start | Open "Tip screen" and look at it before touching anything. | The segment shows 5; the button reads "Tip 5.00 credits"; there is no amount field; under "Breakdown" the text "more"; the stack shows only "After the optional fields". | | | |
+| T2 · The amounts | Tap 25, then 1000, then 5. | The button reads "Tip 25.00 credits", then "Tip 1,000.00 credits", then "Tip 5.00 credits". No field appears. | | | |
+| T3 · Other | Tap Other. | The amount field appears under the segment and takes the keyboard (the cursor is in it); the button reads "Tip credits". | | | |
+| T4 · Typing an amount | Type 1, then make it 12.5, then 12.5x. | "Tip 1.00 credit" (one credit, no s), then "Tip 12.50 credits"; with the x the title stays "Tip 12.50 credits". | | | |
+| T5 · Back to an amount | Tap 25. | The field disappears and is emptied (tap Other again: it is empty); the button reads "Tip 25.00 credits". | | | |
+| T6 · Breakdown | Tap "Breakdown" twice. | The first tap shows "Breakdown: 70% to the creator, 30% to the network" and "more" becomes "less"; the second hides it again and shows "more". Nothing else moves. | | | |
+| T7 · Optional fields | Tap "Show optional fields" twice. | The first tap shows "Optional field: a note to the creator" above "After the optional fields", which moves down, and the button reads "Hide optional fields"; the second takes it away, the line moves back up, and the button reads "Show optional fields". | | | |

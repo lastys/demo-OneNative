@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TIP">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    </dependencies>
+    <scenes>
+        <!--Tip-->
+        <scene sceneID="sTipScene">
+            <objects>
+                <viewController id="TIP" customClass="Ri323TipViewController" customModule="OneNativeDemo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vTip">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tip the creator" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lHead">
+                                <rect key="frame" x="20" y="100" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="sTip">
+                                <rect key="frame" x="20" y="140" width="353" height="32"/>
+                                <segments>
+                                    <segment title="5"/>
+                                    <segment title="25"/>
+                                    <segment title="1000"/>
+                                    <segment title="Other"/>
+                                </segments>
+                                <connections>
+                                    <action selector="segmentValueChanged:" destination="TIP" eventType="valueChanged" id="sTipa"/>
+                                </connections>
+                            </segmentedControl>
+                            <textField opaque="NO" contentMode="scaleToFill" hidden="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Amount" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tTip">
+                                <rect key="frame" x="20" y="190" width="353" height="34"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                <connections>
+                                    <action selector="tipFieldTextChanged:" destination="TIP" eventType="editingChanged" id="tTipa"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bTip">
+                                <rect key="frame" x="20" y="240" width="353" height="31"/>
+                                <state key="normal" title="Tip"/>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bMore">
+                                <rect key="frame" x="20" y="100" width="353" height="31"/>
+                                <state key="normal" title="Breakdown"/>
+                                <connections>
+                                    <action selector="moreTapped:" destination="TIP" eventType="touchUpInside" id="bMorea"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="more" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lMore">
+                                <rect key="frame" x="20" y="100" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breakdown: 70% to the creator, 30% to the network" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lBreak" hidden="YES">
+                                <rect key="frame" x="20" y="100" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bOpt">
+                                <rect key="frame" x="20" y="100" width="353" height="31"/>
+                                <state key="normal" title="Show optional fields"/>
+                                <connections>
+                                    <action selector="toggleOptionalFieldsTapped:" destination="TIP" eventType="touchUpInside" id="bOpta"/>
+                                </connections>
+                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="stOpt">
+                                <rect key="frame" x="20" y="400" width="353" height="49"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Optional field: a note to the creator" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lOpt" hidden="YES">
+                                <rect key="frame" x="20" y="100" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="After the optional fields" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lAfter">
+                                <rect key="frame" x="20" y="100" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="saTip"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="lHead" firstAttribute="top" secondItem="saTip" secondAttribute="top" constant="20" id="k1t"/>
+                            <constraint firstItem="lHead" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k1l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="lHead" secondAttribute="trailing" constant="20" id="k1r"/>
+                            <constraint firstItem="sTip" firstAttribute="top" secondItem="lHead" secondAttribute="bottom" constant="16" id="k2t"/>
+                            <constraint firstItem="sTip" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k2l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="sTip" secondAttribute="trailing" constant="20" id="k2r"/>
+                            <constraint firstItem="tTip" firstAttribute="top" secondItem="sTip" secondAttribute="bottom" constant="16" id="k3t"/>
+                            <constraint firstItem="tTip" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k3l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="tTip" secondAttribute="trailing" constant="20" id="k3r"/>
+                            <constraint firstItem="bTip" firstAttribute="top" secondItem="tTip" secondAttribute="bottom" constant="16" id="k4t"/>
+                            <constraint firstItem="bTip" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k4l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="bTip" secondAttribute="trailing" constant="20" id="k4r"/>
+                            <constraint firstItem="bMore" firstAttribute="top" secondItem="bTip" secondAttribute="bottom" constant="16" id="k5t"/>
+                            <constraint firstItem="bMore" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k5l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="bMore" secondAttribute="trailing" constant="20" id="k5r"/>
+                            <constraint firstItem="lMore" firstAttribute="top" secondItem="bMore" secondAttribute="bottom" constant="16" id="k6t"/>
+                            <constraint firstItem="lMore" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k6l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="lMore" secondAttribute="trailing" constant="20" id="k6r"/>
+                            <constraint firstItem="lBreak" firstAttribute="top" secondItem="lMore" secondAttribute="bottom" constant="16" id="k7t"/>
+                            <constraint firstItem="lBreak" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k7l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="lBreak" secondAttribute="trailing" constant="20" id="k7r"/>
+                            <constraint firstItem="bOpt" firstAttribute="top" secondItem="lBreak" secondAttribute="bottom" constant="16" id="k8t"/>
+                            <constraint firstItem="bOpt" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k8l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="bOpt" secondAttribute="trailing" constant="20" id="k8r"/>
+                            <constraint firstItem="stOpt" firstAttribute="top" secondItem="bOpt" secondAttribute="bottom" constant="16" id="k9t"/>
+                            <constraint firstItem="stOpt" firstAttribute="leading" secondItem="saTip" secondAttribute="leading" constant="20" id="k9l"/>
+                            <constraint firstItem="saTip" firstAttribute="trailing" secondItem="stOpt" secondAttribute="trailing" constant="20" id="k9r"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="tipValueSegment" destination="sTip" id="osTip"/>
+                        <outlet property="tipValueField" destination="tTip" id="otTip"/>
+                        <outlet property="tipButton" destination="bTip" id="obTip"/>
+                        <outlet property="breakdownLabel" destination="lBreak" id="olBreak"/>
+                        <outlet property="moreLabel" destination="lMore" id="olMore"/>
+                        <outlet property="optionalFieldsContainer" destination="lOpt" id="olOpt"/>
+                        <outlet property="toggleOptionalFieldsButton" destination="bOpt" id="obOpt"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frTip" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="100"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
