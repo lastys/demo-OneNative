@@ -564,3 +564,5 @@ What this checks: a web socket's `sendPing` and `state` against the public echo 
 | W5 · Web login | Tap "Sign in". On the iPhone allow the sign-in dialog. | The phone's browser opens over the app for a moment (on Android a Custom Tab of Chrome or the default browser, not a page inside the app), closes by itself, and the text under "Sign in" reads "code=SECRET42". | | | |
 | W6 · Web login closed | Turn airplane mode on, tap "Sign in", and close the browser page (the X, or back) without waiting. Turn airplane mode off. | The text under "Sign in" reads "Cancelled". | | | |
 | W7 · A list of closures | Tap "Run two jobs". | "Jobs: 12" (each job adds 1, the end adds 10); "Jobs: 24" after a second tap. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
