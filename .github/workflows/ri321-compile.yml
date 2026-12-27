@@ -29,6 +29,6 @@ jobs:
           ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon 2>&1 | tee build.log
           status=${PIPESTATUS[0]}
           echo "===== Compiler errors ====="
-          grep -E "^e: |error:" build.log | sort -u | head -150
+          grep -E "^e: |error:" build.log | sort -u | head -150 || true
           echo "==========================="
           exit $status
