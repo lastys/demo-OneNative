@@ -34,6 +34,6 @@ struct Ri249DevicesView: View {
         }
         .sheet(isPresented: $pickingContact) { Ri249ContactPicker(name: $picked) }
         .sheet(isPresented: $pickingNumber) { Ri249NumberPicker(number: $number) }
-        .sheet(isPresented: $mailing) { Ri249AttachedMail(data: Data("name,count\nri249,1\n".utf8)) }
+        .sheet(isPresented: $mailing) { Ri249AttachedMail(report: "name,count\nri249,1\n") }
     }
 }

@@ -137,7 +137,7 @@ fun Ri249DevicesViewScreen() {
         }
     }
     if (mailing) {
-        Ri249AttachedMailScreen(data = Data("name,count\nri249,1\n".utf8), onDismissRequest = { mailing = false })
+        Ri249AttachedMailScreen(report = "name,count\nri249,1\n", onDismissRequest = { mailing = false })
     }
     if (pickingNumber) {
         Ri249NumberPickerScreen(number = number, onDismissRequest = { pickingNumber = false }, onNumberChange = { number = it })
