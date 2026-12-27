@@ -554,4 +554,20 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("W7 · A list of closures", "Tap \"Run two jobs\".", "\"Jobs: 12\" (each job adds 1, the end adds 10); \"Jobs: 24\" after a second tap."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-326",
+        title = "A web socket's and an upload's delegate on a phone",
+        ticket = "remaining-issues 326",
+        summary = "iOS to Android: what a session's delegate is told when a web socket opens, closes or fails, a web socket's own delegate, and an upload's progress and end. On the iPhone the original Swift; in the Android demo app OneNative's converted Kotlin. The phone needs the internet. The iPhone is the reference: Android should read the same.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Delegates"),
+        steps = listOf(
+            StepInfo("D1 · Open", "Open \"Delegates\". Tap \"Open the socket\", wait a few seconds, then tap \"Show what the delegates were told\".", "\"Socket: open\"."),
+            StepInfo("D2 · Close", "Tap \"Close the socket\", wait a few seconds, then tap \"Show what the delegates were told\".", "\"Socket: open, closed 1001, ended\" (1001 is \"going away\"). Write down what the iPhone shows if it differs: it is the reference."),
+            StepInfo("D3 · A socket that fails", "Tap \"Open a socket that fails\", wait a few seconds, then tap \"Show what the delegates were told\".", "\"Failing socket: ended with an error\", with no \"open\" or \"closed\" before it."),
+            StepInfo("D4 · The task's own delegate", "Tap \"Open with the task's delegate\", wait a few seconds, then tap \"Show what the delegates were told\".", "\"Task's delegate: open\"."),
+            StepInfo("D5 · Upload", "Tap \"Upload 300 KB\", wait until it has had time to go (a few seconds), then tap \"Show what the delegates were told\".", "\"Upload: Sent, 100%, told more than once\". Right after the tap it can read \"Sending\" with a lower number: tap Show again."),
+        ),
+    ),
 )

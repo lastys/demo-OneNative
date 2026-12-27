@@ -566,3 +566,20 @@ What this checks: a web socket's `sendPing` and `state` against the public echo 
 | W7 · A list of closures | Tap "Run two jobs". | "Jobs: 12" (each job adds 1, the end adds 10); "Jobs: 24" after a second tap. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-326 · A web socket's and an upload's delegate on a phone (remaining-issues 326)
+
+Start from the launcher: **ri-326 · A web socket's and an upload's delegate on a phone**, then **Delegates**. iOS to Android: on the iPhone, a screen written for this run (`Features/Ri326Delegates/Original/`); on Android, the Kotlin that OneNative converted it to, untouched apart from its package (`android/.../ri326/screens`, OneNative branch `remaining-issues-326-session-delegates`). The phone needs the internet.
+
+What this checks: what a session's delegate (`URLSession(configuration:delegate:delegateQueue:)`, on `OperationQueue.main`) is told when a web socket opens, closes and fails, a web socket's own delegate (`task.delegate`), and an upload without a completion, whose delegate is told the bytes sent and the end. The sockets use the public echo server `wss://echo.websocket.org`, the upload httpbin.org. The delegates write down what they are told; **Show what the delegates were told** reads it. On the cloud computer this ran against a fake network only, so the real OkHttp, and what iOS itself tells, are seen here for the first time. The iPhone is the reference: Android should read the same.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| D1 · Open | Open "Delegates". Tap "Open the socket", wait a few seconds, then tap "Show what the delegates were told". | "Socket: open". | | | |
+| D2 · Close | Tap "Close the socket", wait a few seconds, then tap "Show what the delegates were told". | "Socket: open, closed 1001, ended" (1001 is "going away"). Write down what the iPhone shows if it differs: it is the reference. | | | |
+| D3 · A socket that fails | Tap "Open a socket that fails", wait a few seconds, then tap "Show what the delegates were told". | "Failing socket: ended with an error", with no "open" or "closed" before it. | | | |
+| D4 · The task's own delegate | Tap "Open with the task's delegate", wait a few seconds, then tap "Show what the delegates were told". | "Task's delegate: open". | | | |
+| D5 · Upload | Tap "Upload 300 KB", wait until it has had time to go (a few seconds), then tap "Show what the delegates were told". | "Upload: Sent, 100%, told more than once". Right after the tap it can read "Sending" with a lower number: tap Show again. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

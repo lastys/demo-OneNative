@@ -163,6 +163,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     )
     "ri-249" -> listOf(AndroidEntry("Devices", "OneNative's Kotlin for the devices screen, untouched apart from its package: the contacts and calendar dialogs, a test contact saved, renamed and deleted, the contact picker for a contact and for one number, and a mail with an attachment.") { com.onenative.ri249.screens.Ri249DevicesViewScreen() })
     "ri-247" -> listOf(AndroidEntry("Services", "OneNative's Kotlin for the services screen, untouched apart from its package: a web socket's ping and state, the network status as a flow, SwiftUI's web login in a Custom Tab of the phone's browser, and a list of closures.") { com.onenative.ri247.ui.theme.Ri247Theme { com.onenative.ri247.screens.Ri247ServicesViewScreen() } })
+    "ri-326" -> listOf(AndroidEntry("Delegates", "OneNative's Kotlin for the delegates screen, untouched apart from its package: what a session's delegate is told when a web socket opens, closes or fails, a web socket's own delegate, and an upload's progress and end.") { com.onenative.ri326.ui.theme.Ri326Theme { com.onenative.ri326.screens.Ri326DelegatesViewScreen() } })
     else -> emptyList()
 }
 
