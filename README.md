@@ -67,6 +67,7 @@ The design of both launchers, the logo and the app icon: `design/prototype.html`
 | ri-45 · Auto Layout runtime: stacks and wrapping text | remaining-issues 45 | iOS → Android (fifteen UIStackView, baseline and wrapping-text layouts built with UIKit against OneNative's solver; on Android the same table in OneNative's AutoLayoutContainer, and a form XIB converted to Compose with real Text and Button children) |
 | ri-26 · A real SwiftUI app: Countries | remaining-issues 26 | iOS → Android (nalexn/clean-architecture-swiftui, as the original, with its dead restcountries.com backend replaced by bundled data: 250 countries saved in SwiftData, search, details with a flag sheet, neighbours, push permission; the Android app is its OneNative Kotlin) |
 | ri-325 · Device features in a UIKit app | remaining-issues 325 | iOS → Android (a UIKit app's composers, contact picker, calendar, contacts and Bluetooth, a weekly event and its later weeks, and the calendar's and contacts' own screens; on Android the whole converted app, an APK of its own built by `ri325-android-build.yml`) |
+| ri-327 · Web socket, upload, network and web login in a UIKit app | remaining-issues 327 | iOS → Android (a UIKit app's service classes, converted in UIKit app mode, under a screen written for the run) |
 
 ## ri-22 · Bark round trip
 

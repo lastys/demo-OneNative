@@ -65,5 +65,6 @@ extension Feature {
         .ri247ConnectedServices,
         .ri325UIKitDevices,
         .ri326Delegates,
+        .ri327UiKitServices,
     ]
 }

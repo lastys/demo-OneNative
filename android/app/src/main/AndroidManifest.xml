@@ -43,5 +43,14 @@
                 <data android:scheme="ri247" />
             </intent-filter>
         </activity>
+        <!-- ri-327: the same activity of the UIKit app's conversion, for its scheme (as OneNative's manifest has it) -->
+        <activity android:name="com.onenative.ri327.screens.OneNativeWebLoginActivity" android:exported="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ri327" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

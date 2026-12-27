@@ -603,4 +603,21 @@ What this checks: UIKit view controllers that use the phone's mail, messages, co
 | U8 · The contacts' own screens | Tap "Count the contacts" (allow the contacts). Tap "New contact in the contacts app", look, cancel. Then tap "Show a contact in the contacts app" and go back. | "N contacts". The contacts app's new contact with Ri Threetwofive and the mobile number 5550325; after cancelling, "Contacts app closed" and the Calendar screen again. Then the first contact's own page ("Showing Name"); back gives the Calendar screen. | | | |
 | U9 · Bluetooth | Go back and open "Bluetooth" with Bluetooth on, and allow it. Wait a few seconds. Then turn Bluetooth off. | "Scanning", then "N found, last Name at -NN dBm" as devices near the phone are found. With Bluetooth off: "Bluetooth is off". The app does not crash. | | | |
 
+## ri-327 · Web socket, upload, network and web login in a UIKit app (remaining-issues 327)
+
+Start from the launcher: **ri-327 · Web socket, upload, network and web login in a UIKit app**, then **UIKit services**. iOS to Android: on the iPhone, plain classes as a UIKit app writes them, with completion handlers (`Features/Ri327UiKitServices/Original/`, written for this run); on Android, OneNative's Kotlin for those classes, converted in UIKit app mode and untouched, with the support library and runtimes the conversion wrote (`android/.../ri327`, OneNative branch `remaining-issues-327-connected-services-in-uikit`). The screen on both sides is written for the run and only calls those classes. The phone needs the internet, and on Android a browser such as Chrome.
+
+What this checks: ticket 235's runtimes in a UIKit app, where the calls keep Swift's labels and the support library has its own `URLSession`: a web socket made by that session, its messages read with `switch result` and `switch message`, `sendPing`, `state` and `cancel(with:reason:)`, an upload with a completion (new in the support library), the network status, and a web login with a callback scheme. **B** is the build: on Android it also compiles the converted refresh request (`BGTaskScheduler`), which the demo app does not start. Nothing of this was compiled on the cloud computer, which has no Android SDK.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| U1 · Open the socket | Open "UIKit services". Tap "Open the socket" and wait a few seconds. | The top text ends as "Received: ri-327 hello" (the echo server may first send a line of its own, "Request served by …"). | | | |
+| U2 · Ping and state | Tap "Ping", then "Read the state". | "Ping: open" and "State: running". | | | |
+| U3 · Close | Tap "Close the socket", wait a second, then tap "Read the state" and "Ping". | The top text reads "Closed", "State: completed" (on the iPhone it can read "State: other" for a moment: tap again) and "Ping: failed". | | | |
+| U4 · Network | Look at the text under "Close the socket". Turn airplane mode on, wait, then off (with Wi-Fi on). | "Online, Wi-Fi" ("Online" on mobile data) at first, "Offline" with airplane mode on, and the first text again after it. | | | |
+| U5 · Upload | Tap "Upload" and wait a few seconds. | "Upload: 200, echoed". | | | |
+| U6 · Web login | Tap "Sign in". On the iPhone allow the sign-in dialog. | The phone's browser opens over the app for a moment (on Android a Custom Tab of Chrome or the default browser, not a page inside the app), closes by itself, and the text under "Sign in" reads "code=SECRET327". | | | |
+| U7 · Web login closed | Turn airplane mode on, tap "Sign in", and close the browser page (the X, or back) without waiting. Turn airplane mode off. | The text under "Sign in" reads "Cancelled". | | | |
+
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

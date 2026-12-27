@@ -590,4 +590,22 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("D5 · Upload", "Tap \"Upload 300 KB\", wait until it has had time to go (a few seconds), then tap \"Show what the delegates were told\".", "\"Upload: Sent, 100%, told more than once\". Right after the tap it can read \"Sending\" with a lower number: tap Show again."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-327",
+        title = "Web socket, upload, network and web login in a UIKit app",
+        ticket = "remaining-issues 327",
+        summary = "iOS to Android: a UIKit app's web socket, upload, network status and web login, in plain classes with completion handlers. On the iPhone the original Swift; in the Android demo app OneNative's Kotlin, converted in UIKit app mode. The phone needs the internet, and on Android a browser such as Chrome. The iPhone is the reference: Android should read the same.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("UIKit services"),
+        steps = listOf(
+            StepInfo("U1 · Open the socket", "Open \"UIKit services\". Tap \"Open the socket\" and wait a few seconds.", "The top text ends as \"Received: ri-327 hello\" (the echo server may first send a line of its own, \"Request served by …\")."),
+            StepInfo("U2 · Ping and state", "Tap \"Ping\", then \"Read the state\".", "\"Ping: open\" and \"State: running\"."),
+            StepInfo("U3 · Close", "Tap \"Close the socket\", wait a second, then tap \"Read the state\" and \"Ping\".", "The top text reads \"Closed\", \"State: completed\" (on the iPhone it can read \"State: other\" for a moment: tap again) and \"Ping: failed\"."),
+            StepInfo("U4 · Network", "Look at the text under \"Close the socket\". Turn airplane mode on, wait, then off (with Wi-Fi on).", "\"Online, Wi-Fi\" (\"Online\" on mobile data) at first, \"Offline\" with airplane mode on, and the first text again after it."),
+            StepInfo("U5 · Upload", "Tap \"Upload\" and wait a few seconds.", "\"Upload: 200, echoed\"."),
+            StepInfo("U6 · Web login", "Tap \"Sign in\". On the iPhone allow the sign-in dialog.", "The phone's browser opens over the app for a moment (on Android a Custom Tab of Chrome or the default browser, not a page inside the app), closes by itself, and the text under \"Sign in\" reads \"code=SECRET327\"."),
+            StepInfo("U7 · Web login closed", "Turn airplane mode on, tap \"Sign in\", and close the browser page (the X, or back) without waiting. Turn airplane mode off.", "The text under \"Sign in\" reads \"Cancelled\"."),
+        ),
+    ),
 )

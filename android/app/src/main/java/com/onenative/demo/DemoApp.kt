@@ -91,6 +91,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         com.onenative.ri249.screens.OneNativeActivity.attach(this)
         // ri-247: the network monitor reads the connectivity service, and the web login starts its activity, through the application context
         com.onenative.ri247.screens.OneNativeAppContext.application = applicationContext
+        // ri-327: the UIKit app's network monitor, web login and refresh requests reach the system through the application context, as in the converted app's Application
+        com.onenative.ri327.screens.OneNativeAppContext.application = applicationContext
         // A run on an emulator can open one entry directly: `am start -n com.onenative.demo/.MainActivity --es feature ri-45 --ei entry 0` (ri-45's emulator workflow does).
         val startFeature = intent?.getStringExtra("feature")
         val startEntry = intent?.getIntExtra("entry", -1) ?: -1
