@@ -503,4 +503,18 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("C3 · Again", "Tap Pop twice, Level up twice and Clamp 30 once more.", "S1 stack 1 items, last popped 2, size 3 · S3 level 3, changes 3, clamped 10. The two phones read the same."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-253",
+        title = "A speech service a screen holds",
+        ticket = "remaining-issues 253",
+        summary = "iOS to Android: a screen holds a class of the app that speaks. On the iPhone the original Swift; in the Android demo app OneNative's converted Kotlin, once with ticket 253's change and once without it. Stop should stop the voice after the screen has been drawn again. Turn the sound on.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Speaker"),
+        steps = listOf(
+            StepInfo("S1 · iPhone", "On the iPhone, open \"Speaker\". Tap Say. While it counts to twenty, tap Redraw three times, then Check, then Stop, then Check again.", "Redraws: 3. The first Check reads \"Service N of M, speaking: yes\". Stop ends the voice at once. The second Check reads \"speaking: no\" with the same N."),
+            StepInfo("S2 · Android before the change", "In the Android demo app, open \"Speaker, before the change\" and do the same: Say, Redraw three times, Check, Stop, Check.", "This is the bug: each Check shows a higher service number, the first Check reads \"speaking: no\" although the voice is speaking, and Stop does not stop the voice. Note in Notes what you saw."),
+            StepInfo("S3 · Android with the change", "Open \"Speaker\" in the Android demo app and do the same: Say, Redraw three times, Check, Stop, Check.", "As on the iPhone: Redraws: 3, the first Check reads \"speaking: yes\", Stop ends the voice at once, and the second Check reads \"speaking: no\" with the same service number."),
+        ),
+    ),
 )

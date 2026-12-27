@@ -83,6 +83,9 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         com.onenative.barksrc.screens.DocumentPicker.attach(this)
         // ri-26: the converted countries app reaches app-wide services (its database, the notification center) through the application context
         com.onenative.ri26.screens.OneNativeAppContext.application = applicationContext
+        // ri-253: the speech runtime of the two converted speaker screens starts Android's TextToSpeech with the application context
+        com.onenative.ri253.screens.OneNativeAppContext.application = applicationContext
+        com.onenative.ri253before.screens.OneNativeAppContext.application = applicationContext
         // A run on an emulator can open one entry directly: `am start -n com.onenative.demo/.MainActivity --es feature ri-45 --ei entry 0` (ri-45's emulator workflow does).
         val startFeature = intent?.getStringExtra("feature")
         val startEntry = intent?.getIntExtra("entry", -1) ?: -1

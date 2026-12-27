@@ -157,6 +157,10 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     "ri-242" -> listOf(AndroidEntry("Read the JSON texts", "The iPhone's JSON texts read through OneNative's converted Kotlin (its models and runtime, untouched apart from their package), each result compared with what it printed on the PC; Copy results gives the differences.") { com.onenative.ri242.Ri242NumbersScreen() })
     "ri-245" -> listOf(AndroidEntry("Formatting", "The iPhone's formatting screen as OneNative converted it (its Kotlin and runtime, untouched): the number field and the texts of ticket 245 in English, Khmer and German. Copy texts gives every row.") { com.onenative.ri245formatting.Ri245CopyTexts() })
     "ri-241" -> listOf(AndroidEntry("Struct changes", "The iPhone's screen as OneNative converted it (Ri241Models.kt and Ri241ChangesViewScreen.kt, untouched apart from their package): each button changes one value; the six rows should read as on the iPhone.") { com.onenative.ri241.screens.Ri241ChangesViewScreen() })
+    "ri-253" -> listOf(
+        AndroidEntry("Speaker", "OneNative's Kotlin for the speaker screen with ticket 253's change, untouched apart from its package: the screen remembers its speech service, so Stop stops what Say started after Redraw.") { com.onenative.ri253.screens.Ri253SpeakerViewScreen() },
+        AndroidEntry("Speaker, before the change", "The same screen converted by OneNative master, untouched apart from its package: a new speech service each time the screen is drawn, so after Redraw Stop does not reach the voice.") { com.onenative.ri253before.screens.Ri253SpeakerViewScreen() },
+    )
     else -> emptyList()
 }
 

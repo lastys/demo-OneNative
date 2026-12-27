@@ -512,3 +512,18 @@ What this checks: a Swift struct is copied when it is assigned, and OneNative's 
 | C3 | Tap Pop twice, Level up twice and Clamp 30 once more. | S1 stack 1 items, last popped 2, size 3 · S3 level 3, changes 3, clamped 10; the other rows as in C2. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-253 · A speech service a screen holds (remaining-issues 253)
+
+Start from the launcher: **ri-253 · A speech service a screen holds**, then the entries below. iOS to Android, with the sound on: on the iPhone, a screen written for this run (`Features/Ri253HeldService/Original/`: `Ri253SpeechService` owns an `AVSpeechSynthesizer`, and `Ri253SpeakerView` holds one in `private let service = Ri253SpeechService()`); on Android, the Kotlin that OneNative converted it to, untouched apart from its package, twice: **Speaker** (`android/.../ri253/screens`, OneNative branch `remaining-issues-253-device-objects-held-by-a-screen`: `val service = remember { Ri253SpeechService() }`) and **Speaker, before the change** (`android/.../ri253before/screens`, OneNative master: `val service = Ri253SpeechService()`).
+
+What this checks: a SwiftUI view that holds an object of a class of the app keeps that object while it is drawn again. Redraw changes the view's state; in Compose that runs the screen's function again, and before ticket 253 that made a new service, so Stop reached a new, idle service and the voice went on. Check shows which service the screen has ("Service N of M": N is the screen's service, M how many have been made since the app started) and whether it is speaking. **B** is the first build of the converted screens, and **S1** to **S3** the first run on phones.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| S1 · iPhone | Open "Speaker". Tap Say. While it counts to twenty, tap Redraw three times, then Check, then Stop, then Check again. | Redraws: 3. The first Check reads "Service N of M, speaking: yes". Stop ends the voice at once. The second Check reads "speaking: no" with the same N. | | | |
+| S2 · Android before the change | Open "Speaker, before the change" and do the same: Say, Redraw three times, Check, Stop, Check. | This is the bug: each Check shows a higher service number, the first Check reads "speaking: no" although the voice is speaking, and Stop does not stop the voice. | | | |
+| S3 · Android with the change | Open "Speaker" and do the same: Say, Redraw three times, Check, Stop, Check. | As on the iPhone: Redraws: 3, the first Check reads "speaking: yes", Stop ends the voice at once, and the second Check reads "speaking: no" with the same service number. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

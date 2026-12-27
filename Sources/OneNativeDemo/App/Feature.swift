@@ -60,5 +60,6 @@ extension Feature {
         .ri245Formatting,
         .ri242PlainNumbers,
         .ri241StructChanges,
+        .ri253HeldService,
     ]
 }
