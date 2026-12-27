@@ -660,5 +660,20 @@ What this checks: before ticket 320 a UIKit app at night had a white page with b
 | F1 · Fixed colours | In dark mode, tap "Fixed colours". | A white page with "Dark text on white" and "Black text" in black, as on iOS, where a storyboard's own white and black do not change at night. The top bar above it is black. "Back" goes back to Home. | | |
 | L1 · Fixed light mode | Phone still in dark mode. Open Ri320Light. | It looks as Ri320 does by day (H1): white page and bar, black text, dark status bar icons. | | |
 | L2 · Light mode by day | Switch to light mode and open Ri320Light again. | The same as L1. | | |
+## ri-225 · Lists, pages and search of UIKit screens in code (remaining-issues 225)
+
+Start from the launcher: **ri-225 · Lists, pages and search of UIKit screens in code**, then **UIKit screens**. iOS to Android: on the iPhone, a small UIKit app written for this run (`Features/Ri225UIKitLists/Original/`, five controllers that build their views in code); on Android, the Compose screens OneNative converted them to, untouched (`android/.../ri225`, OneNative branch `remaining-issues-225-code-built-lists`).
+
+What this checks: before ticket 225 these controllers converted with `TODO` stubs (the search's rows, the observer of the app becoming active, the whole page view controller and the grid's diffable data source). Now each is a screen with none: a search field over the list, a lifecycle observer of the activity, a `HorizontalPager` of the pages' screens, and a two-column grid. **B** is the builds: the Android one is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| S1 · Search | Open "UIKit screens", then "Fruit". Look at the list, then type "an" in the search field, then clear it. | Apple, Banana, Cherry and Grape. With "an" only Banana is left (on the iPhone pull the list down a little if the search field is hidden). Cleared, all four again. | | | |
+| S2 · Controls | Tap Cherry. Drag the slider to the middle. Tap the segment B, then A. | A screen with "Cherry" at the top. The text follows the slider as a percent, about "50%" in the middle. B gives "B", A gives "A". | | | |
+| S3 · Active again | On the same screen, go to the phone's home screen, then open the demo app again. | The text reads "Active again" and the spinner turns. Opening the screen itself does not do this: only coming back to the app. | | | |
+| S4 · The alert | Tap Delete, then No. Tap Delete again, then Yes. | An alert "Delete?" with Yes and No. No closes it and stays; Yes closes it and goes back to the list of fruit. | | | |
+| S5 · Pages | Go back to the menu and open "Pages". Swipe to the left twice, then to the right once. | "Page 1", then "Page 2", then "Page 3" (a fourth swipe does nothing), then "Page 2" again. Each page has the same controls as S2. Delete then Yes on a page goes back to the menu. | | | |
+| S6 · Grid | Go back to the menu and open "Grid". | Two columns of rows about 80 points high: One and Two, Three and Four, then Five alone on the left. Each text is at the left of its cell with a small margin. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

@@ -67,5 +67,6 @@ extension Feature {
         .ri326Delegates,
         .ri327UiKitServices,
         .ri261TableControllers,
+        .ri225UIKitLists,
     ]
 }

@@ -629,4 +629,21 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("M10 · Welcome and Grid", "Go back and tap \"Welcome\", then go back and tap \"Grid\".", "\"Welcome\" in the middle of the screen. The grid shows two cells, \"a\" and \"b\", side by side on the iPhone; on Android it is empty: its diffable data source is not translated (the conversion report names it)."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-225",
+        title = "Lists, pages and search of UIKit screens in code",
+        ticket = "remaining-issues 225",
+        summary = "iOS to Android: UIKit screens built in code, with a search over a list, a screen of controls that also reacts when the app becomes active again, three pages to swipe through and a grid of two columns. On the iPhone the original Swift; on Android the Compose screens OneNative converted them to, untouched.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("UIKit screens"),
+        steps = listOf(
+            StepInfo("S1 · Search", "Open \"UIKit screens\", then \"Fruit\". Look at the list, then type \"an\" in the search field, then clear it.", "Apple, Banana, Cherry and Grape. With \"an\" only Banana is left (on the iPhone pull the list down a little if the search field is hidden). Cleared, all four again."),
+            StepInfo("S2 · Controls", "Tap Cherry. Drag the slider to the middle. Tap the segment B, then A.", "A screen with \"Cherry\" at the top. The text follows the slider as a percent, about \"50%\" in the middle. B gives \"B\", A gives \"A\"."),
+            StepInfo("S3 · Active again", "On the same screen, go to the phone's home screen, then open the demo app again.", "The text reads \"Active again\" and the spinner turns. Opening the screen itself does not do this: only coming back to the app."),
+            StepInfo("S4 · The alert", "Tap Delete, then No. Tap Delete again, then Yes.", "An alert \"Delete?\" with Yes and No. No closes it and stays; Yes closes it and goes back to the list of fruit."),
+            StepInfo("S5 · Pages", "Go back to the menu and open \"Pages\". Swipe to the left twice, then to the right once.", "\"Page 1\", then \"Page 2\", then \"Page 3\" (a fourth swipe does nothing), then \"Page 2\" again. Each page has the same controls as S2. Delete then Yes on a page goes back to the menu."),
+            StepInfo("S6 · Grid", "Go back to the menu and open \"Grid\".", "Two columns of rows about 80 points high: One and Two, Three and Four, then Five alone on the left. Each text is at the left of its cell with a small margin."),
+        ),
+    ),
 )
