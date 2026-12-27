@@ -45,11 +45,9 @@ class EKEventPredicate internal constructor(internal val start: Date, internal v
 
 enum class EKRecurrenceFrequency { daily, weekly, monthly, yearly }
 
-enum class EKWeekday(val rawValue: Int) : { sunday(1)
+enum class EKWeekday(val rawValue: Int) { sunday(1), monday(2), tuesday(3), wednesday(4), thursday(5), friday(6), saturday(7) }
 
 /** A day of the week, or the [weekNumber]th such day of the month or year (from its end when negative); 0 is every such day. */
-}
-// ONENATIVE-REVIEW (confidence: low): 1 closing brace(s) above were restored: a declined member's text did not balance.
 class EKRecurrenceDayOfWeek(val dayOfTheWeek: EKWeekday, val weekNumber: Int = 0) {
     override fun equals(other: Any?) = other is EKRecurrenceDayOfWeek && other.dayOfTheWeek == dayOfTheWeek && other.weekNumber == weekNumber
     override fun hashCode() = dayOfTheWeek.hashCode() * 31 + weekNumber

@@ -87,12 +87,12 @@ class CNPhoneNumber(val stringValue: String) {
 
 /** Swift's `CNLabeledValue<CNPhoneNumber>`. The label is iOS's (`CNLabelPhoneNumberMobile`), or the user's own. */
 class CNLabeledPhoneNumber(val label: String?, val value: CNPhoneNumber) {
-    companion object { fun localizedString(forLabel: String) : = CNLabels.localized(forLabel) }
+    companion object { fun localizedString(forLabel: String) = CNLabels.localized(forLabel) }
 }
 
 /** Swift's `CNLabeledValue<NSString>`, an e-mail address. */
 class CNLabeledText(val label: String?, val value: String) {
-    companion object { fun localizedString(forLabel: String) : = CNLabels.localized(forLabel) }
+    companion object { fun localizedString(forLabel: String) = CNLabels.localized(forLabel) }
 }
 
 class CNContactPredicate internal constructor(internal val matches: (identifier: String, name: String) -> Boolean)

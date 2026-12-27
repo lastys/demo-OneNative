@@ -93,7 +93,7 @@ object OneNativeActivity {
     }
 
     suspend fun request(permissions: List<String>): Boolean = kotlinx.coroutines.suspendCancellableCoroutine { waiting ->
-        request(permissions) { waiting.resumeWith(Result.success(it)) }
+        request(permissions) { waiting.resumeWith(kotlin.Result.success(it)) }   // a UIKit app has a `Result` of its own
     }
 
     /**
