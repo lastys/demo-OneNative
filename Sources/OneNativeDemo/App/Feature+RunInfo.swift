@@ -46,6 +46,7 @@ extension Feature {
         "ri-53": (.androidToIos, .waiting),
         "ri-26": (.iosToAndroid, .waiting),
         "ri-270": (.iosToAndroid, .waiting),
+        "ri-245": (.iosToAndroid, .waiting),
         "ri-242": (.iosToAndroid, .waiting),
     ]
 

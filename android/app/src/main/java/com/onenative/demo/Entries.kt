@@ -155,6 +155,7 @@ fun androidEntries(featureId: String): List<AndroidEntry> = when (featureId) {
     )
     "ri-53" -> listOf(AndroidEntry("Start the original animations", "The Compose screen the iPhone runs converted: four animation shapes of compose-samples, each in a colour of its own; everything starts 1.5 s after it opens.") { com.onenative.ri53.AnimationsScreen() })
     "ri-242" -> listOf(AndroidEntry("Read the JSON texts", "The iPhone's JSON texts read through OneNative's converted Kotlin (its models and runtime, untouched apart from their package), each result compared with what it printed on the PC; Copy results gives the differences.") { com.onenative.ri242.Ri242NumbersScreen() })
+    "ri-245" -> listOf(AndroidEntry("Formatting", "The iPhone's formatting screen as OneNative converted it (its Kotlin and runtime, untouched): the number field and the texts of ticket 245 in English, Khmer and German. Copy texts gives every row.") { com.onenative.ri245formatting.Ri245CopyTexts() })
     else -> emptyList()
 }
 

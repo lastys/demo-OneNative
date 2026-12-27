@@ -57,6 +57,7 @@ extension Feature {
         .ri53ComposeAnimations,
         .ri26Countries,
         .ri270PicturesOffMain,
+        .ri245Formatting,
         .ri242PlainNumbers,
     ]
 }

@@ -481,3 +481,19 @@ What this checks: Swift's `JSONDecoder` takes `"1"` for no `Int`, `1.0` for one,
 | N3 | Tap "Copy results" on each phone and paste them to Claude. | Starts with "ri-242 plain numbers", the system version and how many lines agree, then each difference. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-245 · Formatting: what 230 left (remaining-issues 245)
+
+Start from the launcher: **ri-245 · Formatting: what 230 left**, then **Formatting** on both phones. iOS to Android: on the iPhone, a screen written for this run (`Features/Ri245Formatting/Original/`: a `TextField(value:format:)` and 37 texts made with `NumberFormatter`, `RelativeDateTimeFormatter`, `DateFormatter`, `MeasurementFormatter`, `ByteCountFormatter`, `DateComponentsFormatter` and the format styles, each for English, Khmer and German); on Android, the Kotlin that `OneNative convert` wrote for it, untouched (`android/.../ri245formatting/screens`, OneNative branch `remaining-issues-245-formatting-what-230-left`). Only the Copy texts button above the screen is written by hand on each side.
+
+What this checks: ticket 230 measured these texts on Linux (Swift's Foundation) and on the JVM (Android 15's ICU classes), never on a phone. Items 1 and 2 of ticket 245 are the texts on real devices: the number field sets its value only when it is left, a number in words, an ordinal and a time in a zone given by its seconds (whose runtime code changed in ticket 234), the natural units of `MeasurementFormatter` in Khmer, the short and narrow relative styles, `zeroFormattingBehavior`, and byte counts in Khmer and German. The rows 5a to 5c are ticket 245's new rules (lists, intervals, a verbatim date). Each row's grey code is the same on both phones.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| F1 | Open "Formatting". Tap the Amount field, delete it, type 5678.9 without leaving the field and look at Value; then tap Return. | While typing, Value stays 1,234.50 (1.234,50 in German). After Return it is 5,678.90 and the field shows 5,678.9. | | | |
+| F2 | Compare the Texts row by row on the two phones (the grey code above each text). | The same text on both phones in each row. Note every row that differs, with both texts. | | | |
+| F3 | Tap "Copy texts" on each phone and paste both into the chat with Claude, saying which is which. | Starts with "ri-245 texts" and the system version, then one line per row. | | | |
+| F4 | Set each phone's language to German, open "Formatting" again, Copy texts, paste to Claude; set the language back. | German separators in the field and Value; the first half of the "2d" rows (`ByteCountFormatter`, which follows the phone's language) in German. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

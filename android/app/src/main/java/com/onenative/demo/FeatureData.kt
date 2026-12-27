@@ -459,6 +459,21 @@ val features: List<FeatureInfo> = listOf(
         ),
     ),
     FeatureInfo(
+        id = "ri-245",
+        title = "Formatting: what 230 left",
+        ticket = "remaining-issues 245",
+        summary = "iOS to Android: a number field and 37 formatted texts (currency, relative dates, numbers in words, ordinals, a time zone, distances, byte counts, durations, lists, intervals) in English, Khmer and German. On the iPhone the original Swift; in the Android demo app OneNative's converted Kotlin. Copy texts on each phone and paste both to Claude: the texts are recorded in OneNative's parity table.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Formatting"),
+        steps = listOf(
+            StepInfo("F1 · Number field", "Open \"Formatting\". Tap the Amount field, delete it, type 5678.9 without leaving the field, look at the Value line, then tap Return (or another row).", "While you type, Value still shows 1,234.50 (or 1.234,50). After Return it shows 5,678.90, and the field shows 5,678.9 with its grouping. The same on both phones."),
+            StepInfo("F2 · Texts", "Scroll through the Texts on both phones and compare them row by row (the grey code above each text).", "Each row has the same text on both phones. Khmer rows are in Khmer script with Khmer or Latin digits as iOS writes them. Note any row that differs."),
+            StepInfo("F3 · Copy texts", "Tap \"Copy texts\" at the top on each phone and paste both into the chat with Claude, saying which is the iPhone and which is Android.", "Starts with \"ri-245 texts\" and the system version, then one line per row: its code and its text."),
+            StepInfo("F4 · Phone language", "Set each phone's language to German (Settings), open \"Formatting\" again, tap Copy texts and paste it to Claude. Then set it back.", "The field and Value use German separators (1.234,5). The \"2d bytes\" rows' first half (ByteCountFormatter, which follows the phone's language) is in German."),
+        ),
+    ),
+    FeatureInfo(
         id = "ri-242",
         title = "Plain Codable numbers are read as Swift reads them",
         ticket = "remaining-issues 242",
