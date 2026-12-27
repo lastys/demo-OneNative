@@ -42,7 +42,7 @@ class AppDelegate {
         }
     }
     fun didFinishLaunchingSdk() {
-        Crashlytics.start(withAPIKey = Keys.fabricAPIKey.value)
+        TODO("Port from Swift: didFinishLaunchingSdk")
     }
     fun beginInterruption() {
 
