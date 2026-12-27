@@ -1,0 +1,7 @@
+# ri-256 · Code outside a screen reaches the app's main controllers (OneNative remaining-issues 256)
+
+- `Ri256/`: a small storyboard app written for this run, in the shape of odysee-ios: the app's delegate keeps the main controller and the navigation controller (`AppDelegate.shared.mainController`, `mainNavigationController`), and a class outside the screens (`Ri256Router`, like Odysee's `Helper`) shows messages through the main controller and pushes and pops through the navigation controller. The screens' buttons reach it through the delegate's own methods.
+- `android/`: OneNative's Android output for `Ri256/`, converted with OneNative branch `remaining-issues-256-delegate-controllers`, untouched after that. There was no Android SDK on the machine that converted it, so its build check did not run: `.github/workflows/ri256-android-build.yml` is its compiler, and builds the APK to install (artifact `ri256-android-apk`).
+- On OneNative master before ticket 256 every method of `Ri256Router` was a `TODO` stub ("it uses `AppDelegate.shared.mainController`, which has no Android counterpart"). Now the messages go to the app's own bar at the bottom (a snackbar of the app's shell) and the pushes and the pop go to the app's navigation; `openTopic`, which gives the screen a value before it is shown, is still a stub with its reason (ticket 331).
+
+Android only: this app is not part of the iPhone demo app (it has its own storyboard and `@main`). The steps are in TESTS.md, section ri-256.

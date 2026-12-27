@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22155" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="n1">
+<scenes>
+<scene sceneID="s0"><objects><navigationController id="n1" sceneMemberID="viewController"><navigationBar key="navigationBar" contentMode="scaleToFill" id="nb1"><rect key="frame" x="0" y="47" width="390" height="44"/><autoresizingMask key="autoresizingMask"/></navigationBar><connections><segue destination="c1" kind="relationship" relationship="rootViewController" id="r1"/></connections></navigationController><placeholder placeholderIdentifier="IBFirstResponder" id="f0" sceneMemberID="firstResponder"/></objects></scene>
+<scene sceneID="s1"><objects>
+<viewController id="c1" customClass="Ri256MainViewController" sceneMemberID="viewController"><view key="view" contentMode="scaleToFill" id="v1"><rect key="frame" x="0" y="0" width="390" height="844"/><subviews>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b1"><rect key="frame" x="20" y="120" width="350" height="44"/><state key="normal" title="Show a message from a helper"/><connections><action selector="messageTapped:" destination="c1" eventType="touchUpInside" id="a1"/></connections></button>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b2"><rect key="frame" x="20" y="180" width="350" height="44"/><state key="normal" title="Show an error from a helper"/><connections><action selector="errorTapped:" destination="c1" eventType="touchUpInside" id="a2"/></connections></button>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b3"><rect key="frame" x="20" y="240" width="350" height="44"/><state key="normal" title="Show a failure from a helper"/><connections><action selector="failureTapped:" destination="c1" eventType="touchUpInside" id="a3"/></connections></button>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b4"><rect key="frame" x="20" y="300" width="350" height="44"/><state key="normal" title="Open Help from a helper"/><connections><action selector="helpTapped:" destination="c1" eventType="touchUpInside" id="a4"/></connections></button>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b5"><rect key="frame" x="20" y="360" width="350" height="44"/><state key="normal" title="Open Help with a topic"/><connections><action selector="topicTapped:" destination="c1" eventType="touchUpInside" id="a5"/></connections></button>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="m1"><rect key="frame" x="0" y="780" width="390" height="44"/><fontDescription key="fontDescription" type="system" pointSize="15"/><color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></label>
+</subviews><color key="backgroundColor" systemColor="systemBackgroundColor"/><constraints>
+<constraint firstItem="b1" firstAttribute="leading" secondItem="v1" secondAttribute="leading" constant="20" id="l1"/>
+<constraint firstItem="b1" firstAttribute="top" secondItem="v1" secondAttribute="top" constant="120" id="t1"/>
+<constraint firstItem="b2" firstAttribute="leading" secondItem="v1" secondAttribute="leading" constant="20" id="l2"/>
+<constraint firstItem="b2" firstAttribute="top" secondItem="v1" secondAttribute="top" constant="180" id="t2"/>
+<constraint firstItem="b3" firstAttribute="leading" secondItem="v1" secondAttribute="leading" constant="20" id="l3"/>
+<constraint firstItem="b3" firstAttribute="top" secondItem="v1" secondAttribute="top" constant="240" id="t3"/>
+<constraint firstItem="b4" firstAttribute="leading" secondItem="v1" secondAttribute="leading" constant="20" id="l4"/>
+<constraint firstItem="b4" firstAttribute="top" secondItem="v1" secondAttribute="top" constant="300" id="t4"/>
+<constraint firstItem="b5" firstAttribute="leading" secondItem="v1" secondAttribute="leading" constant="20" id="l5"/>
+<constraint firstItem="b5" firstAttribute="top" secondItem="v1" secondAttribute="top" constant="360" id="t5"/>
+<constraint firstItem="m1" firstAttribute="leading" secondItem="v1" secondAttribute="leading" id="ml"/>
+<constraint firstItem="m1" firstAttribute="trailing" secondItem="v1" secondAttribute="trailing" id="mr"/>
+<constraint firstItem="m1" firstAttribute="bottom" secondItem="v1" secondAttribute="bottom" constant="-20" id="mb"/>
+<constraint firstItem="m1" firstAttribute="height" constant="44" id="mh"/>
+</constraints></view><navigationItem key="navigationItem" title="ri-256" id="ni1"/><connections><outlet property="messageLabel" destination="m1" id="o1"/></connections></viewController><placeholder placeholderIdentifier="IBFirstResponder" id="f1" sceneMemberID="firstResponder"/></objects></scene>
+<scene sceneID="s2"><objects>
+<viewController storyboardIdentifier="help_vc" id="c2" customClass="Ri256HelpViewController" sceneMemberID="viewController"><view key="view" contentMode="scaleToFill" id="v2"><rect key="frame" x="0" y="0" width="390" height="844"/><subviews>
+<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="b9"><rect key="frame" x="20" y="120" width="350" height="44"/><state key="normal" title="Go back from a helper"/><connections><action selector="closeTapped:" destination="c2" eventType="touchUpInside" id="a9"/></connections></button>
+</subviews><color key="backgroundColor" systemColor="systemBackgroundColor"/><constraints>
+<constraint firstItem="b9" firstAttribute="leading" secondItem="v2" secondAttribute="leading" constant="20" id="l9"/>
+<constraint firstItem="b9" firstAttribute="top" secondItem="v2" secondAttribute="top" constant="120" id="t9"/>
+</constraints></view><navigationItem key="navigationItem" title="Help" id="ni2"/></viewController><placeholder placeholderIdentifier="IBFirstResponder" id="f2" sceneMemberID="firstResponder"/></objects></scene>
+</scenes>
+<resources><systemColor name="systemBackgroundColor"><color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></systemColor></resources>
+</document>

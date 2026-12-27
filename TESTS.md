@@ -693,3 +693,21 @@ What this checks: before ticket 319 an image view whose picture the app draws in
 | P4 · Button background | Look at "Red background". | A normal app button with the title "Red background" (not red): its background picture is not shown on Android yet, as the report says. | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-256 · Code outside a screen reaches the app's main controllers (remaining-issues 256)
+
+Android only. Install `ri256-debug.apk` from the **ri-256 Android APK** build (artifact `ri256-android-apk`, `ri256/android`, OneNative branch `remaining-issues-256-delegate-controllers`). It is OneNative's whole converted app of `ri256/Ri256/`, a small storyboard app in odysee-ios's shape, untouched. It opens on the list of its screens: tap **Ri256MainViewController**.
+
+What this checks: code outside a screen (`Ri256Router`, like Odysee's `Helper` and `showErrorIfPresent`) that shows a message through the app's main controller or pushes and pops through the delegate's navigation controller. Before ticket 256 each of these was a `TODO` stub; now the messages show in the app's own bar at the bottom (the shell's snackbar: grey for a message, red for an error) and the pushes and the pop use the app's navigation. **B** is the build: it is also the compiler check the conversion could not run (the shell's bar and its navigation were not compiled on the cloud computer).
+
+| # | What to do | What you should see | Android | Notes |
+|---|---|---|---|---|
+| B | The ri-256 Android APK build. | It builds. | | |
+| M1 · A message | Tap "Show a message from a helper". | A grey bar at the bottom reads "ri-256: saved, from a helper" for a few seconds. | | |
+| M2 · An error | Tap "Show an error from a helper". | A red bar at the bottom reads "ri-256: refused, from a helper". | | |
+| M3 · A failure | Tap "Show a failure from a helper". | A red bar reads "The operation couldn’t be completed. (Ri256Failure.offline)". | | |
+| N1 · Open from a helper | Tap "Open Help from a helper". | The Help screen opens, with "Go back from a helper". | | |
+| N2 · Back from a helper | Tap "Go back from a helper". | The main screen again. Android's Back from Help does the same. | | |
+| N3 · A screen given a value | Tap "Open Help with a topic". | Nothing opens, and a short message reads "Not translated yet: openTopic" (this one gives the screen a value first, which is ticket 331). The app goes on. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
