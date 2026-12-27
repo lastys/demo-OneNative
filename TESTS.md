@@ -677,3 +677,19 @@ What this checks: before ticket 225 these controllers converted with `TODO` stub
 | S6 · Grid | Go back to the menu and open "Grid". | Two columns of rows about 80 points high: One and Two, Three and Four, then Five alone on the left. Each text is at the left of its cell with a small margin. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-319 · Pictures drawn in code in a UIKit screen (remaining-issues 319)
+
+Android only: install `ri319-debug.apk` (app **Ri319**) from the **ri-319 Android APK** build (artifact `ri319-android-apk`; `ri319/android`, OneNative branch `remaining-issues-319-pictures-drawn-in-code`). It is OneNative's converted output of a small UIKit app (`ri319/source/`), untouched. Take one screenshot of P1 and put it in `shots/ri-319/`.
+
+What this checks: before ticket 319 an image view whose picture the app draws in code (`UIColor.blue.image`) was an empty box on Android. Now it shows the picture, laid out by the view's content mode. A button's background picture is still not shown (the report names it). **B** is the build: it is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | Android | Notes |
+|---|---|---|---|---|
+| B | The GitHub Actions build "ri-319 Android APK". | The APK builds. | | |
+| P1 · The pictures | Open Ri319. | "Pictures" at the top. Under "A1: blue, fills the box", a blue rectangle 200 wide and 60 high (the whole box). Under "A2 centre, A3 fit, A4 top left", three grey squares in a row: A2 has a small orange circle in its middle (about half the square's width); A3 has a teal circle that fills the square from edge to edge; A4 has a small red circle in its top left corner (about a quarter of the square's width). The circles are round, with grey around them, not square. | | |
+| P2 · A new picture | Tap "Make A1 green". | The blue rectangle turns green, same size. | | |
+| P3 · No picture | Tap "Clear A1". | The rectangle is gone (nothing in its place). Tap "Make A1 green" again: the green rectangle is back. | | |
+| P4 · Button background | Look at "Red background". | A normal app button with the title "Red background" (not red): its background picture is not shown on Android yet, as the report says. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
