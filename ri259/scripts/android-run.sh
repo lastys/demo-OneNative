@@ -13,7 +13,22 @@ failed=0
 
 note() { echo "$1" | tee -a "$RESULTS"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
-tree() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
+tree() {
+  adb shell rm -f /sdcard/ui.xml
+  adb shell uiautomator dump /sdcard/ui.xml > "$OUT/$1.dump.txt" 2>&1
+  rm -f "$OUT/$1.xml"; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1 || echo "  (no tree for $1: $(tr -d '\r\n' < "$OUT/$1.dump.txt"))"
+}
+# the texts and descriptions of a tree, for the log
+show() {
+  [ -f "$OUT/$1.xml" ] || return 0
+  echo "  --- $1 ---"
+  python3 - "$OUT/$1.xml" <<'PY'
+import sys, xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).getroot().iter('node'):
+    t, d = n.get('text') or '', n.get('content-desc') or ''
+    if t or d: print('   ', n.get('class').split('.')[-1], repr(t[:60]), repr(d[:40]), n.get('bounds'))
+PY
+}
 alive() { adb shell pidof "$PKG" >/dev/null 2>&1; }
 
 # center of the first node in $1.xml that matches: attribute, regex, and a vertical band given as fractions of the screen [lo, hi)
@@ -65,7 +80,7 @@ adb install -r "$APK" >/dev/null || { note "FAIL install"; exit 1; }
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 12
-shot 01-home; tree 01-home
+shot 01-home; tree 01-home; show 01-home
 if alive; then note "PASS 1 the app starts on Home"; else note "FAIL 1 the app is not running after the start"; failed=1; fi
 
 # 2: the + of Home's bar opens the search (HomeViewController.didPressAdd -> MainSearchViewController)
@@ -82,11 +97,13 @@ if tap_node 02-search content-desc '^Search$'; then
   adb shell input text "$QUERY"
   sleep 1
   adb shell input keyevent 66
+  sleep 10
+  shot 03-typed; tree 03-typed; show 03-typed
   if wait_for 03-results 45 text "$QUERY" 0.12 0.95; then
     shot 03-results
     note "PASS 3 the search lists podcasts for '$QUERY'"
   else
-    shot 03-results; note "FAIL 3 no result for '$QUERY' after 45 s"; failed=1
+    shot 03-results; show 03-results; note "FAIL 3 no result for '$QUERY' after 45 s"; failed=1
   fi
 else
   note "FAIL 3 no search field to type in"; failed=1
@@ -95,7 +112,7 @@ fi
 # 4: a result opens its podcast, whose episodes come from its own RSS feed (FeedParser)
 if tap_node 03-results text "$QUERY" 0.12 0.95; then
   sleep 25
-  shot 04-feed; tree 04-feed
+  shot 04-feed; tree 04-feed; show 04-feed
   # an episode row: a text in the lower part of the screen, above the tab bar
   if find_node 04-feed text '\w{4,}' 0.5 0.86 android.widget.TextView >/dev/null; then note "PASS 4 the podcast shows rows from its feed"; else note "FAIL 4 no episode rows on the podcast"; failed=1; fi
 else
@@ -105,7 +122,7 @@ fi
 # 5: an episode plays (PodcastDetailViewController.didSelectRowAt -> PlayerViewController.play)
 if tap_node 04-feed text '\w{4,}' 0.5 0.86 android.widget.TextView; then
   sleep 20
-  shot 05-player; tree 05-player
+  shot 05-player; tree 05-player; show 05-player
   adb shell dumpsys media_session > "$OUT/media_session.txt" 2>&1
   adb shell dumpsys audio > "$OUT/audio.txt" 2>&1
   if grep -q "state=3\b\|state=PLAYING" "$OUT/media_session.txt" || grep -qi "state:started" "$OUT/audio.txt"; then
@@ -117,8 +134,13 @@ else
   note "FAIL 5 no episode to tap"; failed=1
 fi
 
-adb logcat -d > "$OUT/logcat.txt"
-if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then
+adb logcat -d > "$OUT/logcat-all.txt"
+pid=$(adb shell pidof "$PKG" | tr -d '\r')
+grep -E "FATAL EXCEPTION|AndroidRuntime" -A30 "$OUT/logcat-all.txt" > "$OUT/logcat.txt" || true
+[ -n "$pid" ] && grep -E "^\S+ \S+ +$pid " "$OUT/logcat-all.txt" >> "$OUT/logcat.txt"
+echo "--- the app's log (System.out, errors) ---"; grep -E "System\.(out|err)| E " "$OUT/logcat.txt" | grep -v "EGL\|OpenGL\|FrameTracker" | tail -40
+rm -f "$OUT/logcat-all.txt"
+if grep -q "FATAL EXCEPTION.*" "$OUT/logcat.txt" && grep -A2 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "$PKG"; then
   note "FAIL the app crashed:"; grep -A20 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -40 | tee -a "$RESULTS"; failed=1
 fi
 alive || { note "FAIL the app is not running at the end"; failed=1; }
