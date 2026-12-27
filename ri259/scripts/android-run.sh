@@ -98,13 +98,17 @@ if tap_node 02-search content-desc '^Search$'; then
   sleep 3
   shot 03a-typed; tree 03a-typed; show 03a-typed
   # the keyboard's own action key (bottom right): the field's search action is an IME action, which a hardware Enter may not send
-  frame=$(adb shell dumpsys window InputMethod | tr -d '\r' | grep -oE "(mFrame|frame)=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1)
-  echo "  keyboard window: ${frame:-unknown}"
-  if [ -n "$frame" ]; then
-    read -r left top right bottom <<< "$(echo "$frame" | grep -oE "[0-9]+" | tr '\n' ' ')"
-    x=$(( right - (right - left) * 9 / 100 ))
-    y=$(( bottom - (bottom - top) * 22 / 100 ))
-    echo "  tapping the keyboard's action key at $x,$y"
+  # the app's window ends where the keyboard starts (the bottom of its tab bar); Gboard's search key is the bottom right key
+  top=$(python3 - "$OUT/03a-typed.xml" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+print(max(int(re.findall(r'\d+', n.get('bounds'))[3]) for n in ET.parse(sys.argv[1]).getroot().iter('node') if (n.get('content-desc') or '').startswith('Tab')))
+PY
+)
+  size=$(adb shell wm size | tr -d '\r' | grep -oE "[0-9]+x[0-9]+" | tail -1)
+  width=${size%x*}; height=${size#*x}
+  if [ -n "$top" ] && [ "$top" -lt "$height" ]; then
+    x=$(( width * 92 / 100 )); y=$(( top + (height - top) * 77 / 100 ))
+    echo "  keyboard from y=$top; tapping its search key at $x,$y"
     adb shell input tap "$x" "$y"
   fi
   if wait_for 03-results 36 text "$QUERY" 0.12 0.95; then
