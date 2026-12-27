@@ -123,19 +123,33 @@ open class URLSession {
     protected open val additionalHeaders: Map<String, String> get() = emptyMap()
 
     /** `URLSession.shared.dataTask(with:completionHandler:)`: the callback runs on a worker thread, as on iOS. */
-    fun dataTask(with: URLRequest, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask {
+    fun dataTask(with: URLRequest, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = transfer(with, { with.httpBody }, completionHandler)
+
+    /** `uploadTask(with:from:completionHandler:)` (remaining-issues 327): a data task that sends these bytes; as on iOS, the request's own `httpBody` is not sent. */
+    fun uploadTask(with: URLRequest, from: ByteArray?, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = transfer(with, { from ?: ByteArray(0) }, completionHandler)
+
+    /** `uploadTask(with:fromFile:completionHandler:)`: the file is read when the task runs; a file that cannot be read is the task's error. */
+    fun uploadTask(with: URLRequest, fromFile: android.net.Uri, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask = transfer(with, { java.io.File(fromFile.path ?: throw java.io.IOException("not a file URL: $fromFile")).readBytes() }, completionHandler)
+
+    /** `upload(for:from:)`: what the server answered, whatever its status; throws when it could not be asked. Cancelling the coroutine ends the request. */
+    suspend fun upload(`for`: URLRequest, from: ByteArray): Pair<ByteArray, HTTPURLResponse> = awaited { done -> uploadTask(`for`, from, done) }
+
+    suspend fun upload(`for`: URLRequest, fromFile: android.net.Uri): Pair<ByteArray, HTTPURLResponse> = awaited { done -> uploadTask(`for`, fromFile, done) }
+
+    private fun transfer(with: URLRequest, body: () -> ByteArray?, completionHandler: (ByteArray?, HTTPURLResponse?, Throwable?) -> Unit): URLSessionTask {
         lateinit var task: URLSessionTask
         task = URLSessionTask {
             Thread {
                 var connection: HttpURLConnection? = null
                 try {
+                    val sent = body()
                     connection = (URL(with.url.toString()).openConnection() as HttpURLConnection).also { c ->
                         c.requestMethod = with.httpMethod ?: "GET"
                         c.connectTimeout = 30_000
                         c.readTimeout = 30_000
                         additionalHeaders.forEach { (k, v) -> c.setRequestProperty(k, v) }
                         with.headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
-                        with.httpBody?.let { body -> c.doOutput = true; c.outputStream.use { it.write(body) } }
+                        sent?.let { bytes -> c.doOutput = true; c.outputStream.use { it.write(bytes) } }
                         task.attach(c)
                     }
                     val code = connection.responseCode
@@ -152,8 +166,10 @@ open class URLSession {
     }
 
     /** `data(for:)`: what the server answered, whatever its status; throws when it could not be asked. Cancelling the coroutine ends the request. */
-    suspend fun data(`for`: URLRequest): Pair<ByteArray, HTTPURLResponse> = kotlinx.coroutines.suspendCancellableCoroutine { waiting ->
-        val task = dataTask(`for`) { data, response, error ->
+    suspend fun data(`for`: URLRequest): Pair<ByteArray, HTTPURLResponse> = awaited { done -> dataTask(`for`, done) }
+
+    private suspend fun awaited(made: ((ByteArray?, HTTPURLResponse?, Throwable?) -> Unit) -> URLSessionTask): Pair<ByteArray, HTTPURLResponse> = kotlinx.coroutines.suspendCancellableCoroutine { waiting ->
+        val task = made { data, response, error ->
             if (response != null) waiting.resumeWith(kotlin.Result.success((data ?: ByteArray(0)) to response)) else waiting.resumeWith(kotlin.Result.failure(error ?: java.io.IOException("no answer")))
         }
         waiting.invokeOnCancellation { task.cancel() }

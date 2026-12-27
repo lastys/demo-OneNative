@@ -26,6 +26,8 @@ typealias Data = ByteArray
 val <T> Collection<T>.count: Int get() = size
 val CharSequence.count: Int get() = length
 val <K, V> Map<K, V>.count: Int get() = size
+/** Swift `data.count` (remaining-issues 327: the bytes a web socket receives): a `Data` is a `ByteArray` here, which is not a collection. */
+val ByteArray.count: Int get() = size
 
 /** Swift `s.removingPercentEncoding`: the string with its `%XX` escapes decoded (a `+` stays a `+`, as in Swift); nil when an escape is malformed. */
 val String.removingPercentEncoding: String?
