@@ -488,4 +488,19 @@ val features: List<FeatureInfo> = listOf(
             StepInfo("N3 · Copy", "Tap \"Copy results\" on each phone and paste them into the chat with Claude.", "The text starts with \"ri-242 plain numbers\", the system version and how many lines agree, then each difference."),
         ),
     ),
+    FeatureInfo(
+        id = "ri-241",
+        title = "Structs that change",
+        ticket = "remaining-issues 241",
+        summary = "A Swift struct is copied when it is assigned; OneNative's Kotlin gives each change a new value instead. Ticket 241 adds a mutating method that also returns a value, a protocol's mutating method, for var and if var, didSet, a subscript's set, and the changes of a list and a set. Tap each button once, top to bottom, on both phones: the six rows should read the same.",
+        direction = Direction.IosToAndroid,
+        passedOn = null,
+        iosEntries = listOf("Struct changes"),
+        steps = listOf(
+            StepInfo("B · Build", "The GitHub Actions builds of the IPA and of the Android app.", "Both build. On Android this is the first Gradle build of the converted screen (the PC compiled only its models)."),
+            StepInfo("C1 · Start", "Open \"Struct changes\" on both phones before tapping anything.", "S1 stack 3 items, last popped 0, size 0 · S2 counter 0 · S3 level 0, changes 0, clamped 0 · S4 cells 0 0 0 · S5 list 4 first 5, tags a · S6 copies 137, list 3."),
+            StepInfo("C2 · Tap each once", "Tap Pop, Push 9, Bump, Level up, Clamp 30, Cell and Tidy, once each, in that order.", "S1 stack 3 items, last popped 3, size 3 · S2 counter 1 · S3 level 1, changes 1, clamped 10 · S4 cells 0 5 0 · S5 list 3 first 1, tags b · S6 copies 137, list 3."),
+            StepInfo("C3 · Again", "Tap Pop twice, Level up twice and Clamp 30 once more.", "S1 stack 1 items, last popped 2, size 3 · S3 level 3, changes 3, clamped 10. The two phones read the same."),
+        ),
+    ),
 )

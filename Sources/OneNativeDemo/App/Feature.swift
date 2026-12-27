@@ -59,5 +59,6 @@ extension Feature {
         .ri270PicturesOffMain,
         .ri245Formatting,
         .ri242PlainNumbers,
+        .ri241StructChanges,
     ]
 }

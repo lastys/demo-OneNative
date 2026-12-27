@@ -48,6 +48,7 @@ extension Feature {
         "ri-270": (.iosToAndroid, .waiting),
         "ri-245": (.iosToAndroid, .waiting),
         "ri-242": (.iosToAndroid, .waiting),
+        "ri-241": (.iosToAndroid, .waiting),
     ]
 
     var direction: Direction { Feature.runInfo[id]?.0 ?? .iosToAndroid }

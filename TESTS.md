@@ -497,3 +497,18 @@ What this checks: ticket 230 measured these texts on Linux (Swift's Foundation) 
 | F4 | Set each phone's language to German, open "Formatting" again, Copy texts, paste to Claude; set the language back. | German separators in the field and Value; the first half of the "2d" rows (`ByteCountFormatter`, which follows the phone's language) in German. | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-241 · Structs that change (remaining-issues 241)
+
+Start from the launcher: **ri-241 · Structs that change**, then **Struct changes** on both phones. iOS to Android: on the iPhone, a screen written for this run (`Features/Ri241StructChanges/Original/`: five small structs and a view whose buttons change them); on Android, the Kotlin that OneNative converted it to, untouched apart from its package (`android/.../ri241/screens`, OneNative branch `remaining-issues-241-structs-that-change`).
+
+What this checks: a Swift struct is copied when it is assigned, and OneNative's Kotlin gives each change a new value (ADR 0031). Ticket 241 adds a `mutating` method that also returns a value (Pop, Push 9: Kotlin returns the changed value with it), a protocol's `mutating` method (Bump), `didSet` (Level up counts its changes; Clamp 30 is cut to 10 by its own `didSet`), a `subscript` with a `set` (Cell), the changes of a list and a set (Tidy: `removeAll`, `swapAt`, `sort`, `insert`, `remove`), and `for var` / `if var` (S6, which changes only local copies). The PC compiled the models with Kotlin 2.0.21 and ran these taps on the JVM; **B** is the first Gradle build of the converted screen, and **C1** to **C3** the first run of both on phones.
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds (IPA and Android debug APK). | Both build. | | | |
+| C1 | Open "Struct changes" before tapping anything. | S1 stack 3 items, last popped 0, size 0 · S2 counter 0 · S3 level 0, changes 0, clamped 0 · S4 cells 0 0 0 · S5 list 4 first 5, tags a · S6 copies 137, list 3. | | | |
+| C2 | Tap Pop, Push 9, Bump, Level up, Clamp 30, Cell and Tidy, once each, in that order. | S1 stack 3 items, last popped 3, size 3 · S2 counter 1 · S3 level 1, changes 1, clamped 10 · S4 cells 0 5 0 · S5 list 3 first 1, tags b · S6 copies 137, list 3. | | | |
+| C3 | Tap Pop twice, Level up twice and Clamp 30 once more. | S1 stack 1 items, last popped 2, size 3 · S3 level 3, changes 3, clamped 10; the other rows as in C2. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
