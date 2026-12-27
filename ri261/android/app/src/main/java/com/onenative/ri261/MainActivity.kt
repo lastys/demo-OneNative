@@ -1,11 +1,6 @@
 // onenative:generated-runtime
 package com.onenative.ri261
 
-import com.onenative.ri261.screens.NotificationCenter
-import com.onenative.ri261.screens.UIApplication
-import com.onenative.ri261.screens.UIResponder
-import com.onenative.ri261.screens.NSValue
-import com.onenative.ri261.screens.CGRect
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
