@@ -643,3 +643,22 @@ What this checks: an app built in code whose controllers run as they are written
 | M10 · Welcome and Grid | Go back and tap "Welcome", then go back and tap "Grid". | "Welcome" in the middle of the screen. The grid shows two cells, "a" and "b", side by side on the iPhone; on Android it is empty: its diffable data source is not translated (the conversion report names it). | | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-320 · A UIKit app at night (remaining-issues 320)
+
+Android only: install `ri320-android-debug.apk` (app **Ri320**) and `ri320-android-light-debug.apk` (app **Ri320Light**) from the **ri-320 Android APKs** build (artifacts `ri320-android-apk` and `ri320-android-light-apk`; `ri320/android` and `ri320/android-light`, OneNative branch `remaining-issues-320-uikit-dark-mode`). Both are OneNative's converted output of the same small UIKit app (`ri320/source/`), untouched; Ri320Light's Info.plist says `UIUserInterfaceStyle` = Light. Switch the phone between light and dark mode in its settings (or quick settings) for the steps. Take a screenshot of H1 and H2 (by day and at night) and put them in `shots/ri-320/`.
+
+What this checks: before ticket 320 a UIKit app at night had a white page with black text under a dark bar. Now the page and the bar are iOS's `systemBackground` (white by day, black at night) with the text in the opposite colour; a page and a text colour that the storyboard names (white, dark text) stay as they are, as on iOS; and an app whose Info.plist fixes light mode stays light. **B** is the build: it is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | Android | Notes |
+|---|---|---|---|---|
+| B | The GitHub Actions build "ri-320 Android APKs". | Both APKs build. | | |
+| H1 · By day | Phone in light mode. Open Ri320. | "Home" at the top, a white page, "Count: 1" in black, and the buttons Add, Buy, Help and Fixed colours. The status bar icons are dark. | | |
+| H2 · At night | Switch the phone to dark mode and go back to Ri320 (or open it again). | The page and the top bar are black, "Count: 1" is white, the status bar icons are light. No white area is left behind the screen. | | |
+| H3 · Switch while open | With Ri320 open, switch between light and dark mode twice. | The page, the bar and the text change each time, without closing the app. | | |
+| H4 · Other screens at night | In dark mode, tap Buy, then go back; tap Help, then Close. | Detail ("Bought 1") and "How to buy" are black pages with white text, like Home. | | |
+| F1 · Fixed colours | In dark mode, tap "Fixed colours". | A white page with "Dark text on white" and "Black text" in black, as on iOS, where a storyboard's own white and black do not change at night. The top bar above it is black. "Back" goes back to Home. | | |
+| L1 · Fixed light mode | Phone still in dark mode. Open Ri320Light. | It looks as Ri320 does by day (H1): white page and bar, black text, dark status bar icons. | | |
+| L2 · Light mode by day | Switch to light mode and open Ri320Light again. | The same as L1. | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
