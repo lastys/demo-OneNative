@@ -710,6 +710,8 @@ What this checks: code outside a screen (`Ri256Router`, like Odysee's `Helper` a
 | N2 · Back from a helper | Tap "Go back from a helper". | The main screen again. Android's Back from Help does the same. | | |
 | N3 · A screen given a value | Tap "Open Help with a topic". | Nothing opens, and a short message reads "Not translated yet: openTopic" (this one gives the screen a value first, which is ticket 331). The app goes on. | | |
 
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
 ## ri-329 · A web socket's delegate in a UIKit app (remaining-issues 329)
 
 Start from the launcher: **ri-329 · A web socket's delegate in a UIKit app**, then **Socket delegates**. iOS to Android: on the iPhone, two classes as a UIKit app writes them (`Features/Ri329SocketDelegates/Original/`, written for this run): one is the delegate of its session (`URLSession(configuration:delegate:delegateQueue: .main)`), one sets a socket's own `delegate` on the shared session. On Android, OneNative's Kotlin for those classes, converted in UIKit app mode and untouched apart from their package, with the socket and session runtimes the conversion wrote (`android/.../ri329`, OneNative branch `remaining-issues-329-uikit-socket-delegate`; the support library is ri-327's, which is the same). The screen on both sides is written for the run and only calls those classes. The phone needs the internet.
