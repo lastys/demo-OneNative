@@ -41,6 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -90,9 +96,23 @@ open class UISearchBar(frame: CGRect = CGRect()) : UIView(frame), HostedContent 
         controller?.let { it.searchResultsUpdater?.updateSearchResults(it) }
     }
 
+    private var enterIsDown = false
 
-    @Composable override fun Content(size: CGSize) {
+    /** A hardware Enter searches as it is let go: the search closes the field's focus, and a release that comes after that presses what has the focus next, the bar's Back button (remaining-issues 335).
+     *  Answers whether the key was Enter, which Compose then does not see. Only a press that began in the field searches, and not one the system cancelled. */
+    private fun handleEnter(event: KeyEvent, search: () -> Unit): Boolean {
+        if (event.key != Key.Enter && event.key != Key.NumPadEnter) return false
+        when (event.type) {
+            KeyEventType.KeyDown -> if (event.nativeKeyEvent.repeatCount == 0) enterIsDown = true
+            KeyEventType.KeyUp -> if (enterIsDown) { enterIsDown = false; if (!event.nativeKeyEvent.isCanceled) search() }
+        }
+        return true
+    }
+
+    @Composable
+    override fun Content(size: CGSize) {
         val focus = LocalFocusManager.current
+        val search = { delegate?.searchBarSearchButtonClicked(this); focus.clearFocus() }
         val wasFocused = remember { BooleanArray(1) }
         val isDark = barStyle != UIBarStyle.default
         val color = (searchTextField.textColor ?: if (isDark) UIColor.white else UIColor.label).toCompose()
@@ -107,15 +127,16 @@ open class UISearchBar(frame: CGRect = CGRect()) : UIView(frame), HostedContent 
                 Box(Modifier.weight(1f).padding(horizontal = 6.dp), contentAlignment = Alignment.CenterStart) {
                     if (typed.isEmpty()) BasicText(placeholder ?: "", style = TextStyle(fontSize = 17.sp, color = hint), maxLines = 1)
                     BasicTextField(
-                        typed, { changed(it) }, Modifier.fillMaxWidth().semantics { contentDescription = placeholder ?: "Search" }.onFocusChanged {
+                        typed, { changed(it) }, Modifier.fillMaxWidth().onPreviewKeyEvent { handleEnter(it, search) }.semantics { contentDescription = placeholder ?: "Search" }.onFocusChanged {
                             if (it.isFocused != wasFocused[0]) {
                                 wasFocused[0] = it.isFocused
+                                if (!it.isFocused) enterIsDown = false
                                 if (it.isFocused) began() else delegate?.searchBarTextDidEndEditing(this@UISearchBar)
                             }
                         },
                         singleLine = true, textStyle = TextStyle(fontSize = 17.sp, color = color), cursorBrush = SolidColor((tintColor ?: UIColor.systemBlue).toCompose()),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { delegate?.searchBarSearchButtonClicked(this@UISearchBar); focus.clearFocus() }),
+                        keyboardActions = KeyboardActions(onSearch = { search() }),
                     )
                 }
                 if (typed.isNotEmpty()) Icon(Icons.Filled.Close, contentDescription = "Clear text", tint = hint, modifier = Modifier.size(20.dp).clickable { changed("") })
@@ -153,8 +174,8 @@ open class UIWebView(frame: CGRect = CGRect()) : UIView(frame), HostedContent {
     fun loadRequest(request: URLRequest) { page = null; address = request.url.toString() }
     fun loadHTMLString(string: String, baseURL: android.net.Uri?) { address = null; page = string to baseURL?.toString() }
 
-
-    @Composable override fun Content(size: CGSize) {
+    @Composable
+    override fun Content(size: CGSize) {
         val shown = page ?: address
         AndroidView(
             factory = { context -> android.webkit.WebView(context).apply { webViewClient = android.webkit.WebViewClient() } },

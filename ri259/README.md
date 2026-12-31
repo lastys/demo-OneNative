@@ -11,4 +11,6 @@ emulator against the real podcast service: a search, a feed, and an episode that
   does less with than UIKit (a blur, an animation, a PDF in a web view), which is the code side of ticket 259.
 - `scripts/android-run.sh`: Home, the + of its bar, a search for `radiolab` (the iTunes search), the first result (its RSS feed), its first
   episode (it should play). Each step writes a screen, the window's tree and a PASS or FAIL line to `results.txt`.
+- Since 2026-12-31 `OneNativeSearch.kt` is the one of OneNative's remaining-issues 335 (a hardware Enter searches and the page stays), and the script's
+  step 2b checks it with a quick and a held `input keyevent 66`.
 - `.github/workflows/ri259-podcast-run.yml` runs it on a push to branch `ri-259` (API 34 emulator). The APK is in the artifact too.

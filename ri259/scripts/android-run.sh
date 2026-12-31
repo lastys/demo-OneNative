@@ -91,6 +91,23 @@ else
   note "FAIL 2 no + on Home"; failed=1
 fi
 
+# 2b: a hardware Enter searches and the page stays (OneNative remaining-issues 335). Its own query, so step 3's results are not taken for it.
+for press in "" "--longpress"; do
+  query=serial; [ -n "$press" ] && query=invisibilia
+  name="02b-enter${press#-}"
+  if tap_node 02-search content-desc '^Search$'; then
+    sleep 2; adb shell input text "$query"; sleep 2
+    adb shell input keyevent $press 66
+    if wait_for "$name" 30 text "$query" 0.12 0.95 && find_node "$name" content-desc '^Search$' >/dev/null; then
+      note "PASS 2b a hardware Enter ${press:+(held) }lists podcasts for '$query' and the page stays"
+    else
+      note "FAIL 2b a hardware Enter ${press:+(held) }did not list '$query' on the search page"; failed=1
+    fi
+    shot "$name"; show "$name"
+    tap_node "$name" content-desc '^Clear text$'; sleep 1
+  fi
+done
+
 # 3: typing and the keyboard's search button ask the iTunes search (SearchEndpoint, Draft) and list the podcasts
 if tap_node 02-search content-desc '^Search$'; then
   sleep 2
