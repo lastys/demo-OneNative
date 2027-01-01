@@ -453,20 +453,20 @@ enum ChronoUnit {
         }
     }
 
-    private static func nanos<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func nanosBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         (end.epochDay - start.epochDay) * 86_400_000_000_000 + end.nanosOfDay - start.nanosOfDay
     }
 
-    private static func days<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func daysBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         let days = end.epochDay - start.epochDay
         if days > 0 && end.nanosOfDay < start.nanosOfDay { return days - 1 }
         if days < 0 && end.nanosOfDay > start.nanosOfDay { return days + 1 }
         return days
     }
 
-    private static func months<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func monthsBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         let first = LocalDate.ofEpochDay(start.epochDay)
-        let last = LocalDate.ofEpochDay(start.epochDay + days(start, end))
+        let last = LocalDate.ofEpochDay(start.epochDay + daysBetween(start, end))
         func packed(_ date: LocalDate) -> Int64 { (Int64(date.year) * 12 + Int64(date.monthValue - 1)) * 32 + Int64(date.dayOfMonth) }
         return (packed(last) - packed(first)) / 32
     }
