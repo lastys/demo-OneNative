@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # OneNative remaining-issues 347: a hardware Enter in a live controller's field, and in a one-line field whose return key is Next, on an emulator.
+# A field is found by its text, or as EDITn, the n-th text field on the screen (the PIN field shows no placeholder).
 # Usage: ri347-android-run.sh <apk> <label>. Prints one RESULT line per case: the status label (B before, S stop, A after, L last presses),
 # whether the Detail screen is showing (and its D count), and which node has the focus.
 set -u
@@ -10,9 +11,11 @@ center() { # text -> "x y" of the first node whose text is exactly $1
   python3 -c '
 import re,sys
 x=sys.stdin.read(); t=sys.argv[1]
+edits=0
 for m in re.finditer(r"<node [^>]*>", x):
     n=m.group(0)
-    if re.search(r" text=\"%s\"" % re.escape(t), n):
+    if "class=\"android.widget.EditText\"" in n: edits+=1
+    if (t.startswith("EDIT") and "class=\"android.widget.EditText\"" in n and edits==int(t[4:])) or (not t.startswith("EDIT") and re.search(r" text=\"%s\"" % re.escape(t), n)):
         a,b,c,d=map(int,re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",n).groups()); print((a+c)//2,(b+d)//2); break' "$1"; }
 summary() {
   python3 -c '
@@ -40,6 +43,6 @@ run() { # case field keyargs...
 for key in "66" "--longpress 66" "160"; do
   run stop Stop $key
   run go Go $key
-  run pin PIN $key
+  run pin EDIT3 $key
   run find Find $key
 done
