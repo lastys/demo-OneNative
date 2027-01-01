@@ -1,0 +1,26 @@
+name: ri-90 dates and text
+
+# OneNative remaining-issues 90: dates and locale-dependent text of a small app, in Swift against what the converted Kotlin printed on the JVM.
+on:
+  push:
+    branches: [ri-90]
+    paths: ['ri90/**', '.github/workflows/ri90-dates.yml']
+  workflow_dispatch:
+
+jobs:
+  dates:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          swiftc --version
+          swiftc -o /tmp/probe ri90/probe/main.swift
+          echo "== plain"; TZ=America/New_York /tmp/probe
+          echo "== args"; TZ=America/New_York /tmp/probe -AppleLocale fr_FR -AppleLanguages "(fr)"
+          echo "== LANG"; TZ=America/New_York LANG=fr_FR.UTF-8 LC_ALL=fr_FR.UTF-8 /tmp/probe
