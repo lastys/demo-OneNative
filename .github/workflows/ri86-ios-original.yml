@@ -1,0 +1,58 @@
+name: ri-86 iOS original
+
+# OneNative remaining-issues 86: the original countries-swiftui (ri86/source, nalexn/clean-architecture-swiftui 9eca97b, untouched) on an iPhone
+# simulator, for comparison with its Android conversion (ri-86 Android run): the country list after the first load, and the deep link
+# https://www.example.com/?alpha3code=FRA (France's detail and its flag sheet). Pictures go to the log as base64 too.
+on:
+  push:
+    branches: [main, 'ri-86*']
+    paths: ['ri86/source/**', '.github/workflows/ri86-ios-original.yml']
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the simulator
+        working-directory: ri86/source
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project CountriesSwiftUI.xcodeproj -scheme CountriesSwiftUI -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -40
+      - name: Run on the simulator
+        run: |
+          set -x
+          out="$PWD/ri86-ios"; mkdir -p "$out"
+          app=$(find "$RUNNER_TEMP/dd/Build/Products" -name 'CountriesSwiftUI.app' -maxdepth 3 | head -1)
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" "$app"
+          xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI
+          sleep 30
+          xcrun simctl io "$udid" screenshot "$out/01-list.png"
+          xcrun simctl openurl "$udid" "https://www.example.com/?alpha3code=FRA"
+          sleep 12
+          xcrun simctl io "$udid" screenshot "$out/14-deeplink-FRA.png"
+          xcrun simctl terminate "$udid" com.swiftui.CountriesSwiftUI
+          xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI
+          sleep 12
+          xcrun simctl io "$udid" screenshot "$out/13-relaunch.png"
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          [ -d ri86-ios ] || exit 0
+          echo "-----BEGIN RI86IOS-----"; tar czf - ri86-ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI86IOS-----"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ri86-ios-original
+          path: ri86-ios/
+          if-no-files-found: warn
