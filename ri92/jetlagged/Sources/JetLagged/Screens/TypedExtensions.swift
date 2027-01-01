@@ -41,3 +41,5 @@ extension View {
         }
     }
 }
+
+let textPadding: CGFloat = 4

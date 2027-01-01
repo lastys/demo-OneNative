@@ -177,7 +177,7 @@ let heartRateGraphData = [
     HeartRateData(date: LocalTime.of(23, 46), amount: 65),
     HeartRateData(date: LocalTime.of(23, 21), amount: 63),
     HeartRateData(date: LocalTime.of(23, 59), amount: 95),
-].sortedBy { $0.date.toSecondOfDay() }
+].sorted(by: { (lhs: HeartRateData, rhs: HeartRateData) -> Bool in lhs.date.toSecondOfDay() < rhs.date.toSecondOfDay() })
 
 let bracketInSeconds = 30 * 60
 

@@ -466,7 +466,7 @@ final class DrawScope {
         draw(alpha) { layer in
             layer.translateBy(x: topLeft.x, y: topLeft.y)
             layer.scaleBy(x: density, y: density)
-            layer.draw(layer.resolve(textLayoutResult.text.foregroundColor(color ?? textLayoutResult.color)), .zero, .topLeading)
+            layer.draw(layer.resolve(textLayoutResult.text.foregroundColor(color ?? textLayoutResult.color)), at: .zero, anchor: .topLeading)
         }
     }
 
@@ -535,7 +535,17 @@ struct DrawingView: View {
     }
 }
 
+extension Brush {
+    static func verticalGradient(_ colors: [Color]) -> Brush { verticalGradient(colors: colors) }
+    static func horizontalGradient(_ colors: [Color]) -> Brush { horizontalGradient(colors: colors) }
+    static func linearGradient(_ colors: [Color]) -> Brush { linearGradient(colors: colors) }
+}
+
 extension View {
+    /// Compose's `Modifier.background(brush, shape)`.
+    func background(_ brush: Brush) -> some View { drawBehind { $0.drawRect(brush: brush) } }
+    func background<S: Shape>(_ brush: Brush, _ shape: S) -> some View { background(DrawingView { $0.drawRect(brush: brush) }.clipShape(shape)) }
+
     func drawBehind(_ draw: @escaping (DrawScope) -> Void) -> some View { background(DrawingView(draw)) }
 
     func drawWithContent(_ draw: @escaping (DrawScope) -> Void) -> some View {
