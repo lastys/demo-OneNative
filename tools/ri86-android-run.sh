@@ -118,7 +118,15 @@ if xy=$(center "$out/05-before-detail.tree.xml" "(n.get('text') or '').startswit
   # the flag sheet: tap the flag (top of the detail)
   adb shell input swipe 540 700 540 1900 300; sleep 2
   shot 10-detail-top
-  if xy=$(center "$out/10-detail-top.tree.xml" "n.get('class','').endswith('ImageView') or 'flag' in (n.get('content-desc') or '').lower()"); then
+  # the flag has no text: tap the middle of the row above "BASIC INFO"
+  if xy=$(python3 - "$out/10-detail-top.tree.xml" <<'PY'
+import sys, re, xml.etree.ElementTree as ET
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if (n.get('text') or '').upper() == 'BASIC INFO':
+        x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds'))); print(540, max(y1 - 330, 200)); sys.exit(0)
+sys.exit(1)
+PY
+); then
     adb shell input tap $xy; sleep 4
     shot 11-flag-sheet
     adb shell input keyevent KEYCODE_BACK; sleep 2
@@ -138,6 +146,20 @@ shot 13-relaunch
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.example.com/?alpha3code=FRA" -n "$pkg/.MainActivity"
 sleep 8
 shot 14-deeplink-FRA
+grep -q 'text="France"' "$out/14-deeplink-FRA.tree.xml" || { echo "::error::the deep link did not open France"; status=1; }
+adb shell input keyevent KEYCODE_BACK; sleep 3
+shot 14b-after-deeplink-back
+crashes "after the deep link"
+
+# 6. The error view: the server now answers as restcountries.com does since v2 was retired; with the app's data cleared, the list load fails.
+pkill -f "ri86-fixture/server.py" || true; sleep 1
+nohup python3 tools/ri86-fixture/server.py 8086 --deprecated >> fixture.log 2>&1 &
+sleep 2
+adb shell pm clear "$pkg" >/dev/null
+adb shell am start -W -n "$pkg/.MainActivity"
+wait_text "Retry" 30; sleep 2
+shot 15-error
+grep -q "Unexpected response from the server" "$out/15-error.tree.xml" || { echo "::error::the error view does not say the error's description"; status=1; }
 crashes "at the end"
 if adb logcat -d -b crash | grep -q "$pkg"; then echo "::error::the app crashed"; status=1; fi
 exit $status

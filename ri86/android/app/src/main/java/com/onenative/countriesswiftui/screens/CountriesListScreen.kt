@@ -182,50 +182,52 @@ Query<DBModel_Country>(filter = { country ->
                                     CircularProgressIndicator()
                                 }
                                 is Loadable.loaded -> {
-                                    if (countries.isEmpty() && !searchText.isEmpty()) {
-                                        Text(stringResource(R.string.no_matches_found), style = MaterialTheme.typography.bodySmall)
-                                    }
-                                    var isRefreshing by remember { mutableStateOf(false) }
-                                    val refreshScope = rememberCoroutineScope()
-                                    PullToRefreshBox(
-                                        isRefreshing = isRefreshing,
-                                        onRefresh = {
-                                            refreshScope.launch {
-                                                isRefreshing = true
-                                                 loadCountriesList(forceReload = true)
-         
-                                                isRefreshing = false
-                                            }
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        if (countries.isEmpty() && !searchText.isEmpty()) {
+                                            Text(stringResource(R.string.no_matches_found), style = MaterialTheme.typography.bodySmall)
                                         }
-                                    ) {
-                                        Column {
-                                            OutlinedTextField(value = searchText, onValueChange = { searchText = it }, label = { Text("Search") }, leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) }, singleLine = true, shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color.Transparent, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant, focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
-                                            LazyColumn(contentPadding = PaddingValues(vertical = 10.dp)) {
-                                                oneNativeCardRows(countries) { country ->
-                                                    TextButton(onClick = { navController.navigate("dBModelCountry/${OneNativeRouteValues.put(country)}") }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth()) {
-                                                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                                            Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f)) {
-                                                                CountryCellScreen(country = country)
+                                        var isRefreshing by remember { mutableStateOf(false) }
+                                        val refreshScope = rememberCoroutineScope()
+                                        PullToRefreshBox(
+                                            isRefreshing = isRefreshing,
+                                            onRefresh = {
+                                                refreshScope.launch {
+                                                    isRefreshing = true
+                                                     loadCountriesList(forceReload = true)
+         
+                                                    isRefreshing = false
+                                                }
+                                            }
+                                        ) {
+                                            Column {
+                                                OutlinedTextField(value = searchText, onValueChange = { searchText = it }, label = { Text("Search") }, leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) }, singleLine = true, shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color.Transparent, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant, focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
+                                                LazyColumn(contentPadding = PaddingValues(vertical = 10.dp)) {
+                                                    oneNativeCardRows(countries) { country ->
+                                                        TextButton(onClick = { navController.navigate("dBModelCountry/${OneNativeRouteValues.put(country)}") }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth()) {
+                                                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                                                Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f)) {
+                                                                    CountryCellScreen(country = country)
+                                                                }
+                                                                Icon(imageVector = Icons.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                                                             }
-                                                            Icon(imageVector = Icons.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                                                         }
                                                     }
                                                 }
-                                            }
-                                            val previousNavigationPath = remember { mutableStateOf(navigationPath) }
-                                            LaunchedEffect(navigationPath) {
-                                                if (previousNavigationPath.value == navigationPath) return@LaunchedEffect
-                                                previousNavigationPath.value = navigationPath
-                                                val path = navigationPath
-                                                if (!path.isEmpty()) {
-                                                                routingBinding.wrappedValue = routingBinding.wrappedValue.copy(countryCode = null)
-                                                            }
-                                            }
-                                            LaunchedEffect(routingState.countryCode) {
-                                                val code = routingState.countryCode
-                                                if (code == null) { return@LaunchedEffect }
-                                                val country = countries.firstOrNull { it.alpha3Code == code} ?: return@LaunchedEffect
-                                                            navigationPath += country
+                                                val previousNavigationPath = remember { mutableStateOf(navigationPath) }
+                                                LaunchedEffect(navigationPath) {
+                                                    if (previousNavigationPath.value == navigationPath) return@LaunchedEffect
+                                                    previousNavigationPath.value = navigationPath
+                                                    val path = navigationPath
+                                                    if (!path.isEmpty()) {
+                                                                    routingBinding.wrappedValue = routingBinding.wrappedValue.copy(countryCode = null)
+                                                                }
+                                                }
+                                                LaunchedEffect(routingState.countryCode) {
+                                                    val code = routingState.countryCode
+                                                    if (code == null) { return@LaunchedEffect }
+                                                    val country = countries.firstOrNull { it.alpha3Code == code} ?: return@LaunchedEffect
+                                                                navigationPath += country
+                                                }
                                             }
                                         }
                                     }

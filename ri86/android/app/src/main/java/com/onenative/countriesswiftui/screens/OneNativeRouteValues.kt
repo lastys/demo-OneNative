@@ -15,6 +15,6 @@ object OneNativeRouteValues {
     @Suppress("UNCHECKED_CAST")
     fun <T> get(key: String?): T = values[key] as T
 
-    /** The route of a value's type: its name, first letter lower (`DBModel_Country` is `dBModel_Country`), as the destination is declared. */
-    fun route(value: Any): String = value::class.simpleName.orEmpty().replaceFirstChar { it.lowercase() }
+    /** The route of a value's type as the destination is declared: its name's letters and digits, first letter lower (`DBModel_Country`, Swift's `DBModel.Country`, is `dBModelCountry`). */
+    fun route(value: Any): String = value::class.simpleName.orEmpty().filter { it.isLetterOrDigit() }.replaceFirstChar { it.lowercase() }
 }

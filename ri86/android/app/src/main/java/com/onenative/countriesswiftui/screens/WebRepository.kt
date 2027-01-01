@@ -33,6 +33,7 @@ sealed class APIError : Exception() {
     data class httpCode(val value: HTTPCode) : APIError()
     object unexpectedResponse : APIError()
     object imageDeserialization : APIError()
+    override val message: String? get() = errorDescription
 }
 
 val APIError.errorDescription: String?
