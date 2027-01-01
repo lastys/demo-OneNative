@@ -144,11 +144,13 @@ adb shell am start -W -n "$pkg/.MainActivity"
 wait_text "Population" 30; sleep 2
 shot 13-relaunch
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.example.com/?alpha3code=FRA" -n "$pkg/.MainActivity"
-sleep 8
+# the app waits 1.5 s before routing when a screen is open (DeepLinksHandler), then pushes France and opens its flag sheet
+for t in 2 4 8 12; do sleep 2; shot "14-deeplink-FRA-after-${t}s"; done
+wait_text 'text="France"' 20; sleep 2
 shot 14-deeplink-FRA
 grep -q 'text="France"' "$out/14-deeplink-FRA.tree.xml" || { echo "::error::the deep link did not open France"; status=1; }
 adb shell input keyevent KEYCODE_BACK; sleep 3
-shot 14b-after-deeplink-back
+shot 14b-after-closing-the-sheet
 crashes "after the deep link"
 
 # 6. The error view: the server now answers as restcountries.com does since v2 was retired; with the app's data cleared, the list load fails.
