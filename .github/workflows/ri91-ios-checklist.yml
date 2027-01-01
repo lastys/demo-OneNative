@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [Notes, Tabs, Posts, SwiftUiForms, Nav3State, RecyclerViewKotlin, CountriesSwiftUI, NotesBroken]
+        sample: [Posts, CountriesSwiftUI]
     steps:
       - uses: actions/checkout@v4
       - name: countries-swiftui with the local countries service

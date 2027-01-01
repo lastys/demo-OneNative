@@ -529,10 +529,18 @@ private final class ChecklistRun {
         var results: [Int: (Result, String)] = [:]
         for (i, check) in screen.checks.enumerated() where check.kind == .tap { results[i] = tapped(check, route, screen, look) }
         // What is in a menu shows when the menu is open.
-        for check in screen.checks where check.kind == .control && check.control == "a menu" && !missing().isEmpty {
-            guard open(route, screen).map(closeAlert) != nil, let (_, _, point) = reach({ self.controls(check, screen, $0).last }) else { continue }
-            tap(point)
-            look(settled())
+        for check in screen.checks where check.kind == .control && check.control == "a menu" {
+            // One without a fixed label looks like any button: a few are tried, those of the bars first, where a menu mostly is, and none of a row.
+            for candidate in 0..<(check.label == nil ? 3 : 1) where screen.checks.indices.contains(where: { screen.checks[$0].when == "in a menu" && missing().contains($0) }) {
+                guard let opened = open(route, screen) else { break }
+                _ = closeAlert(opened)
+                guard let (_, _, point) = reach({ display in
+                    let menus = self.menus(check, screen, display)
+                    return menus.count > candidate ? menus[candidate] : nil
+                }) else { break }
+                tap(point)
+                look(settled())
+            }
         }
         for (i, check) in screen.checks.enumerated() {
             switch check.kind {
@@ -581,6 +589,16 @@ private final class ChecklistRun {
             if node.isBackButton || tabs.contains(ObjectIdentifier(node)) { return false }
             return !named.contains { (label: String) -> Bool in node.says(label) }
         }
+    }
+
+    private func menus(_ check: Check, _ screen: Screen, _ display: Display) -> [Node] {
+        let found = controls(check, screen, display)
+        if check.label != nil { return found }
+        let inBars = display.inside([.navigationBar, .toolbar])
+        let inRows = display.inside([.cell])
+        let free = found.filter { (node: Node) -> Bool in !inRows.contains(ObjectIdentifier(node)) }
+        let first = free.filter { (node: Node) -> Bool in inBars.contains(ObjectIdentifier(node)) }
+        return first + free.filter { (node: Node) -> Bool in !inBars.contains(ObjectIdentifier(node)) }
     }
 
     private func rows(_ check: Check, _ display: Display) -> Int {
