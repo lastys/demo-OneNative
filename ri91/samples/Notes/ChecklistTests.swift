@@ -189,7 +189,13 @@ private final class Display {
         let holding = kind.filter { ($0.type == .button || $0.type == .cell) && $0.all.contains { $0.says(label) } }
         if !holding.isEmpty { return holding }
         let beside = saying(label)
-        return kind.filter { node in node.label.isEmpty && node.type != .button && node.type != .cell && beside.contains { abs($0.frame.midY - node.frame.midY) < max(16, $0.frame.height / 2) } }
+        return kind.filter { node in
+            guard node.label.isEmpty, node.type != .button, node.type != .cell else { return false }
+            return beside.contains { (text: Node) -> Bool in
+                let apart: CGFloat = abs(text.frame.midY - node.frame.midY)
+                return apart < max(16, text.frame.height / 2)
+            }
+        }
     }
 
     func holds(_ check: Check) -> Bool {
@@ -203,8 +209,9 @@ private final class Display {
         let bars = nodes.filter { $0.type == .navigationBar || $0.type == .tabBar || $0.type == .toolbar }
         if !bars.contains(where: { bar in bar.all.contains { $0 === node } }) {
             for bar in bars where bar.frame.height < window.height / 3 {
-                if bar.frame.midY < window.midY { free = CGRect(x: free.minX, y: max(free.minY, bar.frame.maxY), width: free.width, height: free.maxY - max(free.minY, bar.frame.maxY)) }
-                else { free = CGRect(x: free.minX, y: free.minY, width: free.width, height: min(free.maxY, bar.frame.minY) - free.minY) }
+                let top: CGFloat = bar.frame.midY < window.midY ? max(free.minY, bar.frame.maxY) : free.minY
+                let bottom: CGFloat = bar.frame.midY < window.midY ? free.maxY : min(free.maxY, bar.frame.minY)
+                free = CGRect(x: free.minX, y: top, width: free.width, height: max(0, bottom - top))
             }
         }
         let seen = node.frame.intersection(free)
@@ -340,9 +347,15 @@ private final class ChecklistRun {
         }
         let rows = display.nodes.filter { $0.type == .cell }
         let inRows = rows.flatMap { row in row.all.dropFirst().filter { $0.type == .button }.prefix(1) }
-        let bars = display.nodes.filter { $0.type == .navigationBar || $0.type == .tabBar }.flatMap { $0.all }
-        let free = display.nodes.filter { node in node.type == .button && !node.isBackButton && !rows.contains { row in row.all.contains { $0 === node } } }
-        return (inRows.isEmpty ? rows : inRows) + free.filter { node in !bars.contains { $0 === node } } + free.filter { node in bars.contains { $0 === node } }
+        // then the buttons of the screen, and those of its bars last
+        let ofRows = Set(rows.flatMap { $0.all }.map(ObjectIdentifier.init))
+        let ofBars = Set(display.nodes.filter { $0.type == .navigationBar || $0.type == .tabBar }.flatMap { $0.all }.map(ObjectIdentifier.init))
+        var found: [Node] = inRows.isEmpty ? rows : inRows
+        var last: [Node] = []
+        for node in display.nodes where node.type == .button && !node.isBackButton && !ofRows.contains(ObjectIdentifier(node)) {
+            if ofBars.contains(ObjectIdentifier(node)) { last.append(node) } else { found.append(node) }
+        }
+        return found + last
     }
 
     /// Taps what the step names; false when it is not there.
@@ -628,7 +641,8 @@ private final class ChecklistRun {
             return value != node.value ? (.yes, "\(node.value) to \(value)") : (.no, "it stays \(node.value)")
         case "a stepper":
             for way in ["Increment", "Decrement"] {
-                guard let button = before.nodes.first(where: { $0.type == .button && $0.label.contains(way) && $0.isEnabled && $0.frame.intersects(node.frame.insetBy(dx: -8, dy: -8)) }) else { continue }
+                let near = node.frame.insetBy(dx: -8, dy: -8)
+                guard let button = before.nodes.first(where: { $0.type == .button && $0.isEnabled && $0.label.contains(way) && $0.frame.intersects(near) }) else { continue }
                 tap(CGPoint(x: button.frame.midX, y: button.frame.midY))
                 let after = settled()
                 look(after)
@@ -645,8 +659,11 @@ private final class ChecklistRun {
             let choices = settled()
             look(choices)
             let old = Set(before.nodes.map(\.label))
-            guard let other = choices.nodes.first(where: { ($0.type == .button || $0.type == .menuItem || $0.type == .cell) && !$0.isSelected && !$0.label.isEmpty && !old.contains($0.label) && !node.says($0.label) && !$0.isBackButton })
-            else { return (.unchecked, "its choices were not found") }
+            func isOther(_ choice: Node) -> Bool {
+                guard choice.type == .button || choice.type == .menuItem || choice.type == .cell else { return false }
+                return !choice.isSelected && !choice.label.isEmpty && !old.contains(choice.label) && !node.says(choice.label) && !choice.isBackButton
+            }
+            guard let other = choices.nodes.first(where: isOther) else { return (.unchecked, "its choices were not found") }
             tap(CGPoint(x: other.frame.midX, y: other.frame.midY))
             let after = settled()
             if after.saying(other.label).isEmpty && after.picture == before.picture { return (.no, "choosing \(other.label) changes nothing on display") }
@@ -668,8 +685,9 @@ private final class ChecklistRun {
         app.typeText(sample)
         let display = settled(4)
         // The field is the one at its place: what was typed may have taken the placeholder it was found by.
+        func apart(_ field: Node) -> CGFloat { abs(field.frame.midX - node.frame.midX) + abs(field.frame.minY - node.frame.minY) }
         let fields = display.nodes.filter { $0.type == node.type }
-        let value = fields.min { abs($0.frame.midX - node.frame.midX) + abs($0.frame.minY - node.frame.minY) < abs($1.frame.midX - node.frame.midX) + abs($1.frame.minY - node.frame.minY) }?.value ?? ""
+        let value = fields.min { apart($0) < apart($1) }?.value ?? ""
         if node.type == .secureTextField { return !value.isEmpty && value != node.value && !value.contains(sample) ? (.yes, "hidden") : (.no, "the field shows \(value)") }
         if value.lowercased().contains(sample.lowercased()) { return (.yes, sample) }
         return !value.isEmpty && value != node.value && value != node.placeholder ? (.yes, "\(sample) is shown as \(value)") : (.no, "\(sample) was typed and the field shows \(value)")

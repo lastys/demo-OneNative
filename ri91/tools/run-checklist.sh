@@ -37,7 +37,7 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
-echo "== $(xcrun simctl list devices | grep "$udid" | sed 's/^ *//'), $(xcodebuild -version | head -1)"
+echo "== $(xcrun simctl list devices | grep "$udid" | sed 's/^ *//'), $(xcodebuild -version | sed -n 1p)"
 
 run() {
   TEST_RUNNER_ONENATIVE_ARTIFACTS="$out" xcodebuild test -project "$found" -scheme "$scheme" ${only[@]+"${only[@]}"} -destination "platform=iOS Simulator,id=$udid" \
