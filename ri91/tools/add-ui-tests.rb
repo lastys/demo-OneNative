@@ -28,6 +28,8 @@ def project_of(folder, name)
     c.build_settings.merge!('GENERATE_INFOPLIST_FILE' => 'YES', 'PRODUCT_BUNDLE_IDENTIFIER' => "com.onenative.checklist.#{name.downcase}", 'SWIFT_VERSION' => '5.0',
                             'INFOPLIST_KEY_UILaunchScreen_Generation' => 'YES', 'INFOPLIST_KEY_UIApplicationSceneManifest_Generation' => 'YES', 'TARGETED_DEVICE_FAMILY' => '1')
   end
+  plist = File.join(folder, 'Info.plist')   # its own entries, added to the generated ones
+  app.build_configurations.each { |c| c.build_settings['INFOPLIST_FILE'] = 'Info.plist' } if File.exist?(plist)
   [project, app]
 end
 

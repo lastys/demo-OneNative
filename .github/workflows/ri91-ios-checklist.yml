@@ -34,6 +34,14 @@ jobs:
           ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("CountriesSwiftUI.xcodeproj"); p.targets.first.build_configurations.each { |c| c.build_settings["INFOPLIST_FILE"] = "Local.plist" }; p.save'
           nohup python3 "$GITHUB_WORKSPACE/tools/ri86-fixture/server.py" 8086 > "$RUNNER_TEMP/fixture.log" 2>&1 &
           sleep 2; curl -s http://127.0.0.1:8086/v2/name/France | head -c 100; echo
+      - name: Posts with a local service
+        if: matrix.sample == 'Posts'
+        run: |
+          cd ri91/samples/Posts/app
+          sed -i '' 's|"https://example.com"|"http://127.0.0.1:8087"|' Posts/Post.swift
+          plutil -create xml1 Info.plist && plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' Info.plist
+          nohup python3 -m http.server 8087 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/ri91/posts-service" > "$RUNNER_TEMP/posts.log" 2>&1 &
+          sleep 2; curl -s "http://127.0.0.1:8087/posts?page=1"
       # Does the checklist fail on an app that does not do what it says? Notes with a switch that stays off, an Add that shows nothing and
       # a renamed button: those checks, and no others, have to say no.
       - name: Notes, broken on purpose

@@ -1,0 +1,1 @@
+[{"id": 1, "title": "First post", "created_at": "2026-12-01T08:00:00Z", "tags": ["swift", "ios"], "author": {"full_name": "Ann Example"}}, {"id": 2, "title": "Second post", "created_at": "2026-12-02T08:00:00Z", "tags": null, "author": {"full_name": "Bo Example"}}]

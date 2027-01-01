@@ -52,7 +52,7 @@ private let checklistScreens: [Screen] = [
 ]
 
 private let checklistLinks: [Link] = [
-    Link(from: "posts", to: "postdetail", step: Step(control: "a button", label: nil, isTab: false), when: nil),
+    Link(from: "posts", to: "postdetail", step: Step(control: "a button", label: nil, isTab: false, atOnce: false), when: "under a condition"),
     Link(from: "posts", to: "postrow", step: nil, when: "under a condition"),
 ]
 
@@ -90,6 +90,8 @@ private struct Step: Equatable {
     let control: String?
     let label: String?
     let isTab: Bool
+    /// It is there as soon as its screen opens.
+    let atOnce: Bool
     var told: String { "\(isTab ? "the tab" : control ?? "a row") \(label.map { "\"\($0)\"" } ?? "without a fixed label")" }
 }
 
@@ -98,7 +100,7 @@ private struct Link {
     let from: String
     let to: String
     let step: Step?
-    /// Why such a part may not be there.
+    /// Why it may not be there.
     let when: String?
 }
 
@@ -244,6 +246,9 @@ private final class Display {
             }
         }
     }
+
+    /// How many of the marks of a screen are on display.
+    func marks(of screen: Screen) -> Set<String> { Set(screen.marks.filter(holds).map(\.what)) }
 
     func holds(_ check: Check) -> Bool {
         guard let label = check.label else { return false }
@@ -400,14 +405,14 @@ private final class ChecklistRun {
         var found: [Node] = []
         for row in rows { if let button = row.all.dropFirst().first(where: { (inner: Node) -> Bool in inner.type == .button }) { found.append(button) } }
         if found.isEmpty { found = rows }
-        // then the buttons of the screen, and those of its bars last
+        // then the buttons of the screen, and last those of its bars, which do not wait for anything to load
         let ofRows = display.inside([.cell])
         let ofBars = display.inside([.navigationBar, .tabBar])
         var last: [Node] = []
         for node in display.of([.button]) where !node.isBackButton && !ofRows.contains(ObjectIdentifier(node)) {
             if ofBars.contains(ObjectIdentifier(node)) { last.append(node) } else { found.append(node) }
         }
-        return found + last
+        return step.atOnce ? found + last : found
     }
 
     /// Taps what the step names; false when it is not there.
@@ -492,7 +497,7 @@ private final class ChecklistRun {
             for node in display.of([.button, .cell]) where node.isEnabled && !node.isBackButton && display.place(of: node) != nil {
                 let own: String? = node.label.isEmpty ? node.all.first { (inner: Node) -> Bool in !inner.texts.isEmpty }?.texts.first : node.label
                 guard let label = own else { continue }
-                let step = Step(control: "a button", label: label, isTab: tabs.contains(ObjectIdentifier(node)))
+                let step = Step(control: "a button", label: label, isTab: tabs.contains(ObjectIdentifier(node)), atOnce: true)
                 if !next.contains(step) { next.append(step) }
             }
             queue += next.prefix(12).map { steps + [$0] }
@@ -507,7 +512,7 @@ private final class ChecklistRun {
         if app.state != .runningForeground { return screen.checks.map { ($0, .no, "the app closed when the screen opened (\(way))") } }
         shot(screen.name)
         // A screen that a tap should have opened and did not is a fault of that tap, which is a check of the screen it is on.
-        if (!route.steps.isEmpty || route.when != nil) && !screen.marks.isEmpty && !screen.marks.contains(where: first.holds) && !scrolledTo(screen) {
+        if (!route.steps.isEmpty || route.when != nil) && !screen.marks.isEmpty && !isOpen(screen, first) {
             return screen.checks.map { ($0, .unchecked, "not reached: \(way) shows \(first.shortly)\(route.when.map { "; this part shows \($0)" } ?? "")") }
         }
 
@@ -561,16 +566,19 @@ private final class ChecklistRun {
         return screen.checks.enumerated().map { ($1, results[$0]!.0, results[$0]!.1) }
     }
 
-    private func scrolledTo(_ screen: Screen) -> Bool {
-        var display = Display(app)
-        for _ in 0..<8 {
+    /// Whether the display is that screen: half of what is fixed on it is there, further down included. One text alone may be another screen's too.
+    private func isOpen(_ screen: Screen, _ first: Display) -> Bool {
+        let enough = (Set(screen.marks.map(\.what)).count + 1) / 2
+        var found = first.marks(of: screen)
+        var display = first
+        for _ in 0..<8 where found.count < enough {
             scroll(display)
             let next = settled(3)
-            if screen.marks.contains(where: next.holds) { return true }
-            if next.places == display.places { return false }
+            if next.places == display.places { break }
             display = next
+            found.formUnion(display.marks(of: screen))
         }
-        return false
+        return found.count >= enough
     }
 
     private func presence(_ check: Check, _ count: Int) -> (Result, String) {
@@ -604,7 +612,7 @@ private final class ChecklistRun {
     private func afterTap(_ check: Check, _ route: Route, _ screen: Screen, _ candidate: Int) -> Result2 {
         guard let opened = open(route, screen) else { return .failed(.unchecked, "the screen did not open again") }
         let before = closeAlert(opened)
-        let step = Step(control: check.control, label: check.label, isTab: false)
+        let step = Step(control: check.control, label: check.label, isTab: false, atOnce: check.always > 0)
         if !perform(step, candidate: candidate) {
             if candidate > 0 { return .failed(.no, "") }
             return check.always > 0 && !(check.label == nil && before.nodes.allSatisfy { $0.type != .cell })
@@ -640,8 +648,8 @@ private final class ChecklistRun {
                     look(after)
                     return (.yes, "then on display: \(after.shortly)")
                 } else if let opened = checklistScreens.first(where: { $0.route == target }), !opened.marks.isEmpty {
-                    if let mark = opened.marks.first(where: { after.holds($0) && !before.holds($0) }) { return (.yes, mark.what) }
-                    if opened.marks.allSatisfy(after.holds) { return (.yes, "") }
+                    let new = after.marks(of: opened).subtracting(before.marks(of: opened))
+                    if isOpen(opened, after) { return (.yes, new.sorted().first ?? "") }
                     last = (.no, "the screen then shows \(after.shortly)")
                 } else if let sign = checklistScreens.first(where: { $0.route == target })?.checks.first(where: { after.holds($0) && !before.holds($0) }) {
                     return (.yes, sign.what)
