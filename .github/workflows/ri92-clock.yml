@@ -1,0 +1,18 @@
+name: ri-92 java.time values
+on:
+  push:
+    branches: [ri-92]
+    paths: ['ri92/clock/**', '.github/workflows/ri92-clock.yml']
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The Swift's values against the JVM's
+        run: |
+          swift --version
+          cd ri92/clock
+          swiftc -swift-version 5 *.swift -o /tmp/clock
+          TZ=America/New_York /tmp/clock > /tmp/actual.txt
+          wc -l expected.txt /tmp/actual.txt
+          diff expected.txt /tmp/actual.txt && echo SAME
