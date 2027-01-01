@@ -743,3 +743,19 @@ What this checks: a view shown and hidden by a handler (`isHidden`), one of them
 | T5 · Back to an amount | Tap 25. | The field disappears and is emptied (tap Other again: it is empty); the button reads "Tip 25.00 credits". | | | |
 | T6 · Breakdown | Tap "Breakdown" twice. | The first tap shows "Breakdown: 70% to the creator, 30% to the network" and "more" becomes "less"; the second hides it again and shows "more". Nothing else moves. | | | |
 | T7 · Optional fields | Tap "Show optional fields" twice. | The first tap shows "Optional field: a note to the creator" above "After the optional fields", which moves down, and the button reads "Hide optional fields"; the second takes it away, the line moves back up, and the button reads "Show optional fields". | | | |
+
+## ri-346 · Bar buttons with a title in an app built in code (remaining-issues 346)
+
+Android only: install `ri346-debug.apk` (app **Ri346**) from the **ri-346 Android APK** build (artifact `ri346-android-apk`; `ri346/android`, OneNative branch `remaining-issues-346-text-bar-button`). It is OneNative's converted output of a small UIKit app built in code (`ri346/source/`), untouched. Take one screenshot of T1 and one of T3 and put them in `shots/ri-346/`.
+
+What this checks: before ticket 346 a bar button with a title was a 48 dp round icon button, so "Table" wrapped to "Tabl" and "e" with its corners cut off. Now a title (and a system item without a picture, such as Cancel) is a text button on one line, as wide as its title; a system item with a picture (the plus) stays an icon button. **B** is the build: it is also the compiler check the conversion could not run.
+
+| # | What to do | What you should see | Android | Notes |
+|---|---|---|---|---|
+| B | The GitHub Actions build "ri-346 Android APK". | The APK builds. | | |
+| T1 · One line | Open Ri346. | A top bar titled "Bar" with "Cancel" at the left, and "Table" and a plus icon at the right. "Cancel" and "Table" are each on one line, whole, with no cut corners, in the same colour as the plus. "No taps yet" in the middle. | | |
+| T2 · Taps | Tap the plus twice, then tap "Cancel". | The text reads "Add tapped 1", then "Add tapped 2", then "Cancel tapped". | | |
+| T3 · A longer title | Tap "Table". | A screen titled "Table" with the back arrow at the left and "Select all" and "Edit" at the right, each on one line. "Edit" is grey. "Nothing selected" in the middle. | | |
+| T4 · Enabled and disabled | Tap "Edit", then "Select all". Then tap the back arrow. | "Edit" does nothing; "Select all" makes the text "All selected". Back returns to "Bar". | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
