@@ -1,0 +1,30 @@
+name: ri-88 project unit tests
+
+# OneNative remaining-issues 88: the unit tests of two small apps (ri88/shelf: XCTest and Swift Testing; ri88/tally: XCTest), run in Swift
+# with OneNative's stand-in for XCTest (Foundation only), and compared test by test with the Kotlin tests OneNative translated them to,
+# which ran on the JVM (expected.txt).
+on:
+  push:
+    branches: [ri-88]
+    paths: ['ri88/**', '.github/workflows/ri88-tests.yml']
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift toolchain
+        run: |
+          if ! command -v swiftc >/dev/null; then echo "no swiftc on this runner"; exit 1; fi
+          swiftc --version
+      - name: Shelf (XCTest and Swift Testing)
+        run: ri88/compare.sh ri88/shelf
+      - name: Tally (XCTest)
+        if: always()
+        run: ri88/compare.sh ri88/tally

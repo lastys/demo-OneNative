@@ -1,0 +1,15 @@
+@0 TallyTests.testAddCounts
+= pass
+@1 TallyTests.testClear
+= pass
+@2 TallyTests.testCountsLetters
+= fail XCTAssertEqual failed: ("8") is not equal to ("2")
+@3 ValueTests.testFahrenheit
+= pass
+@4 ValueTests.testGrade
+= pass
+@5 ValueTests.testParsing
+= pass
+@6 ValueTests.testWrongOnBothSides
+= fail XCTAssertEqual failed: ("2") is not equal to ("3") - two is not three
+@end

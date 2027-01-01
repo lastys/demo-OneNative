@@ -1,0 +1,19 @@
+@0 GenreTests.rawValues
+= pass
+@1 GenreTests.findsByTitle
+= pass
+@2 ShelfTests.testAddingCounts
+= pass
+@3 ShelfTests.testAFullShelfThrows
+= pass
+@4 ShelfTests.testFinding
+= pass
+@5 ShelfTests.testAverage
+= pass
+@6 ShelfTests.testTitleLength
+= fail XCTAssertEqual failed: ("8") is not equal to ("2")
+@7 ShelfTests.testInitials
+= pass
+@8 ShelfTests.testWrongOnBothSides
+= fail XCTAssertEqual failed: ("2") is not equal to ("3") - two is not three
+@end
