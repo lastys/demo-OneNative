@@ -308,14 +308,16 @@ private final class ChecklistRun {
         }
     }
 
-    /// The display once it stays the same, and no spinner turns, or after the time.
-    private func settled(_ most: TimeInterval = 8) -> Display {
+    /// The display once it stays the same, or after `most`. A spinner says that more is coming: it is waited for, for `loading` at most
+    /// (a picture that never loads keeps its spinner).
+    private func settled(_ most: TimeInterval = 8, loading: TimeInterval = 1.5) -> Display {
         let end = Date().addingTimeInterval(most)
+        let loaded = Date().addingTimeInterval(loading)
         var last = Display(app)
         while Date() < end {
-            Thread.sleep(forTimeInterval: 0.4)
+            Thread.sleep(forTimeInterval: 0.3)
             let next = Display(app)
-            if next.picture == last.picture && next.places == last.places && !next.isBusy { return next }
+            if next.picture == last.picture && next.places == last.places && (!next.isBusy || Date() > loaded) { return next }
             last = next
         }
         return last
@@ -398,10 +400,10 @@ private final class ChecklistRun {
     private func open(_ route: Route, _ screen: Screen?) -> Display? {
         launch(route.opens)
         for step in route.steps {
-            _ = closeAlert(settled())
+            _ = closeAlert(settled(loading: 6))
             if !perform(step) { return nil }
         }
-        var display = settled()
+        var display = settled(loading: 6)
         let end = Date().addingTimeInterval(8)
         while let screen, !screen.marks.isEmpty, !screen.marks.contains(where: display.holds), Date() < end {
             Thread.sleep(forTimeInterval: 0.5)

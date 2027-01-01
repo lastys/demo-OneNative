@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sample: [Notes, Tabs, Posts, SwiftUiForms, Nav3State, RecyclerViewKotlin, CountriesSwiftUI]
+        sample: [Notes, Tabs, Posts, SwiftUiForms, Nav3State, RecyclerViewKotlin, CountriesSwiftUI, NotesBroken]
     steps:
       - uses: actions/checkout@v4
       - name: countries-swiftui with the local countries service
@@ -46,11 +46,25 @@ jobs:
           cp -R ri86/source ri91/samples/CountriesSwiftUI/app
           cd ri91/samples/CountriesSwiftUI/app
           sed -i '' 's|"https://restcountries.com/v2"|"http://127.0.0.1:8086/v2"|' CountriesSwiftUI/Repositories/WebAPI/CountriesWebRepository.swift
+          # The app's own debug panel (EnvironmentOverrides) hides every other element from accessibility, so from a UI test too.
+          sed -i '' -E 's/\.attachEnvironmentOverrides\([^)]*\)//' CountriesSwiftUI/Core/App.swift CountriesSwiftUI/UI/CountryDetails/ModalFlagView.swift
           plutil -create xml1 Local.plist && plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' Local.plist
           ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("CountriesSwiftUI.xcodeproj"); p.targets.first.build_configurations.each { |c| c.build_settings["INFOPLIST_FILE"] = "Local.plist" }; p.save'
           nohup python3 "$GITHUB_WORKSPACE/tools/ri86-fixture/server.py" 8086 > "$RUNNER_TEMP/fixture.log" 2>&1 &
           sleep 2; curl -s http://127.0.0.1:8086/v2/name/France | head -c 100; echo
+      # Does the checklist fail on an app that does not do what it says? Notes with a switch that stays off, an Add that shows nothing and
+      # a renamed button: those checks, and no others, have to say no.
+      - name: Notes, broken on purpose
+        if: matrix.sample == 'NotesBroken'
+        run: |
+          cp -R ri91/samples/Notes ri91/samples/NotesBroken; cd ri91/samples/NotesBroken/app
+          sed -i '' -e 's/isOn: $liked/isOn: .constant(false)/' -e 's/Button("Share")/Button("Send")/' Views/NoteDetailView.swift
+          sed -i '' -e 's/{ showAdd = true }/{ }/' ContentView.swift
+          bash "$GITHUB_WORKSPACE/ri91/tools/run-checklist.sh" "$PWD" "$GITHUB_WORKSPACE/out" ../ChecklistTests.swift NotesBroken && { echo "the broken app passed"; exit 1; }
+          cd "$GITHUB_WORKSPACE"; cut -f1-3 out/checklist-ios.txt | grep "$(printf '\tno\t')" | sort > no.txt; cat no.txt
+          printf '%s\n' 'Content|no|tapping "Add" shows a sheet' 'NoteDetail|no|"Liked" changes liked' 'NoteDetail|no|a button "Share"' 'NoteDetail|no|shows "Share"' | tr '|' '\t' | sort | diff - no.txt
       - name: Run the checklist
+        if: matrix.sample != 'NotesBroken'
         run: |
           s=ri91/samples/${{ matrix.sample }}
           if [ -d $s/converted ]; then bash ri91/tools/run-checklist.sh $s/converted out
