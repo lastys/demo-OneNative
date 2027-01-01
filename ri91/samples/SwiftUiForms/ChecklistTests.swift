@@ -66,7 +66,7 @@ private let checklistScreens: [Screen] = [
     Screen(name: "Dates", route: "dates", opens: nil, checks: [
     ]),
     Screen(name: "DragDrop", route: "dragdrop", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 2, always: 0, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 2, always: 0, when: "as rows without a list of their own"),
         Check(kind: .text, what: "shows a value", control: nil, label: nil, target: nil, times: 2, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "Effects", route: "effects", opens: nil, checks: [
@@ -137,7 +137,7 @@ private let checklistScreens: [Screen] = [
     Screen(name: "Red", route: "red", opens: nil, checks: [
     ]),
     Screen(name: "Ring", route: "ring", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "as rows without a list of their own"),
         Check(kind: .control, what: "a button \"Glow\"", control: "a button", label: "Glow", target: nil, times: 1, always: 1, when: nil),
         Check(kind: .text, what: "shows \"Glow\"", control: nil, label: "Glow", target: nil, times: 1, always: 1, when: nil),
         Check(kind: .text, what: "shows \"One\"", control: nil, label: "One", target: nil, times: 1, always: 1, when: nil),
@@ -258,18 +258,18 @@ private let checklistScreens: [Screen] = [
         Check(kind: .tap, what: "tapping \"Zoom\" opens zoom", control: "a button", label: "Zoom", target: "zoom", times: 1, always: 1, when: nil),
     ]),
     Screen(name: "Rows", route: "rows", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 3, always: 2, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 3, always: 2, when: "as rows without a list of their own"),
         Check(kind: .text, what: "shows a value", control: nil, label: nil, target: nil, times: 3, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "SalesChart", route: "saleschart", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "as rows without a list of their own"),
     ]),
     Screen(name: "SavedItems", route: "saveditems", opens: nil, checks: [
         Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 1, when: nil),
         Check(kind: .text, what: "shows a value", control: nil, label: nil, target: nil, times: 1, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "ScrollPosition", route: "scrollposition", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "as rows without a list of their own"),
         Check(kind: .text, what: "shows \"Row {}\"", control: nil, label: "Row {}", target: nil, times: 1, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "Search", route: "search", opens: nil, checks: [
@@ -280,7 +280,7 @@ private let checklistScreens: [Screen] = [
         Check(kind: .text, what: "shows a value", control: nil, label: nil, target: nil, times: 1, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "Tags", route: "tags", opens: nil, checks: [
-        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "without an element of its own"),
+        Check(kind: .row, what: "a list", control: "a list", label: nil, target: nil, times: 1, always: 0, when: "as rows without a list of their own"),
         Check(kind: .text, what: "shows \"Tag {}\"", control: nil, label: "Tag {}", target: nil, times: 1, always: 0, when: "in the rows of a list"),
     ]),
     Screen(name: "Trips", route: "trips", opens: nil, checks: [
