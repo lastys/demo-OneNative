@@ -1,0 +1,46 @@
+name: ri-91 iOS checklist
+
+# OneNative remaining-issues 91: the behaviour checklist that `OneNative checklist` writes for an app, run as an XCUITest on an iPhone simulator.
+# ri91/samples/<name>: an iOS app's source (app/, or ri86/source for countries-swiftui) with its ChecklistTests.swift, or an Android app OneNative
+# converted to iOS (converted/, untouched, the tests in it). ri91/tools is a copy of OneNative's tools/ios-checklist.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ri-91*']
+    paths: ['ri91/**', '.github/workflows/ri91-ios-checklist.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  checklist:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [Notes, Tabs, Posts, SwiftUiForms, Nav3State, RecyclerViewKotlin, CountriesSwiftUI]
+    steps:
+      - uses: actions/checkout@v4
+      - name: countries-swiftui with the local countries service
+        if: matrix.sample == 'CountriesSwiftUI'
+        run: |
+          cp -R ri86/source ri91/samples/CountriesSwiftUI/app
+          cd ri91/samples/CountriesSwiftUI/app
+          sed -i '' 's|"https://restcountries.com/v2"|"http://127.0.0.1:8086/v2"|' CountriesSwiftUI/Repositories/WebAPI/CountriesWebRepository.swift
+          plutil -create xml1 Local.plist && plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' Local.plist
+          ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("CountriesSwiftUI.xcodeproj"); p.targets.first.build_configurations.each { |c| c.build_settings["INFOPLIST_FILE"] = "Local.plist" }; p.save'
+          nohup python3 "$GITHUB_WORKSPACE/tools/ri86-fixture/server.py" 8086 > "$RUNNER_TEMP/fixture.log" 2>&1 &
+          sleep 2; curl -s http://127.0.0.1:8086/v2/name/France | head -c 100; echo
+      - name: Run the checklist
+        run: |
+          s=ri91/samples/${{ matrix.sample }}
+          if [ -d $s/converted ]; then bash ri91/tools/run-checklist.sh $s/converted out
+          else bash ri91/tools/run-checklist.sh $s/app out $s/ChecklistTests.swift ${{ matrix.sample }}; fi
+      - name: Pictures in the log (base64 tar)
+        if: always()
+        run: |
+          for f in out/*.png; do [ -f "$f" ] && sips -Z 700 "$f" >/dev/null; done
+          [ -d out ] || exit 0
+          grep -E "error:|warning: .*ChecklistTests|Test Case .*(passed|failed)|\*\* " out/xcodebuild.log | cut -c1-300 | sort -u | head -60 || true
+          cd out; echo "-----BEGIN RI91-----"; tar czf - $(ls | grep -v '^build$' | grep -v xcodebuild.log) | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI91-----"

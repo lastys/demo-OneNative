@@ -1,0 +1,685 @@
+import XCTest
+
+/// The behaviour checklist of each screen, run on a simulator (remaining-issues 91). Written by `OneNative checklist`; do not edit it.
+/// The results are printed and written to `checklist-ios.txt` in `ONENATIVE_ARTIFACTS` (pass it to xcodebuild as `TEST_RUNNER_ONENATIVE_ARTIFACTS`).
+/// Screens with no check: NewsApp, NewsNavDisplay.
+final class Nav3StateChecklistTests: XCTestCase {
+    func test_Home() { ChecklistRun.shared.run("Home", in: self) }
+    func test_Interests() { ChecklistRun.shared.run("Interests", in: self) }
+    func test_Post() { ChecklistRun.shared.run("Post", in: self) }
+}
+
+private let checklistStart: String? = "newsapp"
+private let checklistLanguage: String? = nil
+
+private let checklistScreens: [Screen] = [
+    Screen(name: "Home", route: "home", opens: nil, checks: [
+        Check(kind: .control, what: "a button \"Interests\"", control: "a button", label: "Interests", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .control, what: "a button \"Open post 1\"", control: "a button", label: "Open post 1", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Home\"", control: nil, label: "Home", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Interests\"", control: nil, label: "Interests", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Open post 1\"", control: nil, label: "Open post 1", target: nil, times: 1, always: 1, when: nil),
+    ]),
+    Screen(name: "Interests", route: "interests", opens: nil, checks: [
+        Check(kind: .control, what: "a button \"Home\"", control: "a button", label: "Home", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Home\"", control: nil, label: "Home", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Interests\"", control: nil, label: "Interests", target: nil, times: 1, always: 1, when: nil),
+    ]),
+    Screen(name: "NewsApp", route: "newsapp", opens: "NewsApp", checks: [
+    ]),
+    Screen(name: "NewsNavDisplay", route: "newsnavdisplay", opens: nil, checks: [
+    ]),
+    Screen(name: "Post", route: "post", opens: nil, checks: [
+        Check(kind: .control, what: "a button \"Back\"", control: "a button", label: "Back", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Back\"", control: nil, label: "Back", target: nil, times: 1, always: 1, when: nil),
+        Check(kind: .text, what: "shows \"Post {}\"", control: nil, label: "Post {}", target: nil, times: 1, always: 1, when: nil),
+    ]),
+]
+
+private let checklistLinks: [Link] = [
+]
+
+// MARK: - The checklist as data
+
+private struct Check {
+    enum Kind { case row, control, text, tap, swipe, changes, input }
+    let kind: Kind
+    let what: String
+    /// The control, in the checklist's words ("a button"); nil for a view that is no control.
+    let control: String?
+    /// The text or label, `{}` standing for what is computed in it; nil when nothing in it is fixed.
+    let label: String?
+    /// Where a tap goes, or what an input accepts.
+    let target: String?
+    let times: Int
+    /// How many of the `times` hold as soon as the screen opens.
+    let always: Int
+    /// Why the others may not.
+    let when: String?
+}
+
+private struct Screen {
+    let name: String
+    let route: String
+    /// The name `-OneNativeScreen` opens it by, in an app OneNative wrote.
+    let opens: String?
+    let checks: [Check]
+
+    /// What tells the screen from another: its fixed texts and labelled controls that are there as soon as it opens.
+    var marks: [Check] { checks.filter { ($0.kind == .text || $0.kind == .control) && $0.always > 0 && $0.label != nil } }
+}
+
+private struct Step: Equatable {
+    let control: String?
+    let label: String?
+    let isTab: Bool
+    var told: String { "\(isTab ? "the tab" : control ?? "a row") \(label.map { "\"\($0)\"" } ?? "without a fixed label")" }
+}
+
+/// `step` is nil for a view that is a part of the screen it is linked from.
+private struct Link {
+    let from: String
+    let to: String
+    let step: Step?
+    /// Why such a part may not be there.
+    let when: String?
+}
+
+/// How to get to a screen from a start of the app.
+private struct Route {
+    var opens: String?
+    var steps: [Step] = []
+    /// The screen is a part of another that shows it only under a condition.
+    var when: String?
+}
+
+// MARK: - What is on display
+
+/// One element of an accessibility snapshot.
+private final class Node {
+    let type: XCUIElement.ElementType
+    let label: String
+    let value: String
+    let placeholder: String
+    let frame: CGRect
+    let isEnabled: Bool
+    let isSelected: Bool
+    let children: [Node]
+    /// What it says: its label (also the parts iOS joins with commas for a row), value, placeholder and title.
+    let texts: [String]
+
+    init(_ element: XCUIElementSnapshot) {
+        type = element.elementType
+        label = element.label
+        value = element.value.map { "\($0)" } ?? ""
+        placeholder = element.placeholderValue ?? ""
+        frame = element.frame
+        isEnabled = element.isEnabled
+        isSelected = element.isSelected
+        children = element.children.filter { $0.elementType != .keyboard && $0.elementType != .statusBar }.map(Node.init)
+        var said = [label, value, placeholder, element.title]
+        if type == .navigationBar { said.append(element.identifier) }
+        if label.contains(", ") { said += label.components(separatedBy: ", ") }
+        texts = said.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    /// It and everything in it.
+    private(set) lazy var all: [Node] = [self] + children.flatMap { $0.all }
+
+    func says(_ pattern: String) -> Bool {
+        let parts = pattern.components(separatedBy: "{}").map { NSRegularExpression.escapedPattern(for: $0.trimmingCharacters(in: .newlines)) }
+        let whole = "(?is)^\\s*" + parts.joined(separator: ".*") + "\\s*$"
+        return texts.contains { $0.range(of: whole, options: .regularExpression) != nil }
+    }
+
+    var isBackButton: Bool { type == .button && frame.minX < 60 && frame.minY < 120 && label != "" }
+}
+
+private final class Display {
+    /// The app's windows; the app's own element says its name, which is no text of the screen.
+    let nodes: [Node]
+    let roots: [Node]
+    let window: CGRect
+
+    init(_ app: XCUIApplication) {
+        guard app.state == .runningForeground, let snapshot = try? app.snapshot() else {
+            (nodes, roots, window) = ([], [], .zero)
+            return
+        }
+        roots = snapshot.children.map(Node.init)
+        nodes = roots.flatMap { $0.all }
+        window = snapshot.frame
+    }
+
+    /// What is shown, as one text: two displays with the same one look the same to the checklist.
+    private(set) lazy var picture: String = nodes.filter { !$0.texts.isEmpty || $0.type == .alert || $0.type == .sheet }
+        .map { "\($0.type.rawValue):\($0.texts.joined(separator: "/")):\($0.isSelected)" }.joined(separator: "\n")
+    private(set) lazy var places: String = nodes.filter { !$0.texts.isEmpty }.map { "\($0.label)@\(Int($0.frame.minY))" }.joined(separator: "\n")
+
+    var isBusy: Bool { nodes.contains { $0.type == .activityIndicator } }
+
+    /// The outermost elements that say the text: a button and the text in it are one.
+    func saying(_ pattern: String) -> [Node] {
+        func outermost(_ node: Node) -> [Node] { node.says(pattern) ? [node] : node.children.flatMap(outermost) }
+        return roots.flatMap(outermost)
+    }
+
+    static let types: [String: Set<XCUIElement.ElementType>] = [
+        "a button": [.button, .cell, .menuItem, .menuButton, .popUpButton, .link, .tab],
+        "a switch": [.switch, .toggle, .checkBox],
+        "a text field": [.textField, .textView, .searchField],
+        "a password field": [.secureTextField],
+        "a picker": [.picker, .pickerWheel, .segmentedControl, .popUpButton, .menuButton, .button],
+        "a slider": [.slider],
+        "a stepper": [.stepper],
+        "a date picker": [.datePicker, .picker, .button],
+        "a colour picker": [.colorWell, .button],
+        "a link": [.link, .button],
+        "a menu": [.button, .menuButton, .popUpButton],
+        "a share button": [.button, .popUpButton],
+        "a progress indicator": [.progressIndicator, .activityIndicator],
+    ]
+
+    /// The controls of a kind with a label: their own, a text in them (a row), or, for one that has none, the text beside it.
+    func controls(_ control: String, _ label: String?) -> [Node] {
+        let types = Display.types[control] ?? []
+        func outermost(_ node: Node) -> [Node] { types.contains(node.type) ? [node] : node.children.flatMap(outermost) }
+        // a cell is a control only as a row that is tapped: what it holds may be one of its own
+        let kind = roots.flatMap(outermost).flatMap { node in node.type == .cell ? [node] + node.all.dropFirst().filter { types.contains($0.type) } : [node] }
+        guard let label else { return kind }
+        let own = kind.filter { $0.says(label) }
+        if !own.isEmpty { return own }
+        let holding = kind.filter { ($0.type == .button || $0.type == .cell) && $0.all.contains { $0.says(label) } }
+        if !holding.isEmpty { return holding }
+        let beside = saying(label)
+        return kind.filter { node in node.label.isEmpty && node.type != .button && node.type != .cell && beside.contains { abs($0.frame.midY - node.frame.midY) < max(16, $0.frame.height / 2) } }
+    }
+
+    func holds(_ check: Check) -> Bool {
+        guard let label = check.label else { return false }
+        return check.control.map { !controls($0, label).isEmpty } ?? !saying(label).isEmpty
+    }
+
+    /// Where a tap reaches the element; nil when it is out of the window or under a bar.
+    func place(of node: Node) -> CGPoint? {
+        var free = window
+        let bars = nodes.filter { $0.type == .navigationBar || $0.type == .tabBar || $0.type == .toolbar }
+        if !bars.contains(where: { bar in bar.all.contains { $0 === node } }) {
+            for bar in bars where bar.frame.height < window.height / 3 {
+                if bar.frame.midY < window.midY { free = CGRect(x: free.minX, y: max(free.minY, bar.frame.maxY), width: free.width, height: free.maxY - max(free.minY, bar.frame.maxY)) }
+                else { free = CGRect(x: free.minX, y: free.minY, width: free.width, height: min(free.maxY, bar.frame.minY) - free.minY) }
+            }
+        }
+        let seen = node.frame.intersection(free)
+        guard !seen.isNull, seen.width >= 4, seen.height >= min(12, node.frame.height) else { return nil }
+        return CGPoint(x: seen.midX, y: seen.midY)
+    }
+
+    var shortly: String {
+        var said: [String] = []
+        for node in nodes where !node.label.isEmpty && !said.contains(node.label) { said.append(node.label) }
+        return said.isEmpty ? "nothing" : said.prefix(8).joined(separator: " | ")
+    }
+}
+
+// MARK: - The run
+
+private final class ChecklistRun {
+    static let shared = ChecklistRun()
+
+    private enum Result: String { case yes, no, unchecked }
+
+    private let app = XCUIApplication()
+    private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    private let directory = ProcessInfo.processInfo.environment["ONENATIVE_ARTIFACTS"] ?? NSTemporaryDirectory()
+    private var routes: [String: Route] = [:]
+    private var hasLooked = false
+
+    func run(_ name: String, in test: XCTestCase) {
+        test.continueAfterFailure = true
+        guard let screen = checklistScreens.first(where: { $0.name == name }) else { return XCTFail("no screen \(name)") }
+        var results: [(Check, Result, String)] = []
+        if let route = route(to: screen) { results = check(screen, route) } else {
+            results = screen.checks.map { ($0, .unchecked, "no way to this screen was found") }
+        }
+        for (check, result, detail) in results { report(screen, check, result, detail) }
+    }
+
+    private func report(_ screen: Screen, _ check: Check, _ result: Result, _ detail: String) {
+        func flat(_ text: String) -> String { text.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\r", with: " ") }
+        let line = [screen.name, result.rawValue, check.what.replacingOccurrences(of: "\t", with: "\\t"), flat(detail).replacingOccurrences(of: "\t", with: " ")].joined(separator: "\t")
+        print("ONENATIVE-CHECKLIST\t\(line)")
+        let file = URL(fileURLWithPath: directory).appendingPathComponent("checklist-ios.txt")
+        try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        if let handle = try? FileHandle(forWritingTo: file) {
+            handle.seekToEndOfFile()
+            handle.write(Data((line + "\n").utf8))
+            handle.closeFile()
+        } else {
+            try? Data((line + "\n").utf8).write(to: file)
+        }
+        if result == .no { XCTFail("\(screen.name): \(check.what): \(detail)") }
+    }
+
+    // MARK: Getting to a screen
+
+    private func launch(_ opens: String?) {
+        app.launchArguments = opens.map { ["-OneNativeScreen", $0] } ?? []
+        if let language = checklistLanguage { app.launchArguments += ["-AppleLanguages", "(\(language))"] }
+        app.launch()
+        _ = app.wait(for: .runningForeground, timeout: 20)
+        allowNothing()
+    }
+
+    /// A question of the system's (notifications, location) covers the app: it is answered with no.
+    private func allowNothing() {
+        for _ in 0..<3 {
+            let alert = springboard.alerts.firstMatch
+            guard alert.exists else { return }
+            let no = alert.buttons.allElementsBoundByIndex.first { $0.label.hasPrefix("Don") || $0.label == "Cancel" || $0.label == "Not Now" }
+            (no ?? alert.buttons.firstMatch).tap()
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+    }
+
+    /// The display once it stays the same, and no spinner turns, or after the time.
+    private func settled(_ most: TimeInterval = 8) -> Display {
+        let end = Date().addingTimeInterval(most)
+        var last = Display(app)
+        while Date() < end {
+            Thread.sleep(forTimeInterval: 0.4)
+            let next = Display(app)
+            if next.picture == last.picture && next.places == last.places && !next.isBusy { return next }
+            last = next
+        }
+        return last
+    }
+
+    private func tap(_ point: CGPoint) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: point.x, dy: point.y)).tap()
+    }
+
+    /// An alert of the app's that nobody asked for, over the screen that is checked.
+    private func closeAlert(_ display: Display) -> Display {
+        guard let alert = display.nodes.first(where: { $0.type == .alert }) else { return display }
+        let buttons = alert.all.filter { $0.type == .button }
+        guard let button = buttons.first(where: { ["cancel", "close", "ok"].contains($0.label.lowercased()) }) ?? buttons.first else { return display }
+        tap(CGPoint(x: button.frame.midX, y: button.frame.midY))
+        return settled()
+    }
+
+    private func scroll(_ display: Display, down: Bool = true) {
+        let window = display.window
+        let from = CGVector(dx: window.midX, dy: window.minY + window.height * (down ? 0.72 : 0.35))
+        let to = CGVector(dx: window.midX, dy: window.minY + window.height * (down ? 0.35 : 0.72))
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(from).press(forDuration: 0.05, thenDragTo: origin.withOffset(to), withVelocity: .default, thenHoldForDuration: 0.1)
+    }
+
+    /// Scrolls until the element can be reached.
+    private func reach(_ find: (Display) -> Node?) -> (Display, Node, CGPoint)? {
+        var display = settled()
+        for _ in 0..<12 {
+            let node = find(display)
+            if let node, let point = display.place(of: node) { return (display, node, point) }
+            scroll(display, down: node.map { $0.frame.midY > display.window.midY } ?? true)
+            let next = settled(3)
+            if next.places == display.places { return nil }
+            display = next
+        }
+        return nil
+    }
+
+    /// What a step may mean: the control with its label, or, without a label, the rows first and then the buttons without one.
+    private func candidates(_ step: Step, _ display: Display) -> [Node] {
+        if step.isTab {
+            let tabs = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all.dropFirst() }.filter { $0.type == .button || $0.type == .tab }
+            return step.label.map { label in tabs.filter { $0.says(label) } } ?? tabs
+        }
+        if let label = step.label {
+            let controls = step.control.map { display.controls($0, label) } ?? []
+            if !controls.isEmpty { return controls }
+            return step.control == nil ? display.saying(label) : []
+        }
+        let rows = display.nodes.filter { $0.type == .cell }
+        let inRows = rows.flatMap { row in row.all.dropFirst().filter { $0.type == .button }.prefix(1) }
+        let bars = display.nodes.filter { $0.type == .navigationBar || $0.type == .tabBar }.flatMap { $0.all }
+        let free = display.nodes.filter { node in node.type == .button && !node.isBackButton && !rows.contains { row in row.all.contains { $0 === node } } }
+        return (inRows.isEmpty ? rows : inRows) + free.filter { node in !bars.contains { $0 === node } } + free.filter { node in bars.contains { $0 === node } }
+    }
+
+    /// Taps what the step names; false when it is not there.
+    private func perform(_ step: Step, candidate: Int = 0) -> Bool {
+        var found: [Node] = []
+        let end = Date().addingTimeInterval(8)
+        repeat { found = candidates(step, settled(3)) } while found.count <= candidate && Date() < end && step.label == nil
+        guard let (_, _, point) = reach({ display in let all = self.candidates(step, display); return all.count > candidate ? all[candidate] : nil }) else { return false }
+        tap(point)
+        return true
+    }
+
+    /// Opens the screen from a start of the app; nil when a step of the way is not there.
+    private func open(_ route: Route, _ screen: Screen?) -> Display? {
+        launch(route.opens)
+        for step in route.steps {
+            _ = closeAlert(settled())
+            if !perform(step) { return nil }
+        }
+        var display = settled()
+        let end = Date().addingTimeInterval(8)
+        while let screen, !screen.marks.isEmpty, !screen.marks.contains(where: display.holds), Date() < end {
+            Thread.sleep(forTimeInterval: 0.5)
+            display = Display(app)
+        }
+        return display
+    }
+
+    private func route(to screen: Screen) -> Route? {
+        if routes.isEmpty {
+            for screen in checklistScreens { if let opens = screen.opens { routes[screen.route] = Route(opens: opens) } }
+            if let start = checklistStart { routes[start] = Route() }
+            follow()
+        }
+        if routes[screen.route] == nil && !hasLooked { look() }
+        return routes[screen.route]
+    }
+
+    /// The ways the checklist itself names: from each screen that is reached, the taps and tabs that open another, and its parts.
+    private func follow() {
+        var found = true
+        while found {
+            found = false
+            for link in checklistLinks where routes[link.to] == nil {
+                guard var route = routes[link.from] else { continue }
+                if let step = link.step { route.steps.append(step) }
+                route.when = link.step == nil ? route.when ?? link.when : nil
+                routes[link.to] = route
+                found = true
+            }
+        }
+    }
+
+    /// Looks for the screens no named way leads to (a callback that navigates, a UIKit app): presses what each display offers and
+    /// takes a display for a screen when everything fixed on that screen is there.
+    private func look() {
+        hasLooked = true
+        var queue: [[Step]] = [[]]
+        var seen: Set<String> = []
+        var launches = 0
+        while !queue.isEmpty && launches < 40 {
+            let missing = checklistScreens.filter { routes[$0.route] == nil && !$0.marks.isEmpty }
+            if missing.isEmpty { return }
+            let steps = queue.removeFirst()
+            launches += 1
+            guard let opened = open(Route(steps: steps), nil) else { continue }
+            let display = closeAlert(opened)
+            guard seen.insert(display.picture).inserted else { continue }
+            let shown = checklistScreens.filter { screen in !screen.marks.isEmpty && screen.marks.allSatisfy(display.holds) }
+            for screen in shown where routes[screen.route] == nil {
+                // "Home" alone is also on a screen that says "Home" and more
+                let marks = Set(screen.marks.map(\.what))
+                if shown.contains(where: { $0.name != screen.name && Set($0.marks.map(\.what)).isStrictSuperset(of: marks) }) { continue }
+                routes[screen.route] = Route(steps: steps)
+                print("ONENATIVE-CHECKLIST-WAY\t\(screen.name)\t\(steps.map(\.told).joined(separator: ", then "))")
+            }
+            follow()
+            if steps.count >= 4 { continue }
+            let tabs = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all }
+            var next: [Step] = []
+            for node in display.nodes where (node.type == .button || node.type == .cell) && node.isEnabled && !node.isBackButton && display.place(of: node) != nil {
+                guard let label = node.label.isEmpty ? node.all.lazy.flatMap(\.texts).first : node.label else { continue }
+                let step = Step(control: "a button", label: label, isTab: tabs.contains { $0 === node })
+                if !next.contains(step) { next.append(step) }
+            }
+            queue += next.prefix(12).map { steps + [$0] }
+        }
+    }
+
+    // MARK: The checks of one screen
+
+    private func check(_ screen: Screen, _ route: Route) -> [(Check, Result, String)] {
+        let way = route.opens.map { "-OneNativeScreen \($0)" } ?? (route.steps.isEmpty ? "the start of the app" : route.steps.map(\.told).joined(separator: ", then "))
+        guard let first = open(route, screen) else { return screen.checks.map { ($0, .unchecked, "not reached: the way to it (\(way)) ended before it") } }
+        if app.state != .runningForeground { return screen.checks.map { ($0, .no, "the app closed when the screen opened (\(way))") } }
+        shot(screen.name)
+        // A screen that a tap should have opened and did not is a fault of that tap, which is a check of the screen it is on.
+        if (!route.steps.isEmpty || route.when != nil) && !screen.marks.isEmpty && !screen.marks.contains(where: first.holds) && !scrolledTo(screen) {
+            return screen.checks.map { ($0, .unchecked, "not reached: \(way) shows \(first.shortly)\(route.when.map { "; this part shows \($0)" } ?? "")") }
+        }
+
+        var most = [Int](repeating: 0, count: screen.checks.count)
+        func look(_ display: Display) {
+            for (i, check) in screen.checks.enumerated() {
+                switch check.kind {
+                case .text: if let label = check.label { most[i] = max(most[i], display.saying(label).count) }
+                case .control: most[i] = max(most[i], self.controls(check, screen, display).count)
+                case .row: most[i] = max(most[i], self.rows(check, display))
+                default: break
+                }
+            }
+        }
+        func missing() -> [Int] { screen.checks.indices.filter { [.text, .control, .row].contains(screen.checks[$0].kind) && most[$0] < screen.checks[$0].times } }
+
+        look(first)
+        var display = closeAlert(first)
+        look(display)
+        for _ in 0..<8 where !missing().isEmpty {
+            scroll(display)
+            let next = settled(3)
+            if next.places == display.places { break }
+            display = next
+            look(display)
+        }
+
+        var results: [Int: (Result, String)] = [:]
+        for (i, check) in screen.checks.enumerated() where check.kind == .tap { results[i] = tapped(check, route, screen, look) }
+        // What is in a menu shows when the menu is open.
+        for check in screen.checks where check.kind == .control && check.control == "a menu" && !missing().isEmpty {
+            guard open(route, screen).map(closeAlert) != nil, let (_, _, point) = reach({ self.controls(check, screen, $0).last }) else { continue }
+            tap(point)
+            look(settled())
+        }
+        for (i, check) in screen.checks.enumerated() {
+            switch check.kind {
+            case .swipe: results[i] = swiped(check, route, screen, look)
+            case .input: results[i] = typed(check, route, screen)
+            case .changes: results[i] = changed(check, route, screen, look)
+            default: break
+            }
+        }
+        for (i, check) in screen.checks.enumerated() where results[i] == nil { results[i] = presence(check, most[i]) }
+        return screen.checks.enumerated().map { ($1, results[$0]!.0, results[$0]!.1) }
+    }
+
+    private func scrolledTo(_ screen: Screen) -> Bool {
+        var display = Display(app)
+        for _ in 0..<8 {
+            scroll(display)
+            let next = settled(3)
+            if screen.marks.contains(where: next.holds) { return true }
+            if next.places == display.places { return false }
+            display = next
+        }
+        return false
+    }
+
+    private func presence(_ check: Check, _ count: Int) -> (Result, String) {
+        if check.kind == .text && check.label == nil { return (.unchecked, "the text is computed, so there is nothing to compare it with") }
+        if check.kind == .row && count == 0 {
+            return check.control == "a section" ? (.unchecked, check.label == nil ? "a section without a fixed header has no element of its own" : "its header is not on display")
+                : (.unchecked, "no list, table or scroll view on display: rows in a stack have none")
+        }
+        if count >= max(check.always, 1) { return (.yes, count < check.times ? "\(count) of \(check.times); the others show \(check.when ?? "later")" : "") }
+        if check.always == 0 { return (.unchecked, "not on display: it shows \(check.when ?? "later")") }
+        return (.no, count == 0 ? "not on display" : "\(count) of \(check.always) on display")
+    }
+
+    /// The controls a check is about. One whose label is computed is any of its kind that no other check of the screen names.
+    private func controls(_ check: Check, _ screen: Screen, _ display: Display) -> [Node] {
+        guard let control = check.control else { return check.label.map(display.saying) ?? [] }
+        let found = display.controls(control, check.label)
+        if check.label != nil { return found }
+        let named = screen.checks.filter { $0.kind == .control && $0.label != nil }.compactMap(\.label)
+        let bars = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all }
+        return found.filter { node in !node.isBackButton && !named.contains { node.says($0) } && !bars.contains { $0 === node } }
+    }
+
+    private func rows(_ check: Check, _ display: Display) -> Int {
+        if check.control == "a section" { return check.label.map { display.saying($0).count } ?? 0 }
+        return display.nodes.filter { [.table, .collectionView, .scrollView, .grid, .outline].contains($0.type) }.count
+    }
+
+    /// Opens the screen again and taps the control; the reason when it cannot, else the displays before and after.
+    private func afterTap(_ check: Check, _ route: Route, _ screen: Screen, _ candidate: Int) -> Result2 {
+        guard let opened = open(route, screen) else { return .failed(.unchecked, "the screen did not open again") }
+        let before = closeAlert(opened)
+        let step = Step(control: check.control, label: check.label, isTab: false)
+        if !perform(step, candidate: candidate) {
+            if candidate > 0 { return .failed(.no, "") }
+            return check.always > 0 && !(check.label == nil && before.nodes.allSatisfy { $0.type != .cell })
+                ? .failed(.no, "\(step.told) is not on display") : .failed(.unchecked, "\(step.told) is not on display: it shows \(check.when ?? "later")")
+        }
+        let end = Date().addingTimeInterval(6)
+        var after = Display(app)
+        while after.picture == before.picture && app.state == .runningForeground && Date() < end {
+            Thread.sleep(forTimeInterval: 0.4)
+            after = Display(app)
+        }
+        if app.state == .notRunning || app.state == .unknown { return .failed(.no, "the app closed") }
+        return .done(before, settled())
+    }
+
+    private enum Result2 { case failed(Result, String), done(Display, Display) }
+
+    private func tapped(_ check: Check, _ route: Route, _ screen: Screen, _ look: (Display) -> Void) -> (Result, String) {
+        let target = check.target ?? ""
+        var last: (Result, String) = (.no, "nothing changed")
+        // A control without a fixed label may be any of a few.
+        for candidate in 0..<(check.label == nil ? 3 : 1) {
+            switch afterTap(check, route, screen, candidate) {
+            case .failed(let result, let why):
+                return candidate == 0 ? (result, why) : last
+            case .done(let before, let after):
+                if after.picture == before.picture { continue }
+                if target == "an alert" {
+                    look(after)
+                    if after.nodes.contains(where: { $0.type == .alert }) { return (.yes, "") }
+                    last = (.no, "no alert; the screen shows \(after.shortly)")
+                } else if target.hasPrefix("a ") {
+                    look(after)
+                    return (.yes, "then on display: \(after.shortly)")
+                } else if let opened = checklistScreens.first(where: { $0.route == target }), !opened.marks.isEmpty {
+                    if let mark = opened.marks.first(where: { after.holds($0) && !before.holds($0) }) { return (.yes, mark.what) }
+                    if opened.marks.allSatisfy(after.holds) { return (.yes, "") }
+                    last = (.no, "the screen then shows \(after.shortly)")
+                } else if let sign = checklistScreens.first(where: { $0.route == target })?.checks.first(where: { after.holds($0) && !before.holds($0) }) {
+                    return (.yes, sign.what)
+                } else {
+                    return (.yes, "the display changed; nothing fixed tells the screen it opened: \(after.shortly)")
+                }
+            }
+        }
+        return last
+    }
+
+    private func swiped(_ check: Check, _ route: Route, _ screen: Screen, _ look: (Display) -> Void) -> (Result, String) {
+        guard let label = check.label else { return (.unchecked, "its label is computed") }
+        for toTheLeft in [true, false] {
+            guard let opened = open(route, screen) else { return (.unchecked, "the screen did not open again") }
+            let display = closeAlert(opened)
+            guard let row = display.nodes.first(where: { $0.type == .cell && display.place(of: $0) != nil }), let point = display.place(of: row) else { return (.unchecked, "no row on display to swipe") }
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let (right, left) = (display.window.width * 0.85, display.window.width * 0.45)
+            origin.withOffset(CGVector(dx: toTheLeft ? right : left, dy: point.y)).press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: toTheLeft ? left : right, dy: point.y)))
+            let after = settled()
+            look(after)
+            if after.nodes.contains(where: { $0.type == .button && $0.says(label) }) { return (.yes, "") }
+        }
+        return (.no, "a swipe to either side of the first row shows no such button")
+    }
+
+    /// The control on the screen, opened again; the result when it cannot be reached.
+    private func shown(_ check: Check, _ route: Route, _ screen: Screen) -> (found: (Display, Node, CGPoint)?, why: (Result, String)) {
+        let later: (Result, String) = check.always > 0 ? (.no, "the control is not on display") : (.unchecked, "not on display: it shows \(check.when ?? "later")")
+        guard let opened = open(route, screen) else { return (nil, (.unchecked, "the screen did not open again")) }
+        _ = closeAlert(opened)
+        return (reach { self.controls(check, screen, $0).first }, later)
+    }
+
+    private func changed(_ check: Check, _ route: Route, _ screen: Screen, _ look: (Display) -> Void) -> (Result, String) {
+        if check.control == "a date picker" || check.control == "a colour picker" { return (.unchecked, "the test does not operate \(check.control!)") }
+        if check.control == "a picker" && check.label == nil { return (.unchecked, "a picker without a fixed label cannot be told from a button") }
+        let (found, why) = shown(check, route, screen)
+        guard let (before, node, point) = found else { return why }
+        func now() -> Node? { self.controls(check, screen, Display(app)).first }
+        switch check.control {
+        case "a switch":
+            // The element may be the whole row; the switch itself is its inner one, or stands at its end.
+            let inner = node.all.last { $0.type == .switch || $0.type == .toggle } ?? node
+            tap(inner !== node ? CGPoint(x: inner.frame.midX, y: inner.frame.midY) : CGPoint(x: max(node.frame.maxX - 30, node.frame.midX), y: point.y))
+            look(settled())
+            let value = now()?.value ?? "nothing"
+            return value != node.value ? (.yes, "\(node.value) to \(value)") : (.no, "it stays \(node.value)")
+        case "a slider":
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let share = Double(node.value.filter { $0.isNumber || $0 == "." }).map { node.value.contains("%") ? $0 / 100 : $0 } ?? 0
+            let at = min(max(share, 0), 1)
+            func x(_ share: Double) -> Double { Double(node.frame.minX) + 14 + (Double(node.frame.width) - 28) * share }
+            origin.withOffset(CGVector(dx: x(at), dy: Double(point.y))).press(forDuration: 0.2, thenDragTo: origin.withOffset(CGVector(dx: x(at > 0.5 ? 0.2 : 0.8), dy: Double(point.y))))
+            look(settled())
+            let value = now()?.value ?? "nothing"
+            return value != node.value ? (.yes, "\(node.value) to \(value)") : (.no, "it stays \(node.value)")
+        case "a stepper":
+            for way in ["Increment", "Decrement"] {
+                guard let button = before.nodes.first(where: { $0.type == .button && $0.label.contains(way) && $0.isEnabled && $0.frame.intersects(node.frame.insetBy(dx: -8, dy: -8)) }) else { continue }
+                tap(CGPoint(x: button.frame.midX, y: button.frame.midY))
+                let after = settled()
+                look(after)
+                if after.picture != before.picture { return (.yes, "") }
+            }
+            return (.no, "nothing on display changes")
+        case "a picker":
+            if node.type == .segmentedControl {
+                guard let other = node.all.dropFirst().first(where: { $0.type == .button && !$0.isSelected }) else { return (.unchecked, "it has one choice") }
+                tap(CGPoint(x: other.frame.midX, y: other.frame.midY))
+                return settled().picture != before.picture ? (.yes, other.label) : (.no, "choosing \(other.label) changes nothing on display")
+            }
+            tap(point)
+            let choices = settled()
+            look(choices)
+            let old = Set(before.nodes.map(\.label))
+            guard let other = choices.nodes.first(where: { ($0.type == .button || $0.type == .menuItem || $0.type == .cell) && !$0.isSelected && !$0.label.isEmpty && !old.contains($0.label) && !node.says($0.label) && !$0.isBackButton })
+            else { return (.unchecked, "its choices were not found") }
+            tap(CGPoint(x: other.frame.midX, y: other.frame.midY))
+            let after = settled()
+            if after.saying(other.label).isEmpty && after.picture == before.picture { return (.no, "choosing \(other.label) changes nothing on display") }
+            return (.yes, other.label)
+        default:
+            return (.unchecked, "the test does not operate \(check.control ?? "it")")
+        }
+    }
+
+    private static let samples = ["an email address": "a@b.co", "a number": "42", "a decimal number": "42", "a phone number": "5551234", "a web address": "https://a.co", "a number password": "1234"]
+
+    private func typed(_ check: Check, _ route: Route, _ screen: Screen) -> (Result, String) {
+        let (found, why) = shown(check, route, screen)
+        guard let (_, node, point) = found else { return why }
+        if !node.isEnabled { return (.unchecked, "the field is disabled") }
+        let sample = ChecklistRun.samples[check.target ?? ""] ?? "Ab12"
+        tap(point)
+        guard app.keyboards.firstMatch.waitForExistence(timeout: 6) else { return (.no, "no keyboard comes up") }
+        app.typeText(sample)
+        let display = settled(4)
+        // The field is the one at its place: what was typed may have taken the placeholder it was found by.
+        let fields = display.nodes.filter { $0.type == node.type }
+        let value = fields.min { abs($0.frame.midX - node.frame.midX) + abs($0.frame.minY - node.frame.minY) < abs($1.frame.midX - node.frame.midX) + abs($1.frame.minY - node.frame.minY) }?.value ?? ""
+        if node.type == .secureTextField { return !value.isEmpty && value != node.value && !value.contains(sample) ? (.yes, "hidden") : (.no, "the field shows \(value)") }
+        if value.lowercased().contains(sample.lowercased()) { return (.yes, sample) }
+        return !value.isEmpty && value != node.value && value != node.placeholder ? (.yes, "\(sample) is shown as \(value)") : (.no, "\(sample) was typed and the field shows \(value)")
+    }
+
+    private func shot(_ name: String) {
+        try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent("checklist-\(name).png"))
+    }
+}
