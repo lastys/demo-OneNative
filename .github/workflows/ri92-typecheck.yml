@@ -1,0 +1,26 @@
+name: ri-92 JetLagged type-check
+
+# OneNative remaining-issues 92: the JetLagged sample (android/compose-samples, Apache 2.0) converted to iOS by OneNative, type-checked against
+# the real iOS SDK. ri92/<name>/Sources is the converter's output, untouched.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ri-92*']
+    paths: ['ri92/**', '.github/workflows/ri92-typecheck.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ri92-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: ri92 }
+      - name: Type-check every converted app
+        run: bash ri92/tools/typecheck.sh
