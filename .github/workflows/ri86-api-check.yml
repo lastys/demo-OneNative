@@ -12,6 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: The file the API redirects to
+        run: |
+          curl -sSL -D - -o legacy.json --max-time 60 "https://restcountries.com/v2/all?fields=name,translations,population,flag,alpha3Code" | grep -i "^HTTP\|^content-type\|^location\|^content-length"
+          ls -l legacy.json; head -c 300 legacy.json; echo
+          python3 -c "
+          import json; d=json.load(open('legacy.json')); print(type(d).__name__, len(d))
+          x=d[0] if isinstance(d,list) else d; print(sorted(x.keys()) if isinstance(x,dict) else x)
+          fr=[c for c in d if isinstance(c,dict) and c.get('alpha3Code')=='FRA']; print(json.dumps(fr[0])[:1500] if fr else 'no FRA')
+          print('with flag:', sum(1 for c in d if 'flag' in c), 'with translations:', sum(1 for c in d if 'translations' in c), 'with population:', sum(1 for c in d if 'population' in c))
+          print([ (k, type(v).__name__) for k,v in x.items()])
+          "
       - name: Call the API
         run: |
           for u in "https://restcountries.com/v2/all?fields=name,translations,population,flag,alpha3Code" "https://restcountries.com/v2/name/France" "https://restcountries.com/v3.1/all?fields=name,population,flags,cca3" "https://restcountries.com/v2/alpha/FRA"; do
