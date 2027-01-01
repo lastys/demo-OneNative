@@ -746,7 +746,7 @@ What this checks: a view shown and hidden by a handler (`isHidden`), one of them
 
 ## ri-346 · Bar buttons with a title in an app built in code (remaining-issues 346)
 
-Android only: install `ri346-debug.apk` (app **Ri346**) from the **ri-346 Android APK** build (artifact `ri346-android-apk`; `ri346/android`, OneNative branch `remaining-issues-346-text-bar-button`). It is OneNative's converted output of a small UIKit app built in code (`ri346/source/`), untouched. Take one screenshot of T1 and one of T3 and put them in `shots/ri-346/`.
+Android only: install `ri346-debug.apk` (app **Ri346**) from the **ri-346 Android APK** build (artifact `ri346-android-apk`; `ri346/android`, OneNative branch `remaining-issues-346-text-bar-button`). It is OneNative's converted output of a small UIKit app built in code (`ri346/source/`), untouched but for `NotTranslated.kt`, added by hand until OneNative's ticket 348 is done (see `ri346/README.md`). Take one screenshot of T1 and one of T3 and put them in `shots/ri-346/`.
 
 What this checks: before ticket 346 a bar button with a title was a 48 dp round icon button, so "Table" wrapped to "Tabl" and "e" with its corners cut off. Now a title (and a system item without a picture, such as Cancel) is a text button on one line, as wide as its title; a system item with a picture (the plus) stays an icon button. **B** is the build: it is also the compiler check the conversion could not run.
 
