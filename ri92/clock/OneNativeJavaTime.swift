@@ -15,6 +15,28 @@ private func padded(_ value: Int, _ width: Int) -> String {
     return (value < 0 ? "-" : "") + String(repeating: "0", count: max(0, width - digits.count)) + digits
 }
 
+/// The languages `java.util.Locale` has a name for.
+extension Locale {
+    static let US = Locale(identifier: "en_US")
+    static let UK = Locale(identifier: "en_GB")
+    static let CANADA = Locale(identifier: "en_CA")
+    static let ENGLISH = Locale(identifier: "en")
+    static let FRANCE = Locale(identifier: "fr_FR")
+    static let FRENCH = Locale(identifier: "fr")
+    static let GERMANY = Locale(identifier: "de_DE")
+    static let GERMAN = Locale(identifier: "de")
+    static let ITALY = Locale(identifier: "it_IT")
+    static let ITALIAN = Locale(identifier: "it")
+    static let JAPAN = Locale(identifier: "ja_JP")
+    static let JAPANESE = Locale(identifier: "ja")
+    static let KOREA = Locale(identifier: "ko_KR")
+    static let KOREAN = Locale(identifier: "ko")
+    static let CHINA = Locale(identifier: "zh_CN")
+    static let CHINESE = Locale(identifier: "zh")
+    static let ROOT = Locale(identifier: "en_US_POSIX")
+    static func getDefault() -> Locale { .current }
+}
+
 /// `FULL` is Monday, `SHORT` is Mon, `NARROW` is M (Java's `java.time.format.TextStyle`).
 enum DisplayStyle {
     case FULL, FULL_STANDALONE, SHORT, SHORT_STANDALONE, NARROW, NARROW_STANDALONE
