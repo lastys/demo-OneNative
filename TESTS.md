@@ -766,7 +766,7 @@ Start from the launcher: **ri-315 · Coroutines in actions, back to Swift**, the
 
 | # | What to do | What you should see | iPhone | Android | Notes |
 |---|---|---|---|---|---|
-| B | The GitHub Actions builds of the IPA and the APK. | Both build. | | | |
+| B | The GitHub Actions builds of the IPA and the APK. | Both build. | pass (run 53114312989) | pass (run 53114313031) | f34936d |
 | S1 | Open "Coroutine actions" and watch the three lines at the top. | "total 0", "n 0" and "status ready"; after about a third of a second "total 42" (the screen refreshes when it opens). | | | |
 | S2 | Tap Load, then Try load. | total goes 42, 43, 44, one up per tap. | | | |
 | S3 | Tap Count. | n shows the same number as total (44 after S2). | | | |
