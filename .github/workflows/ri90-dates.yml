@@ -17,10 +17,5 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Probe
-        run: |
-          swiftc --version
-          swiftc -o /tmp/probe ri90/probe/main.swift
-          echo "== plain"; TZ=America/New_York /tmp/probe
-          echo "== args"; TZ=America/New_York /tmp/probe -AppleLocale fr_FR -AppleLanguages "(fr)"
-          echo "== LANG"; TZ=America/New_York LANG=fr_FR.UTF-8 LC_ALL=fr_FR.UTF-8 /tmp/probe
+      - name: Agenda
+        run: ri90/compare.sh ri90/agenda
