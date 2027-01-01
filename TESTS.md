@@ -759,3 +759,21 @@ What this checks: before ticket 346 a bar button with a title was a 48 dp round 
 | T4 · Enabled and disabled | Tap "Edit", then "Select all". Then tap the back arrow. | "Edit" does nothing; "Select all" makes the text "All selected". Back returns to "Bar". | | |
 
 Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.
+
+## ri-315 · Coroutines in actions, back to Swift (remaining-issues 315)
+
+Start from the launcher: **ri-315 · Coroutines in actions, back to Swift**, then **Coroutine actions**. Android to iOS: the Android app's ri-315 runs the Compose original (`android/app/src/main/java/com/onenative/ri315/Ri315.kt`, written for the run); the iPhone runs OneNative's SwiftUI for it, untouched (`Sources/Ri315CoroutineActions/Generated/`, report: `shots/ri-315/conversion-report.md`), in a framework of its own. What was converted is `shots/ri-315/source/Ri315.kt`: the same file with the view model from Hilt (`hiltViewModel()`), which the Android demo app does not have; the iPhone's `AppDependencies.swift` gives the view model the same fake repository. The screen's buttons launch coroutines: `scope.launch { … }` of a `rememberCoroutineScope()`, `tryOrNull { … }`, `runCatching { … }`, `delay(1500)` and the view model's suspending functions, which OneNative writes as `Task { … }`, `try? await`, `try?`, `Task.sleep` and `await`. The view model's repository answers 42 after 0.3 s (a fake, on both sides).
+
+| # | What to do | What you should see | iPhone | Android | Notes |
+|---|---|---|---|---|---|
+| B | The GitHub Actions builds of the IPA and the APK. | Both build. | | | |
+| S1 | Open "Coroutine actions" and watch the three lines at the top. | "total 0", "n 0" and "status ready"; after about a third of a second "total 42" (the screen refreshes when it opens). | | | |
+| S2 | Tap Load, then Try load. | total goes 42, 43, 44, one up per tap. | | | |
+| S3 | Tap Count. | n shows the same number as total (44 after S2). | | | |
+| S4 | Tap Start. | total goes up by 10 at once (54 after S2). | | | |
+| S5 | Tap Wait and watch status. | status shows "waiting" at once and "done" about a second and a half later. The other buttons still work meanwhile. | | | |
+| S6 | Tap Refresh. | After about a third of a second, total is 42 again. | | | |
+| S7 | Tap Size. | After about a third of a second, n is 43. | | | |
+| C1 | Do the same in the Android demo app's ri-315 (the Compose original). | The same numbers and the same waits. | | | |
+
+Anything that looks wrong: screenshot it, name the step in Notes and say what you saw. A build error: copy it from the build log into Notes.

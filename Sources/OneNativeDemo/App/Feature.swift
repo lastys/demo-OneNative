@@ -70,5 +70,6 @@ extension Feature {
         .ri225UIKitLists,
         .ri329SocketDelegates,
         .ri323HandlerValues,
+        .ri315CoroutineActions,
     ]
 }

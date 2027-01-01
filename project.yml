@@ -44,6 +44,7 @@ targets:
       - package: SnapKit
       - target: Ri16JetNews
       - target: Ri53Animations
+      - target: Ri315CoroutineActions
       - target: Ri22Bark
       # Realm builds as a dynamic framework; the app has to embed it, or the app stops at launch (dyld: Library not loaded: RealmSwift) as the first ri-22 build did.
       - package: Realm
@@ -107,6 +108,24 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri16jetnews
         PRODUCT_NAME: Ri16JetNews
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  # ri-315: OneNative's SwiftUI for the ri-315 screen (coroutines in actions), in a framework of its own so that its AppDependencies stays apart.
+  Ri315CoroutineActions:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/Ri315CoroutineActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onenative.demo.ri315coroutineactions
+        PRODUCT_NAME: Ri315CoroutineActions
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
