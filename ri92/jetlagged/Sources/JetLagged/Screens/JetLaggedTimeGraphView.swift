@@ -6,9 +6,9 @@ struct JetLaggedTimeGraphView: View {
     var body: some View {
         let hours: [Int] = Array(stride(from: sleepGraphData.earliestStartHour, through: 23, by: 1)) + Array(stride(from: 0, through: sleepGraphData.latestEndHour, by: 1))
         ScrollView(.horizontal, showsIndicators: false) {
-            TimeGraphView(dayItemsCount: sleepGraphData.sleepDayData.count, hoursHeader: {
+            TimeGraphView(hoursHeader: {
                     HoursHeader(hours: hours)
-                }, dayLabel: { index in
+                }, dayItemsCount: sleepGraphData.sleepDayData.count, dayLabel: { index in
             let data = sleepGraphData.sleepDayData[index]
             DayLabel(dayOfWeek: data.startDate.dayOfWeek)
         }, bar: { index in

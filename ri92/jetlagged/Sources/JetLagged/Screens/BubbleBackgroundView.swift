@@ -18,12 +18,8 @@ struct BubbleBackgroundView: View {
                     let yValueRaw: Double = elapsed / (Double(Int(bubble.durationMillis)) / 1000)
                     let yValueFraction: Double = Int(floor(yValueRaw)) % 2 == 0 ? yValueRaw - floor(yValueRaw) : 1 - (yValueRaw - floor(yValueRaw))
                     let yValue: CGFloat = CGFloat(bubble.startPosition.y) + (CGFloat(bubble.endPosition.y) - CGFloat(bubble.startPosition.y)) * CGFloat(bubble.easingFunction.transform(yValueFraction))
-                    Canvas { context, size in
-                        // drawCircle(
-                        //                     bubbleColor,
-                        //                     radius = bubble.radius.toPx(),
-                        //                     center = Offset(xValue * size.width, yValue * size.height),
-                        //                 )
+                    DrawingView { scope in
+                        scope.drawCircle(color: bubbleColor, radius: scope.toPx(bubble.radius), center: Offset(x: xValue * scope.canvasSize.width, y: yValue * scope.canvasSize.height))
                     }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }

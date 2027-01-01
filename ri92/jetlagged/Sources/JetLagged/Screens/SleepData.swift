@@ -6,7 +6,7 @@ enum SleepType: CaseIterable {
     case Light
     case Deep
 
-    var title: Int {
+    var title: String {
         switch self {
         case .Awake: return "sleep_type_awake"
         case .REM: return "sleep_type_rem"

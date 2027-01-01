@@ -56,6 +56,11 @@ extension Color {
         Color(uiColor: UIColor { traits in UIColor(self).resolvedColor(with: traits).withAlphaComponent(Swift.max(0, Swift.min(1, alpha))) })
     }
 
+    /// One colour in the light and another in the dark.
+    static func adaptive(light: Color, dark: Color) -> Color {
+        Color(uiColor: UIColor { traits in UIColor(traits.userInterfaceStyle == .dark ? dark : light).resolvedColor(with: traits) })
+    }
+
     /// Compose's `luminance()`: 0 for black to 1 for white.
     func luminance() -> CGFloat {
         func linear(_ c: CGFloat) -> CGFloat { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }

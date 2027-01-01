@@ -7,7 +7,7 @@ struct DayLabel: View {
 
     var body: some View {
         Text(dayOfWeek.getDisplayName(
-            TextStyle.SHORT, LocalLocale.current.platformLocale,
+            DisplayStyle.SHORT, Locale.current,
         ))
             .padding(.leading, 8)
             .padding(.trailing, 24)

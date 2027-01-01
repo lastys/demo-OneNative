@@ -26,3 +26,18 @@ extension SleepType {
         }
     }
 }
+
+extension View {
+    func movingStripesBackground(stripeColor: Color, backgroundColor: Color) -> some View {
+        self.simpleGradient()
+    }
+
+    func simpleGradient() -> some View {
+        self.drawWithCache { cache in
+            let gradientBrush = Brush.verticalGradient(colors: [Yellow, YellowVariant, White])
+            return cache.onDrawBehind { scope in
+                scope.drawRect(brush: gradientBrush, alpha: 1.0)
+            }
+        }
+    }
+}

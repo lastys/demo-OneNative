@@ -92,18 +92,19 @@ struct MaterialColorScheme {
 
 /// A Material text style: a font, and the colour, slant, decoration, family and background a `copy(...)` gave it.
 struct MaterialTextStyle {
-    var fontSize: CGFloat
+    var fontSize: CGFloat = 14
     var fontWeight: Font.Weight = .regular
     var color: Color? = nil
     var fontStyle: FontStyle? = nil
     var textDecoration: TextDecoration? = nil
+    var letterSpacing: CGFloat? = nil
     var fontFamily: FontFamily? = nil
     var background: Color? = nil
     var lineHeight: CGFloat? = nil
 
-    func copy(color: Color? = nil, fontWeight: Font.Weight? = nil, fontSize: CGFloat? = nil, fontStyle: FontStyle? = nil, textDecoration: TextDecoration? = nil, fontFamily: FontFamily? = nil, background: Color? = nil, lineHeight: CGFloat? = nil) -> MaterialTextStyle {
+    func copy(color: Color? = nil, fontWeight: Font.Weight? = nil, fontSize: CGFloat? = nil, fontStyle: FontStyle? = nil, textDecoration: TextDecoration? = nil, fontFamily: FontFamily? = nil, background: Color? = nil, lineHeight: CGFloat? = nil, letterSpacing: CGFloat? = nil) -> MaterialTextStyle {
         MaterialTextStyle(fontSize: fontSize ?? self.fontSize, fontWeight: fontWeight ?? self.fontWeight, color: color ?? self.color, fontStyle: fontStyle ?? self.fontStyle,
-                          textDecoration: textDecoration ?? self.textDecoration, fontFamily: fontFamily ?? self.fontFamily, background: background ?? self.background, lineHeight: lineHeight ?? self.lineHeight)
+                          textDecoration: textDecoration ?? self.textDecoration, letterSpacing: letterSpacing ?? self.letterSpacing, fontFamily: fontFamily ?? self.fontFamily, background: background ?? self.background, lineHeight: lineHeight ?? self.lineHeight)
     }
 
     /// What the style adds to the text it covers, as a span.
@@ -144,6 +145,9 @@ struct MaterialShapes {
     let extraLarge = RoundedRectangle(cornerRadius: 28)
 }
 
+/// Compose's `RoundedCornerShape(radius)`.
+func RoundedCornerShape(_ radius: CGFloat) -> RoundedRectangle { RoundedRectangle(cornerRadius: radius) }
+
 /// Compose's `CircleShape`.
 let CircleShape = Circle()
 
@@ -156,7 +160,7 @@ enum MaterialTheme {
 extension View {
     /// `.font(MaterialTheme.typography.bodyLarge)`: the size and weight, and the colour when the style has one.
     func font(_ style: MaterialTextStyle) -> some View {
-        self.font(Font.system(size: style.fontSize, weight: style.fontWeight)).foregroundColor(style.color)
+        self.font(Font.system(size: style.fontSize, weight: style.fontWeight)).tracking(style.letterSpacing ?? 0).foregroundColor(style.color)
     }
 
     /// Compose's `background(color)` and `background(color, shape)`.

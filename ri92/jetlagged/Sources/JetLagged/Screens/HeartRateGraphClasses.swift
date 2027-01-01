@@ -8,22 +8,17 @@ struct Graph: View {
     var pathBackground: Color = JetLaggedTheme.extraColors.heartWaveBackground
 
     var body: some View {
-        VStack {
-            if waveLineColors.count < 2 {
-                throw()
-                IllegalArgumentException("waveLineColors requires 2+ colors; \(waveLineColors)")
-            }
-            ZStack(alignment: .topLeading) {}
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .drawWithCache { cache in
-                    let paths = generateSmoothPath(listData, cache.canvasSize)
-                    let lineBrush = Brush.verticalGradient(colors: waveLineColors)
-                    return cache.onDrawBehind { scope in
-                        scope.drawPath(path: paths.1, color: pathBackground, style: DrawStyle.fill)
-                        scope.drawPath(path: paths.0, brush: lineBrush, style: DrawStyle.stroke(width: scope.toPx(2)))
-                    }
+        let _: Void = precondition(!(waveLineColors.count < 2), "waveLineColors requires 2+ colors")
+        ZStack(alignment: .topLeading) {}
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .drawWithCache { cache in
+                let paths = generateSmoothPath(listData, cache.canvasSize)
+                let lineBrush = Brush.verticalGradient(colors: waveLineColors)
+                return cache.onDrawBehind { scope in
+                    scope.drawPath(path: paths.1, color: pathBackground, style: DrawStyle.fill)
+                    scope.drawPath(path: paths.0, brush: lineBrush, style: DrawStyle.stroke(width: scope.toPx(2)))
                 }
-        }
+            }
     }
 }
 

@@ -7,7 +7,7 @@ enum SleepTab: CaseIterable {
     case SixMonths
     case OneYear
 
-    var title: Int {
+    var title: String {
         switch self {
         case .Day: return "sleep_tab_day_heading"
         case .Week: return "sleep_tab_week_heading"

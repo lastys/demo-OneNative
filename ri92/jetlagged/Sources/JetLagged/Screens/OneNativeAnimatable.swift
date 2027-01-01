@@ -3,12 +3,28 @@ import SwiftUI
 // Compose's `Animatable` in Swift (OneNative, remaining-issues 53).
 
 /// Compose's `Easing`: the fraction of the time (0...1) to the fraction of the way (0...1).
-struct Easing {
+struct Easing: Hashable {
     let transform: (Double) -> Double
+    /// The four numbers of a curve; an easing of the app's own is equal to itself only.
+    private let curve: [Double]
+    private let own: UUID?
+
+    init(_ transform: @escaping (Double) -> Double, curve: [Double]? = nil) {
+        self.transform = transform
+        self.curve = curve ?? []
+        own = curve == nil ? UUID() : nil
+    }
+
+    static func == (a: Easing, b: Easing) -> Bool { a.curve == b.curve && a.own == b.own }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(curve)
+        hasher.combine(own)
+    }
 }
 
 func CubicBezierEasing(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double) -> Easing {
-    Easing { fraction in
+    Easing({ fraction in
         if fraction <= 0 || fraction >= 1 { return fraction }
         func curve(_ t: Double, _ a: Double, _ b: Double) -> Double {
             let u = 1 - t
@@ -21,10 +37,10 @@ func CubicBezierEasing(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double) -
             if curve(mid, x1, x2) < fraction { low = mid } else { high = mid }
         }
         return curve((low + high) / 2, y1, y2)
-    }
+    }, curve: [x1, y1, x2, y2])
 }
 
-let LinearEasing = Easing { $0 }
+let LinearEasing = Easing({ $0 }, curve: [0, 0, 1, 1])
 let FastOutSlowInEasing = CubicBezierEasing(0.4, 0, 0.2, 1)
 let LinearOutSlowInEasing = CubicBezierEasing(0, 0, 0.2, 1)
 let FastOutLinearInEasing = CubicBezierEasing(0.4, 0, 1, 1)

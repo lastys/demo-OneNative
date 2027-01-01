@@ -7,13 +7,11 @@ struct HeartRateCardView: View {
         BasicInformationalCardView(borderColor: JetLaggedTheme.extraColors.heart) {
             VStack(alignment: .leading, spacing: 0) {
                 HomeScreenCardHeading(text: OneNativeStrings.string("heart_rate_heading"))
-                HStack(alignment: .top, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
                     Text(String(describing: heartRateData.averageBpm))
                         .font(TitleStyle)
-                        .alignByBaseline()
                         .multilineTextAlignment(.center)
                     Text("bpm")
-                        .alignByBaseline()
                         .font(SmallHeadingStyle)
                 }
                     .padding(.top, 8)
