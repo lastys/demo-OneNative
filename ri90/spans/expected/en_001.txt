@@ -1,0 +1,8 @@
+@language en_001 America/New_York
+@0 Spans#0
+Spans#0.span(_:) = "0m" "0m" "0m" "0m" "0m" "0m" "0m" "0m" "16m"
+Spans#0.ago(_:_:) = "in 56 years" "57 years ago" "1 year ago" "in 11 months" "in 57 years" "63 years ago" "in 6 years"
+Spans#0.positional(_:) = "00:00:42" "00:00:00" "00:00:07" "00:00:01" "00:00:05" "00:00:12" "00:00:02" "00:00:03" "00:16:41"
+Spans#0.words(_:) = "0 minutes" "0 minutes" "0 minutes" "0 minutes" "0 minutes" "0 minutes" "0 minutes" "0 minutes" "16 minutes"
+Spans#0.named(_:_:) = "in 56 yr" "57 yr ago" "last yr" "in 11 mo" "in 57 yr" "63 yr ago" "in 6 yr"
+@end

@@ -19,3 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Agenda
         run: ri90/compare.sh ri90/agenda
+      - name: Spans (the formatters only Apple's Foundation has)
+        if: ${{ !cancelled() && runner.os == 'macOS' }}
+        run: ri90/compare.sh ri90/spans

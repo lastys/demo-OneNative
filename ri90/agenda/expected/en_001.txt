@@ -2,8 +2,6 @@
 @0 Dates#0
 Dates#0.day(from:) = date:1794546000000 nil nil nil nil nil nil nil nil nil nil nil nil nil
 Dates#0.moment(from:) = nil date:1794580245000 nil nil nil nil nil nil nil nil nil nil nil nil
-Dates#0.span(_:) = "0m" "0m" "0m" "0m" "0m" "0m" "0m" "0m" "16m"
-Dates#0.ago(_:_:) = "in 56 years" "57 years ago" "1 year ago" "in 11 months" "in 57 years" "63 years ago" "in 6 years"
 @1 Entry#0
 Entry#0.self = case:meeting(date:1794598245000)
 @2 Entry#1
