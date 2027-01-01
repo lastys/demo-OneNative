@@ -69,6 +69,24 @@ func onenativeDescribe_Night(_ v: Night) -> String {
     parts.append("text=" + onenativeQuote(v.text))
     return "{" + parts.joined(separator: ", ") + "}"
 }
+func onenativeDescribe_Label(_ v: Label) -> String {
+    var parts: [String] = []
+    parts.append("at=" + onenativeLocalDate(v.at))
+    parts.append("back=" + onenativeLocalDate(v.back))
+    parts.append("clock=" + onenativeQuote(v.clock))
+    parts.append("day=" + onenativeQuote(v.day))
+    parts.append("iso=" + onenativeQuote(v.iso))
+    parts.append("isoDate=" + onenativeQuote(v.isoDate))
+    parts.append("long=" + onenativeQuote(v.long))
+    parts.append("monday=" + String(v.monday))
+    parts.append("month=" + onenativeQuote(v.month))
+    parts.append("monthName=" + onenativeQuote(v.monthName))
+    parts.append("narrow=" + onenativeQuote(v.narrow))
+    parts.append("short=" + onenativeQuote(v.short))
+    parts.append("time=" + (v.time).toString())
+    parts.append("tomorrow=" + onenativeLocalDate(v.tomorrow))
+    return "{" + parts.joined(separator: ", ") + "}"
+}
 
 let onenativeVectors: [(String, () -> Void)] = [
     ("Day#0", {
@@ -389,6 +407,125 @@ let onenativeVectors: [(String, () -> Void)] = [
         onenativeEmit("Night#12", "clock") { (v.clock).toString() }
         onenativeEmit("Night#12", "isBefore") { String(v.isBefore) }
         onenativeEmit("Night#12", "text") { onenativeQuote(v.text) }
+    }),
+    ("Label#0", {
+        let v: Label = Label(at: onenativeLocal(1794598245000))
+        onenativeEmit("Label#0", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#0", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#0", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#0", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#0", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#0", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#0", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#0", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#0", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#0", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#0", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#0", "time") { (v.time).toString() }
+        onenativeEmit("Label#0", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#0", "monday") { String(v.monday) }
+    }),
+    ("Label#1", {
+        let v: Label = Label(at: onenativeLocal(0))
+        onenativeEmit("Label#1", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#1", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#1", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#1", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#1", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#1", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#1", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#1", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#1", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#1", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#1", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#1", "time") { (v.time).toString() }
+        onenativeEmit("Label#1", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#1", "monday") { String(v.monday) }
+    }),
+    ("Label#2", {
+        let v: Label = Label(at: onenativeLocal(1798779599500))
+        onenativeEmit("Label#2", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#2", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#2", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#2", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#2", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#2", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#2", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#2", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#2", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#2", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#2", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#2", "time") { (v.time).toString() }
+        onenativeEmit("Label#2", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#2", "monday") { String(v.monday) }
+    }),
+    ("Label#3", {
+        let v: Label = Label(at: onenativeLocal(1835442309000))
+        onenativeEmit("Label#3", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#3", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#3", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#3", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#3", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#3", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#3", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#3", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#3", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#3", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#3", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#3", "time") { (v.time).toString() }
+        onenativeEmit("Label#3", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#3", "monday") { String(v.monday) }
+    }),
+    ("Label#4", {
+        let v: Label = Label(at: onenativeLocal(1805005800000))
+        onenativeEmit("Label#4", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#4", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#4", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#4", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#4", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#4", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#4", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#4", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#4", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#4", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#4", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#4", "time") { (v.time).toString() }
+        onenativeEmit("Label#4", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#4", "monday") { String(v.monday) }
+    }),
+    ("Label#5", {
+        let v: Label = Label(at: onenativeLocal(-14182940000))
+        onenativeEmit("Label#5", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#5", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#5", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#5", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#5", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#5", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#5", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#5", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#5", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#5", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#5", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#5", "time") { (v.time).toString() }
+        onenativeEmit("Label#5", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#5", "monday") { String(v.monday) }
+    }),
+    ("Label#6", {
+        let v: Label = Label(at: onenativeLocal(2004105600000))
+        onenativeEmit("Label#6", "at") { onenativeLocalDate(v.at) }
+        onenativeEmit("Label#6", "long") { onenativeQuote(v.long) }
+        onenativeEmit("Label#6", "short") { onenativeQuote(v.short) }
+        onenativeEmit("Label#6", "clock") { onenativeQuote(v.clock) }
+        onenativeEmit("Label#6", "iso") { onenativeQuote(v.iso) }
+        onenativeEmit("Label#6", "isoDate") { onenativeQuote(v.isoDate) }
+        onenativeEmit("Label#6", "day") { onenativeQuote(v.day) }
+        onenativeEmit("Label#6", "narrow") { onenativeQuote(v.narrow) }
+        onenativeEmit("Label#6", "month") { onenativeQuote(v.month) }
+        onenativeEmit("Label#6", "monthName") { onenativeQuote(v.monthName) }
+        onenativeEmit("Label#6", "back") { onenativeLocalDate(v.back) }
+        onenativeEmit("Label#6", "time") { (v.time).toString() }
+        onenativeEmit("Label#6", "tomorrow") { onenativeLocalDate(v.tomorrow) }
+        onenativeEmit("Label#6", "monday") { String(v.monday) }
     }),
 ]
 

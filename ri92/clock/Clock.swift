@@ -163,3 +163,72 @@ struct Night: Hashable {
     }
 }
 
+struct Label: Hashable {
+    let at: LocalDateTime
+
+    // from Label.long
+    var long: String {
+        at.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.US))
+    }
+
+    // from Label.short
+    var short: String {
+        at.format(DateTimeFormatter.ofPattern("EEE dd MMM yy 'at' h:mm a", Locale.US))
+    }
+
+    // from Label.clock
+    var clock: String {
+        return self.at.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"))
+    }
+
+    // from Label.iso
+    var iso: String {
+        return self.at.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
+    }
+
+    // from Label.isoDate
+    var isoDate: String {
+        return self.at.toLocalDate().format(DateTimeFormatter.ISO_LOCAL_DATE)
+    }
+
+    // from Label.day
+    var day: String {
+        at.dayOfWeek.getDisplayName(DisplayStyle.SHORT, Locale.US)
+    }
+
+    // from Label.narrow
+    var narrow: String {
+        at.dayOfWeek.getDisplayName(DisplayStyle.NARROW, Locale.US)
+    }
+
+    // from Label.month
+    var month: String {
+        at.month.getDisplayName(DisplayStyle.FULL, Locale.US)
+    }
+
+    // from Label.monthName
+    var monthName: String {
+        return self.at.month.name
+    }
+
+    // from Label.back
+    var back: LocalDateTime {
+        return LocalDateTime.parse(String(describing: self.at))
+    }
+
+    // from Label.time
+    var time: LocalTime {
+        return LocalTime.parse(self.at.toLocalTime().toString())
+    }
+
+    // from Label.tomorrow
+    var tomorrow: LocalDateTime {
+        return self.at.plusDays(1).withHour(7).withMinute(30)
+    }
+
+    // from Label.monday
+    var monday: Int {
+        return self.at.dayOfWeek.plus(3).value
+    }
+}
+
