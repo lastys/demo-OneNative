@@ -439,17 +439,17 @@ enum ChronoUnit {
     /// The whole units from `start` to `end`, towards zero.
     func between<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         switch self {
-        case .NANOS: return ChronoUnit.NANOS(start, end)
-        case .MICROS: return ChronoUnit.NANOS(start, end) / 1000
-        case .MILLIS: return ChronoUnit.NANOS(start, end) / 1_000_000
-        case .SECONDS: return ChronoUnit.NANOS(start, end) / 1_000_000_000
-        case .MINUTES: return ChronoUnit.NANOS(start, end) / 60_000_000_000
-        case .HOURS: return ChronoUnit.NANOS(start, end) / 3_600_000_000_000
-        case .HALF_DAYS: return ChronoUnit.NANOS(start, end) / 43_200_000_000_000
-        case .DAYS: return ChronoUnit.days(start, end)
-        case .WEEKS: return ChronoUnit.days(start, end) / 7
-        case .MONTHS: return ChronoUnit.months(start, end)
-        case .YEARS: return ChronoUnit.months(start, end) / 12
+        case .NANOS: return ChronoUnit.nanosBetween(start, end)
+        case .MICROS: return ChronoUnit.nanosBetween(start, end) / 1000
+        case .MILLIS: return ChronoUnit.nanosBetween(start, end) / 1_000_000
+        case .SECONDS: return ChronoUnit.nanosBetween(start, end) / 1_000_000_000
+        case .MINUTES: return ChronoUnit.nanosBetween(start, end) / 60_000_000_000
+        case .HOURS: return ChronoUnit.nanosBetween(start, end) / 3_600_000_000_000
+        case .HALF_DAYS: return ChronoUnit.nanosBetween(start, end) / 43_200_000_000_000
+        case .DAYS: return ChronoUnit.daysBetween(start, end)
+        case .WEEKS: return ChronoUnit.daysBetween(start, end) / 7
+        case .MONTHS: return ChronoUnit.monthsBetween(start, end)
+        case .YEARS: return ChronoUnit.monthsBetween(start, end) / 12
         }
     }
 
