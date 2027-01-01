@@ -654,15 +654,23 @@ private final class ChecklistRun {
         origin.withOffset(from).press(forDuration: 0.05, thenDragTo: origin.withOffset(to), withVelocity: .default, thenHoldForDuration: 0.1)
     }
 
+    /// The display after a scroll; nil at the end. A slow machine can lose one, so a scroll that moves nothing is made twice.
+    private func scrolled(_ display: Display, down: Bool = true) -> Display? {
+        for _ in 0..<2 {
+            scroll(display, down: down)
+            let next = settled(3)
+            if next.places != display.places { return next }
+        }
+        return nil
+    }
+
     /// Scrolls until the element can be reached.
     private func reach(_ find: (Display) -> Node?) -> (Display, Node, CGPoint)? {
         var display = settled()
         for _ in 0..<12 {
             let node = find(display)
             if let node, let point = display.place(of: node) { return (display, node, point) }
-            scroll(display, down: node.map { $0.frame.midY > display.window.midY } ?? true)
-            let next = settled(3)
-            if next.places == display.places { return nil }
+            guard let next = scrolled(display, down: node.map { $0.frame.midY > display.window.midY } ?? true) else { return nil }
             display = next
         }
         return nil
@@ -788,7 +796,7 @@ private final class ChecklistRun {
 
     private func check(_ screen: Screen, _ route: Route) -> [(Check, Result, String)] {
         let way = route.opens.map { "-OneNativeScreen \($0)" } ?? (route.steps.isEmpty ? "the start of the app" : route.steps.map(\.told).joined(separator: ", then "))
-        guard let first = open(route, screen) else { return screen.checks.map { ($0, .unchecked, "not reached: the way to it (\(way)) ended before it") } }
+        guard let first = open(route, screen) ?? open(route, screen) else { return screen.checks.map { ($0, .unchecked, "not reached: the way to it (\(way)) ended before it") } }
         if app.state != .runningForeground { return screen.checks.map { ($0, .no, "the app closed when the screen opened (\(way))") } }
         shot(screen.name)
         // A screen that a tap should have opened and did not is a fault of that tap, which is a check of the screen it is on.
@@ -819,9 +827,7 @@ private final class ChecklistRun {
         var display = closeAlert(first)
         look(display)
         for _ in 0..<8 where !missing().isEmpty {
-            scroll(display)
-            let next = settled(3)
-            if next.places == display.places { break }
+            guard let next = scrolled(display) else { break }
             display = next
             look(display)
         }
@@ -860,9 +866,7 @@ private final class ChecklistRun {
         var found = first.marks(of: screen)
         var display = first
         for _ in 0..<8 where found.count < enough {
-            scroll(display)
-            let next = settled(3)
-            if next.places == display.places { break }
+            guard let next = scrolled(display) else { break }
             display = next
             found.formUnion(display.marks(of: screen))
         }
