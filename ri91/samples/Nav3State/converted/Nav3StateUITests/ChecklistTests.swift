@@ -535,7 +535,7 @@ private final class ChecklistRun {
         for (i, check) in screen.checks.enumerated() {
             switch check.kind {
             case .swipe: results[i] = swiped(check, route, screen, look)
-            case .input: results[i] = typed(check, route, screen)
+            case .input: results[i] = typed(check, route, screen, look)
             case .changes: results[i] = changed(check, route, screen, look)
             default: break
             }
@@ -558,10 +558,7 @@ private final class ChecklistRun {
 
     private func presence(_ check: Check, _ count: Int) -> (Result, String) {
         if check.kind == .text && check.label == nil { return (.unchecked, "the text is computed, so there is nothing to compare it with") }
-        if check.kind == .row && count == 0 {
-            return check.control == "a section" ? (.unchecked, check.label == nil ? "a section without a fixed header has no element of its own" : "its header is not on display")
-                : (.unchecked, "no list, table or scroll view on display: rows in a stack have none")
-        }
+        if check.kind == .row && check.control == "a section" && check.label == nil { return (.unchecked, "a section without a fixed header has no element of its own") }
         if count >= max(check.always, 1) { return (.yes, count < check.times ? "\(count) of \(check.times); the others show \(check.when ?? "later")" : "") }
         if check.always == 0 { return (.unchecked, "not on display: it shows \(check.when ?? "later")") }
         return (.no, count == 0 ? "not on display" : "\(count) of \(check.always) on display")
@@ -727,7 +724,7 @@ private final class ChecklistRun {
 
     private static let samples = ["an email address": "a@b.co", "a number": "42", "a decimal number": "42", "a phone number": "5551234", "a web address": "https://a.co", "a number password": "1234"]
 
-    private func typed(_ check: Check, _ route: Route, _ screen: Screen) -> (Result, String) {
+    private func typed(_ check: Check, _ route: Route, _ screen: Screen, _ look: (Display) -> Void) -> (Result, String) {
         let (found, why) = shown(check, route, screen)
         guard let (_, node, point) = found else { return why }
         if !node.isEnabled { return (.unchecked, "the field is disabled") }
@@ -736,6 +733,7 @@ private final class ChecklistRun {
         guard app.keyboards.firstMatch.waitForExistence(timeout: 6) else { return (.no, "no keyboard comes up") }
         app.typeText(sample)
         let display = settled(4)
+        look(display)   // what stands over the keyboard shows now
         // The field is the one at its place: what was typed may have taken the placeholder it was found by.
         func apart(_ field: Node) -> CGFloat { abs(field.frame.midX - node.frame.midX) + abs(field.frame.minY - node.frame.minY) }
         let fields = display.nodes.filter { $0.type == node.type }
