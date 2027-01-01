@@ -32,3 +32,8 @@ for page in screen graph sleep; do
   xcrun simctl terminate "$ID" com.onenative.ri92.shown
 done
 tail -5 out/*.log
+# the pictures, small, in the log
+for page in screen graph sleep; do
+  sips -Z 1100 -s format jpeg -s formatOptions 55 out/$page.png --out out/$page.jpg > /dev/null
+  echo "PICTURE $page"; base64 -b 4000 -i out/$page.jpg | sed 's/^/B64 /'
+done

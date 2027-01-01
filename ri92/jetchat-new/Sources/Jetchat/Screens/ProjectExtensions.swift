@@ -1,5 +1,4 @@
 import Foundation
-import RxSwift
 
 extension NavBackStack where Key == NavKey {
     func openConversation(_ channel: String) {
