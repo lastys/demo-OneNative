@@ -64,3 +64,6 @@ func avatarURL(user: String, size: Int = 64) -> URL? {
     URL(string: "https://img.example.com/\(user)?s=\(size)")
 }
 
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif

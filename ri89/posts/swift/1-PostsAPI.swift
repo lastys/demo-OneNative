@@ -40,3 +40,6 @@ struct PostsAPI {
     }
 }
 
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
