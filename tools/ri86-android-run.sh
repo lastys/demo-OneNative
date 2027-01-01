@@ -145,7 +145,7 @@ wait_text "Population" 30; sleep 2
 shot 13-relaunch
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.example.com/?alpha3code=FRA" -n "$pkg/.MainActivity"
 # the app waits 1.5 s before routing when a screen is open (DeepLinksHandler), then pushes France and opens its flag sheet
-for t in 2 4 8 12; do sleep 2; shot "14-deeplink-FRA-after-${t}s"; done
+for t in 2 4 6 8; do sleep 2; shot "14-deeplink-FRA-after-${t}s"; done
 wait_text 'text="France"' 20; sleep 2
 shot 14-deeplink-FRA
 grep -q 'text="France"' "$out/14-deeplink-FRA.tree.xml" || { echo "::error::the deep link did not open France"; status=1; }
