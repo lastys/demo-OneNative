@@ -1,0 +1,21 @@
+name: ri-86 API check
+
+# OneNative remaining-issues 86: what restcountries.com answers today to the two calls countries-swiftui makes (both apps showed "unexpected response").
+on:
+  push:
+    branches: ['ri-86*']
+    paths: ['.github/workflows/ri86-api-check.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the API
+        run: |
+          for u in "https://restcountries.com/v2/all?fields=name,translations,population,flag,alpha3Code" "https://restcountries.com/v2/name/France" "https://restcountries.com/v3.1/all?fields=name,population,flags,cca3" "https://restcountries.com/v2/alpha/FRA"; do
+            echo "===== $u"
+            curl -sS -D - -o body.txt -H 'Accept: application/json' --max-time 30 "$u" | head -20
+            echo "--- body ($(wc -c < body.txt) bytes):"; head -c 800 body.txt; echo
+          done
