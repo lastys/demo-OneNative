@@ -18,9 +18,15 @@ concurrency:
 jobs:
   typecheck:
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, sparse-checkout: ri92 }
       - name: Type-check every converted app
         run: bash ri92/tools/typecheck.sh
+      - name: Pictures of what it draws
+        if: always()
+        run: bash ri92/tools/show.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ri92-pictures, path: "out/*.*", if-no-files-found: ignore }
