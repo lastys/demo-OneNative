@@ -10,7 +10,7 @@ adb wait-for-device
 adb shell settings put global hide_error_dialogs 1 || true
 sleep 15
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
-adb install -r "$apk"
+adb install -r "$apk" || { echo "::error::the APK did not install"; exit 1; }
 adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 echo "density: $(adb shell wm density | tr -d '\r')  size: $(adb shell wm size | tr -d '\r')"
 adb logcat -c
