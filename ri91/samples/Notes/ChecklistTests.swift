@@ -117,14 +117,15 @@ private final class Node {
         var said = [label, value, placeholder, element.title]
         if type == .navigationBar { said.append(element.identifier) }
         if label.contains(", ") { said += label.components(separatedBy: ", ") }
-        texts = said.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let trimmed: [String] = said.map { (text: String) -> String in text.trimmingCharacters(in: .whitespacesAndNewlines) }
+        texts = trimmed.filter { (text: String) -> Bool in !text.isEmpty }
     }
 
     /// It and everything in it.
     private(set) lazy var all: [Node] = [self] + children.flatMap { $0.all }
 
     func says(_ pattern: String) -> Bool {
-        let parts = pattern.components(separatedBy: "{}").map { NSRegularExpression.escapedPattern(for: $0.trimmingCharacters(in: .newlines)) }
+        let parts: [String] = pattern.components(separatedBy: "{}").map { (part: String) -> String in NSRegularExpression.escapedPattern(for: part.trimmingCharacters(in: .newlines)) }
         let whole = "(?is)^\\s*" + parts.joined(separator: ".*") + "\\s*$"
         return texts.contains { $0.range(of: whole, options: .regularExpression) != nil }
     }
@@ -149,11 +150,29 @@ private final class Display {
     }
 
     /// What is shown, as one text: two displays with the same one look the same to the checklist.
-    private(set) lazy var picture: String = nodes.filter { !$0.texts.isEmpty || $0.type == .alert || $0.type == .sheet }
-        .map { "\($0.type.rawValue):\($0.texts.joined(separator: "/")):\($0.isSelected)" }.joined(separator: "\n")
-    private(set) lazy var places: String = nodes.filter { !$0.texts.isEmpty }.map { "\($0.label)@\(Int($0.frame.minY))" }.joined(separator: "\n")
+    private(set) lazy var picture: String = {
+        var lines: [String] = []
+        for node in nodes where !node.texts.isEmpty || node.type == .alert || node.type == .sheet {
+            lines.append("\(node.type.rawValue):\(node.texts.joined(separator: "/")):\(node.isSelected)")
+        }
+        return lines.joined(separator: "\n")
+    }()
+    private(set) lazy var places: String = {
+        var lines: [String] = []
+        for node in nodes where !node.texts.isEmpty && node.frame.minY.isFinite { lines.append("\(node.label)@\(Int(node.frame.minY))") }
+        return lines.joined(separator: "\n")
+    }()
 
     var isBusy: Bool { nodes.contains { $0.type == .activityIndicator } }
+
+    func of(_ types: Set<XCUIElement.ElementType>) -> [Node] { nodes.filter { (node: Node) -> Bool in types.contains(node.type) } }
+
+    /// What is in the elements of some types, themselves included.
+    func inside(_ types: Set<XCUIElement.ElementType>) -> Set<ObjectIdentifier> {
+        var found: Set<ObjectIdentifier> = []
+        for node in of(types) { for inner in node.all { found.insert(ObjectIdentifier(inner)) } }
+        return found
+    }
 
     /// The outermost elements that say the text: a button and the text in it are one.
     func saying(_ pattern: String) -> [Node] {
@@ -182,11 +201,18 @@ private final class Display {
         let types = Display.types[control] ?? []
         func outermost(_ node: Node) -> [Node] { types.contains(node.type) ? [node] : node.children.flatMap(outermost) }
         // a cell is a control only as a row that is tapped: what it holds may be one of its own
-        let kind = roots.flatMap(outermost).flatMap { node in node.type == .cell ? [node] + node.all.dropFirst().filter { types.contains($0.type) } : [node] }
+        var kind: [Node] = []
+        for node in roots.flatMap(outermost) {
+            kind.append(node)
+            if node.type == .cell { kind += node.all.dropFirst().filter { (inner: Node) -> Bool in types.contains(inner.type) } }
+        }
         guard let label else { return kind }
         let own = kind.filter { $0.says(label) }
         if !own.isEmpty { return own }
-        let holding = kind.filter { ($0.type == .button || $0.type == .cell) && $0.all.contains { $0.says(label) } }
+        let holding = kind.filter { (node: Node) -> Bool in
+            guard node.type == .button || node.type == .cell else { return false }
+            return node.all.contains { (inner: Node) -> Bool in inner.says(label) }
+        }
         if !holding.isEmpty { return holding }
         let beside = saying(label)
         return kind.filter { node in
@@ -206,8 +232,8 @@ private final class Display {
     /// Where a tap reaches the element; nil when it is out of the window or under a bar.
     func place(of node: Node) -> CGPoint? {
         var free = window
-        let bars = nodes.filter { $0.type == .navigationBar || $0.type == .tabBar || $0.type == .toolbar }
-        if !bars.contains(where: { bar in bar.all.contains { $0 === node } }) {
+        let bars = of([.navigationBar, .tabBar, .toolbar])
+        if !inside([.navigationBar, .tabBar, .toolbar]).contains(ObjectIdentifier(node)) {
             for bar in bars where bar.frame.height < window.height / 3 {
                 let top: CGFloat = bar.frame.midY < window.midY ? max(free.minY, bar.frame.maxY) : free.minY
                 let bottom: CGFloat = bar.frame.midY < window.midY ? free.maxY : min(free.maxY, bar.frame.minY)
@@ -337,22 +363,25 @@ private final class ChecklistRun {
     /// What a step may mean: the control with its label, or, without a label, the rows first and then the buttons without one.
     private func candidates(_ step: Step, _ display: Display) -> [Node] {
         if step.isTab {
-            let tabs = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all.dropFirst() }.filter { $0.type == .button || $0.type == .tab }
-            return step.label.map { label in tabs.filter { $0.says(label) } } ?? tabs
+            let bar = display.inside([.tabBar])
+            let tabs = display.of([.button, .tab]).filter { (node: Node) -> Bool in bar.contains(ObjectIdentifier(node)) }
+            guard let label = step.label else { return tabs }
+            return tabs.filter { (node: Node) -> Bool in node.says(label) }
         }
         if let label = step.label {
             let controls = step.control.map { display.controls($0, label) } ?? []
             if !controls.isEmpty { return controls }
             return step.control == nil ? display.saying(label) : []
         }
-        let rows = display.nodes.filter { $0.type == .cell }
-        let inRows = rows.flatMap { row in row.all.dropFirst().filter { $0.type == .button }.prefix(1) }
+        let rows = display.of([.cell])
+        var found: [Node] = []
+        for row in rows { if let button = row.all.dropFirst().first(where: { (inner: Node) -> Bool in inner.type == .button }) { found.append(button) } }
+        if found.isEmpty { found = rows }
         // then the buttons of the screen, and those of its bars last
-        let ofRows = Set(rows.flatMap { $0.all }.map(ObjectIdentifier.init))
-        let ofBars = Set(display.nodes.filter { $0.type == .navigationBar || $0.type == .tabBar }.flatMap { $0.all }.map(ObjectIdentifier.init))
-        var found: [Node] = inRows.isEmpty ? rows : inRows
+        let ofRows = display.inside([.cell])
+        let ofBars = display.inside([.navigationBar, .tabBar])
         var last: [Node] = []
-        for node in display.nodes where node.type == .button && !node.isBackButton && !ofRows.contains(ObjectIdentifier(node)) {
+        for node in display.of([.button]) where !node.isBackButton && !ofRows.contains(ObjectIdentifier(node)) {
             if ofBars.contains(ObjectIdentifier(node)) { last.append(node) } else { found.append(node) }
         }
         return found + last
@@ -434,11 +463,12 @@ private final class ChecklistRun {
             }
             follow()
             if steps.count >= 4 { continue }
-            let tabs = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all }
+            let tabs = display.inside([.tabBar])
             var next: [Step] = []
-            for node in display.nodes where (node.type == .button || node.type == .cell) && node.isEnabled && !node.isBackButton && display.place(of: node) != nil {
-                guard let label = node.label.isEmpty ? node.all.lazy.flatMap(\.texts).first : node.label else { continue }
-                let step = Step(control: "a button", label: label, isTab: tabs.contains { $0 === node })
+            for node in display.of([.button, .cell]) where node.isEnabled && !node.isBackButton && display.place(of: node) != nil {
+                let own: String? = node.label.isEmpty ? node.all.first { (inner: Node) -> Bool in !inner.texts.isEmpty }?.texts.first : node.label
+                guard let label = own else { continue }
+                let step = Step(control: "a button", label: label, isTab: tabs.contains(ObjectIdentifier(node)))
                 if !next.contains(step) { next.append(step) }
             }
             queue += next.prefix(12).map { steps + [$0] }
@@ -468,7 +498,13 @@ private final class ChecklistRun {
                 }
             }
         }
-        func missing() -> [Int] { screen.checks.indices.filter { [.text, .control, .row].contains(screen.checks[$0].kind) && most[$0] < screen.checks[$0].times } }
+        func missing() -> [Int] {
+            screen.checks.indices.filter { (i: Int) -> Bool in
+                let check = screen.checks[i]
+                guard check.kind == .text || check.kind == .control || check.kind == .row else { return false }
+                return !(check.kind == .text && check.label == nil) && most[i] < check.times
+            }
+        }
 
         look(first)
         var display = closeAlert(first)
@@ -529,14 +565,18 @@ private final class ChecklistRun {
         guard let control = check.control else { return check.label.map(display.saying) ?? [] }
         let found = display.controls(control, check.label)
         if check.label != nil { return found }
-        let named = screen.checks.filter { $0.kind == .control && $0.label != nil }.compactMap(\.label)
-        let bars = display.nodes.filter { $0.type == .tabBar }.flatMap { $0.all }
-        return found.filter { node in !node.isBackButton && !named.contains { node.says($0) } && !bars.contains { $0 === node } }
+        var named: [String] = []
+        for other in screen.checks where other.kind == .control { if let label = other.label { named.append(label) } }
+        let tabs = display.inside([.tabBar])
+        return found.filter { (node: Node) -> Bool in
+            if node.isBackButton || tabs.contains(ObjectIdentifier(node)) { return false }
+            return !named.contains { (label: String) -> Bool in node.says(label) }
+        }
     }
 
     private func rows(_ check: Check, _ display: Display) -> Int {
         if check.control == "a section" { return check.label.map { display.saying($0).count } ?? 0 }
-        return display.nodes.filter { [.table, .collectionView, .scrollView, .grid, .outline].contains($0.type) }.count
+        return display.of([.table, .collectionView, .scrollView, .grid, .outline]).count
     }
 
     /// Opens the screen again and taps the control; the reason when it cannot, else the displays before and after.
@@ -632,9 +672,14 @@ private final class ChecklistRun {
             return value != node.value ? (.yes, "\(node.value) to \(value)") : (.no, "it stays \(node.value)")
         case "a slider":
             let origin = app.coordinate(withNormalizedOffset: .zero)
-            let share = Double(node.value.filter { $0.isNumber || $0 == "." }).map { node.value.contains("%") ? $0 / 100 : $0 } ?? 0
-            let at = min(max(share, 0), 1)
-            func x(_ share: Double) -> Double { Double(node.frame.minX) + 14 + (Double(node.frame.width) - 28) * share }
+            let digits: String = node.value.filter { (c: Character) -> Bool in c.isNumber || c == "." }
+            var at: Double = Double(digits) ?? 0
+            if node.value.contains("%") { at /= 100 }
+            at = min(max(at, 0), 1)
+            func x(_ share: Double) -> Double {
+                let width: Double = Double(node.frame.width) - 28
+                return Double(node.frame.minX) + 14 + width * share
+            }
             origin.withOffset(CGVector(dx: x(at), dy: Double(point.y))).press(forDuration: 0.2, thenDragTo: origin.withOffset(CGVector(dx: x(at > 0.5 ? 0.2 : 0.8), dy: Double(point.y))))
             look(settled())
             let value = now()?.value ?? "nothing"

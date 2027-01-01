@@ -13,7 +13,25 @@ permissions:
   contents: read
 
 jobs:
+  # Every file in a few seconds, so a mistake in the Swift does not take seven machines.
+  typecheck:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Type-check the tests
+        run: |
+          platform="$(xcrun --sdk iphonesimulator --show-sdk-platform-path)"
+          failed=0
+          for f in $(find ri91/samples -name ChecklistTests.swift); do
+            echo "== $f"
+            xcrun swiftc -typecheck -swift-version 5 -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -target arm64-apple-ios18.0-simulator \
+              -F "$platform/Developer/Library/Frameworks" -I "$platform/Developer/usr/lib" -Xfrontend -warn-long-expression-type-checking=500 "$f" 2>&1 | grep -E "error|warning" | head -40 | tee errors.txt
+            if grep -q "error:" errors.txt; then failed=1; fi
+          done
+          exit $failed
   checklist:
+    needs: typecheck
     runs-on: macos-latest
     timeout-minutes: 60
     strategy:
