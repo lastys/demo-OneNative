@@ -16,9 +16,6 @@ struct DetailLegend: View {
 import SwiftUI
 
 struct SleepRoundedBar: View {
-    // ONENATIVE-REVIEW (confidence: low): Local value `val textMeasurer = rememberTextMeasurer()` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `textMeasurer` are at least declared; replace its type and add the real logic manually.
-    var textMeasurer: Any?
-    @State private var sleepGradientBarColorStops = sleepGradientBarColorStops()
     var sleepData: SleepDayData
     var transition: OneNativeTransition<Bool>
     @State private var motionsEnd = Date.distantPast
@@ -33,64 +30,27 @@ struct SleepRoundedBar: View {
             let height: CGFloat = CGFloat(heightMotion.current(at: now, target: Double(heightTarget)))
             let animationProgress: CGFloat = CGFloat(animationProgressMotion.current(at: now, target: Double(animationProgressTarget)))
             Spacer()
-                .drawWithCache({ let width = self.count.width
-                    let cornerRadiusStartPx = 2.toPx()
-                    let collapsedCornerRadiusPx = 10.toPx()
-                    let animatedCornerRadius = CornerRadius(
-                        lerp(cornerRadiusStartPx, collapsedCornerRadiusPx, (1 - animationProgress)),
-                    )
-
-                    let lineThicknessPx = lineThickness.toPx()
-                    let roundedRectPath = Path()
-                    roundedRectPath.addRoundRect(
-                        RoundRect(
-                            rect: Rect(
-                                Offset(x: 0, y: -lineThicknessPx / 2),
-                                Size(
-                                    self.count.width + lineThicknessPx * 2,
-                                    self.count.height + lineThicknessPx,
-                                ),
-                            ),
-                            cornerRadius: animatedCornerRadius,
-                        ),
-                    )
-                    let roundedCornerStroke = Stroke(
-                        lineThicknessPx,
-                        cap: StrokeCap.Round,
-                        join: StrokeJoin.Round,
-                        pathEffect: PathEffect.cornerPathEffect(
-                            cornerRadiusStartPx * animationProgress,
-                        ),
-                    )
-                    let barHeightPx = barHeight.toPx()
-
-                    let sleepGraphPath = generateSleepPath(
-                        self.count,
-                        sleepData, width, barHeightPx, animationProgress,
-                        lineThickness.toPx() / 2,
-                    )
-                    let gradientBrush =
-                        Brush.verticalGradient(
-                            colorStops: sleepGradientBarColorStops.toTypedArray(),
-                            startY: 0,
-                            endY: SleepType.allCases.count * barHeightPx,
-                        )
-                    let textResult = textMeasurer.measure(AnnotatedString(sleepData.sleepScoreEmoji))
-
-                    onDrawBehind {
-                        drawSleepBar(
-                            roundedRectPath,
-                            sleepGraphPath,
-                            gradientBrush,
-                            roundedCornerStroke,
-                            animationProgress,
-                            textResult,
-                            cornerRadiusStartPx,
-                        )
-                    }
-                 })
                 .frame(maxWidth: .infinity)
                 .frame(height: height)
+                .drawWithCache { cache in
+                    let sleepGradientBarColorStopsValue: [(CGFloat, Color)] = sleepGradientBarColorStops()
+                    let textMeasurer: TextMeasurer = TextMeasurer()
+                    let width: CGFloat = cache.canvasSize.width
+                    let cornerRadiusStartPx: CGFloat = cache.toPx(2)
+                    let collapsedCornerRadiusPx: CGFloat = cache.toPx(10)
+                    let animatedCornerRadius = CornerRadius(x: lerp(cornerRadiusStartPx, collapsedCornerRadiusPx, (1 - animationProgress)))
+                    let lineThicknessPx: CGFloat = cache.toPx(lineThickness)
+                    let roundedRectPath = DrawPath()
+                    roundedRectPath.addRoundRect(roundRect: RoundRect(rect: Rect(offset: Offset(x: 0.0, y: -lineThicknessPx / 2.0), size: Size(width: cache.canvasSize.width + lineThicknessPx * 2, height: cache.canvasSize.height + lineThicknessPx)), cornerRadius: animatedCornerRadius))
+                    let roundedCornerStroke = DrawStyle.stroke(width: lineThicknessPx, cap: StrokeCap.Round, join: StrokeJoin.Round, pathEffect: PathEffect.cornerPathEffect(radius: cornerRadiusStartPx * animationProgress))
+                    let barHeightPx: CGFloat = cache.toPx(barHeight)
+                    let sleepGraphPath = generateSleepPath(cache.canvasSize, sleepData, width, barHeightPx, animationProgress, cache.toPx(lineThickness) / 2.0)
+                    let gradientBrush = Brush.verticalGradient(colorStops: sleepGradientBarColorStopsValue, startY: 0.0, endY: CGFloat(SleepType.allCases.count) * barHeightPx)
+                    let textResult = textMeasurer.measure(text: AnnotatedString(sleepData.sleepScoreEmoji))
+                    return cache.onDrawBehind { scope in
+                        scope.drawSleepBar(roundedRectPath, sleepGraphPath, gradientBrush, roundedCornerStroke, animationProgress, textResult, cornerRadiusStartPx)
+                    }
+                }
         }
         .onAppear {
             heightMotion.seed(Double(heightTarget))
@@ -230,73 +190,43 @@ struct SleepRoundedBar: View {
 }
 
 // from global.generateSleepPath
-// ONENATIVE-REVIEW (confidence: low): not translated — an `if`/`when` shape this translator does not recognize: `val offset = if (previousPeriod == null) { 0f } else { halfBarHeight }` (only `if (cond) { }` and `when (subject) { }` AS STATEMENTS, not as expressions, are supported). Original Kotlin:
-// val path = Path()
-// 
-//     var previousPeriod: SleepPeriod? = null
-// 
-//     path.moveTo(0f, 0f)
-// 
-//     sleepData.sleepPeriods.forEach { period ->
-//         val percentageOfTotal = sleepData.fractionOfTotalTime(period)
-//         val periodWidth = percentageOfTotal * width
-//         val startOffsetPercentage = sleepData.minutesAfterSleepStart(period) /
-//             sleepData.totalTimeInBed.toMinutes().toFloat()
-//         val halfBarHeight = canvasSize.height / SleepType.entries.size / 2f
-// 
-//         val offset = if (previousPeriod == null) {
-//             0f
-//         } else {
-//             halfBarHeight
-//         }
-// 
-//         val offsetY = lerp(
-//             0f,
-//             period.type.heightSleepType() * canvasSize.height, heightAnimation,
-//         )
-//         // step 1 - draw a line from previous sleep period to current
-//         if (previousPeriod != null) {
-//             path.lineTo(
-//                 x = startOffsetPercentage * width + lineThicknessPx,
-//                 y = offsetY + offset,
-//             )
-//         }
-// 
-//         // step 2 - add the current sleep period as rectangle to path
-//         path.addRect(
-//             rect = Rect(
-//                 offset = Offset(x = startOffsetPercentage * width + lineThicknessPx, y = offsetY),
-//                 size = canvasSize.copy(width = periodWidth, height = barHeightPx),
-//             ),
-//         )
-//         // step 3 - move to the middle of the current sleep period
-//         path.moveTo(
-//             x = startOffsetPercentage * width + periodWidth + lineThicknessPx,
-//             y = offsetY + halfBarHeight,
-//         )
-// 
-//         previousPeriod = period
-//     }
-//     return path
-func generateSleepPath(_ canvasSize: Size, _ sleepData: SleepDayData, _ width: Float, _ barHeightPx: Float, _ heightAnimation: Float, _ lineThicknessPx: Float) -> Path {
-    fatalError("TODO: port from Kotlin")
+func generateSleepPath(_ canvasSize: Size, _ sleepData: SleepDayData, _ width: CGFloat, _ barHeightPx: CGFloat, _ heightAnimation: CGFloat, _ lineThicknessPx: CGFloat) -> DrawPath {
+    let path = DrawPath()
+    var previousPeriod: SleepPeriod? = nil
+    path.moveTo(x: 0.0, y: 0.0)
+    for period in sleepData.sleepPeriods {
+        let percentageOfTotal: Float = sleepData.fractionOfTotalTime(sleepPeriod: period)
+        let periodWidth: CGFloat = CGFloat(percentageOfTotal) * width
+        let startOffsetPercentage: CGFloat = CGFloat(sleepData.minutesAfterSleepStart(sleepPeriod: period)) / CGFloat(sleepData.totalTimeInBed.toMinutes())
+        let halfBarHeight: CGFloat = canvasSize.height / CGFloat(SleepType.allCases.count) / 2.0
+        let offset: CGFloat = previousPeriod == nil ? 0.0 : halfBarHeight
+        let offsetY: CGFloat = lerp(0.0, CGFloat(period.type.heightSleepType()) * canvasSize.height, heightAnimation)
+        if let previousPeriod = previousPeriod {
+            path.lineTo(x: startOffsetPercentage * width + lineThicknessPx, y: offsetY + offset)
+        }
+        path.addRect(rect: Rect(offset: Offset(x: startOffsetPercentage * width + lineThicknessPx, y: offsetY), size: { var copy = $0; copy.width = $1; copy.height = $2; return copy }(canvasSize, periodWidth, barHeightPx)))
+        path.moveTo(x: startOffsetPercentage * width + periodWidth + lineThicknessPx, y: offsetY + halfBarHeight)
+        previousPeriod = period
+    }
+    return path
 }
 
 // from global.sleepGradientBarColorStops
-// ONENATIVE-REVIEW (confidence: low): not translated — the expression uses a `when` expression. Original Kotlin:
-// SleepType.entries.map {
-//     Pair(
-//         when (it) {
-//             SleepType.Awake -> 0f
-//             SleepType.REM -> 0.33f
-//             SleepType.Light -> 0.66f
-//             SleepType.Deep -> 1f
-//         },
-//         colorForSleepType(it),
-//     )
-// }
-func sleepGradientBarColorStops() -> [(Float, Color)] {
-    fatalError("TODO: port from Kotlin")
+func sleepGradientBarColorStops() -> [(CGFloat, Color)] {
+    return SleepType.allCases.map { (item: SleepType) -> (CGFloat, Color) in
+        ({ () -> CGFloat in
+            switch item {
+            case SleepType.Awake:
+                return 0.0
+            case SleepType.REM:
+                return 0.33
+            case SleepType.Light:
+                return 0.66
+            case SleepType.Deep:
+                return 1.0
+            }
+        }(), colorForSleepType(item))
+    }
 }
 
 import SwiftUI
@@ -322,14 +252,16 @@ let barHeight: CGFloat = 24
 let lineThickness: CGFloat = 2
 
 // from global.colorForSleepType
-// ONENATIVE-REVIEW (confidence: low): not translated — the expression uses a `when` expression. Original Kotlin:
-// when (sleepType) {
-//     SleepType.Awake -> JetLaggedTheme.extraColors.sleepAwake
-//     SleepType.REM -> JetLaggedTheme.extraColors.sleepRem
-//     SleepType.Light -> JetLaggedTheme.extraColors.sleepLight
-//     SleepType.Deep -> JetLaggedTheme.extraColors.sleepDeep
-// }
 func colorForSleepType(_ sleepType: SleepType) -> Color {
-    fatalError("TODO: port from Kotlin")
+    switch sleepType {
+    case SleepType.Awake:
+        return JetLaggedTheme.extraColors.sleepAwake
+    case SleepType.REM:
+        return JetLaggedTheme.extraColors.sleepRem
+    case SleepType.Light:
+        return JetLaggedTheme.extraColors.sleepLight
+    case SleepType.Deep:
+        return JetLaggedTheme.extraColors.sleepDeep
+    }
 }
 

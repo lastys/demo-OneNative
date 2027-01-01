@@ -4,7 +4,7 @@ struct JetLaggedTimeGraphView: View {
     var sleepGraphData: SleepGraphData
 
     var body: some View {
-        let hours = (sleepGraphData.earliestStartHour...23) + (0...sleepGraphData.latestEndHour)
+        let hours: [Int] = Array(stride(from: sleepGraphData.earliestStartHour, through: 23, by: 1)) + Array(stride(from: 0, through: sleepGraphData.latestEndHour, by: 1))
         ScrollView(.horizontal, showsIndicators: false) {
             TimeGraphView(dayItemsCount: sleepGraphData.sleepDayData.count, hoursHeader: {
                     HoursHeader(hours: hours)

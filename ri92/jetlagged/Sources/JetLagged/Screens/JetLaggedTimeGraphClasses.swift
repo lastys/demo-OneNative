@@ -33,8 +33,11 @@ struct HoursHeader: View {
                     .multilineTextAlignment(.center)
             }
         }
+            .drawBehind { scope in
+                let brush = Brush.linearGradient(colors: brushColors)
+                scope.drawRoundRect(brush: brush, cornerRadius: CornerRadius(x: scope.toPx(10), y: scope.toPx(10)))
+            }
             .padding(.bottom, 16)
-            /* declined (no iOS form): .drawBehind({ val brush = Brush.linearGradient(brushColors) drawRoundRect( brush, cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()), ) }) */
     }
 }
 

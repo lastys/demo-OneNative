@@ -179,3 +179,7 @@ let heartRateGraphData = [
     HeartRateData(date: LocalTime.of(23, 59), amount: 95),
 ].sortedBy { $0.date.toSecondOfDay() }
 
+let bracketInSeconds = 30 * 60
+
+let numberEntries: Int = 48
+
