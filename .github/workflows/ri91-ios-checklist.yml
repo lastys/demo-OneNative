@@ -15,7 +15,7 @@ permissions:
 jobs:
   # Every file in a few seconds, so a mistake in the Swift does not take seven machines.
   typecheck:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

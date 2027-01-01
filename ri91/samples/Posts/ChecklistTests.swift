@@ -132,6 +132,7 @@ private final class Node {
         placeholder = element.placeholderValue ?? ""
         frame = element.frame
         isEnabled = element.isEnabled
+        isBackButton = element.elementType == .button && element.identifier == "BackButton"
         isSelected = element.isSelected
         children = element.children.filter { $0.elementType != .keyboard && $0.elementType != .statusBar }.map(Node.init)
         var said = [label, value, placeholder, element.title]
@@ -150,7 +151,7 @@ private final class Node {
         return texts.contains { $0.range(of: whole, options: .regularExpression) != nil }
     }
 
-    var isBackButton: Bool { type == .button && frame.minX < 60 && frame.minY < 120 && label != "" }
+    let isBackButton: Bool
 }
 
 private final class Display {
@@ -410,8 +411,9 @@ private final class ChecklistRun {
     /// Taps what the step names; false when it is not there.
     private func perform(_ step: Step, candidate: Int = 0) -> Bool {
         var found: [Node] = []
-        let end = Date().addingTimeInterval(8)
-        repeat { found = candidates(step, settled(3)) } while found.count <= candidate && Date() < end && step.label == nil
+        // A row may still be loading; one with a label may also be further down, which `reach` finds.
+        let end = Date().addingTimeInterval(step.label == nil ? 8 : 2)
+        repeat { found = candidates(step, settled(3)) } while found.count <= candidate && Date() < end
         guard let (_, _, point) = reach({ display in let all = self.candidates(step, display); return all.count > candidate ? all[candidate] : nil }) else { return false }
         tap(point)
         return true
