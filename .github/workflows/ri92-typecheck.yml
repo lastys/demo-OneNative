@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['ri-92*']
-    paths: ['ri92/jetlagged/**', 'ri92/tools/**', '.github/workflows/ri92-typecheck.yml']
+    paths: ['ri92/*/Sources/**', 'ri92/tools/**', '.github/workflows/ri92-typecheck.yml']
 
 permissions:
   contents: read
