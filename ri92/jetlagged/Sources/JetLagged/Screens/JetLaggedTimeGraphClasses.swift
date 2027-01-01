@@ -41,3 +41,23 @@ struct HoursHeader: View {
     }
 }
 
+import SwiftUI
+
+struct JetLaggedSleepGraphCard: View {
+    @State private var selectedTab = SleepTab.Week
+    var sleepState: SleepGraphData
+
+    var body: some View {
+        BasicInformationalCardView(borderColor: Color.accentColor) {
+            VStack(alignment: .leading, spacing: 0) {
+                HomeScreenCardHeading(text: "Sleep")
+                JetLaggedHeaderTabsView(onTabSelected: { selectedTab = $0 }, selectedTab: selectedTab)
+                    .padding(.top, 16)
+                Spacer()
+                    .frame(height: 16)
+                JetLaggedTimeGraphView(sleepGraphData: sleepState)
+            }
+        }
+    }
+}
+

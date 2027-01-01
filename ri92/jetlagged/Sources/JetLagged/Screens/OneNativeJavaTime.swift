@@ -15,6 +15,28 @@ private func padded(_ value: Int, _ width: Int) -> String {
     return (value < 0 ? "-" : "") + String(repeating: "0", count: max(0, width - digits.count)) + digits
 }
 
+/// The languages `java.util.Locale` has a name for.
+extension Locale {
+    static let US = Locale(identifier: "en_US")
+    static let UK = Locale(identifier: "en_GB")
+    static let CANADA = Locale(identifier: "en_CA")
+    static let ENGLISH = Locale(identifier: "en")
+    static let FRANCE = Locale(identifier: "fr_FR")
+    static let FRENCH = Locale(identifier: "fr")
+    static let GERMANY = Locale(identifier: "de_DE")
+    static let GERMAN = Locale(identifier: "de")
+    static let ITALY = Locale(identifier: "it_IT")
+    static let ITALIAN = Locale(identifier: "it")
+    static let JAPAN = Locale(identifier: "ja_JP")
+    static let JAPANESE = Locale(identifier: "ja")
+    static let KOREA = Locale(identifier: "ko_KR")
+    static let KOREAN = Locale(identifier: "ko")
+    static let CHINA = Locale(identifier: "zh_CN")
+    static let CHINESE = Locale(identifier: "zh")
+    static let ROOT = Locale(identifier: "en_US_POSIX")
+    static func getDefault() -> Locale { .current }
+}
+
 /// `FULL` is Monday, `SHORT` is Mon, `NARROW` is M (Java's `java.time.format.TextStyle`).
 enum DisplayStyle {
     case FULL, FULL_STANDALONE, SHORT, SHORT_STANDALONE, NARROW, NARROW_STANDALONE
@@ -439,34 +461,34 @@ enum ChronoUnit {
     /// The whole units from `start` to `end`, towards zero.
     func between<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         switch self {
-        case .NANOS: return ChronoUnit.NANOS(start, end)
-        case .MICROS: return ChronoUnit.NANOS(start, end) / 1000
-        case .MILLIS: return ChronoUnit.NANOS(start, end) / 1_000_000
-        case .SECONDS: return ChronoUnit.NANOS(start, end) / 1_000_000_000
-        case .MINUTES: return ChronoUnit.NANOS(start, end) / 60_000_000_000
-        case .HOURS: return ChronoUnit.NANOS(start, end) / 3_600_000_000_000
-        case .HALF_DAYS: return ChronoUnit.NANOS(start, end) / 43_200_000_000_000
-        case .DAYS: return ChronoUnit.days(start, end)
-        case .WEEKS: return ChronoUnit.days(start, end) / 7
-        case .MONTHS: return ChronoUnit.months(start, end)
-        case .YEARS: return ChronoUnit.months(start, end) / 12
+        case .NANOS: return ChronoUnit.nanosBetween(start, end)
+        case .MICROS: return ChronoUnit.nanosBetween(start, end) / 1000
+        case .MILLIS: return ChronoUnit.nanosBetween(start, end) / 1_000_000
+        case .SECONDS: return ChronoUnit.nanosBetween(start, end) / 1_000_000_000
+        case .MINUTES: return ChronoUnit.nanosBetween(start, end) / 60_000_000_000
+        case .HOURS: return ChronoUnit.nanosBetween(start, end) / 3_600_000_000_000
+        case .HALF_DAYS: return ChronoUnit.nanosBetween(start, end) / 43_200_000_000_000
+        case .DAYS: return ChronoUnit.daysBetween(start, end)
+        case .WEEKS: return ChronoUnit.daysBetween(start, end) / 7
+        case .MONTHS: return ChronoUnit.monthsBetween(start, end)
+        case .YEARS: return ChronoUnit.monthsBetween(start, end) / 12
         }
     }
 
-    private static func nanos<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func nanosBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         (end.epochDay - start.epochDay) * 86_400_000_000_000 + end.nanosOfDay - start.nanosOfDay
     }
 
-    private static func days<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func daysBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         let days = end.epochDay - start.epochDay
         if days > 0 && end.nanosOfDay < start.nanosOfDay { return days - 1 }
         if days < 0 && end.nanosOfDay > start.nanosOfDay { return days + 1 }
         return days
     }
 
-    private static func months<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
+    private static func monthsBetween<Point: TimePoint>(_ start: Point, _ end: Point) -> Int64 {
         let first = LocalDate.ofEpochDay(start.epochDay)
-        let last = LocalDate.ofEpochDay(start.epochDay + days(start, end))
+        let last = LocalDate.ofEpochDay(start.epochDay + daysBetween(start, end))
         func packed(_ date: LocalDate) -> Int64 { (Int64(date.year) * 12 + Int64(date.monthValue - 1)) * 32 + Int64(date.dayOfMonth) }
         return (packed(last) - packed(first)) / 32
     }
