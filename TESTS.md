@@ -752,7 +752,7 @@ What this checks: before ticket 346 a bar button with a title was a 48 dp round 
 
 | # | What to do | What you should see | Android | Notes |
 |---|---|---|---|---|
-| B | The GitHub Actions build "ri-346 Android APK". | The APK builds. | | |
+| B | The GitHub Actions build "ri-346 Android APK". | The APK builds. | pass | run 53111229141, 2027-01-01 (demo commit 76ebf95) |
 | T1 · One line | Open Ri346. | A top bar titled "Bar" with "Cancel" at the left, and "Table" and a plus icon at the right. "Cancel" and "Table" are each on one line, whole, with no cut corners, in the same colour as the plus. "No taps yet" in the middle. | | |
 | T2 · Taps | Tap the plus twice, then tap "Cancel". | The text reads "Add tapped 1", then "Add tapped 2", then "Cancel tapped". | | |
 | T3 · A longer title | Tap "Table". | A screen titled "Table" with the back arrow at the left and "Select all" and "Edit" at the right, each on one line. "Edit" is grey. "Nothing selected" in the middle. | | |
