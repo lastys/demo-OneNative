@@ -3,10 +3,13 @@ name: ri-86 Android run
 # OneNative remaining-issues 86: the Android conversion of countries-swiftui (nalexn/clean-architecture-swiftui 9eca97b, in ri86/source; OneNative's output,
 # untouched, in ri86/android), built as an APK of its own and run on an emulator: the country list, a search, a country's detail, a neighbour,
 # the flag sheet and a deep link. Each screen's texts go to the log, and the pictures as base64 (the artifact host may be out of reach for the reader).
+# restcountries.com now answers every v2 call with a deprecation error (checked 2027-01-01, ri-86 API check), which both apps show as "unexpected response".
+# So the run points the app at tools/ri86-fixture/server.py, which answers the same two calls in the v2 shape from 20 countries: in the runner's copy only,
+# the base URL becomes the emulator's address of the runner (10.0.2.2) and the manifest allows plain HTTP. ri86/android itself stays as OneNative wrote it.
 on:
   push:
     branches: [main, 'ri-86*']
-    paths: ['ri86/android/**', 'tools/ri86-android-run.sh', '.github/workflows/ri86-android-run.yml']
+    paths: ['ri86/android/**', 'tools/ri86-android-run.sh', 'tools/ri86-fixture/**', '.github/workflows/ri86-android-run.yml']
   workflow_dispatch:
 
 jobs:
@@ -20,7 +23,23 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build (debug APK)
+      - name: Build (debug APK, as OneNative wrote it)
+        working-directory: ri86/android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../ri86-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ri86-android-apk
+          path: ri86-debug.apk
+      - name: Point the runner's copy at the fixture server
+        working-directory: ri86/android
+        run: |
+          sed -i 's|"https://restcountries.com/v2"|"http://10.0.2.2:8086/v2"|' app/src/main/java/com/onenative/countriesswiftui/screens/CountriesWebRepository.kt
+          sed -i 's|<application |<application android:usesCleartextTraffic="true" |' app/src/main/AndroidManifest.xml
+          git diff --stat
+      - name: Build (debug APK, fixture server)
         working-directory: ri86/android
         run: |
           set -o pipefail
@@ -34,12 +53,10 @@ jobs:
             echo "==========================="
           fi
           exit $status
-      - name: Name the APK
-        run: cp ri86/android/app/build/outputs/apk/debug/app-debug.apk ri86-debug.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ri86-android-apk
-          path: ri86-debug.apk
+      - name: Start the fixture server
+        run: |
+          nohup python3 tools/ri86-fixture/server.py 8086 > fixture.log 2>&1 &
+          sleep 2; curl -s http://127.0.0.1:8086/v2/name/France | head -c 200; echo
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -54,7 +71,10 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tools/ri86-android-run.sh ri86-debug.apk
+          script: bash tools/ri86-android-run.sh ri86/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: What the app asked the fixture server
+        if: always()
+        run: cat fixture.log || true
       - name: Screens in the log (base64 tar)
         if: always()
         run: |

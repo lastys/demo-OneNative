@@ -1,0 +1,487 @@
+[
+ {
+  "name": "Algeria",
+  "alpha2Code": "DZ",
+  "alpha3Code": "DZA",
+  "population": 43851043,
+  "capital": "Algiers",
+  "currencies": [
+   {
+    "code": "DZD",
+    "name": "Algerian dinar",
+    "symbol": "د.ج"
+   }
+  ],
+  "borders": [
+   "ESP"
+  ],
+  "translations": {
+   "de": "Algerien",
+   "fr": "Algérie",
+   "ja": "アルジェリア"
+  }
+ },
+ {
+  "name": "Austria",
+  "alpha2Code": "AT",
+  "alpha3Code": "AUT",
+  "population": 8917205,
+  "capital": "Vienna",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "CZE",
+   "DEU",
+   "HUN",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN",
+   "CHE"
+  ],
+  "translations": {
+   "de": "Österreich",
+   "fr": "Autriche",
+   "ja": "オーストリア"
+  }
+ },
+ {
+  "name": "Belgium",
+  "alpha2Code": "BE",
+  "alpha3Code": "BEL",
+  "population": 11555997,
+  "capital": "Brussels",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "FRA",
+   "DEU",
+   "LUX",
+   "NLD"
+  ],
+  "translations": {
+   "de": "Belgien",
+   "fr": "Belgique",
+   "ja": "ベルギー"
+  }
+ },
+ {
+  "name": "Brazil",
+  "alpha2Code": "BR",
+  "alpha3Code": "BRA",
+  "population": 212559409,
+  "capital": "Brasília",
+  "currencies": [
+   {
+    "code": "BRL",
+    "name": "Brazilian real",
+    "symbol": "R$"
+   }
+  ],
+  "borders": [],
+  "translations": {
+   "de": "Brasilien",
+   "fr": "Brésil",
+   "ja": "ブラジル"
+  }
+ },
+ {
+  "name": "Cambodia",
+  "alpha2Code": "KH",
+  "alpha3Code": "KHM",
+  "population": 16718971,
+  "capital": "Phnom Penh",
+  "currencies": [
+   {
+    "code": "KHR",
+    "name": "Cambodian riel",
+    "symbol": "៛"
+   },
+   {
+    "code": "USD",
+    "name": "United States dollar",
+    "symbol": "$"
+   }
+  ],
+  "borders": [
+   "LAO",
+   "THA",
+   "VNM"
+  ],
+  "translations": {
+   "de": "Kambodscha",
+   "fr": "Cambodge",
+   "ja": "カンボジア"
+  }
+ },
+ {
+  "name": "Canada",
+  "alpha2Code": "CA",
+  "alpha3Code": "CAN",
+  "population": 38005238,
+  "capital": "Ottawa",
+  "currencies": [
+   {
+    "code": "CAD",
+    "name": "Canadian dollar",
+    "symbol": "$"
+   }
+  ],
+  "borders": [
+   "USA"
+  ],
+  "translations": {
+   "de": "Kanada",
+   "fr": "Canada",
+   "ja": "カナダ"
+  }
+ },
+ {
+  "name": "Czech Republic",
+  "alpha2Code": "CZ",
+  "alpha3Code": "CZE",
+  "population": 10698896,
+  "capital": "Prague",
+  "currencies": [
+   {
+    "code": "CZK",
+    "name": "Czech koruna",
+    "symbol": "Kč"
+   }
+  ],
+  "borders": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ],
+  "translations": {
+   "de": "Tschechische Republik",
+   "fr": "République tchèque",
+   "ja": "チェコ"
+  }
+ },
+ {
+  "name": "Denmark",
+  "alpha2Code": "DK",
+  "alpha3Code": "DNK",
+  "population": 5831404,
+  "capital": "Copenhagen",
+  "currencies": [
+   {
+    "code": "DKK",
+    "name": "Danish krone",
+    "symbol": "kr"
+   }
+  ],
+  "borders": [
+   "DEU"
+  ],
+  "translations": {
+   "de": "Dänemark",
+   "fr": "Danemark",
+   "ja": "デンマーク"
+  }
+ },
+ {
+  "name": "France",
+  "alpha2Code": "FR",
+  "alpha3Code": "FRA",
+  "population": 67391582,
+  "capital": "Paris",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "AND",
+   "BEL",
+   "DEU",
+   "ITA",
+   "LUX",
+   "MCO",
+   "ESP",
+   "CHE"
+  ],
+  "translations": {
+   "de": "Frankreich",
+   "fr": "France",
+   "ja": "フランス"
+  }
+ },
+ {
+  "name": "Germany",
+  "alpha2Code": "DE",
+  "alpha3Code": "DEU",
+  "population": 83240525,
+  "capital": "Berlin",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "AUT",
+   "BEL",
+   "CZE",
+   "DNK",
+   "FRA",
+   "LUX",
+   "NLD",
+   "POL",
+   "CHE"
+  ],
+  "translations": {
+   "de": "Deutschland",
+   "fr": "Allemagne",
+   "ja": "ドイツ"
+  }
+ },
+ {
+  "name": "Italy",
+  "alpha2Code": "IT",
+  "alpha3Code": "ITA",
+  "population": 59554023,
+  "capital": "Rome",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "AUT",
+   "FRA",
+   "SMR",
+   "SVN",
+   "CHE",
+   "VAT"
+  ],
+  "translations": {
+   "de": "Italien",
+   "fr": "Italie",
+   "ja": "イタリア"
+  }
+ },
+ {
+  "name": "Japan",
+  "alpha2Code": "JP",
+  "alpha3Code": "JPN",
+  "population": 125836021,
+  "capital": "Tokyo",
+  "currencies": [
+   {
+    "code": "JPY",
+    "name": "Japanese yen",
+    "symbol": "¥"
+   }
+  ],
+  "borders": [],
+  "translations": {
+   "de": "Japan",
+   "fr": "Japon",
+   "ja": "日本"
+  }
+ },
+ {
+  "name": "Luxembourg",
+  "alpha2Code": "LU",
+  "alpha3Code": "LUX",
+  "population": 632275,
+  "capital": "Luxembourg",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "BEL",
+   "FRA",
+   "DEU"
+  ],
+  "translations": {
+   "de": "Luxemburg",
+   "fr": "Luxembourg",
+   "ja": "ルクセンブルク"
+  }
+ },
+ {
+  "name": "Netherlands",
+  "alpha2Code": "NL",
+  "alpha3Code": "NLD",
+  "population": 17441139,
+  "capital": "Amsterdam",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "BEL",
+   "DEU"
+  ],
+  "translations": {
+   "de": "Niederlande",
+   "fr": "Pays-Bas",
+   "ja": "オランダ"
+  }
+ },
+ {
+  "name": "Niger",
+  "alpha2Code": "NE",
+  "alpha3Code": "NER",
+  "population": 24206636,
+  "capital": "Niamey",
+  "currencies": [
+   {
+    "code": "XOF",
+    "name": "West African CFA franc",
+    "symbol": "Fr"
+   }
+  ],
+  "borders": [
+   "DZA",
+   "NGA"
+  ],
+  "translations": {
+   "de": "Niger",
+   "fr": "Niger",
+   "ja": "ニジェール"
+  }
+ },
+ {
+  "name": "Nigeria",
+  "alpha2Code": "NG",
+  "alpha3Code": "NGA",
+  "population": 206139587,
+  "capital": "Abuja",
+  "currencies": [
+   {
+    "code": "NGN",
+    "name": "Nigerian naira",
+    "symbol": "₦"
+   }
+  ],
+  "borders": [
+   "NER"
+  ],
+  "translations": {
+   "de": "Nigeria",
+   "fr": "Nigéria",
+   "ja": "ナイジェリア"
+  }
+ },
+ {
+  "name": "Poland",
+  "alpha2Code": "PL",
+  "alpha3Code": "POL",
+  "population": 37950802,
+  "capital": "Warsaw",
+  "currencies": [
+   {
+    "code": "PLN",
+    "name": "Polish złoty",
+    "symbol": "zł"
+   }
+  ],
+  "borders": [
+   "CZE",
+   "DEU"
+  ],
+  "translations": {
+   "de": "Polen",
+   "fr": "Pologne",
+   "ja": "ポーランド"
+  }
+ },
+ {
+  "name": "Spain",
+  "alpha2Code": "ES",
+  "alpha3Code": "ESP",
+  "population": 47351567,
+  "capital": "Madrid",
+  "currencies": [
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+   }
+  ],
+  "borders": [
+   "FRA",
+   "DZA"
+  ],
+  "translations": {
+   "de": "Spanien",
+   "fr": "Espagne",
+   "ja": "スペイン"
+  }
+ },
+ {
+  "name": "Switzerland",
+  "alpha2Code": "CH",
+  "alpha3Code": "CHE",
+  "population": 8636896,
+  "capital": "Bern",
+  "currencies": [
+   {
+    "code": "CHF",
+    "name": "Swiss franc",
+    "symbol": "Fr."
+   }
+  ],
+  "borders": [
+   "AUT",
+   "FRA",
+   "ITA",
+   "DEU"
+  ],
+  "translations": {
+   "de": "Schweiz",
+   "fr": "Suisse",
+   "ja": "スイス"
+  }
+ },
+ {
+  "name": "United States of America",
+  "alpha2Code": "US",
+  "alpha3Code": "USA",
+  "population": 329484123,
+  "capital": "Washington, D.C.",
+  "currencies": [
+   {
+    "code": "USD",
+    "name": "United States dollar",
+    "symbol": "$"
+   }
+  ],
+  "borders": [
+   "CAN"
+  ],
+  "translations": {
+   "de": "Vereinigte Staaten von Amerika",
+   "fr": "États-Unis",
+   "ja": "アメリカ合衆国"
+  }
+ }
+]

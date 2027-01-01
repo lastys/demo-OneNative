@@ -3,10 +3,12 @@ name: ri-86 iOS original
 # OneNative remaining-issues 86: the original countries-swiftui (ri86/source, nalexn/clean-architecture-swiftui 9eca97b, untouched) on an iPhone
 # simulator, for comparison with its Android conversion (ri-86 Android run): the country list after the first load, and the deep link
 # https://www.example.com/?alpha3code=FRA (France's detail and its flag sheet). Pictures go to the log as base64 too.
+# restcountries.com now answers every v2 call with a deprecation error, so, as on the emulator, the runner's copy asks tools/ri86-fixture/server.py instead:
+# the base URL becomes http://127.0.0.1:8086/v2 and the built app's Info.plist allows plain HTTP. ri86/source itself stays untouched.
 on:
   push:
     branches: [main, 'ri-86*']
-    paths: ['ri86/source/**', '.github/workflows/ri86-ios-original.yml']
+    paths: ['ri86/source/**', 'tools/ri86-fixture/**', '.github/workflows/ri86-ios-original.yml']
   workflow_dispatch:
 
 jobs:
@@ -15,6 +17,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Point the runner's copy at the fixture server
+        run: |
+          sed -i '' 's|"https://restcountries.com/v2"|"http://127.0.0.1:8086/v2"|' ri86/source/CountriesSwiftUI/Repositories/WebAPI/CountriesWebRepository.swift
+          git diff --stat
+          nohup python3 tools/ri86-fixture/server.py 8086 > fixture.log 2>&1 &
+          sleep 2; curl -s http://127.0.0.1:8086/v2/name/France | head -c 200; echo
       - name: Build for the simulator
         working-directory: ri86/source
         run: |
@@ -33,6 +41,7 @@ jobs:
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           print(c[-1]["udid"])')
+          plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$app/Info.plist" || plutil -replace NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$app/Info.plist"
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
           xcrun simctl install "$udid" "$app"
           xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI
@@ -45,6 +54,9 @@ jobs:
           xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI
           sleep 12
           xcrun simctl io "$udid" screenshot "$out/13-relaunch.png"
+      - name: What the app asked the fixture server
+        if: always()
+        run: cat fixture.log || true
       - name: Screens in the log (base64 tar)
         if: always()
         run: |
