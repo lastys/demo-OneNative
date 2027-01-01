@@ -9,22 +9,18 @@ struct JetLaggedTimeGraphView: View {
             TimeGraphView(hoursHeader: {
                     HoursHeader(hours: hours)
                 }, dayItemsCount: sleepGraphData.sleepDayData.count, dayLabel: { index in
-            let data = sleepGraphData.sleepDayData[index]
-            DayLabel(dayOfWeek: data.startDate.dayOfWeek)
-        }, bar: { index in
-            let data = sleepGraphData.sleepDayData[index]
-            // We have access to Modifier.timeGraphBar() as we are now in TimeGraphScope
-            SleepBarView(
-                sleepData: data,
-                modifier: Modifier
-                    .padding(bottom: 8)
-                    .timeGraphBar(
-                        start: data.firstSleepStart,
-                        end: data.lastSleepEnd,
-                        hours: hours,
-                    ),
-            )
-        })
+                    AnyView(Group {
+                        let data = sleepGraphData.sleepDayData[index]
+                        DayLabel(dayOfWeek: data.startDate.dayOfWeek)
+                    })
+                }, bar: { index in
+                    AnyView(Group {
+                        let data = sleepGraphData.sleepDayData[index]
+                        SleepBarView(sleepData: data)
+                            .padding(.bottom, 8)
+                            /* declined (no iOS form): .timeGraphBar(start = data.firstSleepStart, end = data.lastSleepEnd, hours = hours) */
+                    })
+                })
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         }
     }
