@@ -1,0 +1,30 @@
+name: ri-87 view model logic
+
+# OneNative remaining-issues 87: the logic vectors of two small view models (ri87/counter: an ObservableObject; ri87/tally: an @Observable
+# class on the main actor). The Swift harness and the original Swift are compiled with swiftc and run; each value is compared with what
+# OneNative's converted Kotlin printed on the JVM (expected.txt). macOS has Combine; Linux runs the harness's stand-ins for it.
+on:
+  push:
+    branches: [ri-87]
+    paths: ['ri87/**', '.github/workflows/ri87-logic.yml']
+  workflow_dispatch:
+
+jobs:
+  vectors:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift toolchain
+        run: |
+          if ! command -v swiftc >/dev/null; then echo "no swiftc on this runner"; exit 1; fi
+          swiftc --version
+      - name: Counter (ObservableObject)
+        run: ri87/compare.sh ri87/counter
+      - name: Tally (@Observable, main actor)
+        if: always()
+        run: ri87/compare.sh ri87/tally

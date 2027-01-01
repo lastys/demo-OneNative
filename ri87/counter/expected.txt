@@ -1,0 +1,350 @@
+@0 Filter#0
+Filter#0.self = case:all
+Filter#0.rawValue = "all"
+@1 Filter#1
+Filter#1.self = case:done
+Filter#1.rawValue = "done"
+@2 Filter#2
+Filter#2.self = case:open
+Filter#2.rawValue = "open"
+@3 Item#0
+Item#0.title = "Hello"
+Item#0.done = true
+@4 Item#1
+Item#1.title = ""
+Item#1.done = true
+@5 Item#2
+Item#2.title = "https://example.com/a/b/"
+Item#2.done = true
+@6 Item#3
+Item#3.title = "  padded text  "
+Item#3.done = true
+@7 Item#4
+Item#4.title = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Item#4.done = true
+@8 Item#5
+Item#5.title = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Item#5.done = true
+@9 Item#6
+Item#6.title = "Hello"
+Item#6.done = false
+@10 CounterViewModel#0
+CounterViewModel#0.0.init.count = 0
+CounterViewModel#0.0.init.items = []
+CounterViewModel#0.0.init.filter = case:all
+CounterViewModel#0.0.init.message = nil
+CounterViewModel#0.0.init.visible = []
+CounterViewModel#0.1.increment().count = 1
+CounterViewModel#0.1.increment().items = []
+CounterViewModel#0.1.increment().filter = case:all
+CounterViewModel#0.1.increment().message = nil
+CounterViewModel#0.1.increment().visible = []
+CounterViewModel#0.2.add(title:).count = 1
+CounterViewModel#0.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#0.2.add(title:).filter = case:all
+CounterViewModel#0.2.add(title:).message = nil
+CounterViewModel#0.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#0.3.toggle(index:).count = 1
+CounterViewModel#0.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#0.3.toggle(index:).filter = case:all
+CounterViewModel#0.3.toggle(index:).message = nil
+CounterViewModel#0.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#0.4.reset().count = 0
+CounterViewModel#0.4.reset().items = []
+CounterViewModel#0.4.reset().filter = case:all
+CounterViewModel#0.4.reset().message = nil
+CounterViewModel#0.4.reset().visible = []
+@11 CounterViewModel#1
+CounterViewModel#1.0.init.count = 0
+CounterViewModel#1.0.init.items = []
+CounterViewModel#1.0.init.filter = case:all
+CounterViewModel#1.0.init.message = nil
+CounterViewModel#1.0.init.visible = []
+CounterViewModel#1.1.increment().count = 42
+CounterViewModel#1.1.increment().items = []
+CounterViewModel#1.1.increment().filter = case:all
+CounterViewModel#1.1.increment().message = nil
+CounterViewModel#1.1.increment().visible = []
+CounterViewModel#1.2.add(title:).count = 42
+CounterViewModel#1.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#1.2.add(title:).filter = case:all
+CounterViewModel#1.2.add(title:).message = nil
+CounterViewModel#1.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#1.3.toggle(index:).count = 42
+CounterViewModel#1.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#1.3.toggle(index:).filter = case:all
+CounterViewModel#1.3.toggle(index:).message = nil
+CounterViewModel#1.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#1.4.reset().count = 0
+CounterViewModel#1.4.reset().items = []
+CounterViewModel#1.4.reset().filter = case:all
+CounterViewModel#1.4.reset().message = nil
+CounterViewModel#1.4.reset().visible = []
+@12 CounterViewModel#2
+CounterViewModel#2.0.init.count = 0
+CounterViewModel#2.0.init.items = []
+CounterViewModel#2.0.init.filter = case:all
+CounterViewModel#2.0.init.message = nil
+CounterViewModel#2.0.init.visible = []
+CounterViewModel#2.1.increment().count = 0
+CounterViewModel#2.1.increment().items = []
+CounterViewModel#2.1.increment().filter = case:all
+CounterViewModel#2.1.increment().message = nil
+CounterViewModel#2.1.increment().visible = []
+CounterViewModel#2.2.add(title:).count = 0
+CounterViewModel#2.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#2.2.add(title:).filter = case:all
+CounterViewModel#2.2.add(title:).message = nil
+CounterViewModel#2.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#2.3.toggle(index:).count = 0
+CounterViewModel#2.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#2.3.toggle(index:).filter = case:all
+CounterViewModel#2.3.toggle(index:).message = nil
+CounterViewModel#2.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#2.4.reset().count = 0
+CounterViewModel#2.4.reset().items = []
+CounterViewModel#2.4.reset().filter = case:all
+CounterViewModel#2.4.reset().message = nil
+CounterViewModel#2.4.reset().visible = []
+@13 CounterViewModel#3
+CounterViewModel#3.0.init.count = 0
+CounterViewModel#3.0.init.items = []
+CounterViewModel#3.0.init.filter = case:all
+CounterViewModel#3.0.init.message = nil
+CounterViewModel#3.0.init.visible = []
+CounterViewModel#3.1.increment().count = -7
+CounterViewModel#3.1.increment().items = []
+CounterViewModel#3.1.increment().filter = case:all
+CounterViewModel#3.1.increment().message = nil
+CounterViewModel#3.1.increment().visible = []
+CounterViewModel#3.2.add(title:).count = -7
+CounterViewModel#3.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#3.2.add(title:).filter = case:all
+CounterViewModel#3.2.add(title:).message = nil
+CounterViewModel#3.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#3.3.toggle(index:).count = -7
+CounterViewModel#3.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#3.3.toggle(index:).filter = case:all
+CounterViewModel#3.3.toggle(index:).message = nil
+CounterViewModel#3.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#3.4.reset().count = 0
+CounterViewModel#3.4.reset().items = []
+CounterViewModel#3.4.reset().filter = case:all
+CounterViewModel#3.4.reset().message = nil
+CounterViewModel#3.4.reset().visible = []
+@14 CounterViewModel#4
+CounterViewModel#4.0.init.count = 0
+CounterViewModel#4.0.init.items = []
+CounterViewModel#4.0.init.filter = case:all
+CounterViewModel#4.0.init.message = nil
+CounterViewModel#4.0.init.visible = []
+CounterViewModel#4.1.increment().count = 2147483647
+CounterViewModel#4.1.increment().items = []
+CounterViewModel#4.1.increment().filter = case:all
+CounterViewModel#4.1.increment().message = nil
+CounterViewModel#4.1.increment().visible = []
+CounterViewModel#4.2.add(title:).count = 2147483647
+CounterViewModel#4.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#4.2.add(title:).filter = case:all
+CounterViewModel#4.2.add(title:).message = nil
+CounterViewModel#4.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#4.3.toggle(index:).count = 2147483647
+CounterViewModel#4.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#4.3.toggle(index:).filter = case:all
+CounterViewModel#4.3.toggle(index:).message = nil
+CounterViewModel#4.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#4.4.reset().count = 0
+CounterViewModel#4.4.reset().items = []
+CounterViewModel#4.4.reset().filter = case:all
+CounterViewModel#4.4.reset().message = nil
+CounterViewModel#4.4.reset().visible = []
+@15 CounterViewModel#5
+CounterViewModel#5.0.init.count = 0
+CounterViewModel#5.0.init.items = []
+CounterViewModel#5.0.init.filter = case:all
+CounterViewModel#5.0.init.message = nil
+CounterViewModel#5.0.init.visible = []
+CounterViewModel#5.1.increment().count = 1
+CounterViewModel#5.1.increment().items = []
+CounterViewModel#5.1.increment().filter = case:all
+CounterViewModel#5.1.increment().message = nil
+CounterViewModel#5.1.increment().visible = []
+CounterViewModel#5.2.add(title:).count = 1
+CounterViewModel#5.2.add(title:).items = []
+CounterViewModel#5.2.add(title:).filter = case:all
+CounterViewModel#5.2.add(title:).message = "empty"
+CounterViewModel#5.2.add(title:).visible = []
+@16 CounterViewModel#6
+CounterViewModel#6.0.init.count = 0
+CounterViewModel#6.0.init.items = []
+CounterViewModel#6.0.init.filter = case:all
+CounterViewModel#6.0.init.message = nil
+CounterViewModel#6.0.init.visible = []
+CounterViewModel#6.1.increment().count = 1
+CounterViewModel#6.1.increment().items = []
+CounterViewModel#6.1.increment().filter = case:all
+CounterViewModel#6.1.increment().message = nil
+CounterViewModel#6.1.increment().visible = []
+CounterViewModel#6.2.add(title:).count = 1
+CounterViewModel#6.2.add(title:).items = [{done=false, title="https://example.com/a/b/"}]
+CounterViewModel#6.2.add(title:).filter = case:all
+CounterViewModel#6.2.add(title:).message = nil
+CounterViewModel#6.2.add(title:).visible = [{done=false, title="https://example.com/a/b/"}]
+@17 CounterViewModel#7
+CounterViewModel#7.0.init.count = 0
+CounterViewModel#7.0.init.items = []
+CounterViewModel#7.0.init.filter = case:all
+CounterViewModel#7.0.init.message = nil
+CounterViewModel#7.0.init.visible = []
+CounterViewModel#7.1.increment().count = 1
+CounterViewModel#7.1.increment().items = []
+CounterViewModel#7.1.increment().filter = case:all
+CounterViewModel#7.1.increment().message = nil
+CounterViewModel#7.1.increment().visible = []
+CounterViewModel#7.2.add(title:).count = 1
+CounterViewModel#7.2.add(title:).items = [{done=false, title="padded text"}]
+CounterViewModel#7.2.add(title:).filter = case:all
+CounterViewModel#7.2.add(title:).message = nil
+CounterViewModel#7.2.add(title:).visible = [{done=false, title="padded text"}]
+@18 CounterViewModel#8
+CounterViewModel#8.0.init.count = 0
+CounterViewModel#8.0.init.items = []
+CounterViewModel#8.0.init.filter = case:all
+CounterViewModel#8.0.init.message = nil
+CounterViewModel#8.0.init.visible = []
+CounterViewModel#8.1.increment().count = 1
+CounterViewModel#8.1.increment().items = []
+CounterViewModel#8.1.increment().filter = case:all
+CounterViewModel#8.1.increment().message = nil
+CounterViewModel#8.1.increment().visible = []
+CounterViewModel#8.2.add(title:).count = 1
+CounterViewModel#8.2.add(title:).items = [{done=false, title="\u{DC}n\u{EF}c\u{F6}d\u{E9}"}]
+CounterViewModel#8.2.add(title:).filter = case:all
+CounterViewModel#8.2.add(title:).message = nil
+CounterViewModel#8.2.add(title:).visible = [{done=false, title="\u{DC}n\u{EF}c\u{F6}d\u{E9}"}]
+@19 CounterViewModel#9
+CounterViewModel#9.0.init.count = 0
+CounterViewModel#9.0.init.items = []
+CounterViewModel#9.0.init.filter = case:all
+CounterViewModel#9.0.init.message = nil
+CounterViewModel#9.0.init.visible = []
+CounterViewModel#9.1.increment().count = 1
+CounterViewModel#9.1.increment().items = []
+CounterViewModel#9.1.increment().filter = case:all
+CounterViewModel#9.1.increment().message = nil
+CounterViewModel#9.1.increment().visible = []
+CounterViewModel#9.2.add(title:).count = 1
+CounterViewModel#9.2.add(title:).items = [{done=false, title="\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"}]
+CounterViewModel#9.2.add(title:).filter = case:all
+CounterViewModel#9.2.add(title:).message = nil
+CounterViewModel#9.2.add(title:).visible = [{done=false, title="\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"}]
+@20 CounterViewModel#10
+CounterViewModel#10.0.init.count = 0
+CounterViewModel#10.0.init.items = []
+CounterViewModel#10.0.init.filter = case:all
+CounterViewModel#10.0.init.message = nil
+CounterViewModel#10.0.init.visible = []
+CounterViewModel#10.1.increment().count = 1
+CounterViewModel#10.1.increment().items = []
+CounterViewModel#10.1.increment().filter = case:all
+CounterViewModel#10.1.increment().message = nil
+CounterViewModel#10.1.increment().visible = []
+CounterViewModel#10.2.add(title:).count = 1
+CounterViewModel#10.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#10.2.add(title:).filter = case:all
+CounterViewModel#10.2.add(title:).message = nil
+CounterViewModel#10.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#10.3.toggle(index:).count = 1
+CounterViewModel#10.3.toggle(index:).items = [{done=true, title="Hello"}]
+CounterViewModel#10.3.toggle(index:).filter = case:all
+CounterViewModel#10.3.toggle(index:).message = nil
+CounterViewModel#10.3.toggle(index:).visible = [{done=true, title="Hello"}]
+@21 CounterViewModel#11
+CounterViewModel#11.0.init.count = 0
+CounterViewModel#11.0.init.items = []
+CounterViewModel#11.0.init.filter = case:all
+CounterViewModel#11.0.init.message = nil
+CounterViewModel#11.0.init.visible = []
+CounterViewModel#11.1.increment().count = 1
+CounterViewModel#11.1.increment().items = []
+CounterViewModel#11.1.increment().filter = case:all
+CounterViewModel#11.1.increment().message = nil
+CounterViewModel#11.1.increment().visible = []
+CounterViewModel#11.2.add(title:).count = 1
+CounterViewModel#11.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#11.2.add(title:).filter = case:all
+CounterViewModel#11.2.add(title:).message = nil
+CounterViewModel#11.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#11.3.toggle(index:).count = 1
+CounterViewModel#11.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#11.3.toggle(index:).filter = case:all
+CounterViewModel#11.3.toggle(index:).message = nil
+CounterViewModel#11.3.toggle(index:).visible = [{done=false, title="Hello"}]
+@22 CounterViewModel#12
+CounterViewModel#12.0.init.count = 0
+CounterViewModel#12.0.init.items = []
+CounterViewModel#12.0.init.filter = case:all
+CounterViewModel#12.0.init.message = nil
+CounterViewModel#12.0.init.visible = []
+CounterViewModel#12.1.increment().count = 1
+CounterViewModel#12.1.increment().items = []
+CounterViewModel#12.1.increment().filter = case:all
+CounterViewModel#12.1.increment().message = nil
+CounterViewModel#12.1.increment().visible = []
+CounterViewModel#12.2.add(title:).count = 1
+CounterViewModel#12.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#12.2.add(title:).filter = case:all
+CounterViewModel#12.2.add(title:).message = nil
+CounterViewModel#12.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#12.3.toggle(index:).count = 1
+CounterViewModel#12.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#12.3.toggle(index:).filter = case:all
+CounterViewModel#12.3.toggle(index:).message = nil
+CounterViewModel#12.3.toggle(index:).visible = [{done=false, title="Hello"}]
+@23 CounterViewModel#13
+CounterViewModel#13.0.init.count = 0
+CounterViewModel#13.0.init.items = []
+CounterViewModel#13.0.init.filter = case:all
+CounterViewModel#13.0.init.message = nil
+CounterViewModel#13.0.init.visible = []
+CounterViewModel#13.1.increment().count = 1
+CounterViewModel#13.1.increment().items = []
+CounterViewModel#13.1.increment().filter = case:all
+CounterViewModel#13.1.increment().message = nil
+CounterViewModel#13.1.increment().visible = []
+CounterViewModel#13.2.add(title:).count = 1
+CounterViewModel#13.2.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#13.2.add(title:).filter = case:all
+CounterViewModel#13.2.add(title:).message = nil
+CounterViewModel#13.2.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#13.3.toggle(index:).count = 1
+CounterViewModel#13.3.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#13.3.toggle(index:).filter = case:all
+CounterViewModel#13.3.toggle(index:).message = nil
+CounterViewModel#13.3.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#13.4.reset().count = 0
+CounterViewModel#13.4.reset().items = []
+CounterViewModel#13.4.reset().filter = case:all
+CounterViewModel#13.4.reset().message = nil
+CounterViewModel#13.4.reset().visible = []
+CounterViewModel#13.5.increment().count = 1
+CounterViewModel#13.5.increment().items = []
+CounterViewModel#13.5.increment().filter = case:all
+CounterViewModel#13.5.increment().message = nil
+CounterViewModel#13.5.increment().visible = []
+CounterViewModel#13.6.add(title:).count = 1
+CounterViewModel#13.6.add(title:).items = [{done=false, title="Hello"}]
+CounterViewModel#13.6.add(title:).filter = case:all
+CounterViewModel#13.6.add(title:).message = nil
+CounterViewModel#13.6.add(title:).visible = [{done=false, title="Hello"}]
+CounterViewModel#13.7.toggle(index:).count = 1
+CounterViewModel#13.7.toggle(index:).items = [{done=false, title="Hello"}]
+CounterViewModel#13.7.toggle(index:).filter = case:all
+CounterViewModel#13.7.toggle(index:).message = nil
+CounterViewModel#13.7.toggle(index:).visible = [{done=false, title="Hello"}]
+CounterViewModel#13.8.reset().count = 0
+CounterViewModel#13.8.reset().items = []
+CounterViewModel#13.8.reset().filter = case:all
+CounterViewModel#13.8.reset().message = nil
+CounterViewModel#13.8.reset().visible = []
+@end
