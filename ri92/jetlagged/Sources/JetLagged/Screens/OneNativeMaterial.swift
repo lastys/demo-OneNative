@@ -145,9 +145,6 @@ struct MaterialShapes {
     let extraLarge = RoundedRectangle(cornerRadius: 28)
 }
 
-/// Compose's `RoundedCornerShape(radius)`.
-func RoundedCornerShape(_ radius: CGFloat) -> RoundedRectangle { RoundedRectangle(cornerRadius: radius) }
-
 /// Compose's `CircleShape`.
 let CircleShape = Circle()
 

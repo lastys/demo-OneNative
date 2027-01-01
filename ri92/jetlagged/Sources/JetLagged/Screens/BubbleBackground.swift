@@ -1,6 +1,6 @@
 import Foundation
 
-struct BackgroundBubbleData {
+struct BackgroundBubbleData: Hashable {
     var startPosition: Offset = Offset.Zero
     var endPosition: Offset = Offset.Zero
     var durationMillis: Int64 = 2000
