@@ -1,0 +1,411 @@
+@0 Endpoint.url#0
+Endpoint.url#0.url = "https://api.example.com/posts?page=42"
+Endpoint.url#0.outcome = returned
+@1 Endpoint.url#1
+Endpoint.url#1.url = "https://api.example.com/posts?page=0"
+Endpoint.url#1.outcome = returned
+@2 Endpoint.url#2
+Endpoint.url#2.url = "https://api.example.com/posts?page=-7"
+Endpoint.url#2.outcome = returned
+@3 Endpoint.url#3
+Endpoint.url#3.url = "https://api.example.com/posts?page=2147483647"
+Endpoint.url#3.outcome = returned
+@4 Endpoint.url#4
+Endpoint.url#4.url = "https://api.example.com/posts/42"
+Endpoint.url#4.outcome = returned
+@5 Endpoint.url#5
+Endpoint.url#5.url = "https://api.example.com/posts/0"
+Endpoint.url#5.outcome = returned
+@6 Endpoint.url#6
+Endpoint.url#6.url = "https://api.example.com/posts/-7"
+Endpoint.url#6.outcome = returned
+@7 Endpoint.url#7
+Endpoint.url#7.url = "https://api.example.com/posts/2147483647"
+Endpoint.url#7.outcome = returned
+@8 Endpoint.url#8
+Endpoint.url#8.url = "https://api.example.com/search?q=Hello"
+Endpoint.url#8.outcome = returned
+@9 Endpoint.url#9
+Endpoint.url#9.url = "https://api.example.com/search?q="
+Endpoint.url#9.outcome = returned
+@10 Endpoint.url#10
+Endpoint.url#10.url = "https://api.example.com/search?q=https://example.com/a/b/"
+Endpoint.url#10.outcome = returned
+@11 Endpoint.url#11
+Endpoint.url#11.url = "https://api.example.com/search?q=%20%20padded%20text%20%20"
+Endpoint.url#11.outcome = returned
+@12 Endpoint.url#12
+Endpoint.url#12.url = "https://api.example.com/search?q=%C3%9Cn%C3%AFc%C3%B6d%C3%A9"
+Endpoint.url#12.outcome = returned
+@13 Endpoint.url#13
+Endpoint.url#13.url = "https://api.example.com/search?q=%F0%9F%91%8D%F0%9F%8F%BD%F0%9F%91%8D%F0%9F%8F%BD%F0%9F%91%8D%F0%9F%8F%BD"
+Endpoint.url#13.outcome = returned
+@14 Endpoint.url#14
+Endpoint.url#14.url = "https://api.example.com/posts/latest"
+Endpoint.url#14.outcome = returned
+@15 Endpoint.url#15
+Endpoint.url#15.url = "https://api.example.com/search?q=a%26b%3Dc%20d+e/f?g%23h"
+Endpoint.url#15.outcome = returned
+@16 CommentsClient.commentsRequest(postID:sort:)#0
+CommentsClient.commentsRequest(postID:sort:)#0.url = "Hello/posts/42/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#0.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#0.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#0.body = nil
+CommentsClient.commentsRequest(postID:sort:)#0.outcome = returned
+@17 CommentsClient.commentsRequest(postID:sort:)#1
+CommentsClient.commentsRequest(postID:sort:)#1.url = "Hello/posts/0/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#1.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#1.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#1.body = nil
+CommentsClient.commentsRequest(postID:sort:)#1.outcome = returned
+@18 CommentsClient.commentsRequest(postID:sort:)#2
+CommentsClient.commentsRequest(postID:sort:)#2.url = "Hello/posts/-7/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#2.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#2.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#2.body = nil
+CommentsClient.commentsRequest(postID:sort:)#2.outcome = returned
+@19 CommentsClient.commentsRequest(postID:sort:)#3
+CommentsClient.commentsRequest(postID:sort:)#3.url = "Hello/posts/2147483647/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#3.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#3.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#3.body = nil
+CommentsClient.commentsRequest(postID:sort:)#3.outcome = returned
+@20 CommentsClient.commentsRequest(postID:sort:)#4
+CommentsClient.commentsRequest(postID:sort:)#4.url = "Hello/posts/42/comments?sort=oldest"
+CommentsClient.commentsRequest(postID:sort:)#4.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#4.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#4.body = nil
+CommentsClient.commentsRequest(postID:sort:)#4.outcome = returned
+@21 CommentsClient.commentsRequest(postID:sort:)#5
+CommentsClient.commentsRequest(postID:sort:)#5.url = "/posts/42/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#5.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#5.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#5.body = nil
+CommentsClient.commentsRequest(postID:sort:)#5.outcome = returned
+@22 CommentsClient.commentsRequest(postID:sort:)#6
+CommentsClient.commentsRequest(postID:sort:)#6.url = "https://example.com/a/b//posts/42/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#6.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#6.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#6.body = nil
+CommentsClient.commentsRequest(postID:sort:)#6.outcome = returned
+@23 CommentsClient.commentsRequest(postID:sort:)#7
+CommentsClient.commentsRequest(postID:sort:)#7.outcome = threw
+CommentsClient.commentsRequest(postID:sort:)#7.!error = "NullPointerException: "
+@24 CommentsClient.commentsRequest(postID:sort:)#8
+CommentsClient.commentsRequest(postID:sort:)#8.url = "\u{DC}n\u{EF}c\u{F6}d\u{E9}/posts/42/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#8.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#8.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#8.body = nil
+CommentsClient.commentsRequest(postID:sort:)#8.outcome = returned
+@25 CommentsClient.commentsRequest(postID:sort:)#9
+CommentsClient.commentsRequest(postID:sort:)#9.url = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}/posts/42/comments?sort=newest"
+CommentsClient.commentsRequest(postID:sort:)#9.method = "GET"
+CommentsClient.commentsRequest(postID:sort:)#9.header accept = "application/json"
+CommentsClient.commentsRequest(postID:sort:)#9.body = nil
+CommentsClient.commentsRequest(postID:sort:)#9.outcome = returned
+@26 CommentsClient.commentsRequest(postID:sort:)#10
+CommentsClient.commentsRequest(postID:sort:)#10.outcome = threw
+CommentsClient.commentsRequest(postID:sort:)#10.!error = "NullPointerException: "
+@27 CommentsClient.deleteComment(id:)#0
+CommentsClient.deleteComment(id:)#0.requests = 0
+CommentsClient.deleteComment(id:)#0.outcome = threw
+CommentsClient.deleteComment(id:)#0.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for Hello/..."
+@28 CommentsClient.deleteComment(id:)#1
+CommentsClient.deleteComment(id:)#1.requests = 0
+CommentsClient.deleteComment(id:)#1.outcome = threw
+CommentsClient.deleteComment(id:)#1.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for Hello/..."
+@29 CommentsClient.deleteComment(id:)#2
+CommentsClient.deleteComment(id:)#2.requests = 0
+CommentsClient.deleteComment(id:)#2.outcome = threw
+CommentsClient.deleteComment(id:)#2.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for Hello/..."
+@30 CommentsClient.deleteComment(id:)#3
+CommentsClient.deleteComment(id:)#3.requests = 0
+CommentsClient.deleteComment(id:)#3.outcome = threw
+CommentsClient.deleteComment(id:)#3.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for Hello/..."
+@31 CommentsClient.deleteComment(id:)#4
+CommentsClient.deleteComment(id:)#4.requests = 0
+CommentsClient.deleteComment(id:)#4.outcome = threw
+CommentsClient.deleteComment(id:)#4.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for /comme..."
+@32 CommentsClient.deleteComment(id:)#5
+CommentsClient.deleteComment(id:)#5.requests = 1
+CommentsClient.deleteComment(id:)#5.request1.url = "https://example.com/a/b//comments/42"
+CommentsClient.deleteComment(id:)#5.request1.method = "DELETE"
+CommentsClient.deleteComment(id:)#5.request1.body = nil
+CommentsClient.deleteComment(id:)#5.outcome = returned
+@33 CommentsClient.deleteComment(id:)#6
+CommentsClient.deleteComment(id:)#6.requests = 0
+CommentsClient.deleteComment(id:)#6.outcome = threw
+CommentsClient.deleteComment(id:)#6.!error = "NullPointerException: "
+@34 CommentsClient.deleteComment(id:)#7
+CommentsClient.deleteComment(id:)#7.requests = 0
+CommentsClient.deleteComment(id:)#7.outcome = threw
+CommentsClient.deleteComment(id:)#7.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for \u{DC}n\u{EF}c\u{F6}d..."
+@35 CommentsClient.deleteComment(id:)#8
+CommentsClient.deleteComment(id:)#8.requests = 0
+CommentsClient.deleteComment(id:)#8.outcome = threw
+CommentsClient.deleteComment(id:)#8.!error = "IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for \u{1F44D}\u{1F3FD}\u{1F44D}..."
+@36 CommentsClient.deleteComment(id:)#9
+CommentsClient.deleteComment(id:)#9.requests = 0
+CommentsClient.deleteComment(id:)#9.outcome = threw
+CommentsClient.deleteComment(id:)#9.!error = "NullPointerException: "
+@37 CommentsClient.health()#0
+CommentsClient.health()#0.requests = 1
+CommentsClient.health()#0.request1.url = "https://api.example.com/health"
+CommentsClient.health()#0.request1.method = "GET"
+CommentsClient.health()#0.request1.body = nil
+CommentsClient.health()#0.outcome = returned
+@38 avatarURL(user:size:)#0
+avatarURL(user:size:)#0.url = "https://img.example.com/Hello?s=42"
+avatarURL(user:size:)#0.outcome = returned
+@39 avatarURL(user:size:)#1
+avatarURL(user:size:)#1.url = "https://img.example.com/?s=42"
+avatarURL(user:size:)#1.outcome = returned
+@40 avatarURL(user:size:)#2
+avatarURL(user:size:)#2.url = "https://img.example.com/https://example.com/a/b/?s=42"
+avatarURL(user:size:)#2.outcome = returned
+@41 avatarURL(user:size:)#3
+avatarURL(user:size:)#3.url = nil
+avatarURL(user:size:)#3.outcome = returned
+@42 avatarURL(user:size:)#4
+avatarURL(user:size:)#4.url = "https://img.example.com/\u{DC}n\u{EF}c\u{F6}d\u{E9}?s=42"
+avatarURL(user:size:)#4.outcome = returned
+@43 avatarURL(user:size:)#5
+avatarURL(user:size:)#5.url = "https://img.example.com/\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}?s=42"
+avatarURL(user:size:)#5.outcome = returned
+@44 avatarURL(user:size:)#6
+avatarURL(user:size:)#6.url = nil
+avatarURL(user:size:)#6.outcome = returned
+@45 avatarURL(user:size:)#7
+avatarURL(user:size:)#7.url = "https://img.example.com/Hello?s=0"
+avatarURL(user:size:)#7.outcome = returned
+@46 avatarURL(user:size:)#8
+avatarURL(user:size:)#8.url = "https://img.example.com/Hello?s=-7"
+avatarURL(user:size:)#8.outcome = returned
+@47 avatarURL(user:size:)#9
+avatarURL(user:size:)#9.url = "https://img.example.com/Hello?s=2147483647"
+avatarURL(user:size:)#9.outcome = returned
+@48 PostsAPI.posts(page:)#0
+PostsAPI.posts(page:)#0.requests = 1
+PostsAPI.posts(page:)#0.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#0.request1.method = "GET"
+PostsAPI.posts(page:)#0.request1.header authorization = "Bearer Hello"
+PostsAPI.posts(page:)#0.request1.body = nil
+PostsAPI.posts(page:)#0.outcome = threw
+PostsAPI.posts(page:)#0.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@49 PostsAPI.posts(page:)#1
+PostsAPI.posts(page:)#1.requests = 1
+PostsAPI.posts(page:)#1.request1.url = "https://api.example.com/posts?page=0"
+PostsAPI.posts(page:)#1.request1.method = "GET"
+PostsAPI.posts(page:)#1.request1.header authorization = "Bearer Hello"
+PostsAPI.posts(page:)#1.request1.body = nil
+PostsAPI.posts(page:)#1.outcome = threw
+PostsAPI.posts(page:)#1.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@50 PostsAPI.posts(page:)#2
+PostsAPI.posts(page:)#2.requests = 1
+PostsAPI.posts(page:)#2.request1.url = "https://api.example.com/posts?page=-7"
+PostsAPI.posts(page:)#2.request1.method = "GET"
+PostsAPI.posts(page:)#2.request1.header authorization = "Bearer Hello"
+PostsAPI.posts(page:)#2.request1.body = nil
+PostsAPI.posts(page:)#2.outcome = threw
+PostsAPI.posts(page:)#2.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@51 PostsAPI.posts(page:)#3
+PostsAPI.posts(page:)#3.requests = 1
+PostsAPI.posts(page:)#3.request1.url = "https://api.example.com/posts?page=2147483647"
+PostsAPI.posts(page:)#3.request1.method = "GET"
+PostsAPI.posts(page:)#3.request1.header authorization = "Bearer Hello"
+PostsAPI.posts(page:)#3.request1.body = nil
+PostsAPI.posts(page:)#3.outcome = threw
+PostsAPI.posts(page:)#3.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@52 PostsAPI.posts(page:)#4
+PostsAPI.posts(page:)#4.requests = 1
+PostsAPI.posts(page:)#4.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#4.request1.method = "GET"
+PostsAPI.posts(page:)#4.request1.header authorization = "Bearer "
+PostsAPI.posts(page:)#4.request1.body = nil
+PostsAPI.posts(page:)#4.outcome = threw
+PostsAPI.posts(page:)#4.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@53 PostsAPI.posts(page:)#5
+PostsAPI.posts(page:)#5.requests = 1
+PostsAPI.posts(page:)#5.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#5.request1.method = "GET"
+PostsAPI.posts(page:)#5.request1.header authorization = "Bearer https://example.com/a/b/"
+PostsAPI.posts(page:)#5.request1.body = nil
+PostsAPI.posts(page:)#5.outcome = threw
+PostsAPI.posts(page:)#5.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@54 PostsAPI.posts(page:)#6
+PostsAPI.posts(page:)#6.requests = 1
+PostsAPI.posts(page:)#6.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#6.request1.method = "GET"
+PostsAPI.posts(page:)#6.request1.header authorization = "Bearer   padded text  "
+PostsAPI.posts(page:)#6.request1.body = nil
+PostsAPI.posts(page:)#6.outcome = threw
+PostsAPI.posts(page:)#6.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@55 PostsAPI.posts(page:)#7
+PostsAPI.posts(page:)#7.requests = 0
+PostsAPI.posts(page:)#7.outcome = threw
+PostsAPI.posts(page:)#7.!error = "IllegalArgumentException: Unexpected char 0xdc at 7 in Authorization value"
+@56 PostsAPI.posts(page:)#8
+PostsAPI.posts(page:)#8.requests = 0
+PostsAPI.posts(page:)#8.outcome = threw
+PostsAPI.posts(page:)#8.!error = "IllegalArgumentException: Unexpected char 0xd83d at 7 in Authorization value"
+@57 PostsAPI.posts(page:)#9
+PostsAPI.posts(page:)#9.requests = 1
+PostsAPI.posts(page:)#9.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#9.request1.method = "GET"
+PostsAPI.posts(page:)#9.request1.header authorization = "Bearer a&b=c d+e/f?g#h"
+PostsAPI.posts(page:)#9.request1.body = nil
+PostsAPI.posts(page:)#9.outcome = threw
+PostsAPI.posts(page:)#9.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
+@58 PostsAPI.create(title:body:)#0
+PostsAPI.create(title:body:)#0.requests = 1
+PostsAPI.create(title:body:)#0.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#0.request1.method = "POST"
+PostsAPI.create(title:body:)#0.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#0.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#0.outcome = threw
+PostsAPI.create(title:body:)#0.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@59 PostsAPI.create(title:body:)#1
+PostsAPI.create(title:body:)#1.requests = 1
+PostsAPI.create(title:body:)#1.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#1.request1.method = "POST"
+PostsAPI.create(title:body:)#1.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#1.request1.body = "{\"body\":\"Hello\",\"title\":\"\"}"
+PostsAPI.create(title:body:)#1.outcome = threw
+PostsAPI.create(title:body:)#1.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@60 PostsAPI.create(title:body:)#2
+PostsAPI.create(title:body:)#2.requests = 1
+PostsAPI.create(title:body:)#2.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#2.request1.method = "POST"
+PostsAPI.create(title:body:)#2.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#2.request1.body = "{\"body\":\"Hello\",\"title\":\"https://example.com/a/b/\"}"
+PostsAPI.create(title:body:)#2.outcome = threw
+PostsAPI.create(title:body:)#2.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@61 PostsAPI.create(title:body:)#3
+PostsAPI.create(title:body:)#3.requests = 1
+PostsAPI.create(title:body:)#3.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#3.request1.method = "POST"
+PostsAPI.create(title:body:)#3.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#3.request1.body = "{\"body\":\"Hello\",\"title\":\"  padded text  \"}"
+PostsAPI.create(title:body:)#3.outcome = threw
+PostsAPI.create(title:body:)#3.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@62 PostsAPI.create(title:body:)#4
+PostsAPI.create(title:body:)#4.requests = 1
+PostsAPI.create(title:body:)#4.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#4.request1.method = "POST"
+PostsAPI.create(title:body:)#4.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#4.request1.body = "{\"body\":\"Hello\",\"title\":\"\u{DC}n\u{EF}c\u{F6}d\u{E9}\"}"
+PostsAPI.create(title:body:)#4.outcome = threw
+PostsAPI.create(title:body:)#4.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@63 PostsAPI.create(title:body:)#5
+PostsAPI.create(title:body:)#5.requests = 1
+PostsAPI.create(title:body:)#5.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#5.request1.method = "POST"
+PostsAPI.create(title:body:)#5.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#5.request1.body = "{\"body\":\"Hello\",\"title\":\"\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\"}"
+PostsAPI.create(title:body:)#5.outcome = threw
+PostsAPI.create(title:body:)#5.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@64 PostsAPI.create(title:body:)#6
+PostsAPI.create(title:body:)#6.requests = 1
+PostsAPI.create(title:body:)#6.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#6.request1.method = "POST"
+PostsAPI.create(title:body:)#6.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#6.request1.body = "{\"body\":\"Hello\",\"title\":\"a&b=c d+e/f?g#h\"}"
+PostsAPI.create(title:body:)#6.outcome = threw
+PostsAPI.create(title:body:)#6.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@65 PostsAPI.create(title:body:)#7
+PostsAPI.create(title:body:)#7.requests = 1
+PostsAPI.create(title:body:)#7.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#7.request1.method = "POST"
+PostsAPI.create(title:body:)#7.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#7.request1.body = "{\"body\":\"\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#7.outcome = threw
+PostsAPI.create(title:body:)#7.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@66 PostsAPI.create(title:body:)#8
+PostsAPI.create(title:body:)#8.requests = 1
+PostsAPI.create(title:body:)#8.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#8.request1.method = "POST"
+PostsAPI.create(title:body:)#8.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#8.request1.body = "{\"body\":\"https://example.com/a/b/\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#8.outcome = threw
+PostsAPI.create(title:body:)#8.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@67 PostsAPI.create(title:body:)#9
+PostsAPI.create(title:body:)#9.requests = 1
+PostsAPI.create(title:body:)#9.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#9.request1.method = "POST"
+PostsAPI.create(title:body:)#9.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#9.request1.body = "{\"body\":\"  padded text  \",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#9.outcome = threw
+PostsAPI.create(title:body:)#9.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@68 PostsAPI.create(title:body:)#10
+PostsAPI.create(title:body:)#10.requests = 1
+PostsAPI.create(title:body:)#10.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#10.request1.method = "POST"
+PostsAPI.create(title:body:)#10.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#10.request1.body = "{\"body\":\"\u{DC}n\u{EF}c\u{F6}d\u{E9}\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#10.outcome = threw
+PostsAPI.create(title:body:)#10.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@69 PostsAPI.create(title:body:)#11
+PostsAPI.create(title:body:)#11.requests = 1
+PostsAPI.create(title:body:)#11.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#11.request1.method = "POST"
+PostsAPI.create(title:body:)#11.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#11.request1.body = "{\"body\":\"\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#11.outcome = threw
+PostsAPI.create(title:body:)#11.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@70 PostsAPI.create(title:body:)#12
+PostsAPI.create(title:body:)#12.requests = 1
+PostsAPI.create(title:body:)#12.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#12.request1.method = "POST"
+PostsAPI.create(title:body:)#12.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#12.request1.body = "{\"body\":\"a&b=c d+e/f?g#h\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#12.outcome = threw
+PostsAPI.create(title:body:)#12.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@71 PostsAPI.create(title:body:)#13
+PostsAPI.create(title:body:)#13.requests = 1
+PostsAPI.create(title:body:)#13.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#13.request1.method = "POST"
+PostsAPI.create(title:body:)#13.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#13.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#13.outcome = threw
+PostsAPI.create(title:body:)#13.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@72 PostsAPI.create(title:body:)#14
+PostsAPI.create(title:body:)#14.requests = 1
+PostsAPI.create(title:body:)#14.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#14.request1.method = "POST"
+PostsAPI.create(title:body:)#14.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#14.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#14.outcome = threw
+PostsAPI.create(title:body:)#14.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@73 PostsAPI.create(title:body:)#15
+PostsAPI.create(title:body:)#15.requests = 1
+PostsAPI.create(title:body:)#15.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#15.request1.method = "POST"
+PostsAPI.create(title:body:)#15.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#15.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#15.outcome = threw
+PostsAPI.create(title:body:)#15.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@74 PostsAPI.create(title:body:)#16
+PostsAPI.create(title:body:)#16.requests = 1
+PostsAPI.create(title:body:)#16.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#16.request1.method = "POST"
+PostsAPI.create(title:body:)#16.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#16.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#16.outcome = threw
+PostsAPI.create(title:body:)#16.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@75 PostsAPI.create(title:body:)#17
+PostsAPI.create(title:body:)#17.requests = 1
+PostsAPI.create(title:body:)#17.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#17.request1.method = "POST"
+PostsAPI.create(title:body:)#17.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#17.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#17.outcome = threw
+PostsAPI.create(title:body:)#17.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@76 PostsAPI.create(title:body:)#18
+PostsAPI.create(title:body:)#18.requests = 1
+PostsAPI.create(title:body:)#18.request1.url = "https://api.example.com/posts"
+PostsAPI.create(title:body:)#18.request1.method = "POST"
+PostsAPI.create(title:body:)#18.request1.header content-type = "application/json"
+PostsAPI.create(title:body:)#18.request1.body = "{\"body\":\"Hello\",\"title\":\"Hello\"}"
+PostsAPI.create(title:body:)#18.outcome = threw
+PostsAPI.create(title:body:)#18.!error = "MissingFieldException: Fields [id, title, body] are required for type with serial name 'com.onenative.posts.screens.Post', but they were missing"
+@end
