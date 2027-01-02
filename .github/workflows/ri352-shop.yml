@@ -1,0 +1,24 @@
+name: ri-352 shop build
+
+# A small app whose tapped notifications open a screen, as OneNative converts it: its project takes androidx.core 1.15.0 with compileSdk 34. Does Gradle build that?
+on:
+  push:
+    branches: [ri-352]
+    paths: ['ri352-shop/**', '.github/workflows/ri352-shop.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check the dependencies' compileSdk, then build
+        run: |
+          cd ri352-shop/android; chmod +x gradlew
+          ./gradlew :app:checkDebugAarMetadata --no-daemon 2>&1 | tail -40; a=${PIPESTATUS[0]}
+          ./gradlew :app:assembleDebug --no-daemon 2>&1 | tail -30; b=${PIPESTATUS[0]}
+          echo "checkDebugAarMetadata: $a, assembleDebug: $b"; exit $b
