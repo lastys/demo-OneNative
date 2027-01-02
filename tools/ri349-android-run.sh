@@ -16,9 +16,10 @@ if what=="all":
     print(" | ".join(at(n,"text") for n in nodes if at(n,"text") and at(n,"package")=="com.onenative.ri349")); sys.exit()
 e=[n for n in nodes if at(n,"class")=="android.widget.EditText"]
 if what=="state": print(" ".join("%d=%r%s"%(i+1,at(n,"text"),"*" if at(n,"focused")=="true" else "") for i,n in enumerate(e))); sys.exit()
-a,b,c,d=map(int,re.findall(r"\d+",at(e[int(sys.argv[2])-1],"bounds"))); print((a+c)//2,(b+d)//2)' "$@"; }
-start() { adb shell am force-stop $pkg; adb shell am start -W -n $pkg/.MainActivity >/dev/null; sleep 3; }
+a,b,c,d=map(int,re.findall(r"\d+",at(next(n for n in nodes if at(n,"text")=="FormViewController") if what=="row" else e[int(sys.argv[2])-1],"bounds"))); print((a+c)//2,(b+d)//2)' "$@"; }
+start() { adb shell am force-stop $pkg; adb shell am start -W -n $pkg/.MainActivity >/dev/null; sleep 3; adb shell input tap $(dump | edits row); sleep 2; }   # the app opens on its list of screens
 start
+[ "$(dump | edits state | grep -oE '(^| )[1-9]=' | wc -l)" = 5 ] || { echo "RESULT $label the form did not open: $(dump | edits all)"; exit 1; }
 echo "SHOWN $label $(dump | edits all)"
 adb exec-out screencap -p > "$label.png"
 python3 -c 'import PIL' 2>/dev/null || pip install -q pillow
@@ -34,7 +35,7 @@ for n in 1 2 3 4 5; do
     start
     adb shell input tap $(dump | edits center $n); sleep 1
     adb shell input text ab; adb shell input keyevent $key; sleep 1; adb shell input text cd; sleep 1
-    [ "$key" = 66 ] && echo "KEYBOARD $label field=$n $(adb shell dumpsys input_method | grep -m1 -oE 'inputType=0x[0-9a-f]+ imeOptions=0x[0-9a-f]+')"
+    [ "$key" = 66 ] && echo "KEYBOARD $label field=$n $(adb shell dumpsys input_method | grep -oE 'inputType=0x[0-9a-f]+ imeOptions=0x[0-9a-f]+' | sort -u | tr '\n' ' ')"
     echo "RESULT $label field=$n key=[$key] $(dump | edits state)"
   done
 done
