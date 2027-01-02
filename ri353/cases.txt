@@ -1,0 +1,162 @@
+https://example.com/a/b/?q=1#f
+Hello
+Hello/posts/42?sort=newest
+
+\u{20}
+\u{20}\u{20}padded text\u{20}\u{20}
+https://img.example.com/\u{20}\u{20}padded text\u{20}\u{20}?s=42
+https://img.example.com/\u{DC}n\u{EF}c\u{F6}d\u{E9}?s=42
+https://img.example.com/\u{1F44D}\u{1F3FD}?s=42
+https://img.example.com/a&b=c d+e/f?g#h?s=42
+\u{20}https://example.com
+https://example.com\u{20}
+https://example.com /a
+https://example.com/a\u{9}b
+https://example.com/a\u{A}b
+https://example.com/a\u{A}
+https://example.com/a\u{0}b
+https://example.com/a\u{7F}b
+https://example.com/a\u{A0}b
+https://example.com/"a"<b>\u{5C}c^d`e{f|g}
+https://example.com/?q="a"<b>\u{5C}c^d`e{f|g}
+https://example.com/#"a"<b>\u{5C}c^d`e{f|g}
+https://example.com/a[b]c
+https://example.com/?a[b]=c
+https://example.com/?a[]=c d
+https://example.com/#a[b]c
+https://example.com/a#b#c
+https://example.com/a#b#c d
+https://example.com/?a?b#c?d
+https://example.com/a%20b
+https://example.com/a%20b c
+https://example.com/?q=a%20b c&r=%C3%9C\u{DC}
+https://example.com/a%20b?q=c d
+https://example.com/a b?q=c%20d
+https://example.com/a%20b#c d%20e
+https://example.com/100%
+https://example.com/100%/b
+https://example.com/%zz
+https://example.com/%2
+https://example.com/%2?q=%41
+https://example.com/?q=100%
+https://example.com/?q=100% sure
+https://example.com/?q=50%25 of%
+https://example.com/%%20
+https://example.com/a!$&'()*+,;=:@/b-._~
+https://example.com/?a!$&'()*+,;=:@/?b-._~
+https://example.com:8080/a b
+https://example.com:/a b
+https://example.com:/a
+https://example.com:abc/a
+https://example.com:80 80/a
+https://example.com:99999999/a
+addressbook://example.com:abc/a
+https://user:pass@example.com/a b
+https://us er:pa ss@example.com/
+https://us@er:pass@example.com/
+https://user:pa:ss@example.com/
+https://user:pa:ss@example.com/a b
+https://\u{FC}ser@example.com/
+https://us%20er:p w@example.com/
+https://b\u{FC}cher.de/a
+https://B\u{DC}CHER.de/a
+https://b\u{FC}cher.example.com:8080/\u{FC}?\u{FC}#\u{FC}
+https://stra\u{DF}e.de/
+https://\u{3C2}\u{3AC}.gr/
+https://\u{4F8B}\u{3048}.\u{30C6}\u{30B9}\u{30C8}/\u{4F8B}
+https://\u{1F4A9}.la/
+https://user@b\u{FC}cher.de/
+https://ex ample.com/
+https://ex%20ample.com/
+https://ex%zzample.com/
+https://ex_ample.com/
+https://ex<ample.com/
+https://ex%41mple.com/
+https://b\u{FC}ch<er.de/
+https://b\u{FC}ch%20er.de/
+https://-b\u{FC}cher-.de/
+https://b\u{FC}cher..de/
+https://\u{3000}.de/
+https://\u{200D}a.de/
+https://a\u{AD}b.de/
+https://\u{17A2}\u{1784}\u{17D2}\u{1782}.com/\u{1780}\u{17B6} \u{179A}
+https://EXAMPLE.com/\u{DC}
+myapp://b\u{FC}cher/a b
+myapp://ex ample/a
+myapp:a b
+tel:+855 12 345 678
+tel://+855 12 345
+tel:\u{FF11}
+facetime://b\u{FC}cher
+mailto:a@b.com?subject=Hello World&body=\u{DC}
+sms:+1 555&body=hi there
+file:///a b/c.txt
+file:///\u{DC}
+data:text/plain,Hello World
+:a
+:
+://example.com
+1http://example.com
++a:b
+a b://example.com
+a b:c
+b\u{FC}:c
+b\u{FC}c/d:e
+h_t:b
+abc:
+abc:/
+abc://
+abc:///x y
+//example.com/a b
+//b\u{FC}cher.de/a
+/a b
+/a:b c
+a:b c
+a/b:c d
+a\u{FC}/b:c d
+a%3Ab c
+a b/c:d
+?q=a b
+#a b
+?
+#
+%
+%20
+a?b:c d
+example.com:80/a b
+example.com:8080
+[::1]:443
+[::1]:443 x
+http://[::1]/a b
+http://[::1]:80/
+http://[::1/a
+http://::1]/a
+http://[::1]x/a
+http://[fe80::1%en0]/
+http://[fe80::1%25en0]/
+http://[fe80::1%25en0]/a b
+http://[fe80::1%e n]/
+http://[fe80::1 2]/
+http://[a\u{FC}]/
+http://a[b/
+http://a]b/
+@a:b
+user@host:80/a b
+https://
+https:///a b
+https://?q=a b
+https://#a b
+https://@/a b
+https://:80/a b
+https://example.com?q=a b
+https://example.com#a b
+HTTPS://EXAMPLE.COM/a b
+https://example.com/a\u{301}
+https://example.com/\u{E1}
+https://example.com/../a b/./c
+https://example.com//a b
+https://example.com/\u{FFFD}
+https://example.com/\u{1F469}\u{200D}\u{1F4BB}
+https://example.com/\u{FEFF}a
+https://example.com/\u{202E}a
+https://example.com/a\u{D}\u{A}b
