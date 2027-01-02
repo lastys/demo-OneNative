@@ -1,0 +1,117 @@
+import SwiftUI
+import RxCocoa
+import RxRelay
+import RxSwift
+
+struct CryptoSettingControllerScreenView: View {
+    @State private var disposeBag = DisposeBag()
+    @StateObject private var viewModel: CryptoSettingViewModel
+    @State private var snackbar = SnackbarHostState()
+    @State private var keyTextFieldText = ""
+    // ONENATIVE-REVIEW (confidence: low): Local value `val keyTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `keyTextFieldFocus` are at least declared; replace its type and add the real logic manually.
+    var keyTextFieldFocus: Any?
+    @State private var copyButtonTap = PublishRelay<Void>()
+    @State private var doneButtonTap = PublishRelay<Void>()
+    @State private var keyTextFieldPlaceholder = "enterKey".localized
+    @State private var algorithmFeild = DropDownFieldState(["AES128", "AES192", "AES256"])
+    @State private var modeFeild = DropDownFieldState(["CBC", "ECB", "GCM"])
+    @State private var paddingField = DropDownFieldState(["pkcs7"])
+    var onBack: () -> ()
+    var navigate: (String) -> ()
+
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: CryptoSettingViewModel.Dependencies = CryptoSettingViewModel.Dependencies(settingFieldRelay: CryptoSettingRelay.shared.fields!, deviceKey: Driver.just(ServerManager.shared.currentServer!.key), serverAddress: Driver.just(ServerManager.shared.currentServer!.address))) {
+        self.onBack = onBack
+        self.navigate = navigate
+        self._viewModel = StateObject(wrappedValue: CryptoSettingViewModel.make(dependencies: dependencies))
+    }
+
+    var body: some View {
+        VStack {
+            ZStack(alignment: .bottom) {
+                ZStack {
+                    ScrollView(.vertical, showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text("algorithm".localized)
+                                    .foregroundColor(Color.accentColor)
+                                    .font(.system(size: 12))
+                                // declined (no iOS form): `DropDownField`
+                                // DropDownField(algorithmFeild)
+                                // .frame(maxWidth: .infinity)
+                                Text("mode".localized)
+                                    .foregroundColor(Color.accentColor)
+                                    .font(.system(size: 12))
+                                // declined (no iOS form): `DropDownField`
+                                // DropDownField(modeFeild)
+                                // .frame(maxWidth: .infinity)
+                                Text("Padding")
+                                    .foregroundColor(Color.accentColor)
+                                    .font(.system(size: 12))
+                                // declined (no iOS form): `DropDownField`
+                                // DropDownField(paddingField)
+                                // .frame(maxWidth: .infinity)
+                                Text("Key")
+                                    .foregroundColor(Color.accentColor)
+                                    .font(.system(size: 12))
+                                TextField(keyTextFieldPlaceholder, text: $keyTextFieldText)
+                                    .frame(maxWidth: .infinity)
+                                    /* declined (no iOS form): .focusRequester(keyTextFieldFocus) */
+                                Button(action: { copyButtonTap.accept(()) }) {
+                                    Text("copyExample".localized)
+                                }
+                                    .background(Brush.horizontalGradient([Color(red: 36.0 / 255, green: 51.0 / 255, blue: 236.0 / 255), Color(red: 70.0 / 255, green: 44.0 / 255, blue: 233.0 / 255)]), in: RoundedRectangle(cornerRadius: 8))
+                                    .buttonStyle(.borderedProminent)
+                                    .buttonBorderShape(.capsule)
+                            }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                        .padding(.horizontal, 0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    HStack(alignment: .center, spacing: 0) {
+                        HStack(alignment: .top, spacing: 0) {
+                            Text("encryptionSettings".localized)
+                        }
+                            .padding(.horizontal, 12)
+                        Spacer()
+                        Button(action: { doneButtonTap.accept(()) }) {
+                            Text("done".localized)
+                        }
+                    }
+                        .frame(height: 64)
+                        .padding(.horizontal, 4)
+                        .background(Color(.systemBackground).ignoresSafeArea(edges: .top))
+                }
+                SnackbarHost(hostState: snackbar)
+            }
+        }
+            .task {
+                let output = viewModel.transform(input: CryptoSettingViewModel.Input(algorithmChanged: algorithmFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), modeChanged: modeFeild.currentValueChanged.compactMap { $0 }.asDriver(onErrorDriveWith: .empty()), copyScript: copyButtonTap.map { _ in CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty()), done: doneButtonTap.map { _ in CryptoSettingFields(algorithm: algorithmFeild.currentValue!, mode: modeFeild.currentValue!, padding: paddingField.currentValue!, key: keyTextFieldText) }.asDriver(onErrorDriveWith: .empty())))
+        output.initial.drive(onNext: { `val` in
+            algorithmFeild.values = `val`.algorithmList.map { $0.rawValue }
+            modeFeild.values = `val`.modeList
+            paddingField.values = `val`.paddingList
+            run {
+                let fields = `val`.initialFields
+                if let fields = fields {
+                    algorithmFeild.currentValue = fields.algorithm
+                    modeFeild.currentValue = fields.mode
+                    paddingField.currentValue = fields.padding
+                    keyTextFieldText = fields.key ?? ""
+                }
+            }
+        }).disposed(by: disposeBag)
+        output.modeListChanged.drive(onNext: { modeFeild.accept($0) }).disposed(by: disposeBag)
+        output.paddingListChanged.drive(onNext: { paddingField.accept($0) }).disposed(by: disposeBag)
+        output.keyLengthChanged.drive(onNext: { keyLength in keyTextFieldPlaceholder = "enterKey".localized ?? "" }).disposed(by: disposeBag)
+        output.showSnackbar.drive(onNext: { text in HUDError(text) }).disposed(by: disposeBag)
+        output.done.drive(onNext: { onBack() }).disposed(by: disposeBag)
+        output.copy.drive(onNext: { text in
+            Clipboard.text = text
+            HUDSuccess("Copy".localized)
+        }).disposed(by: disposeBag)
+            }
+    }
+}

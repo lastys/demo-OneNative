@@ -1,0 +1,115 @@
+import SwiftUI
+import AudioToolbox
+import RxDataSources
+import RxRelay
+import RxSwift
+
+struct SoundsViewControllerScreenView: View {
+    @State private var disposeBag = DisposeBag()
+    @StateObject private var viewModel: SoundsViewModel
+    @State private var snackbar = SnackbarHostState()
+    @State private var closeButtonTap = PublishRelay<Void>()
+    @State private var tableViewSelected = PublishRelay<Any?>()
+    @State private var tableViewDeleted = PublishRelay<Any?>()
+    @State private var importSoundActionRelay = PublishRelay<URL>()
+    @State private var currentSoundID: SystemSoundID = 0
+    @State private var playingAudio: CFURL? = nil
+    @State private var tableViewSections: [SectionModel<Any?, Any?>] = []
+    var onBack: () -> ()
+    var navigate: (String) -> ()
+
+    init(onBack: @escaping () -> (), navigate: @escaping (String) -> (), dependencies: SoundsViewModel.Dependencies = SoundsViewModel.Dependencies(soundFileStorage: SoundFileStorage())) {
+        self.onBack = onBack
+        self.navigate = navigate
+        self._viewModel = StateObject(wrappedValue: SoundsViewModel.make(dependencies: dependencies))
+    }
+
+    var body: some View {
+        VStack {
+            ZStack(alignment: .bottom) {
+                ZStack {
+                    VStack(alignment: .leading, spacing: 0) {
+                        List {
+                            Group {
+                                ForEach(Array(tableViewSections.enumerated()), id: \.offset) { (sectionIndex, section) in
+                                    let header = section.model as? String
+                                    if let header, !header.isEmpty {
+                                        Text(header)
+                                            .padding(16)
+                                            .font(.subheadline)
+                                    }
+                                    ForEach(Array(section.items.enumerated()), id: \.offset) { (_, item) in
+                                        tableViewRow_SoundsViewControllerScreen(item: item, onDelete: { tableViewDeleted.accept($0) }, onSelect: { tableViewSelected.accept($0) })
+                                    }
+                                    if sectionIndex == 0 {
+                                        tableViewSectionFooter_SoundsViewControllerScreen(full: "uploadSoundNoticeFullText".localized, highlight: "uploadSoundNoticeHighlightText".localized, url: "https://convertio.co/mp3-caf/")
+                                    }
+                                }
+                            }
+                            .listRowInsets(EdgeInsets())
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                        }
+                        .listStyle(.plain)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    HStack(alignment: .center, spacing: 0) {
+                        HStack(alignment: .top, spacing: 0) {
+                            Text("notificationSound".localized)
+                        }
+                            .padding(.horizontal, 12)
+                        Spacer()
+                        Button(action: { closeButtonTap.accept(()) }) {
+                            Image(systemName: "checkmark")
+                        }
+                            .frame(width: 48, height: 48)
+                            .contentShape(Rectangle())
+                    }
+                        .frame(height: 64)
+                        .padding(.horizontal, 4)
+                        .background(Color(.systemBackground).ignoresSafeArea(edges: .top))
+                }
+                SnackbarHost(hostState: snackbar)
+            }
+        }
+            .task {
+                closeButtonTap.asDriver(onErrorDriveWith: .empty()).asObservable().subscribe(onNext: { _ in onBack() }).disposed(by: disposeBag)
+        let output = viewModel.transform(input: SoundsViewModel.Input(soundSelected: tableViewSelected.asObservable().compactMap { $0 as? SoundItem }.asDriver(onErrorDriveWith: .empty()), importSound: importSoundActionRelay.asDriver(onErrorDriveWith: .empty()), soundDeleted: tableViewDeleted.asObservable().compactMap { $0 as? SoundItem }.asDriver(onErrorDriveWith: .empty())))
+        output.audios.asObservable().subscribe(onNext: { tableViewSections = $0.map { section in SectionModel<Any?, Any?>(model: section.model, items: section.items.map { $0 as Any? }) } }).disposed(by: disposeBag)
+        output.copyNameAction.drive(onNext: { name in
+            Clipboard.text = name.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
+            Task { await snackbar.showSnackbar("Copy".localized) }
+        }).disposed(by: disposeBag)
+        output.playAction.drive(onNext: { url in
+            AudioServicesDisposeSystemSoundID(currentSoundID)
+            if (playingAudio == url) {
+                playingAudio = nil
+                currentSoundID = 0
+                return
+            }
+            playingAudio = url
+            var created: SystemSoundID = 0
+            AudioServicesCreateSystemSoundID(url as CFURL, &created)
+            currentSoundID = created
+            AudioServicesPlaySystemSoundWithCompletion(currentSoundID) {
+                if (playingAudio == url) {
+                    AudioServicesDisposeSystemSoundID(currentSoundID)
+                    playingAudio = nil
+                    currentSoundID = 0
+                }
+            }
+        }).disposed(by: disposeBag)
+        output.pickerFile.drive(onNext: {
+            Task {
+                // declined (no iOS form): `DocumentPicker.open`
+                // let pickedDocument = DocumentPicker.open(["audio/*"])
+                // declined (no iOS form): `android.n`
+                // if pickedDocument != nil { importSoundActionRelay.accept(android.net.Uri.parse(pickedDocument.uri)) }
+            }
+        }).disposed(by: disposeBag)
+            }
+    }
+}

@@ -1,0 +1,1009 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000A4 /* BarkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A3 /* BarkApp.swift */; };
+		0000000000000000000000A6 /* CryptoSettingControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A5 /* CryptoSettingControllerScreenView.swift */; };
+		0000000000000000000000A8 /* GlassViewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A7 /* GlassViewView.swift */; };
+		0000000000000000000000AA /* HomeDocumentsCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A9 /* HomeDocumentsCardView.swift */; };
+		0000000000000000000000AC /* HomeExampleCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AB /* HomeExampleCardView.swift */; };
+		0000000000000000000000AE /* HomeExampleSegmentedControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AD /* HomeExampleSegmentedControlView.swift */; };
+		0000000000000000000000B0 /* HomeFlatButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AF /* HomeFlatButtonView.swift */; };
+		0000000000000000000000B2 /* HomeGlassButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* HomeGlassButtonView.swift */; };
+		0000000000000000000000B4 /* HomePermissionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* HomePermissionCardView.swift */; };
+		0000000000000000000000B6 /* HomeSettingRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B5 /* HomeSettingRowView.swift */; };
+		0000000000000000000000B8 /* HomeSettingsCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B7 /* HomeSettingsCardView.swift */; };
+		0000000000000000000000BA /* HomeSplitButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B9 /* HomeSplitButtonView.swift */; };
+		0000000000000000000000BC /* HomeViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BB /* HomeViewControllerScreenView.swift */; };
+		0000000000000000000000BE /* MessageListViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BD /* MessageListViewControllerScreenView.swift */; };
+		0000000000000000000000C0 /* MessageSettingsViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BF /* MessageSettingsViewControllerScreenView.swift */; };
+		0000000000000000000000C2 /* NewServerViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C1 /* NewServerViewControllerScreenView.swift */; };
+		0000000000000000000000C4 /* PushQRCodeViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C3 /* PushQRCodeViewControllerScreenView.swift */; };
+		0000000000000000000000C6 /* SectionViewControlleriPadScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C5 /* SectionViewControlleriPadScreenView.swift */; };
+		0000000000000000000000C8 /* ServerListViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C7 /* ServerListViewControllerScreenView.swift */; };
+		0000000000000000000000CA /* SoundsViewControllerScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C9 /* SoundsViewControllerScreenView.swift */; };
+		0000000000000000000000CC /* BarkThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CB /* BarkThemeView.swift */; };
+		0000000000000000000000CE /* ArchiveSettingCellViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CD /* ArchiveSettingCellViewModel.swift */; };
+		0000000000000000000000D0 /* CryptoSettingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CF /* CryptoSettingViewModel.swift */; };
+		0000000000000000000000D2 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D1 /* HomeViewModel.swift */; };
+		0000000000000000000000D4 /* MessageListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D3 /* MessageListViewModel.swift */; };
+		0000000000000000000000D6 /* MessageSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D5 /* MessageSettingsViewModel.swift */; };
+		0000000000000000000000D8 /* MutableTextCellViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D7 /* MutableTextCellViewModel.swift */; };
+		0000000000000000000000DA /* NewServerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D9 /* NewServerViewModel.swift */; };
+		0000000000000000000000DC /* SectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DB /* SectionViewModel.swift */; };
+		0000000000000000000000DE /* ServerListTableViewCellViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DD /* ServerListTableViewCellViewModel.swift */; };
+		0000000000000000000000E0 /* ServerListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DF /* ServerListViewModel.swift */; };
+		0000000000000000000000E2 /* SoundCellViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E1 /* SoundCellViewModel.swift */; };
+		0000000000000000000000E4 /* SoundsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E3 /* SoundsViewModel.swift */; };
+		0000000000000000000000E6 /* ViewModelTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E5 /* ViewModelTypes.swift */; };
+		0000000000000000000000E8 /* Algorithm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* Algorithm.swift */; };
+		0000000000000000000000EA /* BarkNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E9 /* BarkNavigationController.swift */; };
+		0000000000000000000000EC /* BarkSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EB /* BarkSettings.swift */; };
+		0000000000000000000000EE /* BKColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000ED /* BKColor.swift */; };
+		0000000000000000000000F0 /* CryptoSettingViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EF /* CryptoSettingViewModelModels.swift */; };
+		0000000000000000000000F2 /* HomePermissionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F1 /* HomePermissionCard.swift */; };
+		0000000000000000000000F4 /* HomeViewControllerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F3 /* HomeViewControllerScreen.swift */; };
+		0000000000000000000000F6 /* HomeViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F5 /* HomeViewModelModels.swift */; };
+		0000000000000000000000F8 /* MarkdownParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F7 /* MarkdownParser.swift */; };
+		0000000000000000000000FA /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F9 /* Message.swift */; };
+		0000000000000000000000FC /* MessageDeleteTimeRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FB /* MessageDeleteTimeRange.swift */; };
+		0000000000000000000000FE /* MessageDeletionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FD /* MessageDeletionCoordinator.swift */; };
+		000000000000000000000100 /* MessageItemModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FF /* MessageItemModel.swift */; };
+		000000000000000000000102 /* MessageListViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000101 /* MessageListViewModelModels.swift */; };
+		000000000000000000000104 /* MessageSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000103 /* MessageSection.swift */; };
+		000000000000000000000106 /* MessageSettingsViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000105 /* MessageSettingsViewModelModels.swift */; };
+		000000000000000000000108 /* MJRefreshRx.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000107 /* MJRefreshRx.swift */; };
+		00000000000000000000010A /* NewServerViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000109 /* NewServerViewModelModels.swift */; };
+		00000000000000000000010C /* PushQRCodeViewControllerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010B /* PushQRCodeViewControllerScreen.swift */; };
+		00000000000000000000010E /* PushResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010D /* PushResponse.swift */; };
+		000000000000000000000110 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010F /* QRCodeGenerator.swift */; };
+		000000000000000000000112 /* SectionViewModeliPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000111 /* SectionViewModeliPad.swift */; };
+		000000000000000000000114 /* ServerListViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000113 /* ServerListViewModelModels.swift */; };
+		000000000000000000000116 /* ServerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000115 /* ServerManager.swift */; };
+		000000000000000000000118 /* SoundsViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000117 /* SoundsViewModelModels.swift */; };
+		00000000000000000000011A /* UINavigationItemExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000119 /* UINavigationItemExtension.swift */; };
+		00000000000000000000011C /* WatchSyncProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011B /* WatchSyncProtocol.swift */; };
+		00000000000000000000011E /* WidgetHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011D /* WidgetHistoryModels.swift */; };
+		000000000000000000000120 /* ArchiveSettingRelayClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011F /* ArchiveSettingRelayClasses.swift */; };
+		000000000000000000000122 /* BKColorClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000121 /* BKColorClasses.swift */; };
+		000000000000000000000124 /* MessageSettingsViewControllerScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000123 /* MessageSettingsViewControllerScreenClasses.swift */; };
+		000000000000000000000126 /* BarkApiClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000125 /* BarkApiClasses.swift */; };
+		000000000000000000000128 /* ClientClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000127 /* ClientClasses.swift */; };
+		00000000000000000000012A /* CodeHighlighterClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000129 /* CodeHighlighterClasses.swift */; };
+		00000000000000000000012C /* CryptoSettingRelayClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012B /* CryptoSettingRelayClasses.swift */; };
+		00000000000000000000012E /* MarkdownParserClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012D /* MarkdownParserClasses.swift */; };
+		000000000000000000000130 /* MessageClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000012F /* MessageClasses.swift */; };
+		000000000000000000000132 /* MessageImageCleanerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000131 /* MessageImageCleanerClasses.swift */; };
+		000000000000000000000134 /* MessageItemModelClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000133 /* MessageItemModelClasses.swift */; };
+		000000000000000000000136 /* MessageSettingsViewModelClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000135 /* MessageSettingsViewModelClasses.swift */; };
+		000000000000000000000138 /* PushQRCodeViewControllerScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000137 /* PushQRCodeViewControllerScreenClasses.swift */; };
+		00000000000000000000013A /* ServerManagerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000139 /* ServerManagerClasses.swift */; };
+		00000000000000000000013C /* ServerListViewControllerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000013B /* ServerListViewControllerClasses.swift */; };
+		00000000000000000000013E /* SoundsViewModelClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000013D /* SoundsViewModelClasses.swift */; };
+		000000000000000000000140 /* HUDClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000013F /* HUDClasses.swift */; };
+		000000000000000000000142 /* CryptoSettingViewModelClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000141 /* CryptoSettingViewModelClasses.swift */; };
+		000000000000000000000144 /* SectionViewControlleriPadScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000143 /* SectionViewControlleriPadScreenClasses.swift */; };
+		000000000000000000000146 /* ServerListViewControllerScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000145 /* ServerListViewControllerScreenClasses.swift */; };
+		000000000000000000000148 /* SoundsViewControllerScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000147 /* SoundsViewControllerScreenClasses.swift */; };
+		00000000000000000000014A /* SharedDefinesClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000149 /* SharedDefinesClasses.swift */; };
+		00000000000000000000014C /* ErrorExtensionClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000014B /* ErrorExtensionClasses.swift */; };
+		00000000000000000000014E /* ArchiveSettingManagerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000014D /* ArchiveSettingManagerClasses.swift */; };
+		000000000000000000000150 /* BarkNavigationControllerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000014F /* BarkNavigationControllerClasses.swift */; };
+		000000000000000000000152 /* CryptoSettingManagerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000151 /* CryptoSettingManagerClasses.swift */; };
+		000000000000000000000154 /* DefinesClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000153 /* DefinesClasses.swift */; };
+		000000000000000000000156 /* BarkSettingsClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000155 /* BarkSettingsClasses.swift */; };
+		000000000000000000000158 /* BarkSFSafariViewControllerNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000157 /* BarkSFSafariViewControllerNotWritten.swift */; };
+		00000000000000000000015A /* BarkTabBarControllerNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000159 /* BarkTabBarControllerNotWritten.swift */; };
+		00000000000000000000015C /* BarkTargetTypeNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000015B /* BarkTargetTypeNotWritten.swift */; };
+		00000000000000000000015E /* BKDropDownCellNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000015D /* BKDropDownCellNotWritten.swift */; };
+		000000000000000000000160 /* GroupMuteSettingManagerNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000015F /* GroupMuteSettingManagerNotWritten.swift */; };
+		000000000000000000000162 /* OptionsProviderNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000161 /* OptionsProviderNotWritten.swift */; };
+		000000000000000000000164 /* ViewModelTypeNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000163 /* ViewModelTypeNotWritten.swift */; };
+		000000000000000000000166 /* CodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000165 /* CodeScanner.swift */; };
+		000000000000000000000168 /* OneNativeComposeState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000167 /* OneNativeComposeState.swift */; };
+		00000000000000000000016A /* OneNativeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000169 /* OneNativeTextField.swift */; };
+		00000000000000000000016C /* OneNativeMaterial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000016B /* OneNativeMaterial.swift */; };
+		00000000000000000000016E /* OneNativeRichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000016D /* OneNativeRichText.swift */; };
+		000000000000000000000170 /* KotlinExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000016F /* KotlinExtensions.swift */; };
+		000000000000000000000172 /* OneNativeKotlinValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000171 /* OneNativeKotlinValues.swift */; };
+		000000000000000000000174 /* OneNativeAutoLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000173 /* OneNativeAutoLayout.swift */; };
+		000000000000000000000176 /* OneNativeFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000175 /* OneNativeFonts.swift */; };
+		000000000000000000000178 /* ProjectExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000177 /* ProjectExtensions.swift */; };
+		00000000000000000000017A /* OneNativeKotlinStdlib.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000179 /* OneNativeKotlinStdlib.swift */; };
+		00000000000000000000017C /* OneNativeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000017B /* OneNativeSettings.swift */; };
+		00000000000000000000017E /* OneNativeDropDown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000017D /* OneNativeDropDown.swift */; };
+		000000000000000000000180 /* OneNativeHttp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000017F /* OneNativeHttp.swift */; };
+		000000000000000000000182 /* OneNativeStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000181 /* OneNativeStrings.swift */; };
+		000000000000000000000184 /* OneNativeCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000183 /* OneNativeCapture.swift */; };
+		000000000000000000000186 /* OneNativeAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000185 /* OneNativeAlerts.swift */; };
+		000000000000000000000188 /* StringLocalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000187 /* StringLocalized.swift */; };
+		0000000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A1 /* Assets.xcassets */; };
+		00000000000000000000018A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000189 /* Localizable.xcstrings */; };
+		FF0000000000000000000020 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000010 /* RxCocoa */; };
+		FF0000000000000000000021 /* RxRelay in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000011 /* RxRelay */; };
+		FF0000000000000000000022 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000012 /* RxSwift */; };
+		FF0000000000000000000023 /* RxDataSources in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000013 /* RxDataSources */; };
+		FF0000000000000000000024 /* CryptoSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000014 /* CryptoSwift */; };
+		FF0000000000000000000025 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000015 /* Markdown */; };
+		FF0000000000000000000026 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000016 /* RealmSwift */; };
+		FF0000000000000000000027 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000017 /* Kingfisher */; };
+		FF0000000000000000000028 /* SwiftyJSON in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000018 /* SwiftyJSON */; };
+		00000000000000000000019C /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000019B /* CaptureTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000A0 /* Bark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000A3 /* BarkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000A5 /* CryptoSettingControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A7 /* GlassViewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassViewView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A9 /* HomeDocumentsCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDocumentsCardView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AB /* HomeExampleCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeExampleCardView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AD /* HomeExampleSegmentedControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeExampleSegmentedControlView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AF /* HomeFlatButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeFlatButtonView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B1 /* HomeGlassButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeGlassButtonView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* HomePermissionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePermissionCardView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B5 /* HomeSettingRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSettingRowView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B7 /* HomeSettingsCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSettingsCardView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B9 /* HomeSplitButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSplitButtonView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BB /* HomeViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BD /* MessageListViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BF /* MessageSettingsViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSettingsViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C1 /* NewServerViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewServerViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C3 /* PushQRCodeViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushQRCodeViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C5 /* SectionViewControlleriPadScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionViewControlleriPadScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C7 /* ServerListViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C9 /* SoundsViewControllerScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsViewControllerScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000CB /* BarkThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkThemeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000CD /* ArchiveSettingCellViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSettingCellViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000CF /* CryptoSettingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000D1 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000D3 /* MessageListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000D5 /* MessageSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSettingsViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000D7 /* MutableTextCellViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MutableTextCellViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000D9 /* NewServerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewServerViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000DB /* SectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000DD /* ServerListTableViewCellViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListTableViewCellViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000DF /* ServerListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000E1 /* SoundCellViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCellViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000E3 /* SoundsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000E5 /* ViewModelTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTypes.swift; sourceTree = "<group>"; };
+		0000000000000000000000E7 /* Algorithm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Algorithm.swift; sourceTree = "<group>"; };
+		0000000000000000000000E9 /* BarkNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkNavigationController.swift; sourceTree = "<group>"; };
+		0000000000000000000000EB /* BarkSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkSettings.swift; sourceTree = "<group>"; };
+		0000000000000000000000ED /* BKColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BKColor.swift; sourceTree = "<group>"; };
+		0000000000000000000000EF /* CryptoSettingViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingViewModelModels.swift; sourceTree = "<group>"; };
+		0000000000000000000000F1 /* HomePermissionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePermissionCard.swift; sourceTree = "<group>"; };
+		0000000000000000000000F3 /* HomeViewControllerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewControllerScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000F5 /* HomeViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelModels.swift; sourceTree = "<group>"; };
+		0000000000000000000000F7 /* MarkdownParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownParser.swift; sourceTree = "<group>"; };
+		0000000000000000000000F9 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		0000000000000000000000FB /* MessageDeleteTimeRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageDeleteTimeRange.swift; sourceTree = "<group>"; };
+		0000000000000000000000FD /* MessageDeletionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageDeletionCoordinator.swift; sourceTree = "<group>"; };
+		0000000000000000000000FF /* MessageItemModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageItemModel.swift; sourceTree = "<group>"; };
+		000000000000000000000101 /* MessageListViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListViewModelModels.swift; sourceTree = "<group>"; };
+		000000000000000000000103 /* MessageSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSection.swift; sourceTree = "<group>"; };
+		000000000000000000000105 /* MessageSettingsViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSettingsViewModelModels.swift; sourceTree = "<group>"; };
+		000000000000000000000107 /* MJRefreshRx.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MJRefreshRx.swift; sourceTree = "<group>"; };
+		000000000000000000000109 /* NewServerViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewServerViewModelModels.swift; sourceTree = "<group>"; };
+		00000000000000000000010B /* PushQRCodeViewControllerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushQRCodeViewControllerScreen.swift; sourceTree = "<group>"; };
+		00000000000000000000010D /* PushResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushResponse.swift; sourceTree = "<group>"; };
+		00000000000000000000010F /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeGenerator.swift; sourceTree = "<group>"; };
+		000000000000000000000111 /* SectionViewModeliPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionViewModeliPad.swift; sourceTree = "<group>"; };
+		000000000000000000000113 /* ServerListViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListViewModelModels.swift; sourceTree = "<group>"; };
+		000000000000000000000115 /* ServerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerManager.swift; sourceTree = "<group>"; };
+		000000000000000000000117 /* SoundsViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsViewModelModels.swift; sourceTree = "<group>"; };
+		000000000000000000000119 /* UINavigationItemExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UINavigationItemExtension.swift; sourceTree = "<group>"; };
+		00000000000000000000011B /* WatchSyncProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncProtocol.swift; sourceTree = "<group>"; };
+		00000000000000000000011D /* WidgetHistoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHistoryModels.swift; sourceTree = "<group>"; };
+		00000000000000000000011F /* ArchiveSettingRelayClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSettingRelayClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000121 /* BKColorClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BKColorClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000123 /* MessageSettingsViewControllerScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSettingsViewControllerScreenClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000125 /* BarkApiClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkApiClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000127 /* ClientClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000129 /* CodeHighlighterClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeHighlighterClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000012B /* CryptoSettingRelayClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingRelayClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000012D /* MarkdownParserClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownParserClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000012F /* MessageClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000131 /* MessageImageCleanerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageImageCleanerClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000133 /* MessageItemModelClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageItemModelClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000135 /* MessageSettingsViewModelClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageSettingsViewModelClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000137 /* PushQRCodeViewControllerScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushQRCodeViewControllerScreenClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000139 /* ServerManagerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerManagerClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000013B /* ServerListViewControllerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListViewControllerClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000013D /* SoundsViewModelClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsViewModelClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000013F /* HUDClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000141 /* CryptoSettingViewModelClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingViewModelClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000143 /* SectionViewControlleriPadScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionViewControlleriPadScreenClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000145 /* ServerListViewControllerScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListViewControllerScreenClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000147 /* SoundsViewControllerScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsViewControllerScreenClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000149 /* SharedDefinesClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDefinesClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000014B /* ErrorExtensionClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorExtensionClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000014D /* ArchiveSettingManagerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSettingManagerClasses.swift; sourceTree = "<group>"; };
+		00000000000000000000014F /* BarkNavigationControllerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkNavigationControllerClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000151 /* CryptoSettingManagerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingManagerClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000153 /* DefinesClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefinesClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000155 /* BarkSettingsClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkSettingsClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000157 /* BarkSFSafariViewControllerNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkSFSafariViewControllerNotWritten.swift; sourceTree = "<group>"; };
+		000000000000000000000159 /* BarkTabBarControllerNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkTabBarControllerNotWritten.swift; sourceTree = "<group>"; };
+		00000000000000000000015B /* BarkTargetTypeNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkTargetTypeNotWritten.swift; sourceTree = "<group>"; };
+		00000000000000000000015D /* BKDropDownCellNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BKDropDownCellNotWritten.swift; sourceTree = "<group>"; };
+		00000000000000000000015F /* GroupMuteSettingManagerNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupMuteSettingManagerNotWritten.swift; sourceTree = "<group>"; };
+		000000000000000000000161 /* OptionsProviderNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsProviderNotWritten.swift; sourceTree = "<group>"; };
+		000000000000000000000163 /* ViewModelTypeNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTypeNotWritten.swift; sourceTree = "<group>"; };
+		000000000000000000000165 /* CodeScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeScanner.swift; sourceTree = "<group>"; };
+		000000000000000000000167 /* OneNativeComposeState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeComposeState.swift; sourceTree = "<group>"; };
+		000000000000000000000169 /* OneNativeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeTextField.swift; sourceTree = "<group>"; };
+		00000000000000000000016B /* OneNativeMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeMaterial.swift; sourceTree = "<group>"; };
+		00000000000000000000016D /* OneNativeRichText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeRichText.swift; sourceTree = "<group>"; };
+		00000000000000000000016F /* KotlinExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KotlinExtensions.swift; sourceTree = "<group>"; };
+		000000000000000000000171 /* OneNativeKotlinValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeKotlinValues.swift; sourceTree = "<group>"; };
+		000000000000000000000173 /* OneNativeAutoLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeAutoLayout.swift; sourceTree = "<group>"; };
+		000000000000000000000175 /* OneNativeFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeFonts.swift; sourceTree = "<group>"; };
+		000000000000000000000177 /* ProjectExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectExtensions.swift; sourceTree = "<group>"; };
+		000000000000000000000179 /* OneNativeKotlinStdlib.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeKotlinStdlib.swift; sourceTree = "<group>"; };
+		00000000000000000000017B /* OneNativeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeSettings.swift; sourceTree = "<group>"; };
+		00000000000000000000017D /* OneNativeDropDown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeDropDown.swift; sourceTree = "<group>"; };
+		00000000000000000000017F /* OneNativeHttp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeHttp.swift; sourceTree = "<group>"; };
+		000000000000000000000181 /* OneNativeStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeStrings.swift; sourceTree = "<group>"; };
+		000000000000000000000183 /* OneNativeCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeCapture.swift; sourceTree = "<group>"; };
+		000000000000000000000185 /* OneNativeAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeAlerts.swift; sourceTree = "<group>"; };
+		000000000000000000000187 /* StringLocalized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringLocalized.swift; sourceTree = "<group>"; };
+		000000000000000000000189 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		00000000000000000000019B /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		00000000000000000000019D /* BarkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BarkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		0000000000000000000001A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00000000000000000000018B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000191;
+			remoteInfo = Bark;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		0000000000000000000001A3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000191 /* Bark */;
+			targetProxy = 0000000000000000000001A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000193 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF0000000000000000000020 /* RxCocoa in Frameworks */,
+				FF0000000000000000000021 /* RxRelay in Frameworks */,
+				FF0000000000000000000022 /* RxSwift in Frameworks */,
+				FF0000000000000000000023 /* RxDataSources in Frameworks */,
+				FF0000000000000000000024 /* CryptoSwift in Frameworks */,
+				FF0000000000000000000025 /* Markdown in Frameworks */,
+				FF0000000000000000000026 /* RealmSwift in Frameworks */,
+				FF0000000000000000000027 /* Kingfisher in Frameworks */,
+				FF0000000000000000000028 /* SwiftyJSON in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000001A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00000000000000000000018C = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000018E /* Sources */,
+				00000000000000000000019E /* BarkUITests */,
+				00000000000000000000018D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000018E /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000018F /* Bark */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000018F /* Bark */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* BarkApp.swift */,
+				0000000000000000000000A1 /* Assets.xcassets */,
+				000000000000000000000190 /* Screens */,
+				000000000000000000000189 /* Localizable.xcstrings */,
+			);
+			path = Bark;
+			sourceTree = "<group>";
+		};
+		000000000000000000000190 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A5 /* CryptoSettingControllerScreenView.swift */,
+				0000000000000000000000A7 /* GlassViewView.swift */,
+				0000000000000000000000A9 /* HomeDocumentsCardView.swift */,
+				0000000000000000000000AB /* HomeExampleCardView.swift */,
+				0000000000000000000000AD /* HomeExampleSegmentedControlView.swift */,
+				0000000000000000000000AF /* HomeFlatButtonView.swift */,
+				0000000000000000000000B1 /* HomeGlassButtonView.swift */,
+				0000000000000000000000B3 /* HomePermissionCardView.swift */,
+				0000000000000000000000B5 /* HomeSettingRowView.swift */,
+				0000000000000000000000B7 /* HomeSettingsCardView.swift */,
+				0000000000000000000000B9 /* HomeSplitButtonView.swift */,
+				0000000000000000000000BB /* HomeViewControllerScreenView.swift */,
+				0000000000000000000000BD /* MessageListViewControllerScreenView.swift */,
+				0000000000000000000000BF /* MessageSettingsViewControllerScreenView.swift */,
+				0000000000000000000000C1 /* NewServerViewControllerScreenView.swift */,
+				0000000000000000000000C3 /* PushQRCodeViewControllerScreenView.swift */,
+				0000000000000000000000C5 /* SectionViewControlleriPadScreenView.swift */,
+				0000000000000000000000C7 /* ServerListViewControllerScreenView.swift */,
+				0000000000000000000000C9 /* SoundsViewControllerScreenView.swift */,
+				0000000000000000000000CB /* BarkThemeView.swift */,
+				0000000000000000000000CD /* ArchiveSettingCellViewModel.swift */,
+				0000000000000000000000CF /* CryptoSettingViewModel.swift */,
+				0000000000000000000000D1 /* HomeViewModel.swift */,
+				0000000000000000000000D3 /* MessageListViewModel.swift */,
+				0000000000000000000000D5 /* MessageSettingsViewModel.swift */,
+				0000000000000000000000D7 /* MutableTextCellViewModel.swift */,
+				0000000000000000000000D9 /* NewServerViewModel.swift */,
+				0000000000000000000000DB /* SectionViewModel.swift */,
+				0000000000000000000000DD /* ServerListTableViewCellViewModel.swift */,
+				0000000000000000000000DF /* ServerListViewModel.swift */,
+				0000000000000000000000E1 /* SoundCellViewModel.swift */,
+				0000000000000000000000E3 /* SoundsViewModel.swift */,
+				0000000000000000000000E5 /* ViewModelTypes.swift */,
+				0000000000000000000000E7 /* Algorithm.swift */,
+				0000000000000000000000E9 /* BarkNavigationController.swift */,
+				0000000000000000000000EB /* BarkSettings.swift */,
+				0000000000000000000000ED /* BKColor.swift */,
+				0000000000000000000000EF /* CryptoSettingViewModelModels.swift */,
+				0000000000000000000000F1 /* HomePermissionCard.swift */,
+				0000000000000000000000F3 /* HomeViewControllerScreen.swift */,
+				0000000000000000000000F5 /* HomeViewModelModels.swift */,
+				0000000000000000000000F7 /* MarkdownParser.swift */,
+				0000000000000000000000F9 /* Message.swift */,
+				0000000000000000000000FB /* MessageDeleteTimeRange.swift */,
+				0000000000000000000000FD /* MessageDeletionCoordinator.swift */,
+				0000000000000000000000FF /* MessageItemModel.swift */,
+				000000000000000000000101 /* MessageListViewModelModels.swift */,
+				000000000000000000000103 /* MessageSection.swift */,
+				000000000000000000000105 /* MessageSettingsViewModelModels.swift */,
+				000000000000000000000107 /* MJRefreshRx.swift */,
+				000000000000000000000109 /* NewServerViewModelModels.swift */,
+				00000000000000000000010B /* PushQRCodeViewControllerScreen.swift */,
+				00000000000000000000010D /* PushResponse.swift */,
+				00000000000000000000010F /* QRCodeGenerator.swift */,
+				000000000000000000000111 /* SectionViewModeliPad.swift */,
+				000000000000000000000113 /* ServerListViewModelModels.swift */,
+				000000000000000000000115 /* ServerManager.swift */,
+				000000000000000000000117 /* SoundsViewModelModels.swift */,
+				000000000000000000000119 /* UINavigationItemExtension.swift */,
+				00000000000000000000011B /* WatchSyncProtocol.swift */,
+				00000000000000000000011D /* WidgetHistoryModels.swift */,
+				00000000000000000000011F /* ArchiveSettingRelayClasses.swift */,
+				000000000000000000000121 /* BKColorClasses.swift */,
+				000000000000000000000123 /* MessageSettingsViewControllerScreenClasses.swift */,
+				000000000000000000000125 /* BarkApiClasses.swift */,
+				000000000000000000000127 /* ClientClasses.swift */,
+				000000000000000000000129 /* CodeHighlighterClasses.swift */,
+				00000000000000000000012B /* CryptoSettingRelayClasses.swift */,
+				00000000000000000000012D /* MarkdownParserClasses.swift */,
+				00000000000000000000012F /* MessageClasses.swift */,
+				000000000000000000000131 /* MessageImageCleanerClasses.swift */,
+				000000000000000000000133 /* MessageItemModelClasses.swift */,
+				000000000000000000000135 /* MessageSettingsViewModelClasses.swift */,
+				000000000000000000000137 /* PushQRCodeViewControllerScreenClasses.swift */,
+				000000000000000000000139 /* ServerManagerClasses.swift */,
+				00000000000000000000013B /* ServerListViewControllerClasses.swift */,
+				00000000000000000000013D /* SoundsViewModelClasses.swift */,
+				00000000000000000000013F /* HUDClasses.swift */,
+				000000000000000000000141 /* CryptoSettingViewModelClasses.swift */,
+				000000000000000000000143 /* SectionViewControlleriPadScreenClasses.swift */,
+				000000000000000000000145 /* ServerListViewControllerScreenClasses.swift */,
+				000000000000000000000147 /* SoundsViewControllerScreenClasses.swift */,
+				000000000000000000000149 /* SharedDefinesClasses.swift */,
+				00000000000000000000014B /* ErrorExtensionClasses.swift */,
+				00000000000000000000014D /* ArchiveSettingManagerClasses.swift */,
+				00000000000000000000014F /* BarkNavigationControllerClasses.swift */,
+				000000000000000000000151 /* CryptoSettingManagerClasses.swift */,
+				000000000000000000000153 /* DefinesClasses.swift */,
+				000000000000000000000155 /* BarkSettingsClasses.swift */,
+				000000000000000000000157 /* BarkSFSafariViewControllerNotWritten.swift */,
+				000000000000000000000159 /* BarkTabBarControllerNotWritten.swift */,
+				00000000000000000000015B /* BarkTargetTypeNotWritten.swift */,
+				00000000000000000000015D /* BKDropDownCellNotWritten.swift */,
+				00000000000000000000015F /* GroupMuteSettingManagerNotWritten.swift */,
+				000000000000000000000161 /* OptionsProviderNotWritten.swift */,
+				000000000000000000000163 /* ViewModelTypeNotWritten.swift */,
+				000000000000000000000165 /* CodeScanner.swift */,
+				000000000000000000000167 /* OneNativeComposeState.swift */,
+				000000000000000000000169 /* OneNativeTextField.swift */,
+				00000000000000000000016B /* OneNativeMaterial.swift */,
+				00000000000000000000016D /* OneNativeRichText.swift */,
+				00000000000000000000016F /* KotlinExtensions.swift */,
+				000000000000000000000171 /* OneNativeKotlinValues.swift */,
+				000000000000000000000173 /* OneNativeAutoLayout.swift */,
+				000000000000000000000175 /* OneNativeFonts.swift */,
+				000000000000000000000177 /* ProjectExtensions.swift */,
+				000000000000000000000179 /* OneNativeKotlinStdlib.swift */,
+				00000000000000000000017B /* OneNativeSettings.swift */,
+				00000000000000000000017D /* OneNativeDropDown.swift */,
+				00000000000000000000017F /* OneNativeHttp.swift */,
+				000000000000000000000181 /* OneNativeStrings.swift */,
+				000000000000000000000183 /* OneNativeCapture.swift */,
+				000000000000000000000185 /* OneNativeAlerts.swift */,
+				000000000000000000000187 /* StringLocalized.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		00000000000000000000018D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A0 /* Bark.app */,
+				00000000000000000000019D /* BarkUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00000000000000000000019E /* BarkUITests */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000019B /* CaptureTests.swift */,
+			);
+			path = BarkUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000191 /* Bark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000198 /* Build configuration list for PBXNativeTarget "Bark" */;
+			buildPhases = (
+				000000000000000000000192 /* Sources */,
+				000000000000000000000193 /* Frameworks */,
+				000000000000000000000194 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Bark;
+			packageProductDependencies = (
+				FF0000000000000000000010 /* RxCocoa */,
+				FF0000000000000000000011 /* RxRelay */,
+				FF0000000000000000000012 /* RxSwift */,
+				FF0000000000000000000013 /* RxDataSources */,
+				FF0000000000000000000014 /* CryptoSwift */,
+				FF0000000000000000000015 /* Markdown */,
+				FF0000000000000000000016 /* RealmSwift */,
+				FF0000000000000000000017 /* Kingfisher */,
+				FF0000000000000000000018 /* SwiftyJSON */,
+			);
+			productName = Bark;
+			productReference = 0000000000000000000000A0 /* Bark.app */;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000019F /* BarkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000001A4 /* Build configuration list for PBXNativeTarget "BarkUITests" */;
+			buildPhases = (
+				0000000000000000000001A0 /* Sources */,
+				0000000000000000000001A1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0000000000000000000001A3 /* PBXTargetDependency */,
+			);
+			name = BarkUITests;
+			productName = BarkUITests;
+			productReference = 00000000000000000000019D /* BarkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00000000000000000000018B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					000000000000000000000191 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					00000000000000000000019F = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 000000000000000000000191;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000195 /* Build configuration list for PBXProject "Bark" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				it,
+				ja,
+				tr,
+				zh-Hans,
+			);
+			mainGroup = 00000000000000000000018C;
+			packageReferences = (
+				FF0000000000000000000001 /* XCRemoteSwiftPackageReference "RxSwift" */,
+				FF0000000000000000000002 /* XCRemoteSwiftPackageReference "RxDataSources" */,
+				FF0000000000000000000003 /* XCRemoteSwiftPackageReference "CryptoSwift" */,
+				FF0000000000000000000004 /* XCRemoteSwiftPackageReference "swift-markdown" */,
+				FF0000000000000000000005 /* XCRemoteSwiftPackageReference "realm-swift" */,
+				FF0000000000000000000006 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				FF0000000000000000000007 /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
+			);
+			productRefGroup = 00000000000000000000018D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000191 /* Bark */,
+				00000000000000000000019F /* BarkUITests */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000194 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A2 /* Assets.xcassets in Resources */,
+				00000000000000000000018A /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A4 /* BarkApp.swift in Sources */,
+				0000000000000000000000A6 /* CryptoSettingControllerScreenView.swift in Sources */,
+				0000000000000000000000A8 /* GlassViewView.swift in Sources */,
+				0000000000000000000000AA /* HomeDocumentsCardView.swift in Sources */,
+				0000000000000000000000AC /* HomeExampleCardView.swift in Sources */,
+				0000000000000000000000AE /* HomeExampleSegmentedControlView.swift in Sources */,
+				0000000000000000000000B0 /* HomeFlatButtonView.swift in Sources */,
+				0000000000000000000000B2 /* HomeGlassButtonView.swift in Sources */,
+				0000000000000000000000B4 /* HomePermissionCardView.swift in Sources */,
+				0000000000000000000000B6 /* HomeSettingRowView.swift in Sources */,
+				0000000000000000000000B8 /* HomeSettingsCardView.swift in Sources */,
+				0000000000000000000000BA /* HomeSplitButtonView.swift in Sources */,
+				0000000000000000000000BC /* HomeViewControllerScreenView.swift in Sources */,
+				0000000000000000000000BE /* MessageListViewControllerScreenView.swift in Sources */,
+				0000000000000000000000C0 /* MessageSettingsViewControllerScreenView.swift in Sources */,
+				0000000000000000000000C2 /* NewServerViewControllerScreenView.swift in Sources */,
+				0000000000000000000000C4 /* PushQRCodeViewControllerScreenView.swift in Sources */,
+				0000000000000000000000C6 /* SectionViewControlleriPadScreenView.swift in Sources */,
+				0000000000000000000000C8 /* ServerListViewControllerScreenView.swift in Sources */,
+				0000000000000000000000CA /* SoundsViewControllerScreenView.swift in Sources */,
+				0000000000000000000000CC /* BarkThemeView.swift in Sources */,
+				0000000000000000000000CE /* ArchiveSettingCellViewModel.swift in Sources */,
+				0000000000000000000000D0 /* CryptoSettingViewModel.swift in Sources */,
+				0000000000000000000000D2 /* HomeViewModel.swift in Sources */,
+				0000000000000000000000D4 /* MessageListViewModel.swift in Sources */,
+				0000000000000000000000D6 /* MessageSettingsViewModel.swift in Sources */,
+				0000000000000000000000D8 /* MutableTextCellViewModel.swift in Sources */,
+				0000000000000000000000DA /* NewServerViewModel.swift in Sources */,
+				0000000000000000000000DC /* SectionViewModel.swift in Sources */,
+				0000000000000000000000DE /* ServerListTableViewCellViewModel.swift in Sources */,
+				0000000000000000000000E0 /* ServerListViewModel.swift in Sources */,
+				0000000000000000000000E2 /* SoundCellViewModel.swift in Sources */,
+				0000000000000000000000E4 /* SoundsViewModel.swift in Sources */,
+				0000000000000000000000E6 /* ViewModelTypes.swift in Sources */,
+				0000000000000000000000E8 /* Algorithm.swift in Sources */,
+				0000000000000000000000EA /* BarkNavigationController.swift in Sources */,
+				0000000000000000000000EC /* BarkSettings.swift in Sources */,
+				0000000000000000000000EE /* BKColor.swift in Sources */,
+				0000000000000000000000F0 /* CryptoSettingViewModelModels.swift in Sources */,
+				0000000000000000000000F2 /* HomePermissionCard.swift in Sources */,
+				0000000000000000000000F4 /* HomeViewControllerScreen.swift in Sources */,
+				0000000000000000000000F6 /* HomeViewModelModels.swift in Sources */,
+				0000000000000000000000F8 /* MarkdownParser.swift in Sources */,
+				0000000000000000000000FA /* Message.swift in Sources */,
+				0000000000000000000000FC /* MessageDeleteTimeRange.swift in Sources */,
+				0000000000000000000000FE /* MessageDeletionCoordinator.swift in Sources */,
+				000000000000000000000100 /* MessageItemModel.swift in Sources */,
+				000000000000000000000102 /* MessageListViewModelModels.swift in Sources */,
+				000000000000000000000104 /* MessageSection.swift in Sources */,
+				000000000000000000000106 /* MessageSettingsViewModelModels.swift in Sources */,
+				000000000000000000000108 /* MJRefreshRx.swift in Sources */,
+				00000000000000000000010A /* NewServerViewModelModels.swift in Sources */,
+				00000000000000000000010C /* PushQRCodeViewControllerScreen.swift in Sources */,
+				00000000000000000000010E /* PushResponse.swift in Sources */,
+				000000000000000000000110 /* QRCodeGenerator.swift in Sources */,
+				000000000000000000000112 /* SectionViewModeliPad.swift in Sources */,
+				000000000000000000000114 /* ServerListViewModelModels.swift in Sources */,
+				000000000000000000000116 /* ServerManager.swift in Sources */,
+				000000000000000000000118 /* SoundsViewModelModels.swift in Sources */,
+				00000000000000000000011A /* UINavigationItemExtension.swift in Sources */,
+				00000000000000000000011C /* WatchSyncProtocol.swift in Sources */,
+				00000000000000000000011E /* WidgetHistoryModels.swift in Sources */,
+				000000000000000000000120 /* ArchiveSettingRelayClasses.swift in Sources */,
+				000000000000000000000122 /* BKColorClasses.swift in Sources */,
+				000000000000000000000124 /* MessageSettingsViewControllerScreenClasses.swift in Sources */,
+				000000000000000000000126 /* BarkApiClasses.swift in Sources */,
+				000000000000000000000128 /* ClientClasses.swift in Sources */,
+				00000000000000000000012A /* CodeHighlighterClasses.swift in Sources */,
+				00000000000000000000012C /* CryptoSettingRelayClasses.swift in Sources */,
+				00000000000000000000012E /* MarkdownParserClasses.swift in Sources */,
+				000000000000000000000130 /* MessageClasses.swift in Sources */,
+				000000000000000000000132 /* MessageImageCleanerClasses.swift in Sources */,
+				000000000000000000000134 /* MessageItemModelClasses.swift in Sources */,
+				000000000000000000000136 /* MessageSettingsViewModelClasses.swift in Sources */,
+				000000000000000000000138 /* PushQRCodeViewControllerScreenClasses.swift in Sources */,
+				00000000000000000000013A /* ServerManagerClasses.swift in Sources */,
+				00000000000000000000013C /* ServerListViewControllerClasses.swift in Sources */,
+				00000000000000000000013E /* SoundsViewModelClasses.swift in Sources */,
+				000000000000000000000140 /* HUDClasses.swift in Sources */,
+				000000000000000000000142 /* CryptoSettingViewModelClasses.swift in Sources */,
+				000000000000000000000144 /* SectionViewControlleriPadScreenClasses.swift in Sources */,
+				000000000000000000000146 /* ServerListViewControllerScreenClasses.swift in Sources */,
+				000000000000000000000148 /* SoundsViewControllerScreenClasses.swift in Sources */,
+				00000000000000000000014A /* SharedDefinesClasses.swift in Sources */,
+				00000000000000000000014C /* ErrorExtensionClasses.swift in Sources */,
+				00000000000000000000014E /* ArchiveSettingManagerClasses.swift in Sources */,
+				000000000000000000000150 /* BarkNavigationControllerClasses.swift in Sources */,
+				000000000000000000000152 /* CryptoSettingManagerClasses.swift in Sources */,
+				000000000000000000000154 /* DefinesClasses.swift in Sources */,
+				000000000000000000000156 /* BarkSettingsClasses.swift in Sources */,
+				000000000000000000000158 /* BarkSFSafariViewControllerNotWritten.swift in Sources */,
+				00000000000000000000015A /* BarkTabBarControllerNotWritten.swift in Sources */,
+				00000000000000000000015C /* BarkTargetTypeNotWritten.swift in Sources */,
+				00000000000000000000015E /* BKDropDownCellNotWritten.swift in Sources */,
+				000000000000000000000160 /* GroupMuteSettingManagerNotWritten.swift in Sources */,
+				000000000000000000000162 /* OptionsProviderNotWritten.swift in Sources */,
+				000000000000000000000164 /* ViewModelTypeNotWritten.swift in Sources */,
+				000000000000000000000166 /* CodeScanner.swift in Sources */,
+				000000000000000000000168 /* OneNativeComposeState.swift in Sources */,
+				00000000000000000000016A /* OneNativeTextField.swift in Sources */,
+				00000000000000000000016C /* OneNativeMaterial.swift in Sources */,
+				00000000000000000000016E /* OneNativeRichText.swift in Sources */,
+				000000000000000000000170 /* KotlinExtensions.swift in Sources */,
+				000000000000000000000172 /* OneNativeKotlinValues.swift in Sources */,
+				000000000000000000000174 /* OneNativeAutoLayout.swift in Sources */,
+				000000000000000000000176 /* OneNativeFonts.swift in Sources */,
+				000000000000000000000178 /* ProjectExtensions.swift in Sources */,
+				00000000000000000000017A /* OneNativeKotlinStdlib.swift in Sources */,
+				00000000000000000000017C /* OneNativeSettings.swift in Sources */,
+				00000000000000000000017E /* OneNativeDropDown.swift in Sources */,
+				000000000000000000000180 /* OneNativeHttp.swift in Sources */,
+				000000000000000000000182 /* OneNativeStrings.swift in Sources */,
+				000000000000000000000184 /* OneNativeCapture.swift in Sources */,
+				000000000000000000000186 /* OneNativeAlerts.swift in Sources */,
+				000000000000000000000188 /* StringLocalized.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000001A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000019C /* CaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000196 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000197 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000199 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Sources/Bark/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.bark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00000000000000000000019A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Sources/Bark/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.bark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0000000000000000000001A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.bark.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Bark;
+			};
+			name = Debug;
+		};
+		0000000000000000000001A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.bark.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = Bark;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		000000000000000000000195 /* Build configuration list for PBXProject "Bark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000196 /* Debug */,
+				000000000000000000000197 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000198 /* Build configuration list for PBXNativeTarget "Bark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000199 /* Debug */,
+				00000000000000000000019A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000001A4 /* Build configuration list for PBXNativeTarget "BarkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000001A5 /* Debug */,
+				0000000000000000000001A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FF0000000000000000000001 /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.0.0;
+			};
+		};
+		FF0000000000000000000002 /* XCRemoteSwiftPackageReference "RxDataSources" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RxSwiftCommunity/RxDataSources.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		FF0000000000000000000003 /* XCRemoteSwiftPackageReference "CryptoSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/krzyzanowskim/CryptoSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.8.0;
+			};
+		};
+		FF0000000000000000000004 /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftlang/swift-markdown.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.4.0;
+			};
+		};
+		FF0000000000000000000005 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.0.0;
+			};
+		};
+		FF0000000000000000000006 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
+		FF0000000000000000000007 /* XCRemoteSwiftPackageReference "SwiftyJSON" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SwiftyJSON/SwiftyJSON.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FF0000000000000000000010 /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000001 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		FF0000000000000000000011 /* RxRelay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000001 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxRelay;
+		};
+		FF0000000000000000000012 /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000001 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		FF0000000000000000000013 /* RxDataSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000002 /* XCRemoteSwiftPackageReference "RxDataSources" */;
+			productName = RxDataSources;
+		};
+		FF0000000000000000000014 /* CryptoSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000003 /* XCRemoteSwiftPackageReference "CryptoSwift" */;
+			productName = CryptoSwift;
+		};
+		FF0000000000000000000015 /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000004 /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+		FF0000000000000000000016 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000005 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		FF0000000000000000000017 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000006 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		FF0000000000000000000018 /* SwiftyJSON */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF0000000000000000000007 /* XCRemoteSwiftPackageReference "SwiftyJSON" */;
+			productName = SwiftyJSON;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 00000000000000000000018B /* Project object */;
+}

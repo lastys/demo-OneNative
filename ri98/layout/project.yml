@@ -1,0 +1,18 @@
+name: Layout98
+options: { bundleIdPrefix: com.onenative, deploymentTarget: { iOS: "16.0" } }
+targets:
+  Layout98:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0" } }
+  Layout98Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Layout98 }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0" } }
+schemes:
+  Layout98:
+    build: { targets: { Layout98: all } }
+    test: { targets: [Layout98Tests] }

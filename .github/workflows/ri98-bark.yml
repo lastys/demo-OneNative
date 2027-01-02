@@ -1,0 +1,36 @@
+name: ri-98 Bark back to Swift
+
+# OneNative remaining-issues 98: Bark (Finb/Bark, MIT) converted to Android and back to iOS by OneNative, built with Xcode and its QR code screen operated on an iPhone simulator. See ri98/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ri-98*']
+    paths: ['ri98/**', '.github/workflows/ri98-bark.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ri98-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: macos-15
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [bark, layout]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: ri98 }
+      - name: Build and test
+        run: bash ri98/tools/run.sh ${{ matrix.sample }}
+      - name: Pictures in the log (base64 tar)
+        if: always()
+        run: |
+          cd out || exit 0
+          ls *.png >/dev/null 2>&1 || exit 0
+          for f in *.png; do sips -Z 900 "$f" >/dev/null; done
+          echo "-----BEGIN RI98-----"; tar czf - $(ls *.png) | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI98-----"

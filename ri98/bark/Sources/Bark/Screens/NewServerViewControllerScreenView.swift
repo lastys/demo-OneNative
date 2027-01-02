@@ -1,0 +1,99 @@
+import SwiftUI
+import RxRelay
+import RxSwift
+
+struct NewServerViewControllerScreenView: View {
+    @State var disposeBag = DisposeBag()
+    @StateObject var viewModel = NewServerViewModel.make()
+    @State var snackbar = SnackbarHostState()
+    @State var addressTextFieldText = ""
+    // ONENATIVE-REVIEW (confidence: low): Local value `val addressTextFieldFocus = remember { FocusRequester() }` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `addressTextFieldFocus` are at least declared; replace its type and add the real logic manually.
+    var addressTextFieldFocus: Any?
+    @State var noticeLabelTap = PublishRelay<Void>()
+    @State var doneButtonTap = PublishRelay<Void>()
+    @State var scanButtonTap = PublishRelay<Void>()
+    @State var viewDidAppearEvent = PublishRelay<Void>()
+    var onBack: () -> ()
+    var navigate: (String) -> ()
+
+    var body: some View {
+        VStack {
+            ZStack(alignment: .bottom) {
+                ZStack {
+                    ScrollView(.vertical, showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            HStack(spacing: 12) {
+                                TextField("ServerAddress".localized, text: $addressTextFieldText)
+                                Button(action: { scanButtonTap.accept(()) }) {
+                                    Image(systemName: "questionmark.circle")
+                                }
+                                    .frame(width: 48, height: 48)
+                                    .contentShape(Rectangle())
+                            }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.top, 40)
+                                /* declined (no iOS form): .focusRequester(addressTextFieldFocus) */
+                            Text("DeploymentDocuments".localized)
+                                .onTapGesture { noticeLabelTap.accept(())  }
+                                .padding(.top, 40)
+                                .foregroundColor(Color.accentColor)
+                                .font(.system(size: 12))
+                        }
+                    }
+                        .padding(.horizontal, 16)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    HStack(alignment: .center, spacing: 0) {
+                        HStack(alignment: .top, spacing: 0) {
+                            Text("AddServer".localized)
+                        }
+                            .padding(.horizontal, 12)
+                        Spacer()
+                        Button(action: { doneButtonTap.accept(()) }) {
+                            Image(systemName: "checkmark")
+                        }
+                            .frame(width: 48, height: 48)
+                            .contentShape(Rectangle())
+                    }
+                        .frame(height: 64)
+                        .padding(.horizontal, 4)
+                        .background(Color(.systemBackground).ignoresSafeArea(edges: .top))
+                }
+                SnackbarHost(hostState: snackbar)
+            }
+        }
+            .task {
+                let noticeTap = noticeLabelTap.map { _ in () }.asDriver(onErrorJustReturn: ())
+        let done = doneButtonTap.map { _ in addressTextFieldText ?? "" }.asDriver(onErrorDriveWith: .empty())
+        let viewDidAppear = viewDidAppearEvent.map { _ in () }.asDriver(onErrorDriveWith: .empty())
+        // declined (no iOS form): `flow {`
+        // let scannerDidScan = scanButtonTap.asDriver(onErrorDriveWith: .empty()).flatMapLatest {
+        // flow {
+        // let scanResult = CodeScanner.scan([CodeFormat.Qr])
+        // (scanResult.isScanned ? emit(scanResult.code!) : if (scanResult.isUnavailable) Task { await snackbar.showSnackbar("QR scanning is not available on this device") })
+        // }
+        // }.asDriver(onErrorDriveWith: .empty())
+        // declined (no iOS form): `scannerDidScan`
+        // let output = viewModel.transform(input: NewServerViewModel.Input(noticeClick: noticeTap, done: done, viewDidAppear: viewDidAppear, didScan: scannerDidScan))
+        // declined (no iOS form): `output`
+        // output.showKeyboard.drive(onNext: { show in
+        // if (show) {
+        // addressTextFieldFocus.requestFocus()
+        // } else {
+        // focusManager.clearFocus()
+        // }
+        // }).disposed(by: disposeBag)
+        // declined (no iOS form): `output`
+        // output.notice.drive(onNext: { url in UIApplication.shared.open(URL(string: String(describing: url))!) }).disposed(by: disposeBag)
+        // declined (no iOS form): `output`
+        // output.urlText.drive(onNext: { addressTextFieldText = $0 }).disposed(by: disposeBag)
+        // declined (no iOS form): `output`
+        // output.pop.drive(onNext: { onBack() }).disposed(by: disposeBag)
+        // declined (no iOS form): `output`
+        // output.showSnackbar.drive(onNext: { text in Task { await snackbar.showSnackbar(text) } }).disposed(by: disposeBag)
+        await Task.yield()
+        viewDidAppearEvent.accept(())
+            }
+    }
+}

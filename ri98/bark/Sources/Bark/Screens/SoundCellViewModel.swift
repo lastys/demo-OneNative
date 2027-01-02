@@ -1,0 +1,26 @@
+import Foundation
+import Combine
+import AVFoundation
+import RxRelay
+
+/// Translated by OneNative from the Kotlin ViewModel `SoundCellViewModel` (app/src/main/java/com/onenative/bark/screens/SoundCellViewModel.kt).
+final class SoundCellViewModel: ObservableObject {
+    let model: AVURLAsset
+    let name: BehaviorRelay<String> = BehaviorRelay<String>(value: "")
+    let duration: BehaviorRelay<CMTime> = BehaviorRelay<CMTime>(value: CMTime.zero)
+    let copyNameAction: PublishRelay<String> = PublishRelay<String>()
+    let playAction: PublishRelay<CFURL> = PublishRelay<CFURL>()
+
+    init(model: AVURLAsset) {
+        self.model = model
+        name.accept(model.url.deletingPathExtension().lastPathComponent)
+        duration.accept(model.duration)
+    }
+}
+
+extension SoundCellViewModel {
+    /// Builds the ViewModel the way Hilt/Koin did on Android: dependencies are looked up in `AppDependencies`.
+    static func make(model: AVURLAsset) -> SoundCellViewModel {
+        SoundCellViewModel(model: model)
+    }
+}
