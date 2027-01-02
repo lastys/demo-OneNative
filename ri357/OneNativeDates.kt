@@ -47,11 +47,8 @@ private val DURATION_UNITS = mapOf(
 /** The language's code in the two tables above: `id` and `he`, which Java may call by their old codes `in` and `iw`. */
 private fun languageOf(locale: java.util.Locale): String = when (val code = locale.language) { "in" -> "id"; "iw" -> "he"; "no" -> "nb"; else -> code }
 
-/** How long a date is written: its place in [BETWEEN_DATE_AND_TIME]. */
-private enum class DateLength { numbers, shortMonth, wholeMonth, full }
-
-/** [date] and [time], patterns of [locale], as iOS joins them; null for a language the table does not have. */
-private fun joinedAsOnIos(date: String, time: String, length: DateLength, locale: java.util.Locale): String? = BETWEEN_DATE_AND_TIME[languageOf(locale)]?.let { date + (it.getOrNull(length.ordinal) ?: it[0]) + time }
+/** [date] and [time], patterns of [locale], as iOS joins them; null for a language the table does not have. [length] is the place in its row: 0 for numbers, 1 a short month, 2 a whole one, 3 with the weekday. */
+private fun joinedAsOnIos(date: String, time: String, length: Int, locale: java.util.Locale): String? = BETWEEN_DATE_AND_TIME[languageOf(locale)]?.let { date + (it.getOrNull(length) ?: it[0]) + time }
 
 /**
  * A date's pattern as iOS has it where ICU differs: the space before a Japanese or Chinese weekday (`11月13日 金曜日`), no comma after a German short one (`Fr. 13. Nov.`), a German month with its year (`11.2026`), and the
@@ -76,9 +73,9 @@ private fun patternOf(skeleton: String, locale: java.util.Locale, digits: Boolea
     val whole = dateAsOnIos(generator.getBestPattern(skeleton, matched), locale)
     if (time.isEmpty() || date.all { it in "EecG" }) return whole
     val length = when {
-        "MMMM" in date || "LLLL" in date -> if (date.any { it in "Eec" }) DateLength.full else DateLength.wholeMonth
-        "MMM" in date || "LLL" in date -> DateLength.shortMonth
-        else -> DateLength.numbers
+        "MMMM" in date || "LLLL" in date -> if (date.any { it in "Eec" }) 3 else 2
+        "MMM" in date || "LLL" in date -> 1
+        else -> 0
     }
     return joinedAsOnIos(dateAsOnIos(generator.getBestPattern(date, matched), locale), generator.getBestPattern(time, matched), length, locale) ?: whole
 }
@@ -335,7 +332,7 @@ open class DateFormatter {
         else -> android.icu.text.DateFormat.getDateTimeInstance(icu(dateStyle), icu(timeStyle), locale).also { both ->
             val (date, time) = listOf(android.icu.text.DateFormat.getDateInstance(icu(dateStyle), locale), android.icu.text.DateFormat.getTimeInstance(icu(timeStyle), locale)).map { (it as? android.icu.text.SimpleDateFormat)?.toPattern() }
             if (both !is android.icu.text.SimpleDateFormat || date == null || time == null) return@also
-            both.applyPattern(joinedAsOnIos(dateAsOnIos(date, locale), time, DateLength.entries[dateStyle.ordinal - 1], locale) ?: dateAsOnIos(both.toPattern(), locale))
+            both.applyPattern(joinedAsOnIos(dateAsOnIos(date, locale), time, dateStyle.ordinal - 1, locale) ?: dateAsOnIos(both.toPattern(), locale))
         }
     }
 
