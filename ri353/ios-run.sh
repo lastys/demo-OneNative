@@ -15,9 +15,9 @@ show() { # the tables as base64: the log hides what looks like a password in a U
   echo "-----BEGIN $1-----"; gzip -c "$work/$1.txt" | base64; echo "-----END $1-----"
 }
 show macos
-want="$1"   # the iOS version of this job: 18, 26
+want="$1"   # the iOS version of this job: 18, 26, newest
 xcrun simctl list runtimes
-rt=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[r for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and "iOS" in r["name"] and r["version"].split(".")[0]==sys.argv[1]]; print(r[-1]["version"]+"="+r[-1]["identifier"] if r else "")' "$want")
+rt=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[r for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and "iOS" in r["name"] and sys.argv[1] in ("newest", r["version"].split(".")[0])]; print(r[-1]["version"]+"="+r[-1]["identifier"] if r else "")' "$want")
 [ -z "$rt" ] && { echo "no iOS $want here"; exit 1; }
 udid=$(xcrun simctl list devices -j | python3 -c 'import json,sys; d=[x for x in json.load(sys.stdin)["devices"].get(sys.argv[1],[]) if x.get("isAvailable") and "iPhone" in x["name"]]; print(d[0]["udid"] if d else "")' "${rt#*=}")
 run "ios-${rt%%=*}" "$udid"
