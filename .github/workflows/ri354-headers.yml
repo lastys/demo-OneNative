@@ -1,0 +1,22 @@
+name: ri-354 header values
+
+# OneNative remaining-issues 354: what URLSession puts on the wire for the headers in ri354/cases.txt, on macOS and iPhone simulators.
+on:
+  push:
+    branches: [ri-354]
+    paths: ['ri354/**', '.github/workflows/ri354-headers.yml']
+  workflow_dispatch:
+
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, ios: 18 }
+          - { os: macos-latest, ios: newest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ri354/ios-run.sh ${{ matrix.ios }}
