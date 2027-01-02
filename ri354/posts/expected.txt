@@ -247,13 +247,21 @@ PostsAPI.posts(page:)#6.request1.body = nil
 PostsAPI.posts(page:)#6.outcome = threw
 PostsAPI.posts(page:)#6.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
 @55 PostsAPI.posts(page:)#7
-PostsAPI.posts(page:)#7.requests = 0
+PostsAPI.posts(page:)#7.requests = 1
+PostsAPI.posts(page:)#7.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#7.request1.method = "GET"
+PostsAPI.posts(page:)#7.request1.header authorization = "Bearer \u{DC}n\u{EF}c\u{F6}d\u{E9}"
+PostsAPI.posts(page:)#7.request1.body = nil
 PostsAPI.posts(page:)#7.outcome = threw
-PostsAPI.posts(page:)#7.!error = "IllegalArgumentException: Unexpected char 0xdc at 7 in Authorization value"
+PostsAPI.posts(page:)#7.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
 @56 PostsAPI.posts(page:)#8
-PostsAPI.posts(page:)#8.requests = 0
+PostsAPI.posts(page:)#8.requests = 1
+PostsAPI.posts(page:)#8.request1.url = "https://api.example.com/posts?page=42"
+PostsAPI.posts(page:)#8.request1.method = "GET"
+PostsAPI.posts(page:)#8.request1.header authorization = "Bearer "
+PostsAPI.posts(page:)#8.request1.body = nil
 PostsAPI.posts(page:)#8.outcome = threw
-PostsAPI.posts(page:)#8.!error = "IllegalArgumentException: Unexpected char 0xd83d at 7 in Authorization value"
+PostsAPI.posts(page:)#8.!error = "JsonDecodingException: Expected class kotlinx.serialization.json.JsonArray (Kotlin reflection is not available) as the serialized body of kotlin.collections.ArrayList, but had class kotlinx.serialization.json.JsonObject (Kotlin reflection is not available)"
 @57 PostsAPI.posts(page:)#9
 PostsAPI.posts(page:)#9.requests = 1
 PostsAPI.posts(page:)#9.request1.url = "https://api.example.com/posts?page=42"

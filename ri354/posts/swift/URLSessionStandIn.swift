@@ -197,10 +197,28 @@ func onenativeBody(_ data: Data?) -> String {
     return onenativeQuote(onenativeCanonicalJSON(text) ?? text)
 }
 
+/// A header's value as an iPhone's URLSession sends it (remaining-issues 354): the text up to the first character that Latin-1 does not have, a letter joined with its accent first.
+func onenativeSentHeader(_ value: String) -> String {
+    let scalars = Array(value.unicodeScalars)
+    var sent = String.UnicodeScalarView(), at = 0
+    while at < scalars.count, scalars[at].value <= 0xFF {
+        if at + 1 < scalars.count, "\u{300}\u{301}\u{302}\u{303}\u{304}\u{306}\u{307}\u{308}\u{30A}\u{30B}\u{30C}\u{327}\u{328}".unicodeScalars.contains(scalars[at + 1]) {
+            let letter = Array(String(String.UnicodeScalarView(scalars[at...(at + 1)])).precomposedStringWithCanonicalMapping.unicodeScalars)
+            if letter.count > 1 || letter[0].value > 0xFF { break }
+            sent.append(letter[0])
+            at += 2
+        } else {
+            sent.append(scalars[at])
+            at += 1
+        }
+    }
+    return String(sent)
+}
+
 func onenativeShowRequest(_ id: String, _ prefix: String, _ request: URLRequest) {
     onenativePrint(id + "." + prefix + "url = " + (request.url.map { onenativeQuote($0.absoluteString) } ?? "nil"))
     onenativePrint(id + "." + prefix + "method = " + onenativeQuote(request.httpMethod ?? "GET"))
-    let headers = (request.allHTTPHeaderFields ?? [:]).map { ($0.key.lowercased(), $0.value) }.sorted { $0.0 < $1.0 }
+    let headers = (request.allHTTPHeaderFields ?? [:]).map { ($0.key.lowercased(), onenativeSentHeader($0.value)) }.sorted { $0.0 < $1.0 }
     for (name, value) in headers { onenativePrint(id + "." + prefix + "header " + name + " = " + onenativeQuote(value)) }
     onenativePrint(id + "." + prefix + "body = " + onenativeBody(request.httpBody))
 }
