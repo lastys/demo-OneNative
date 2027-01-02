@@ -17,8 +17,6 @@ data class Post(val text: String, val author: String? = null) {
         get() = text.drop(1)
     val cut: String
         get() = text.dropLast(2)
-    val words: List<Int>
-        get() = text.split(" ").filter { it.isNotEmpty() }.map { it.count() }
     val longest: Int
         get() = text.split(" ").map { it.count() }.maxOrNull() ?: 0
     val afterTwo: String

@@ -36,12 +36,14 @@ jobs:
           java-version: '17'
       - name: Compile and dex
         run: |
+          curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.2.20/kotlin-compiler-2.2.20.zip   # the runner's own is newer than d8 reads
+          unzip -q kotlinc.zip -d "$RUNNER_TEMP/kc" && PATH="$RUNNER_TEMP/kc/kotlinc/bin:$PATH"
           kotlinc -version
           jar=$(ls -d $ANDROID_HOME/platforms/android-3[0-9]/android.jar | sort -V | tail -1)
           d8=$(ls -d $ANDROID_HOME/build-tools/*/d8 | sort -V | tail -1)
           mkdir -p out
           for s in models texts tally characters; do
-            kotlinc ri96/$s/kotlin/*.kt -cp "$jar" -include-runtime -d out/$s.jar
+            kotlinc -nowarn ri96/$s/kotlin/*.kt -cp "$jar" -include-runtime -d out/$s.jar
             "$d8" --min-api 24 --lib "$jar" --output out/$s.dex.jar out/$s.jar
           done
           ls -l out

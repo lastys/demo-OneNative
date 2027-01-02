@@ -6,7 +6,7 @@ set -u
 dir="$1"
 work="$(mktemp -d)"
 echo "== $dir on $(uname -s), $(swiftc --version 2>&1 | head -1)"
-if ! swiftc -o "$work/harness" "$dir"/sources/*.swift "$dir/main.swift" > "$work/compile.log" 2>&1; then
+if ! swiftc -o "$work/harness" $(ls "$dir"/sources/*.swift 2>/dev/null) "$dir/main.swift" > "$work/compile.log" 2>&1; then
   cat "$work/compile.log"
   echo "RESULT $dir: the Swift harness did not compile"
   exit 1

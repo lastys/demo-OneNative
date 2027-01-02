@@ -12,7 +12,6 @@ struct Post {
     var ending: String { String(text.suffix(2)) }
     var rest: String { String(text.dropFirst()) }
     var cut: String { String(text.dropLast(2)) }
-    var words: [Int] { text.split(separator: " ").map { $0.count } }
     var longest: Int { text.components(separatedBy: " ").map { $0.count }.max() ?? 0 }
     var afterTwo: String {
         guard text.count >= 2 else { return "" }
