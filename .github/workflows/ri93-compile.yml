@@ -33,11 +33,11 @@ jobs:
       - name: Compile
         run: |
           chmod +x gradlew
-          ./gradlew :app:compileDebugKotlin -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon > build.log 2>&1
-          status=$?
+          status=0
+          ./gradlew :app:compileDebugKotlin -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon > build.log 2>&1 || status=$?
           echo "-----BEGIN ERRORS-----"
-          grep -E "^e: " build.log | sed "s#file://$PWD/##" | sort -u
+          grep -E "^e: " build.log | sed "s#file://$PWD/##" | sort -u || true
           echo "-----END ERRORS-----"
           echo "${{ matrix.app }}: $(grep -E '^e: ' build.log | sort -u | wc -l) errors, gradle exit $status"
-          if [ "$status" -ne 0 ]; then tail -40 build.log | grep -v '^e: '; fi
+          if [ "$status" -ne 0 ]; then tail -40 build.log | { grep -v '^e: ' || true; }; fi
           exit $status
