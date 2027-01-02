@@ -1,5 +1,4 @@
 import Foundation
-import RxSwift
 
 extension AppState {
     static func permissionKeyPath(_ permission: Permission) -> WritableKeyPath<AppState, Permission_Status> {
