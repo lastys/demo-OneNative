@@ -9,7 +9,8 @@ var out = "@locale\t\(Locale.current.identifier)\n"
 func line(_ variant: String, _ row: [String], _ text: String) { out += ([variant] + row + [shown(text)]).joined(separator: "\t") + "\n" }
 for row in rows {
     let (kind, format, value) = (row[0], row[1], row[2])
-    let arguments: [CVarArg] = value.isEmpty ? [] : [kind == "d" ? Double(value)! : kind == "i" ? Int(value)! : value]
+    var arguments: [CVarArg] = []
+    if kind == "d" { arguments = [Double(value)!] } else if kind == "i" { arguments = [Int(value)!] } else if !value.isEmpty { arguments = [value] }
     if CommandLine.arguments[2] == "device" {
         line("none", row, arguments.isEmpty ? String(format: format) : String(format: format, arguments[0]))
         line("nil", row, String(format: format, locale: nil, arguments: arguments))
