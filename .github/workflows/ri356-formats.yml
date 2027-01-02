@@ -1,0 +1,22 @@
+name: ri-356 formatted texts
+
+# OneNative remaining-issues 356: what String(format:) and its forms with a locale write (macOS, iPhone simulators), for the formats and values of ri356/cases.txt.
+on:
+  push:
+    branches: [ri-356]
+    paths: ['ri356/probe.swift', 'ri356/cases.txt', 'ri356/ios-run.sh', '.github/workflows/ri356-formats.yml']
+  workflow_dispatch:
+
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, ios: 18 }
+          - { os: macos-latest, ios: newest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ri356/ios-run.sh ${{ matrix.ios }}
