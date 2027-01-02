@@ -93,7 +93,7 @@ fun PostCardPopularViewScreen(post: Post, navigateToPost: (String) -> Unit) {
     TextButton(onClick = { navigateToPost(post.id) }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.clip(RoundedCornerShape((12).dp)).width((280).dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
-                Image(post.imageId, modifier = Modifier.height((100).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
+                Image(namedPainter(post.imageId), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.height((100).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
                 Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.padding((16).dp).fillMaxHeight()) {
                     Text(post.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2)
                     Spacer(modifier = Modifier.fillMaxHeight())

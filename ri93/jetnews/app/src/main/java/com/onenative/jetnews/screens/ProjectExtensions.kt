@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.AnnotatedString
@@ -8,15 +9,17 @@ import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextIndent
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
-val MaterialColorScheme.codeBlockBackground: Color
+val ColorScheme.codeBlockBackground: Color
     get() = onSurface.opacity(0.15)
 
 fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
     val typography = MaterialTheme.typography
-            var textStyle: MaterialTextStyle = typography.bodyLarge
+            var textStyle: TextStyle = typography.bodyLarge
             var paragraphStyle = ParagraphStyle()
             var trailingPadding: Float = 24.0f
     when (this) {
@@ -31,7 +34,7 @@ fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
             trailingPadding = 16
         }
         ParagraphType.text -> {
-            textStyle = typography.bodyLarge.copy(lineHeight = 28)
+            textStyle = typography.bodyLarge.copy(lineHeight = 28.sp)
         }
         ParagraphType.header -> {
             textStyle = typography.headlineMedium
@@ -45,7 +48,7 @@ fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
             textStyle = typography.bodyLarge
         }
         ParagraphType.bullet -> {
-            paragraphStyle = ParagraphStyle(textIndent = TextIndent(firstLine = 8))
+            paragraphStyle = ParagraphStyle(textIndent = TextIndent(firstLine = 8.sp))
         }
     }
             return ParagraphStyling(textStyle = textStyle, paragraphStyle = paragraphStyle, trailingPadding = trailingPadding)
@@ -67,7 +70,7 @@ fun Markup.toAnnotatedStringItem(typography: Typography, codeBlockBackground: Co
         }
         MarkupType.bold -> {
             AnnotatedString.Range(
-            typography.bodyLarge.copy(fontWeight = Font.Weight.bold).toSpanStyle(),
+            typography.bodyLarge.copy(fontWeight = FontWeight.Bold).toSpanStyle(),
             start,
             end)
         }

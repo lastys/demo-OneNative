@@ -13,7 +13,7 @@ enum class JetLaggedTheme {
         wellness = Color.adaptive(light = LightBlue, dark = DarkBlue),
         heart = Color.adaptive(light = Coral, dark = DarkCoral),
         heartWave = listOf(Color.adaptive(light = Pink, dark = DarkPink), Color.adaptive(light = Purple, dark = DarkPurple), Color.adaptive(light = Green, dark = DarkGreen)),
-        heartWaveBackground = Color.adaptive(light = Coral.withAlpha(0.2), dark = DarkCoral.withAlpha(0.4)),
+        heartWaveBackground = Color.adaptive(light = Coral.copy(alpha = 0.2f), dark = DarkCoral.copy(alpha = 0.4f)),
         sleepChartPrimary = Color.adaptive(light = Yellow, dark = Red),
         sleepChartSecondary = Color.adaptive(light = YellowVariant, dark = RedVariant),
         sleepAwake = Color.adaptive(light = SleepAwake, dark = SleepAwakeDark),

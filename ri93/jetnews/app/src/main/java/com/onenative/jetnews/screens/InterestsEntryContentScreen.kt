@@ -87,14 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 class InterestsKey
 
-class TabContent(var section: Sections, var content: () -> AnyView) {
-    /** Swift's `==`. */
-    private fun isEqualTo(rhs: TabContent): Boolean {
-        return this === rhs
-    }
-    override fun equals(other: Any?): Boolean = other is TabContent && isEqualTo(other)
-    override fun hashCode(): Int = 0   // what `==` compares isn't known here, and equal values must have the same hash
-}
+class TabContent(var section: Sections, var content: () -> AnyView)
 
 fun rememberTabContent(interestsViewModel: InterestsViewModel): List<TabContent> {
     val topicsSection = TabContent(Sections.Topics, { AnyView(Group {

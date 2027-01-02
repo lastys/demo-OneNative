@@ -89,8 +89,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun ConversationContentViewScreen(uiState: ConversationUiState, navigateToProfile: (String) -> Unit, onNavIconPressed: () -> Unit, onMessageLikeToggled: (messageId: String) -> Unit) {
-    var scrollState by remember { mutableStateOf(rememberLazyListState()) }
-    var topBarState by remember { mutableStateOf(rememberTopAppBarState()) }
+    val scrollState = rememberLazyListState()
+    val topBarState = rememberTopAppBarState()
     var background by remember { mutableStateOf(Color.Transparent) }
     var borderStroke by remember { mutableStateOf(Color.Transparent) }
     var activeVideoUri: String? by remember { mutableStateOf(null) }
@@ -106,7 +106,7 @@ fun ConversationContentViewScreen(uiState: ConversationUiState, navigateToProfil
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.weight(1f)) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                            val paddingValues = EdgeInsets()
+                            val paddingValues = PaddingValues()
                             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.background(color = background).border((2).dp, borderStroke).fillMaxSize()) {
                                 Box(modifier = Modifier.fillMaxHeight()) {
                                     MessagesScreen(messages = uiState.messages, navigateToProfile = navigateToProfile, scrollState = scrollState, contentPadding = paddingValues, onVideoClick = { videoUri, messageText ->

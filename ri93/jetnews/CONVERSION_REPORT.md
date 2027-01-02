@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **93**
+Screens converted: **96**
 
 ## Windows (WindowGroup scenes)
 
@@ -56,7 +56,6 @@ Generated: `AppDrawerViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.height((56).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** fillMaxWidth modifier
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** Parser note — `ForEach(navigationItems, ...)` was preserved structurally — verify Compose iteration semantics.
@@ -130,7 +129,6 @@ Generated: `HomeScreenWithListScreen.kt`
 - **[Medium]** padding modifier — SwiftUI's .padding(...) single argument was assumed to be a plain CGFloat length and rendered with a `.dp` suffix — if this is actually SwiftUI's separate `.padding(_ insets: EdgeInsets)` overload (an `EdgeInsets` value or variable, not a plain number), that's wrong, since Compose has no single-Dp equivalent for per-edge insets; verify the argument's real type.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** JetnewsSnackbarHostView -> JetnewsSnackbarHostViewScreen call — `JetnewsSnackbarHostView(...)` calls another View in this project that itself got generated as `JetnewsSnackbarHostViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetnewsSnackbarHostViewScreen`'s own parameters were generated).
-- **[Low]** Local value of a view — Local declaration `let errorMessageText: String = NSLocalizedString(errorMessage.messageId, comment…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** Color -> filled Box — SwiftUI's Color conforms to View directly (used as one, it fills all available space) — rewritten to a Box filling max size with that color as its background; verify sizing matches — a Color used inside an already-constrained parent (e.g. as an .overlay/.background's content) may not need the fillMaxSize() this adds by default.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (0).dp, height = (0).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** task -> LaunchedEffect — SwiftUI's .task was rewritten to Compose's LaunchedEffect(errorMessageText) { ... } — verify this runs/restarts at the intended time (LaunchedEffect restarts whenever its key changes, matching .task(id:)'s restart-on-id-change semantics; a plain .task with no id runs once per composition entry like .onAppear, and is auto-cancelled the same way SwiftUI cancels the underlying Task on disappearance).
@@ -276,7 +274,6 @@ Generated: `HomeScreenViewScreen.kt`
 - **[Medium]** homeViewModel: HomeViewModel ViewModel bridging — `@ObservedObject var homeViewModel` was translated structurally: `HomeViewModel`'s `@Published` properties became a generated ViewModel class exposing StateFlow, hoisted here via collectAsState(). Its methods, computed properties and other stored properties were translated into the ViewModel (published state read and written through the StateFlow); any that couldn't be are TODO(...) bodies, listed in their own note. Code outside the class that assigns a published property goes through its generated setter (`vm.tab = x` → `vm.setTab(x)`); in-place mutation from outside (`vm.items.append(x)`) isn't rewritten. Also pass a real instance down at whatever call site instantiates this composable (OneNative doesn't trace call sites across the composable hierarchy to wire this automatically).
 - **[Medium]** HomeFeedScreen -> HomeFeedScreenScreen call — `HomeFeedScreen(...)` calls another View in this project that itself got generated as `HomeFeedScreenScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `HomeFeedScreenScreen`'s own parameters were generated).
 - **[Medium]** Parser note — `@ObservedObject var homeViewModel: HomeViewModel` was translated structurally: `HomeViewModel` became a generated ViewModel — its `@Published` properties exposed as StateFlow (hoisted here via collectAsState()), its methods and other members translated into the class, with any that couldn't be translated left as TODO(...) bodies.
-- **[Low]** Parser note — `@StateObject private var snackbarHostState = SnackbarHostState()` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
 
 ## InterestsEntryContent  _(from `Sources/JetNews/Screens/InterestsScreenClasses.swift`)_
 
@@ -284,13 +281,12 @@ Generated: `InterestsEntryContentScreen.kt`
 
 - **[Low]** Declaration not translated — `extension EntryProviderScope where ...` isn't translated — a constrained extension has no direct Kotlin equivalent
 - **[Medium]** InterestsKey: struct → data class — `InterestsKey` (from InterestsEntryContent.swift) was declared in Kotlin with its stored properties.
-- **[Medium]** TabContent: class → class — `TabContent` (from InterestsEntryContent.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
+- **[Medium]** TabContent: class → class — `TabContent` (from InterestsEntryContent.swift) was declared in Kotlin with its stored properties.
 - **[Medium]** top-level declarations in InterestsEntryContent.swift: globals → top-level declarations — The top-level declarations of InterestsEntryContent.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 - **[Medium]** interestsViewModel: InterestsViewModel ViewModel bridging — `@StateObject var interestsViewModel` was translated structurally: `InterestsViewModel`'s `@Published` properties became a generated ViewModel class exposing StateFlow, hoisted here via collectAsState(). Its methods, computed properties and other stored properties were translated into the ViewModel (published state read and written through the StateFlow); any that couldn't be are TODO(...) bodies, listed in their own note. Code outside the class that assigns a published property goes through its generated setter (`vm.tab = x` → `vm.setTab(x)`); in-place mutation from outside (`vm.items.append(x)`) isn't rewritten.
 - **[Medium]** InterestsScreenView -> InterestsScreenViewScreen call — `InterestsScreenView(...)` calls another View in this project that itself got generated as `InterestsScreenViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `InterestsScreenViewScreen`'s own parameters were generated).
 - **[Medium]** Parser note — `@StateObject private var interestsViewModel: InterestsViewModel` was translated structurally: `InterestsViewModel` became a generated ViewModel — its `@Published` properties exposed as StateFlow (hoisted here via collectAsState()), its methods and other members translated into the class, with any that couldn't be translated left as TODO(...) bodies.
 - **[Low]** Not in the output: `interestsEntry` of `extension EntryProviderScope` (Sources/JetNews/Screens/InterestsScreenClasses.swift:6) — no Kotlin function or property has this name; check that what the app does with it is in the output, or write it by hand
-- **[Low]** Not in the output: operator `==` of `TabContent` (Sources/JetNews/Screens/InterestsScreenClasses.swift:35) — `==` isn't translated: a Kotlin data class compares all its properties, any other class only whether both are the same object. Write an `equals` by hand when the Swift compares something else
 
 ## InterestScreenContent  _(from `Sources/JetNews/Screens/InterestsScreenClasses.swift`)_
 
@@ -386,9 +382,6 @@ Generated: `TopicItemScreen.kt`
 - **[Medium]** fillMaxWidth modifier
 - **[Medium]** onTapGesture modifier — Compose clickable also affects ripple/focus semantics not present in SwiftUI's onTapGesture — verify.
 - **[Medium]** accessibilityAddTraits modifier — SwiftUI's `.accessibilityAddTraits`: talkBack reads the trait from the view's semantics.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFit modifier — Not converted: `scaledToFit` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** cornerRadius modifier — SwiftUI's .cornerRadius(4) was translated to clip(RoundedCornerShape(4.dp)) — verify the radius unit and that a plain rounded-rect clip is what was intended.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (56).dp, height = (56).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** font modifier — SwiftUI's .font(.headline) was mapped to MaterialTheme.typography.titleMedium by visual role — the two type scales don't match point-for-point, verify the size/weight reads correctly.
@@ -406,7 +399,6 @@ Generated: `InterestsScreenViewScreen.kt`
 - **[Medium]** interestsViewModel: InterestsViewModel ViewModel bridging — `@ObservedObject var interestsViewModel` was translated structurally: `InterestsViewModel`'s `@Published` properties became a generated ViewModel class exposing StateFlow, hoisted here via collectAsState(). Its methods, computed properties and other stored properties were translated into the ViewModel (published state read and written through the StateFlow); any that couldn't be are TODO(...) bodies, listed in their own note. Code outside the class that assigns a published property goes through its generated setter (`vm.tab = x` → `vm.setTab(x)`); in-place mutation from outside (`vm.items.append(x)`) isn't rewritten. Also pass a real instance down at whatever call site instantiates this composable (OneNative doesn't trace call sites across the composable hierarchy to wire this automatically).
 - **[Medium]** InterestsScreenWithTabContentView -> InterestsScreenWithTabContentViewScreen call — `InterestsScreenWithTabContentView(...)` calls another View in this project that itself got generated as `InterestsScreenWithTabContentViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `InterestsScreenWithTabContentViewScreen`'s own parameters were generated).
 - **[Medium]** Parser note — `@ObservedObject var interestsViewModel: InterestsViewModel` was translated structurally: `InterestsViewModel` became a generated ViewModel — its `@Published` properties exposed as StateFlow (hoisted here via collectAsState()), its methods and other members translated into the class, with any that couldn't be translated left as TODO(...) bodies.
-- **[Low]** Parser note — `@StateObject private var snackbarHostState = SnackbarHostState()` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
 
 ## InterestsScreenWithTabContentView  _(from `Sources/JetNews/Screens/InterestsScreenWithTabContentView.swift`)_
 
@@ -443,7 +435,6 @@ Generated: `JetnewsAppViewScreen.kt`
 - **[Low]** JetnewsAppView: extension → extension members — `JetnewsAppView` (from JetnewsAppView.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: static func deepLinked (Kotlin extensions can't add static members).
 - **[Low]** OneNativeDeepLinks: enum → enum class — `OneNativeDeepLinks` (from JetnewsAppView.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: a default value needing Swift type context (`[`); func backStack (the body uses `url.pathComponents` (Android's `pathSegments` has no leading "/", so indexes differ)).
 - **[Medium]** Task{} -> actionScope.launch{} — A `Task { ... }` literal inside an action closure (a Button tap handler, .onTapGesture, etc.) was rewritten to `actionScope.launch { ... }` — `val actionScope = rememberCoroutineScope()` was hoisted to the top of this composable for it, since Compose's rememberCoroutineScope() can only be called from directly within the composable body, not from inside the action closure itself.
-- **[Low]** Local value of a view — Local declaration `let isExpandedScreen: Bool = windowSizeClass == .regular` was not translated; what reads it needs it declared by hand.
 - **[Medium]** JetnewsThemeView -> JetnewsThemeViewScreen call — `JetnewsThemeView(...)` calls another View in this project that itself got generated as `JetnewsThemeViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetnewsThemeViewScreen`'s own parameters were generated).
 - **[Low]** ModalNavigationDrawer composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
@@ -451,19 +442,15 @@ Generated: `JetnewsAppViewScreen.kt`
 - **[Medium]** AppNavRailView -> AppNavRailViewScreen call — `AppNavRailView(...)` calls another View in this project that itself got generated as `AppNavRailViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `AppNavRailViewScreen`'s own parameters were generated).
 - **[Medium]** JetnewsNavDisplayView -> JetnewsNavDisplayViewScreen call — `JetnewsNavDisplayView(...)` calls another View in this project that itself got generated as `JetnewsNavDisplayViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetnewsNavDisplayViewScreen`'s own parameters were generated).
 - **[Medium]** Parser note — Conditional view (`if isExpandedScreen`) was preserved structurally — verify the condition and branches compile as translated.
-- **[Low]** Parser note — `@Environment(\.horizontalSizeClass) private var windowSizeClass` was not translated — @Environment has no direct Compose equivalent: Compose's equivalent (a CompositionLocal) is read as `SomeLocal.current` inside the composable, not injected as a property — read it manually where needed.
 
 ## BookmarkButton  _(from `Sources/JetNews/Screens/JetnewsIconsClasses.swift`)_
 
 Generated: `BookmarkButtonScreen.kt`
 
-- **[Low]** Local value of a view — Local declaration `let clickLabel: String = NSLocalizedString(isBookmarked ? "unbookmark" : "bookma…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** buttonStyle -> composable choice — SwiftUI's .buttonStyle(.plain) was translated to a choice of Compose composable (TextButton) rather than a modifier — Compose has no Modifier.buttonStyle extension at all; verify the chosen composable's default appearance matches what you want (Button is filled/prominent, FilledTonalButton bordered, TextButton plain/text-only).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** accessibilityHint modifier — SwiftUI's `.accessibilityHint`: talkBack says the hint as what a double tap does ("double-tap to …").
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Medium]** Image argument — Kotlin has no ternary operator — rewrote Swift's `cond ? a : b` to `if (cond) a else b`; verify both branches still read correctly.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 
 ## ShareButton  _(from `Sources/JetNews/Screens/JetnewsIconsClasses.swift`)_
@@ -521,11 +508,9 @@ Generated: `PostCardPopularViewScreen.kt`
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
 - **[Medium]** Column spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFill modifier — Not converted: `scaledToFill` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.height((100).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth().widthIn(min = (0).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
+- **[Low]** clipToBounds modifier — Not converted: `clipToBounds` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** Column spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
 - **[Medium]** padding modifier — SwiftUI's .padding(...) single argument was assumed to be a plain CGFloat length and rendered with a `.dp` suffix — if this is actually SwiftUI's separate `.padding(_ insets: EdgeInsets)` overload (an `EdgeInsets` value or variable, not a plain number), that's wrong, since Compose has no single-Dp equivalent for per-edge insets; verify the argument's real type.
@@ -561,7 +546,6 @@ Generated: `PostCardHistoryScreen.kt`
 
 Generated: `PostCardSimpleScreen.kt`
 
-- **[Low]** Local value of a view — Local declaration `let bookmarkAction: String = NSLocalizedString(isFavorite ? "unbookmark" : "book…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Row alignment — SwiftUI's `HStack(alignment: .top)` was mapped to Compose's `verticalAlignment = Alignment.Top`.
 - **[Medium]** onTapGesture modifier — Compose clickable also affects ripple/focus semantics not present in SwiftUI's onTapGesture — verify.
@@ -580,9 +564,6 @@ Generated: `PostCardSimpleScreen.kt`
 
 Generated: `PostImageScreen.kt`
 
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFit modifier — Not converted: `scaledToFit` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** clipShape -> clip — SwiftUI's `.clipShape(RoundedRectangle(cornerRadius: 8))` became `clip(RoundedCornerShape((8).dp))`. The corners of a rounded rectangle are plain arcs, not iOS's `.continuous` ones.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (40).dp, height = (40).dp) with dp units appended automatically — verify the resulting layout matches.
 
@@ -600,12 +581,10 @@ Generated: `PostCardTopViewScreen.kt`
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** padding modifier — SwiftUI's .padding(...) single argument was assumed to be a plain CGFloat length and rendered with a `.dp` suffix — if this is actually SwiftUI's separate `.padding(_ insets: EdgeInsets)` overload (an `EdgeInsets` value or variable, not a plain number), that's wrong, since Compose has no single-Dp equivalent for per-edge insets; verify the argument's real type.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFill modifier — Not converted: `scaledToFill` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** clipShape -> clip — SwiftUI's `.clipShape(RoundedRectangle(cornerRadius: 16))` became `clip(RoundedCornerShape((16).dp))`. The corners of a rounded rectangle are plain arcs, not iOS's `.continuous` ones.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (180).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth().widthIn(min = (0).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
+- **[Low]** clipToBounds modifier — Not converted: `clipToBounds` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.height((16).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** font modifier — SwiftUI's .font(.title3) was mapped to MaterialTheme.typography.titleLarge by visual role — the two type scales don't match point-for-point, verify the size/weight reads correctly.
@@ -631,12 +610,10 @@ Generated: `ParagraphViewScreen.kt`
 
 Generated: `PostHeaderImageScreen.kt`
 
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFill modifier — Not converted: `scaledToFill` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** clipShape -> clip — SwiftUI's `.clipShape(RoundedRectangle(cornerRadius: 16))` became `clip(RoundedCornerShape((16).dp))`. The corners of a rounded rectangle are plain arcs, not iOS's `.continuous` ones.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (180).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth().widthIn(min = (0).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
+- **[Low]** clipToBounds modifier — Not converted: `clipToBounds` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 
 ## PostMetadata  _(from `Sources/JetNews/Screens/PostContentClasses.swift`)_
 
@@ -807,10 +784,7 @@ Generated: `PostScreenWithPostViewScreen.kt`
 
 Generated: `SelectTopicButtonViewScreen.kt`
 
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFit modifier — Not converted: `scaledToFit` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Low]** foregroundColor modifier — SwiftUI's .foregroundColor() applies to any view, but Compose's `color` parameter only exists on Text — attaching it to Image would be invalid Kotlin, so it was dropped here; wrap the affected content in one of those composables, or apply the equivalent styling another way, manually.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (36).dp, height = (36).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** padding modifier — SwiftUI's .padding(...) single argument was assumed to be a plain CGFloat length and rendered with a `.dp` suffix — if this is actually SwiftUI's separate `.padding(_ insets: EdgeInsets)` overload (an `EdgeInsets` value or variable, not a plain number), that's wrong, since Compose has no single-Dp equivalent for per-edge insets; verify the argument's real type.
@@ -820,7 +794,7 @@ Generated: `SelectTopicButtonViewScreen.kt`
 Generated: `AppContainerImplClasses.kt`
 
 - **[Medium]** AppContainer: protocol → interface — `AppContainer` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared as a Kotlin interface — every requirement's signature was carried over (Kotlin interface members are abstract by default, so no bodies are needed), and every conforming class/struct's matching member was marked `override`.
-- **[Medium]** AppContainerImpl: class → class — `AppContainerImpl` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
+- **[Medium]** AppContainerImpl: class → class — `AppContainerImpl` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared in Kotlin with its stored properties.
 
 ## AppDependencies  _(from `Sources/JetNews/Screens/AppDependencies.swift`)_
 
@@ -832,13 +806,13 @@ Generated: `AppDependencies_Screens.kt`
 
 Generated: `FakeInterestsRepositoryClasses.kt`
 
-- **[Low]** FakeInterestsRepository: class → class — `FakeInterestsRepository` (from Sources/JetNews/Screens/FakeInterestsRepositoryClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func getTopics (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)); func getPeople (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)); func getPublications (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)).
+- **[Medium]** FakeInterestsRepository: class → class — `FakeInterestsRepository` (from Sources/JetNews/Screens/FakeInterestsRepositoryClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## FakePostsRepositoryClasses  _(from `Sources/JetNews/Screens/FakePostsRepositoryClasses.swift`)_
 
 Generated: `FakePostsRepositoryClasses.kt`
 
-- **[Low]** FakePostsRepository: class → class — `FakePostsRepository` (from Sources/JetNews/Screens/FakePostsRepositoryClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func getPost (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)); func getPostsFeed (the body uses `Task.sleep(nanoseconds: UInt64(800) * 1_000_000)`).
+- **[Low]** FakePostsRepository: class → class — `FakePostsRepository` (from Sources/JetNews/Screens/FakePostsRepositoryClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func getPostsFeed (the body uses `Task.sleep(nanoseconds: UInt64(800) * 1_000_000)`).
 
 ## HomeViewModel  _(from `Sources/JetNews/Screens/HomeViewModel.swift`)_
 
@@ -954,12 +928,6 @@ Generated: `ShareSheet.kt`
 
 - **[Low]** ShareSheet: enum → enum class — `ShareSheet` (from Sources/JetNews/Screens/ShareSheet.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func present (the body uses an Apple framework type (UIKit / Foundation `UI…` / `NS…`)).
 
-## ViewModelScope  _(from `Sources/JetNews/Screens/ViewModelScope.swift`)_
-
-Generated: `ViewModelScope.kt`
-
-- **[Low]** ViewModelScope: class → class — `ViewModelScope` (from Sources/JetNews/Screens/ViewModelScope.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func launch (part of the body has no direct Kotlin spelling). Also: its conformance(s) to @unchecked Sendable weren't carried over (a superclass, or a protocol not declared in this project — only an in-project protocol this same pass also translates becomes a real Kotlin interface); its `deinit` is not run: Android has no destructor (its Swift is kept as a comment; a timer with `[weak self]` ends with the object by itself).
-
 ## ViewModelTypes  _(from `Sources/JetNews/Screens/ViewModelTypes.swift`)_
 
 Generated: `ViewModelTypes.kt`
@@ -986,20 +954,20 @@ Generated: `ViewModelTypes.kt`
 
 Generated: `HomeViewModel.kt`
 
-- **[Low]** HomeViewModel ViewModel members — These parts of `HomeViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(postsRepository:)` constructor: the type of `postsRepository` (the class has no constructor parameters; build it by hand); the property `postsRepository` (its type) — kept as `Any?` = null; `refreshPosts` (unexpected `(`); `toggleFavourite` (a trailing closure passed to `launch`); `errorShown` (unexpected `(`); `onSearchInputChanged` (unexpected `(`).
+- **[Low]** HomeViewModel ViewModel members — These parts of `HomeViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(postsRepository:)` constructor: the type of `postsRepository` (the class has no constructor parameters; build it by hand); the property `viewModelScope` (its type) — kept as `Any?` = null; the property `postsRepository` (its type) — kept as `Any?` = null; `refreshPosts` (the method `HomeViewModelState.copy`); `toggleFavourite` (`.launch(…)` on a value of unknown type); `errorShown` (a bare `do` block); `onSearchInputChanged` (the method `HomeViewModelState.copy`).
 
 ## InterestsViewModel  _(from `Sources/JetNews/Screens/InterestsViewModel.swift`)_
 
 Generated: `InterestsViewModel.kt`
 
 - **[Medium]** InterestsViewModel ViewModel state — These `@Published` properties were typed by a text approximation rather than the checked translator: `selectedTopics`; `selectedPeople`; `selectedPublications`.
-- **[Low]** InterestsViewModel ViewModel members — These parts of `InterestsViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(interestsRepository:)` constructor: the type of `interestsRepository` (the class has no constructor parameters; build it by hand); the property `interestsRepository` (its type) — kept as `Any?` = null; `toggleTopicSelection` (a trailing closure passed to `launch`); `togglePersonSelected` (a trailing closure passed to `launch`); `togglePublicationSelected` (a trailing closure passed to `launch`); `refreshAll` (unexpected `(`).
+- **[Low]** InterestsViewModel ViewModel members — These parts of `InterestsViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(interestsRepository:)` constructor: the type of `interestsRepository` (the class has no constructor parameters; build it by hand); the property `viewModelScope` (its type) — kept as `Any?` = null; the property `interestsRepository` (its type) — kept as `Any?` = null; `toggleTopicSelection` (`.launch(…)` on a value of unknown type); `togglePersonSelected` (`.launch(…)` on a value of unknown type); `togglePublicationSelected` (`.launch(…)` on a value of unknown type); `refreshAll` (the method `InterestsUiState.copy`).
 
 ## PostViewModel  _(from `Sources/JetNews/Screens/PostViewModel.swift`)_
 
 Generated: `PostViewModel.kt`
 
-- **[Low]** PostViewModel ViewModel members — These parts of `PostViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(postsRepository:, postId:)` constructor: the type of `postsRepository` (the class has no constructor parameters; build it by hand); the property `postsRepository` (its type) — kept as `Any?` = null; the property `postId` (no initial value) — kept as `Any?` = null; `toggleFavorite` (a trailing closure passed to `launch`); `onScroll` (unexpected `(`).
+- **[Low]** PostViewModel ViewModel members — These parts of `PostViewModel` couldn't be translated and are `TODO("port from Swift")` stubs (or comments) with the Swift kept alongside — calling one throws until it's ported: the `init(postsRepository:, postId:)` constructor: the type of `postsRepository` (the class has no constructor parameters; build it by hand); the property `viewModelScope` (its type) — kept as `Any?` = null; the property `postsRepository` (its type) — kept as `Any?` = null; the property `postId` (no initial value) — kept as `Any?` = null; `toggleFavorite` (`.launch(…)` on a value of unknown type); `onScroll` (the method `PostUiState.copy`).
 
 ## OneNativeLayout  _(from ``)_
 
@@ -1037,9 +1005,33 @@ Generated: `OneNativeOpacity.kt`
 
 - **[Medium]** Color.opacity — SwiftUI's `opacity(_:)` of a colour multiplies the transparency it has.
 
+## OneNativeNamedImages  _(from ``)_
+
+Generated: `OneNativeNamedImages.kt`
+
+- **[Medium]** Image(name) -> namedPainter(name) — An image whose name is a value is looked up by that name when it is drawn; one the app has no drawable for draws nothing.
+
+## OneNativeNamedStrings  _(from ``)_
+
+Generated: `OneNativeNamedStrings.kt`
+
+- **[Medium]** namedString — A string whose name is a value is looked up by that name; a name the app has no string for is given back.
+
+## OneNativeWindowWidth  _(from ``)_
+
+Generated: `OneNativeWindowWidth.kt`
+
+- **[Medium]** isWideWindow — iOS's regular width class is a window of 600 dp or more, Material's medium width.
+
 ## Tuples  _(from ``)_
 
 Generated: `Tuples.kt`
 
 - **[Medium]** Swift tuples of four or more elements — Kotlin has `Pair` and `Triple` only, so a Swift tuple of 2 or 3 elements became one of those (labels dropped: read `.0` / `.1` / `.2` as `first` / `second` / `third`) and a tuple of 4 or more became a generated generic data class in Tuples.kt: `Tuple4<...>` read by position (`first` ... `fourth`), or `Tuple_x_y_w_h<...>` with the labels as properties when every element was labelled. A labelled tuple of 2 or 3 elements is read by label in Swift (`value.toggle`), which a `Pair` does not have: those reads are for the reviewer. Not compiled.
+
+## ScalarTypes  _(from ``)_
+
+Generated: `ScalarTypes.kt`
+
+- **[Medium]** Swift scalar type names — Swift's fixed-width integers and `Never` have no Kotlin declaration, so ScalarTypes.kt aliases the ones the generated code still uses: `Int32` is `Int`, `Int64` is `Long`, `Int16` is `Short`, `Int8` is `Byte`, `Never` is `Nothing`, and the unsigned integers are the signed type that holds their range (`UInt8`, `UInt16` are `Int`; `UInt32` is `Long`; `UInt64` and `UInt` are `Long`, so a value above `Long.MAX_VALUE` wraps). Numeric initialisers (`Int32(x)`, `Double(x)`) became conversions (`x.toInt()`, `x.toDouble()`): a failable `Int("12")` of a String is `toInt()`, which throws on bad input instead of giving nil. Not compiled.
 

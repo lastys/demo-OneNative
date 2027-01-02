@@ -1,5 +1,6 @@
 package com.onenative.jetlagged.screens
 
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource

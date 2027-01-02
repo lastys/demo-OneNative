@@ -1,5 +1,6 @@
 package com.onenative.jetlagged.screens
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -89,6 +90,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun HomeScreenDrawerViewScreen(windowSizeClass: WindowSizeClass) {
     var drawerState by remember { mutableStateOf(DrawerState.Closed) }
     var screenState by remember { mutableStateOf(Screen.Home) }
+    var translationX by remember { mutableStateOf(Animatable(0)) }
     var clip by remember { mutableStateOf(false) }
 
 }

@@ -87,5 +87,5 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun PostImageScreen(post: Post) {
-    Image(post.imageThumbId, modifier = Modifier.clip(RoundedCornerShape((8).dp)).size(width = (40).dp, height = (40).dp))
+    Image(namedPainter(post.imageThumbId), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.clip(RoundedCornerShape((8).dp)).size(width = (40).dp, height = (40).dp))
 }

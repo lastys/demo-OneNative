@@ -2,6 +2,7 @@ package com.onenative.jetnews.screens
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ParagraphStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,9 +89,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun BulletParagraphScreen(text: AnnotatedString, textStyle: MaterialTextStyle, paragraphStyle: ParagraphStyle) {
+fun BulletParagraphScreen(text: AnnotatedString, textStyle: TextStyle, paragraphStyle: ParagraphStyle) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
-        Box(contentAlignment = Alignment.TopStart, modifier = Modifier.background(MaterialTheme.colorScheme.onSurface, CircleShape).size(width = (8).dp, height = (8).dp))
+        Box(modifier = Modifier.background(MaterialTheme.colorScheme.onSurface, CircleShape).size(width = (8).dp, height = (8).dp))
         Text(text, style = textStyle.merge(paragraphStyle), modifier = Modifier.fillMaxWidth())
     }
 }

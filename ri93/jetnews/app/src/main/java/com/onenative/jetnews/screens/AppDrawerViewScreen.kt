@@ -98,8 +98,8 @@ fun AppDrawerViewScreen(drawerState: DrawerState, currentTopLevelKey: NavKey, na
                     }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = (12).dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.background(Color.Transparent).height((56).dp).padding(horizontal = (16).dp).fillMaxWidth()) {
-                        Image(navigationItem.iconResourceId, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
-                        Text(NSLocalizedString(navigationItem.labelResourceId, comment = ""))
+                        Image(namedPainter(navigationItem.iconResourceId), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
+                        Text(namedString(navigationItem.labelResourceId))
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }

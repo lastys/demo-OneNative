@@ -2,7 +2,6 @@ package com.onenative.jetchat.screens
 
 import com.onenative.jetchat.R
 import androidx.compose.ui.res.stringResource
-import java.util.Date
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
@@ -88,119 +87,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
-
-data class ChatItemBubbleOneNativeMotion(val curve: Curve, val threshold: Double, val from: Double = 0.0, val to: Double = 0.0, val velocity: Double = 0.0, val start: Any = Date.distantPast, val seeded: Boolean = false, val end: Any = Date.distantPast) {
-    fun current(at: java.util.Date, target: Double): Double {
-        return if (seeded) state(at = at).first else target
-    }
-    fun seed(value: Double): ChatItemBubbleOneNativeMotion {
-        var changed = this
-        if (!(!changed.seeded)) { return changed }
-        changed = changed.copy(from = value)
-        changed = changed.copy(to = value)
-        changed = changed.copy(seeded = true)
-        return changed
-    }
-    fun retarget(to: Double, at: java.util.Date): ChatItemBubbleOneNativeMotion {
-        var changed = this
-        val current = if (changed.seeded) changed.state(at = at) else Pair(to, 0.0)
-        changed = changed.copy(from = current.first)
-        changed = changed.copy(velocity = current.second)
-        changed = changed.copy(to = to)
-        changed = changed.copy(start = at)
-        changed = changed.copy(seeded = true)
-        changed = changed.copy(end = java.util.Date(at.time + ((changed.settleTime()) * 1000.0).toLong()))
-        return changed
-    }
-    fun state(at: java.util.Date): Pair<Double, Double> {
-        if (at >= end) { return Pair(to, 0) }
-                    val t = maxOf(0, ((at.time - start.time) / 1000.0))
-        when (curve) {
-            is Curve.tween -> {
-                val duration = (curve as Curve.tween).duration
-                val delay = (curve as Curve.tween).delay
-                val easing = (curve as Curve.tween).easing
-                val p = minOf(1, maxOf(0, (t - delay) / maxOf(duration, 0.000_001)))
-                val eased = easing?.let { ChatItemBubbleOneNativeMotion.ease(p, it) } ?: p
-                return Pair(from + (to - from) * eased, 0)
-            }
-            is Curve.spring -> {
-                val stiffness = (curve as Curve.spring).stiffness
-                val damping = (curve as Curve.spring).damping
-                val s = ChatItemBubbleOneNativeMotion.spring(x0 = from - to, v0 = velocity, stiffness = stiffness, damping = damping, t = t)
-                return Pair(to + s.first, s.second)
-            }
-            else -> throw IllegalStateException("unreachable")
-        }
-    }
-    fun settleTime(): Double {
-        when (curve) {
-            is Curve.tween -> {
-                val duration = (curve as Curve.tween).duration
-                val delay = (curve as Curve.tween).delay
-                return duration + delay
-            }
-            is Curve.spring -> {
-                val stiffness = (curve as Curve.spring).stiffness
-                val damping = (curve as Curve.spring).damping
-                var t = 0.0
-                while (t < 30) {
-                val s = ChatItemBubbleOneNativeMotion.spring(x0 = from - to, v0 = velocity, stiffness = stiffness, damping = damping, t = t)
-                if (kotlin.math.abs(s.first) < threshold && kotlin.math.abs(s.second) < threshold) { return t }
-                t += 1.0 / 240
-                }
-                return 30.0
-            }
-            else -> throw IllegalStateException("unreachable")
-        }
-    }
-    sealed class Curve {
-        data class spring(val stiffness: Double, val damping: Double) : Curve()
-        data class tween(val duration: Double, val delay: Double, val easing: Tuple4<Double, Double, Double, Double>?) : Curve()
-    }
-    companion object {
-        fun spring(x0: Double, v0: Double, stiffness: Double, damping: Double, t: Double): Pair<Double, Double> {
-            val w0 = stiffness.squareRoot()
-            val zeta = damping / (2 * w0)
-            if (zeta < 1 - 1e-9) {
-                val wd = w0 * (1 - zeta * zeta).squareRoot()
-                val b = (v0 + zeta * w0 * x0) / wd
-                val decay = exp(-zeta * w0 * t)
-                val c = cos(wd * t)
-                val s = sin(wd * t)
-                return Pair(decay * (x0 * c + b * s), decay * ((b * wd - zeta * w0 * x0) * c - (x0 * wd + zeta * w0 * b) * s))
-            } else if (zeta <= 1 + 1e-9) {
-                val decay = exp(-w0 * t)
-                val b = v0 + w0 * x0
-                return Pair((x0 + b * t) * decay, (b - w0 * (x0 + b * t)) * decay)
-            } else {
-                val root = (zeta * zeta - 1).squareRoot()
-                val r1 = -w0 * (zeta - root)
-                val r2 = -w0 * (zeta + root)
-                val c2 = (v0 - r1 * x0) / (r2 - r1)
-                val c1 = x0 - c2
-                return Pair(c1 * exp(r1 * t) + c2 * exp(r2 * t), c1 * r1 * exp(r1 * t) + c2 * r2 * exp(r2 * t))
-            }
-        }
-        // ONENATIVE-REVIEW (confidence: low): not translated — the body uses a nested function declaration. Original Swift:
-        // func ease(_ x: Double, _ points: (Double, Double, Double, Double)) -> Double {
-        //     func curve(_ t: Double, _ a: Double, _ b: Double) -> Double {
-        //         let u = 1 - t
-        //         return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t
-        //     }
-        //     var low = 0.0
-        //     var high = 1.0
-        //     for _ in 0..<32 {
-        //         let mid = (low + high) / 2
-        //         if curve(mid, points.0, points.2) < x { low = mid } else { high = mid }
-        //     }
-        //     return curve((low + high) / 2, points.1, points.3)
-        // }
-        fun ease(x: Double, points: Tuple4<Double, Double, Double, Double>): Double {
-            TODO("Port from Swift: ease")
-        }
-    }
-}
 
 val ConversationTestTag: String = "ConversationTestTag"
 

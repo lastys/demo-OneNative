@@ -87,7 +87,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun BookmarkButtonScreen(isBookmarked: Boolean, onClick: () -> Unit) {
+    val clickLabel: String = namedString(if (isBookmarked) "unbookmark" else "bookmark")
     TextButton(onClick = { onClick() }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.size(width = (48).dp, height = (48).dp).semantics { onClick(label = clickLabel, action = null) }) {
-        Image(if (isBookmarked) "ic_bookmark" else "ic_bookmark_outline", colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
+        Image(namedPainter(if (isBookmarked) "ic_bookmark" else "ic_bookmark_outline"), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
     }
 }

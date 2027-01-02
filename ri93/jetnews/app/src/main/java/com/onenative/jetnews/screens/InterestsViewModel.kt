@@ -20,7 +20,7 @@ class InterestsViewModel : ViewModel() {
     fun setSelectedTopics(value: Set<TopicSelection>) { _selectedTopics.value = value }
     fun setSelectedPeople(value: Set<String>) { _selectedPeople.value = value }
     fun setSelectedPublications(value: Set<String>) { _selectedPublications.value = value }
-    val viewModelScope: ViewModelScope = ViewModelScope()
+    var viewModelScope: Any? = null // Swift: val viewModelScope:  = ViewModelScope()
     var interestsRepository: Any? = null // Swift: val interestsRepository: any InterestsRepository
     fun toggleTopicSelection(topic: TopicSelection) {
         TODO("port from Swift")
@@ -49,8 +49,7 @@ class InterestsViewModel : ViewModel() {
     fun refreshAll() {
         TODO("port from Swift")
         // Swift:
-        // uiState = { var copy = $0
-        // copy.loading = true; return copy }(uiState)
+        // uiState = uiState.copy(loading: true)
         // viewModelScope.launch { [weak self] in
         // guard let self else { return }
         // async let topicsDeferred = interestsRepository.getTopics()
@@ -59,8 +58,7 @@ class InterestsViewModel : ViewModel() {
         // let topics = ((try? await topicsDeferred.get()) ?? [])
         // let people = ((try? await peopleDeferred.get()) ?? [])
         // let publications = ((try? await publicationsDeferred.get()) ?? [])
-        // uiState = { var copy = $0
-        // copy.loading = false; copy.topics = $1; copy.people = $2; copy.publications = $3; return copy }(uiState, topics, people, publications)
+        // uiState = uiState.copy(loading: false, topics: topics, people: people, publications: publications)
         // }
     }
 }

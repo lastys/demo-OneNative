@@ -96,5 +96,5 @@ fun ConversationEntryContentScreen(key: Conversation, backStack: NavBackStack<Na
 actionScope.launch {
                                 drawerState.open()
                             }
-}, onMessageLikeToggled = viewModel.toggleLike)
+}, onMessageLikeToggled = viewModel::toggleLike)
 }

@@ -1,12 +1,6 @@
 package com.onenative.jetnews.screens
 
 open class HomeUiState(val isLoading: Boolean, val errorMessages: List<ErrorMessage>, val searchInput: String) {
-    /** Swift's `==`. */
-    private fun isEqualTo(rhs: HomeUiState): Boolean {
-        return this === rhs
-    }
-    override fun equals(other: Any?): Boolean = other is HomeUiState && isEqualTo(other)
-    override fun hashCode(): Int = 0   // what `==` compares isn't known here, and equal values must have the same hash
     class NoPosts {
         // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
         // init(isLoading: Bool, errorMessages: [ErrorMessage], searchInput: String) {

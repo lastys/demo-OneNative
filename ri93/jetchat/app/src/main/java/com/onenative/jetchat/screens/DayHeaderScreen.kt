@@ -90,7 +90,7 @@ fun DayHeaderScreen(dayString: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = (16).dp).padding(vertical = (12).dp).heightIn(min = (24).dp)) {
         DayHeaderLineScreen()
         Text(dayString, style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = Font.Weight.semibold,
+                fontWeight = FontWeight.SemiBold,
             ), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(horizontal = (16).dp))
         DayHeaderLineScreen()
     }

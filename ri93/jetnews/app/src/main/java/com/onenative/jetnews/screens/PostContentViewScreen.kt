@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostContentViewScreen(post: Post, contentPadding: EdgeInsets, state: LazyListState) {
+fun PostContentViewScreen(post: Post, contentPadding: PaddingValues, state: LazyListState) {
     LazyColumn(modifier = Modifier.padding(horizontal = (defaultSpacerSize).dp)) {
         item {
             PostHeaderImageScreen(post = post)

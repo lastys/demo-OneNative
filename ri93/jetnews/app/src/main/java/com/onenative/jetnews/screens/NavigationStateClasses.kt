@@ -21,12 +21,6 @@ class NavigationState(var primaryTopLevelKey: NavKey, var topLevelKeys: Set<NavK
         return currentTopLevelKeys
         .flatMap { decoratedEntries[it] ?: emptyList() }
     }
-    /** Swift's `==`. */
-    private fun isEqualTo(rhs: NavigationState): Boolean {
-        return this === rhs
-    }
-    override fun equals(other: Any?): Boolean = other is NavigationState && isEqualTo(other)
-    override fun hashCode(): Int = 0   // what `==` compares isn't known here, and equal values must have the same hash
 }
 
 fun rememberNavigationState(primaryTopLevelKey: NavKey, topLevelKeys: Set<NavKey>, initialBackStack: List<NavKey>): NavigationState {

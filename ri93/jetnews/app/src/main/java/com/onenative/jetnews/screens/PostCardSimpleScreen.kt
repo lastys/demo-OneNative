@@ -87,6 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun PostCardSimpleScreen(post: Post, navigateToPost: (String) -> Unit, isFavorite: Boolean, onToggleFavorite: () -> Unit) {
+    val bookmarkAction: String = namedString(if (isFavorite) "unbookmark" else "bookmark")
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top, modifier = Modifier.clickable { navigateToPost(post.id)  }.semantics { onClick {  onToggleFavorite() ; true } }) {
         Box(modifier = Modifier.padding((16).dp)) {
             PostImageScreen(post = post)

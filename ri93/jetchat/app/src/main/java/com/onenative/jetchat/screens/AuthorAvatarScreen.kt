@@ -89,6 +89,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun AuthorAvatarScreen(authorImage: String, authorName: String, borderColor: Color, onAuthorClick: (String) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
-        Image(authorImage, modifier = Modifier.padding(horizontal = (16).dp).border((2).dp, borderColor, CircleShape).border((3).dp, IosColors.systemBackground, CircleShape).clip(CircleShape).size(width = (42).dp, height = (42).dp).clickable { onAuthorClick(authorName)  }.clipToBounds())
+        Image(namedPainter(authorImage), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.padding(horizontal = (16).dp).border((2).dp, borderColor, CircleShape).border((3).dp, IosColors.systemBackground, CircleShape).clip(CircleShape).size(width = (42).dp, height = (42).dp).clickable { onAuthorClick(authorName)  }.clipToBounds())
     }
 }

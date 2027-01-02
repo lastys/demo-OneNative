@@ -118,6 +118,7 @@ fun JetnewsAppViewScreen(appContainer: AppContainer, isBackEnabled: Boolean, ini
     var navigationState by remember { mutableStateOf(null) }
 
     val navigator = Navigator(navigationState)
+    val isExpandedScreen: Bool = isWideWindow()
     val sizeAwareDrawerState = rememberSizeAwareDrawerState(isExpandedScreen)
     JetnewsThemeViewScreen {
         ModalNavigationDrawer(drawerState = sizeAwareDrawerState, gesturesEnabled = !isExpandedScreen, drawerContent = {
@@ -127,7 +128,7 @@ fun JetnewsAppViewScreen(appContainer: AppContainer, isBackEnabled: Boolean, ini
                 if (isExpandedScreen) {
                     AppNavRailViewScreen(currentTopLevelKey = navigationState.topLevelKey, navigate = { navKey -> navigator.navigate(navKey) }, navigationItems = NAVIGATION_ITEMS)
                 }
-                JetnewsNavDisplayViewScreen(navigationState = navigationState, navigator = navigator, appContainer = appContainer, onBack = navigator.goUp, isExpandedScreen = isExpandedScreen, isBackEnabled = isBackEnabled, openDrawer = { actionScope.launch { sizeAwareDrawerState.open() } })
+                JetnewsNavDisplayViewScreen(navigationState = navigationState, navigator = navigator, appContainer = appContainer, onBack = navigator::goUp, isExpandedScreen = isExpandedScreen, isBackEnabled = isBackEnabled, openDrawer = { actionScope.launch { sizeAwareDrawerState.open() } })
             }
         }
     }

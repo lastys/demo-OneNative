@@ -2,6 +2,7 @@ package com.onenative.jetnews.screens
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ParagraphStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,6 +89,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun CodeBlockParagraphScreen(text: AnnotatedString, textStyle: MaterialTextStyle, paragraphStyle: ParagraphStyle) {
+fun CodeBlockParagraphScreen(text: AnnotatedString, textStyle: TextStyle, paragraphStyle: ParagraphStyle) {
     Text(text, style = textStyle.merge(paragraphStyle), modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start).background(MaterialTheme.colorScheme.codeBlockBackground).padding((16).dp))
 }

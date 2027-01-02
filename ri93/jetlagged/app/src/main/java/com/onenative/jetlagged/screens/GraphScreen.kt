@@ -154,12 +154,12 @@ sealed class DataPoint {
 //     }
 //     return (path, variancePath)
 // }
-fun generateSmoothPath(data: List<HeartRateData>, size: Size): Pair<DrawPath, DrawPath> {
+fun generateSmoothPath(data: List<HeartRateData>, size: Size): Pair<Path, Path> {
     TODO("Port from Swift: generateSmoothPath")
 }
 
 @Composable
 fun GraphScreen(listData: List<HeartRateData>, waveLineColors: List<Color> = JetLaggedTheme.extraColors.heartWave, pathBackground: Color = JetLaggedTheme.extraColors.heartWaveBackground) {
     val _: Void = precondition(!(waveLineColors.count() < 2), "waveLineColors requires 2+ colors")
-    Box(contentAlignment = Alignment.TopStart, modifier = Modifier.fillMaxSize())
+    Box(modifier = Modifier.fillMaxSize())
 }

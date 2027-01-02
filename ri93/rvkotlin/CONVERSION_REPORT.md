@@ -170,7 +170,7 @@ Generated: `HeaderItemViewScreen.kt`
 
 Generated: `DataSourceClasses.kt`
 
-- **[Low]** DataSource: class → class — `DataSource` (from Sources/RecyclerViewKotlin/Screens/DataSourceClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: init(...) (it does more than assign values to properties). Also: its constructor takes the properties without defaults, in declaration order.
+- **[Medium]** DataSource: class → class — `DataSource` (from Sources/RecyclerViewKotlin/Screens/DataSourceClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## FlowerDetailViewModel  _(from `Sources/RecyclerViewKotlin/Screens/FlowerDetailViewModel.swift`)_
 

@@ -2,10 +2,14 @@ package com.onenative.jetlagged.screens
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.DrawStyle
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.text.TextLayoutResult
 
-fun DrawScope.drawSleepBar(roundedRectPath: DrawPath, sleepGraphPath: DrawPath, gradientBrush: Brush, roundedCornerStroke: DrawStyle, animationProgress: Float, textResult: TextLayoutResult, cornerRadiusStartPx: Float) {
+fun DrawScope.drawSleepBar(roundedRectPath: Path, sleepGraphPath: Path, gradientBrush: Brush, roundedCornerStroke: DrawStyle, animationProgress: Float, textResult: TextLayoutResult, cornerRadiusStartPx: Float) {
     this.clipPath(path = roundedRectPath) {
         this.drawPath(path = sleepGraphPath, brush = gradientBrush)
         this.drawPath(path = sleepGraphPath, brush = gradientBrush, style = roundedCornerStroke)

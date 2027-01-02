@@ -91,7 +91,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun PostCardTopViewScreen(post: Post) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth().padding((16).dp)) {
-        Image(post.imageId, modifier = Modifier.clip(RoundedCornerShape((16).dp)).heightIn(min = (180).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
+        Image(namedPainter(post.imageId), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.clip(RoundedCornerShape((16).dp)).heightIn(min = (180).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
         Spacer(modifier = Modifier.height((16).dp))
         Text(post.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = (8).dp))
         Text(post.metadata.author.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(bottom = (4).dp))

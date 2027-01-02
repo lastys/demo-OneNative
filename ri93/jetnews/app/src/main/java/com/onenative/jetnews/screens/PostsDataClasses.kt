@@ -1,18 +1,13 @@
 package com.onenative.jetnews.screens
 
 val publication = Publication(name = "Android Developers", logoUrl = "https://cdn-images-1.medium.com/max/258/1*u7oZc2_5mrkcFaxkXEyfYA@2x.png")
-val posts: PostsFeed = PostsFeed(
+val posts: PostsFeed by lazy { PostsFeed(
         highlightedPost = post6,
         recommendedPosts = listOf(post1, post2, post3),
-        popularPosts = listOf(post5, { var copy = it
-            copy.id = "post6"; copy }(post1), { var copy = it
-            copy.id = "post7"; copy }(post2)),
-        recentPosts = listOf(post6, { var copy = it
-            copy.id = "post8"; copy }(post3), { var copy = it
-            copy.id = "post9"; copy }(post4), { var copy = it
-            copy.id = "post10"; copy }(post5)),
-    )
-val post1 = Post(
+        popularPosts = listOf(post5, post1.copy(id = "post6"), post2.copy(id = "post7")),
+        recentPosts = listOf(post6, post3.copy(id = "post8"), post4.copy(id = "post9"), post5.copy(id = "post10")),
+    ) }
+val post1 by lazy { Post(
     id = "dc523f0ed25c",
     title = "A Little Thing about Android Module Paths",
     subtitle = "How to configure your module paths, instead of using Gradle’s default.",
@@ -26,8 +21,8 @@ val post1 = Post(
     paragraphs = paragraphsPost1,
     imageId = "post_1",
     imageThumbId = "post_1_thumb",
-)
-val post2 = Post(
+) }
+val post2 by lazy { Post(
     id = "7446d8dfd7dc",
     title = "Dagger in Kotlin: Gotchas and Optimizations",
     subtitle = "Use Dagger in Kotlin! This article includes best practices to optimize your build time and gotchas you might encounter.",
@@ -41,8 +36,8 @@ val post2 = Post(
     paragraphs = paragraphsPost2,
     imageId = "post_2",
     imageThumbId = "post_2_thumb",
-)
-val post3 = Post(
+) }
+val post3 by lazy { Post(
     id = "ac552dcc1741",
     title = "From Java Programming Language to Kotlin — the idiomatic way",
     subtitle = "Learn how to get started converting Java Programming Language code to Kotlin, making it more idiomatic and avoid common pitfalls, by…",
@@ -56,8 +51,8 @@ val post3 = Post(
     paragraphs = paragraphsPost3,
     imageId = "post_3",
     imageThumbId = "post_3_thumb",
-)
-val post4 = Post(
+) }
+val post4 by lazy { Post(
     id = "84eb677660d9",
     title = "Locale changes and the AndroidViewModel antipattern",
     subtitle = "TL;DR: Expose resource IDs from ViewModels to avoid showing obsolete data.",
@@ -71,8 +66,8 @@ val post4 = Post(
     paragraphs = paragraphsPost4,
     imageId = "post_4",
     imageThumbId = "post_4_thumb",
-)
-val post5 = Post(
+) }
+val post5 by lazy { Post(
     id = "55db18283aca",
     title = "Collections and sequences in Kotlin",
     subtitle = "Working with collections is a common task and the Kotlin Standard Library offers many great utility functions. It also offers two ways of…",
@@ -86,8 +81,8 @@ val post5 = Post(
     paragraphs = paragraphsPost5,
     imageId = "post_5",
     imageThumbId = "post_5_thumb",
-)
-val post6 = Post(
+) }
+val post6 by lazy { Post(
     id = "55db18283ac0",
     title = "Redesigning the Android Studio Logo",
     subtitle = "A case study offering a comprehensive overview of the design journey of the Android Studio product logo.",
@@ -101,7 +96,7 @@ val post6 = Post(
     paragraphs = paragraphsPost6,
     imageId = "post_6",
     imageThumbId = "post_6_thumb",
-)
+) }
 val androidstudioteam = PostAuthor(name = "Android Studio Team", url = "https://twitter.com/androidstudio")
 val florina = PostAuthor(name = "Florina Muntenescu", url = "https://medium.com/@florina.muntenescu")
 val jose = PostAuthor(name = "Jose Alcérreca", url = "https://medium.com/@JoseAlcerreca")

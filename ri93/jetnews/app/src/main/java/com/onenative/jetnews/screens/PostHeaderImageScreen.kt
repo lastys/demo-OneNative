@@ -88,5 +88,5 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun PostHeaderImageScreen(post: Post) {
-    Image(post.imageId, modifier = Modifier.clip(RoundedCornerShape((16).dp)).heightIn(min = (180).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
+    Image(namedPainter(post.imageId), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.clip(RoundedCornerShape((16).dp)).heightIn(min = (180).dp).fillMaxWidth().widthIn(min = (0).dp).clipToBounds())
 }

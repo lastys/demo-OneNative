@@ -91,7 +91,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun WellnessCardScreen(wellnessData: WellnessData = WellnessData(snoring = 0, coughing = 0, respiration = 0)) {
     Box(modifier = Modifier.widthIn(max = (400).dp).heightIn(min = (200).dp)) {
         BasicInformationalCardViewScreen(borderColor = JetLaggedTheme.extraColors.wellness) {
-            FadingCircleBackgroundViewScreen(bubbleSize = 36f, color = JetLaggedTheme.extraColors.wellness.copy(alpha = 0.25))
+            FadingCircleBackgroundViewScreen(bubbleSize = 36f, color = JetLaggedTheme.extraColors.wellness.copy(alpha = 0.25f))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 HomeScreenCardHeadingScreen(text = stringResource(R.string.wellness_heading))
                 // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .row

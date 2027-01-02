@@ -97,7 +97,7 @@ fun TwoLineInfoCardScreen(borderColor: Color, firstLineText: String, secondLineT
                 Box(contentAlignment = Alignment.TopStart, modifier = Modifier.fillMaxSize()) {
                     if (maxWidth > 400) {
                         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxSize().fillMaxSize().wrapContentWidth(Alignment.CenterHorizontally).fillMaxWidth()) {
-                            Image(icon, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (50).dp, height = (50).dp))
+                            Image(namedPainter(icon), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (50).dp, height = (50).dp))
                             Spacer(modifier = Modifier.width((16).dp))
                             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxSize().wrapContentSize(Alignment.Center)) {
                                 Text(firstLineText, style = SmallHeadingStyle)
@@ -107,7 +107,7 @@ fun TwoLineInfoCardScreen(borderColor: Color, firstLineText: String, secondLineT
                     }
                     else {
                         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxSize().wrapContentHeight(Alignment.CenterVertically).fillMaxSize().wrapContentHeight(Alignment.CenterVertically)) {
-                            Image(icon, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (50).dp, height = (50).dp))
+                            Image(namedPainter(icon), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (50).dp, height = (50).dp))
                             Spacer(modifier = Modifier.height((16).dp))
                             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(firstLineText, style = SmallHeadingStyle)

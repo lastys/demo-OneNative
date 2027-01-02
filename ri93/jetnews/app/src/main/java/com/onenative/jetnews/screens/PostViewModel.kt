@@ -11,7 +11,7 @@ class PostViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<PostUiState>(PostUiState(loading = true))
     val uiState: StateFlow<PostUiState> = _uiState.asStateFlow()
     fun setUiState(value: PostUiState) { _uiState.value = value }
-    val viewModelScope: ViewModelScope = ViewModelScope()
+    var viewModelScope: Any? = null // Swift: val viewModelScope:  = ViewModelScope()
     var postsRepository: Any? = null // Swift: val postsRepository: any PostsRepository
     var postId: Any? = null // Swift: val postId: String
     fun toggleFavorite() {
@@ -25,7 +25,6 @@ class PostViewModel : ViewModel() {
     fun onScroll(index: Int, offset: Int) {
         TODO("port from Swift")
         // Swift:
-        // uiState = { var copy = $0
-        // copy.initialFirstVisibleItemIndex = $1; copy.initialFirstVisibleItemScrollOffset = $2; return copy }(uiState, index, offset)
+        // uiState = uiState.copy(initialFirstVisibleItemIndex: index, initialFirstVisibleItemScrollOffset: offset)
     }
 }

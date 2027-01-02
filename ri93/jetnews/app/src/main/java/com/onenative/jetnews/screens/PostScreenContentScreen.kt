@@ -87,7 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun PostScreenContentScreen(post: Post, lazyListState: LazyListState = rememberLazyListState(), showTopAppBar: Boolean = true, navigationIconContent: @Composable () -> Unit, bottomBarContent: @Composable () -> Unit) {
-    var topAppBarState by remember { mutableStateOf(rememberTopAppBarState()) }
+    val topAppBarState = rememberTopAppBarState()
 
     val scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
     Column(modifier = Modifier.fillMaxSize()) {
@@ -98,7 +98,7 @@ fun PostScreenContentScreen(post: Post, lazyListState: LazyListState = rememberL
             Column(modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.weight(1f)) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                        val innerPadding = EdgeInsets()
+                        val innerPadding = PaddingValues()
                         PostContentViewScreen(post = post, contentPadding = innerPadding, state = lazyListState)
                     }
                 }

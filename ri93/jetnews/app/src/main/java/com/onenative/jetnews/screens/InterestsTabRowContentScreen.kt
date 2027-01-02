@@ -92,7 +92,7 @@ fun InterestsTabRowContentScreen(selectedTabIndex: Int, updateSection: (Sections
         Box {
             TextButton(onClick = { updateSection(content.section) }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth().heightIn(min = (48).dp)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    Text(NSLocalizedString(content.section.titleResId, comment = ""), color = colorText, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = (20).dp))
+                    Text(namedString(content.section.titleResId), color = colorText, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = (20).dp))
                 }
             }
             Box(modifier = Modifier.matchParentSize(), contentAlignment = Alignment.BottomCenter) {

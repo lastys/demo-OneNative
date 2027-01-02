@@ -88,9 +88,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun JetchatAppViewScreen() {
     val actionScope = rememberCoroutineScope()
-    var backStack by remember { mutableStateOf(rememberNavBackStack(Conversation(channel = "composers"))) }
-    // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .Closed
-    var drawerState by remember { mutableStateOf(rememberDrawerState(TODO("Port from Swift: .Closed"))) }
+    val backStack = rememberNavBackStack(Conversation(channel = "composers"))
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
 
     Box(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
         JetchatDrawerViewScreen(selectedKey = backStack.lastOrNull()!!, onNavigate = { key ->

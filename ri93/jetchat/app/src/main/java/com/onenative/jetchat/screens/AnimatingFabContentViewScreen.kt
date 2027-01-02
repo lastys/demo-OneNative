@@ -88,7 +88,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun AnimatingFabContentViewScreen(extended: Boolean = true, icon: @Composable () -> Unit, text: @Composable () -> Unit) {
     val currentState = if (extended) ExpandableFabStates.Extended else ExpandableFabStates.Collapsed
-    val textOpacity: Float = if (currentState == ExpandableFabStates.Collapsed) 0 else 1
-    val fabWidthFactor: Float = if (currentState == ExpandableFabStates.Collapsed) 0 else 1
+    val textOpacity: Float = if (currentState == ExpandableFabStates.Collapsed) 0f else 1f
+    val fabWidthFactor: Float = if (currentState == ExpandableFabStates.Collapsed) 0f else 1f
     IconAndTextRowScreen(icon = icon, text = text, opacityProgress = { textOpacity }, widthProgress = { fabWidthFactor })
 }

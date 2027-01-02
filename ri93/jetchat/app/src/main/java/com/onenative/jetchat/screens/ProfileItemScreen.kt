@@ -90,7 +90,7 @@ fun ProfileItemScreen(background: Any? = null, text: String, profilePic: String?
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = (56).dp).padding(horizontal = (12).dp).clip(CircleShape)) {
         if (profilePic != null) {
             val profilePic = profilePic!!
-            Image(profilePic, modifier = Modifier.padding(bottom = (16).dp).padding(top = (16).dp).padding(start = (16).dp).size(width = (24).dp, height = (24).dp))
+            Image(namedPainter(profilePic), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.padding(bottom = (16).dp).padding(top = (16).dp).padding(start = (16).dp).size(width = (24).dp, height = (24).dp))
         }
         else {
             Spacer(modifier = Modifier.padding(bottom = (16).dp).padding(top = (16).dp).padding(start = (16).dp).size(width = (24).dp, height = (24).dp))

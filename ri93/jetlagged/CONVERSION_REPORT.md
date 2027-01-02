@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **48**
+Screens converted: **51**
 
 ## Windows (WindowGroup scenes)
 
@@ -49,7 +49,6 @@ Generated: `FadingCircleBackgroundViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. SwiftUI's `alignment: .topLeading` has no Modifier.size()/width()/height() equivalent and was dropped — apply the equivalent placement manually via a parent Box's `contentAlignment` or `Modifier.wrapContentSize(align = ...)`. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Low]** drawWithCache modifier — Not converted: `drawWithCache` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** task -> LaunchedEffect — SwiftUI's .task was rewritten to Compose's LaunchedEffect(Unit) { ... } — verify this runs/restarts at the intended time (LaunchedEffect restarts whenever its key changes, matching .task(id:)'s restart-on-id-change semantics; a plain .task with no id runs once per composition entry like .onAppear, and is auto-cancelled the same way SwiftUI cancels the underlying Task on disappearance).
-- **[Low]** Parser note — `@StateObject private var alphaAnimation = Animatable(0.5)` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
 
 ## HeartRateCardView  _(from `Sources/JetLagged/Screens/HeartRateCardView.swift`)_
 
@@ -147,7 +146,6 @@ Generated: `TwoLineInfoCardScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize().wrapContentWidth(Alignment.CenterHorizontally) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** fillMaxWidth modifier
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (50).dp, height = (50).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
@@ -161,7 +159,6 @@ Generated: `TwoLineInfoCardScreen.kt`
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .center)` was mapped to Compose's `horizontalAlignment = Alignment.CenterHorizontally`.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize().wrapContentHeight(Alignment.CenterVertically) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize().wrapContentHeight(Alignment.CenterVertically) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (50).dp, height = (50).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
@@ -190,7 +187,7 @@ Generated: `WellnessBubbleScreen.kt`
 
 Generated: `HomeScreenDrawerViewScreen.kt`
 
-- **[Low]** Parser note — `@StateObject private var translationX = Animatable(0)` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## SleepTabText  _(from `Sources/JetLagged/Screens/JetLaggedHeaderTabsClasses.swift`)_
 
@@ -333,7 +330,6 @@ Generated: `JetLaggedTimeGraphViewScreen.kt`
 
 Generated: `DetailLegendScreen.kt`
 
-- **[Low]** SleepRoundedBarOneNativeMotion: struct → data class — `SleepRoundedBarOneNativeMotion` (from DetailLegend.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: a property whose type can't be inferred from `Date.distantPast`; a property whose type can't be inferred from `Date.distantPast`; func ease (the body uses a nested function declaration). Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Low]** top-level declarations in DetailLegend.swift: globals → top-level declarations — The top-level declarations of DetailLegend.swift were declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func sleepGradientBarColorStops (the body uses a `switch` that isn't the whole body).
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Row alignment — SwiftUI's `HStack(alignment: .top)` was mapped to Compose's `verticalAlignment = Alignment.Top`.
@@ -345,9 +341,10 @@ Generated: `DetailLegendScreen.kt`
 Generated: `SleepRoundedBarScreen.kt`
 
 - **[Medium]** local functions of SleepRoundedBar: globals → top-level declarations — The top-level declarations of SleepRoundedBar.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
-- **[Low]** Parser note — `TimelineView(.animation(minimumInterval: nil, paused: Date() >= motionsEnd)) { t…` was not translated — TimelineView's context.date (a Foundation Date) has no Kotlin type bridge anywhere in this tool (the same gap DatePicker's own binding already discloses); wire up a periodic re-render (e.g. a LaunchedEffect ticking loop) manually.
-- **[Low]** Parser note — Parsing stopped partway through a view body — the remainder was copied verbatim for manual review.
-- **[Low]** `.spring(stiffness = 200, damping = 21.213)` not translated — `.spring(stiffness = 200, damping = 21.213)`: the project's Swift does not state its type here.
+- **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
+- **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.height((height).dp) with dp units appended automatically — verify the resulting layout matches.
+- **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
+- **[Low]** drawWithCache modifier — Not converted: `drawWithCache` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 
 ## LegendItem  _(from `Sources/JetLagged/Screens/SleepBarClasses.swift`)_
 
@@ -500,9 +497,27 @@ Generated: `OneNativeOpacity.kt`
 
 - **[Medium]** Color.opacity — SwiftUI's `opacity(_:)` of a colour multiplies the transparency it has.
 
-## Tuples  _(from ``)_
+## OneNativeNamedImages  _(from ``)_
 
-Generated: `Tuples.kt`
+Generated: `OneNativeNamedImages.kt`
 
-- **[Medium]** Swift tuples of four or more elements — Kotlin has `Pair` and `Triple` only, so a Swift tuple of 2 or 3 elements became one of those (labels dropped: read `.0` / `.1` / `.2` as `first` / `second` / `third`) and a tuple of 4 or more became a generated generic data class in Tuples.kt: `Tuple4<...>` read by position (`first` ... `fourth`), or `Tuple_x_y_w_h<...>` with the labels as properties when every element was labelled. A labelled tuple of 2 or 3 elements is read by label in Swift (`value.toggle`), which a `Pair` does not have: those reads are for the reviewer. Not compiled.
+- **[Medium]** Image(name) -> namedPainter(name) — An image whose name is a value is looked up by that name when it is drawn; one the app has no drawable for draws nothing.
+
+## OneNativeAnimatedValues  _(from ``)_
+
+Generated: `OneNativeAnimatedValues.kt`
+
+- **[Medium]** Animated numbers — A number the iOS app animated frame by frame is Compose's `animateFloatAsState` again, with the same spring or curve.
+
+## OneNativeNamedStrings  _(from ``)_
+
+Generated: `OneNativeNamedStrings.kt`
+
+- **[Medium]** namedString — A string whose name is a value is looked up by that name; a name the app has no string for is given back.
+
+## OneNativeAppContext  _(from ``)_
+
+Generated: `OneNativeAppContext.kt`
+
+- **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
 

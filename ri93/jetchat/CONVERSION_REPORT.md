@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **63**
+Screens converted: **62**
 
 ## Windows (WindowGroup scenes)
 
@@ -37,7 +37,6 @@ Generated: `AnimatingFabContentViewScreen.kt`
 
 Generated: `ChannelNameBarScreen.kt`
 
-- **[Low]** ChatItemBubbleOneNativeMotion: struct → data class — `ChatItemBubbleOneNativeMotion` (from ChannelNameBar.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: a property whose type can't be inferred from `Date.distantPast`; a property whose type can't be inferred from `Date.distantPast`; func ease (the body uses a nested function declaration). Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Medium]** top-level declarations in ChannelNameBar.swift: globals → top-level declarations — The top-level declarations of ChannelNameBar.swift were declared in Kotlin with its stored properties.
 - **[Medium]** weight modifier
 - **[Medium]** FunctionalityNotAvailablePopupView -> FunctionalityNotAvailablePopupViewScreen call — `FunctionalityNotAvailablePopupView(...)` calls another View in this project that itself got generated as `FunctionalityNotAvailablePopupViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `FunctionalityNotAvailablePopupViewScreen`'s own parameters were generated).
@@ -145,15 +144,13 @@ Generated: `AuthorAvatarScreen.kt`
 
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Row alignment — SwiftUI's `HStack(alignment: .top)` was mapped to Compose's `verticalAlignment = Alignment.Top`.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFill modifier — Not converted: `scaledToFill` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** overlay(Shape.strokeBorder) -> border — SwiftUI's stroked-shape overlay became Modifier.border(width, color, shape); it is drawn inside any padding applied before it in the chain — compare against the design.
 - **[Medium]** overlay(Shape.strokeBorder) -> border — SwiftUI's stroked-shape overlay became Modifier.border(width, color, shape); it is drawn inside any padding applied before it in the chain — compare against the design.
 - **[Medium]** clipShape -> clip — SwiftUI's `.clipShape(Circle())` became `clip(CircleShape)`. The corners of a rounded rectangle are plain arcs, not iOS's `.continuous` ones.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (42).dp, height = (42).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** onTapGesture modifier — Compose clickable also affects ripple/focus semantics not present in SwiftUI's onTapGesture — verify.
+- **[Low]** clipToBounds modifier — Not converted: `clipToBounds` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 
 ## AuthorNameTimestamp  _(from `Sources/Jetchat/Screens/ConversationClasses.swift`)_
 
@@ -192,9 +189,12 @@ Generated: `DayHeaderScreen.kt`
 Generated: `ChatItemBubbleScreen.kt`
 
 - **[Medium]** local functions of ChatItemBubble: globals → top-level declarations — The top-level declarations of ChatItemBubble.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
-- **[Low]** Parser note — `TimelineView(.animation(minimumInterval: nil, paused: Date() >= motionsEnd)) { t…` was not translated — TimelineView's context.date (a Foundation Date) has no Kotlin type bridge anywhere in this tool (the same gap DatePicker's own binding already discloses); wire up a periodic re-render (e.g. a LaunchedEffect ticking loop) manually.
-- **[Low]** Parser note — Parsing stopped partway through a view body — the remainder was copied verbatim for manual review.
-- **[Low]** `.tween(duration = 0.35, delay = 0, easing = (0.4, 0, 0.2, 1))` not translated — `.tween(duration = 0.35, delay = 0, easing = (0.4, 0, 0.2, 1))`: the project's Swift does not state its type here.
+- **[Medium]** Column spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
+- **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
+- **[Medium]** modifier argument — Kotlin has no ternary operator — rewrote Swift's `cond ? a : b` to `if (cond) a else b`; verify both branches still read correctly.
+- **[Medium]** onTapGesture modifier — Compose clickable also affects ripple/focus semantics not present in SwiftUI's onTapGesture — verify.
+- **[Medium]** ClickableMessage -> ClickableMessageScreen call — `ClickableMessage(...)` calls another View in this project that itself got generated as `ClickableMessageScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `ClickableMessageScreen`'s own parameters were generated).
+- **[Medium]** Parser note — Conditional view (`if hasText`) was preserved structurally — verify the condition and branches compile as translated.
 
 ## DayHeaderLine  _(from `Sources/Jetchat/Screens/ConversationClasses.swift`)_
 
@@ -292,7 +292,6 @@ Generated: `JetchatAppViewScreen.kt`
 - **[Medium]** JetchatDrawerView -> JetchatDrawerViewScreen call — `JetchatDrawerView(...)` calls another View in this project that itself got generated as `JetchatDrawerViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetchatDrawerViewScreen`'s own parameters were generated).
 - **[Low]** NavDisplay composable — Not in OneNative's component catalog — copied through as-is.
 - **[Low]** Parser note — `@ObservedObject private var oneNativeNavigation = OneNativeNavigation.shared   // the navigation state changes: entries are read again` was not translated — @ObservedObject has no direct Compose equivalent: it observes a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
-- **[Low]** `.Closed` not translated — `.Closed`: the project's Swift does not state its type here.
 
 ## ChatItem  _(from `Sources/Jetchat/Screens/JetchatDrawerClasses.swift`)_
 
@@ -343,9 +342,6 @@ Generated: `ProfileItemScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (56).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** clipShape -> clip — SwiftUI's `.clipShape(Circle())` became `clip(CircleShape)`. The corners of a rounded rectangle are plain arcs, not iOS's `.continuous` ones.
 - **[Medium]** Optional binding condition — Swift's `if let profilePic = ...` was translated to a null check plus a force-unwrapped local — safe here since the check right above it already guarantees non-null, but this only handles a single, simple optional binding; verify that's really all the original condition was doing.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFill modifier — Not converted: `scaledToFill` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (24).dp, height = (24).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (24).dp, height = (24).dp) with dp units appended automatically — verify the resulting layout matches.
@@ -413,20 +409,14 @@ No review items — every construct used was a direct, unambiguous mapping.
 
 Generated: `JumpToBottomViewScreen.kt`
 
-- **[Low]** JumpToBottomViewOneNativeMotion: struct → data class — `JumpToBottomViewOneNativeMotion` (from JumpToBottomView.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: a property whose type can't be inferred from `Date.distantPast`; a property whose type can't be inferred from `Date.distantPast`; func ease (the body uses a nested function declaration). Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Medium]** local functions of JumpToBottomView: globals → top-level declarations — The top-level declarations of JumpToBottomView.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
-- **[Low]** Parser note — `TimelineView(.animation(minimumInterval: nil, paused: Date() >= motionsEnd)) { t…` was not translated — TimelineView's context.date (a Foundation Date) has no Kotlin type bridge anywhere in this tool (the same gap DatePicker's own binding already discloses); wire up a periodic re-render (e.g. a LaunchedEffect ticking loop) manually.
-- **[Low]** Parser note — Parsing stopped partway through a view body — the remainder was copied verbatim for manual review.
-- **[Low]** `.spring(stiffness = 1500, damping = 77.46)` not translated — `.spring(stiffness = 1500, damping = 77.46)`: the project's Swift does not state its type here.
+- **[Medium]** Parser note — Conditional view (`if bottomOffset > 0`) was preserved structurally — verify the condition and branches compile as translated.
 
 ## ProfileHeader  _(from `Sources/Jetchat/Screens/ProfileClasses.swift`)_
 
 Generated: `ProfileHeaderScreen.kt`
 
 - **[Medium]** Optional binding condition — Swift's `if let it = ...` was translated to a null check plus a force-unwrapped local — safe here since the check right above it already guarantees non-null, but this only handles a single, simple optional binding; verify that's really all the original condition was doing.
-- **[Medium]** Image composable — Asset references (systemName / painterResource) are not portable across platforms — verify the image resource manually.
-- **[Low]** resizable modifier — Not converted: `resizable` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
-- **[Low]** scaledToFit modifier — Not converted: `scaledToFit` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** Parser note — Conditional view (`if let it = data.photo`) was preserved structurally — verify the condition and branches compile as translated.
 
@@ -528,7 +518,7 @@ Generated: `ConversationUiState.kt`
 
 Generated: `ConversationUiStateClasses.kt`
 
-- **[Low]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: init(...) (it does more than assign values to properties); func addMessage (the body uses an array `insert`/`remove(at:)`). Also: its constructor takes the properties without defaults, in declaration order.
+- **[Low]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func addMessage (the body uses an array `insert`/`remove(at:)`).
 
 ## ConversationViewModel  _(from `Sources/Jetchat/Screens/ConversationViewModel.swift`)_
 
@@ -556,15 +546,6 @@ Generated: `JetchatNavKeys.kt`
 Generated: `JumpToBottom.kt`
 
 - **[Medium]** Visibility: enum → enum class — `Visibility` (from Sources/Jetchat/Screens/JumpToBottom.swift) was declared in Kotlin with its stored properties.
-
-## KotlinExtensions  _(from `Sources/Jetchat/Screens/KotlinExtensions.swift`)_
-
-Generated: `KotlinExtensions.kt`
-
-- **[Medium]** Array: extension → extension members — `Array` (from Sources/Jetchat/Screens/KotlinExtensions.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
-- **[Medium]** String: extension → extension members — `String` (from Sources/Jetchat/Screens/KotlinExtensions.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
-- **[Low]** String: extension → extension members — `String` (from Sources/Jetchat/Screens/KotlinExtensions.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: var isBlank (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)).
-- **[Medium]** Array: extension → extension members — `Array` (from Sources/Jetchat/Screens/KotlinExtensions.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## MessageFormatter  _(from `Sources/Jetchat/Screens/MessageFormatter.swift`)_
 
@@ -623,12 +604,6 @@ Generated: `OneNativeComputed.kt`
 
 - **[Medium]** Computed properties of a view -> OneNativeComputed — A read-only computed property of a SwiftUI view is a local of its composable delegated to its getter (`val x: T by OneNativeComputed(::xGetter)`), read again on each use as Swift's getter is.
 
-## OneNativeStrings  _(from ``)_
-
-Generated: `OneNativeStrings.kt`
-
-No review items — every construct used was a direct, unambiguous mapping.
-
 ## OneNativeHaptics  _(from ``)_
 
 Generated: `OneNativeHaptics.kt`
@@ -653,9 +628,15 @@ Generated: `OneNativeOpacity.kt`
 
 - **[Medium]** Color.opacity — SwiftUI's `opacity(_:)` of a colour multiplies the transparency it has.
 
-## Tuples  _(from ``)_
+## OneNativeNamedImages  _(from ``)_
 
-Generated: `Tuples.kt`
+Generated: `OneNativeNamedImages.kt`
 
-- **[Medium]** Swift tuples of four or more elements — Kotlin has `Pair` and `Triple` only, so a Swift tuple of 2 or 3 elements became one of those (labels dropped: read `.0` / `.1` / `.2` as `first` / `second` / `third`) and a tuple of 4 or more became a generated generic data class in Tuples.kt: `Tuple4<...>` read by position (`first` ... `fourth`), or `Tuple_x_y_w_h<...>` with the labels as properties when every element was labelled. A labelled tuple of 2 or 3 elements is read by label in Swift (`value.toggle`), which a `Pair` does not have: those reads are for the reviewer. Not compiled.
+- **[Medium]** Image(name) -> namedPainter(name) — An image whose name is a value is looked up by that name when it is drawn; one the app has no drawable for draws nothing.
+
+## OneNativeAnimatedValues  _(from ``)_
+
+Generated: `OneNativeAnimatedValues.kt`
+
+- **[Medium]** Animated numbers — A number the iOS app animated frame by frame is Compose's `animateFloatAsState` again, with the same spring or curve.
 

@@ -1,6 +1,11 @@
 package com.onenative.jetlagged.screens
 
 import kotlinx.coroutines.flow.catch
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,8 +93,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun FadingCircleBackgroundViewScreen(bubbleSize: Float, color: Color) {
+    var alphaAnimation by remember { mutableStateOf(Animatable(0.5)) }
+
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(contentAlignment = Alignment.TopStart, modifier = Modifier.fillMaxSize())
+        Box(modifier = Modifier.fillMaxSize())
     }
     LaunchedEffect(Unit) {
         try {

@@ -89,6 +89,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun ProfileHeaderScreen(data: ProfileScreenState) {
     if (data.photo != null) {
         val it = data.photo!!
-        Image(it, modifier = Modifier.fillMaxWidth())
+        Image(namedPainter(it), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth())
     }
 }

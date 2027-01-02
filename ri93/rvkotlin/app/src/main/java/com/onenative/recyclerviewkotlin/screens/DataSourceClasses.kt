@@ -3,12 +3,9 @@ package com.onenative.recyclerviewkotlin.screens
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 
-class DataSource(val initialFlowerList: List<Flower>, val flowersLiveData: MutableLiveData<List<Flower>>) {
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(resources: Resources) {
-    //     self.initialFlowerList = flowerList(resources)
-    //     self.flowersLiveData = MutableLiveData(initialFlowerList)
-    // }
+class DataSource(resources: Resources) {
+    val initialFlowerList: List<Flower> = flowerList(resources)
+    val flowersLiveData: MutableLiveData<List<Flower>> = MutableLiveData(initialFlowerList)
     fun addFlower(flower: Flower) {
         val currentList = flowersLiveData.value
         if (currentList == null) {
@@ -40,12 +37,6 @@ class DataSource(val initialFlowerList: List<Flower>, val flowersLiveData: Mutab
         val randomNumber = initialFlowerList.indices.randomOrNull()!!
         return initialFlowerList[randomNumber].image
     }
-    /** Swift's `==`. */
-    private fun isEqualTo(rhs: DataSource): Boolean {
-        return this === rhs
-    }
-    override fun equals(other: Any?): Boolean = other is DataSource && isEqualTo(other)
-    override fun hashCode(): Int = 0   // what `==` compares isn't known here, and equal values must have the same hash
     companion object {
         var INSTANCE: DataSource? = null
         fun getDataSource(resources: Resources): DataSource {

@@ -94,5 +94,5 @@ fun PostEntryContentScreen(it: PostKey, postsRepository: PostsRepository, isExpa
     val postViewModel: PostViewModel = viewModel()
     val uiState by postViewModel.uiState.collectAsState()
 
-    PostScreenViewScreen(uiState = uiState, isExpandedScreen = isExpandedScreen(), onBack = onBack, onToggleFavorite = postViewModel.toggleFavorite, onScroll = postViewModel.onScroll)
+    PostScreenViewScreen(uiState = uiState, isExpandedScreen = isExpandedScreen(), onBack = onBack, onToggleFavorite = postViewModel::toggleFavorite, onScroll = postViewModel::onScroll)
 }

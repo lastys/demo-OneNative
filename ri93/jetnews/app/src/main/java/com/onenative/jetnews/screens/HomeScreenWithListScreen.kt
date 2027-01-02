@@ -88,8 +88,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRefreshPosts: () -> Unit, onErrorDismiss: (Long) -> Unit, openDrawer: () -> Unit, snackbarHostState: SnackbarHostState, hasPostsContent: @Composable (HomeUiState.HasPosts, EdgeInsets) -> Unit) {
-    var topAppBarState by remember { mutableStateOf(rememberTopAppBarState()) }
+fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRefreshPosts: () -> Unit, onErrorDismiss: (Long) -> Unit, openDrawer: () -> Unit, snackbarHostState: SnackbarHostState, hasPostsContent: @Composable (HomeUiState.HasPosts, PaddingValues) -> Unit) {
+    val topAppBarState = rememberTopAppBarState()
 
     val scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topAppBarState)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -100,24 +100,24 @@ fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRef
                 }
                 Box(modifier = Modifier.weight(1f)) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                        val innerPadding = EdgeInsets()
-                        LoadingContentScreen(empty = { switch uiState { case is HomeUiState.HasPosts: return false; case let uiState as HomeUiState.NoPosts: return uiState.isLoading; default: fatalError("no branch of the `when` matched") } }(), loading = uiState.isLoading, onRefresh = onRefreshPosts, emptyContent = {
+                        val innerPadding = PaddingValues()
+                        LoadingContentScreen(empty = (if (uiState is HomeUiState.HasPosts) false else (uiState as HomeUiState.NoPosts).isLoading), loading = uiState.isLoading, onRefresh = onRefreshPosts, emptyContent = {
                             FullScreenLoadingScreen()
                         }, content = {
                             if (uiState as? HomeUiState.HasPosts != null) {
-                                val uiState = uiState as? HomeUiState.HasPosts!!
+                                val uiState = (uiState as? HomeUiState.HasPosts)!!
                                 hasPostsContent(uiState, innerPadding)
                             }
                             else {
                                 if (uiState as? HomeUiState.NoPosts != null) {
-                                    val uiState = uiState as? HomeUiState.NoPosts!!
+                                    val uiState = (uiState as? HomeUiState.NoPosts)!!
                                     if (uiState.errorMessages.isEmpty()) {
-                                        TextButton(onClick = onRefreshPosts, modifier = Modifier.padding((innerPadding).dp).fillMaxSize()) {
+                                        TextButton(onClick = onRefreshPosts, modifier = Modifier.padding(innerPadding).fillMaxSize()) {
                                             Text(stringResource(R.string.home_tap_to_load_content), textAlign = TextAlign.Center)
                                         }
                                     }
                                     else {
-                                        Box(contentAlignment = Alignment.TopStart)
+                                        Box(modifier = Modifier)
                                     }
                                 }
                             }
@@ -129,6 +129,7 @@ fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRef
         }
         if (!uiState.errorMessages.isEmpty()) {
             val errorMessage = uiState.errorMessages[0]
+            val errorMessageText: String = namedString(errorMessage.messageId)
             val retryMessageText = stringResource(R.string.retry)
             Box(modifier = Modifier.size(width = (0).dp, height = (0).dp).fillMaxSize().background(Color.Transparent))
             LaunchedEffect(errorMessageText) {

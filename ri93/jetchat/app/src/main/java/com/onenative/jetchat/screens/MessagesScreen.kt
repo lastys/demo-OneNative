@@ -2,6 +2,7 @@ package com.onenative.jetchat.screens
 
 import com.onenative.jetchat.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,7 +89,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun MessagesScreen(messages: List<Message>, navigateToProfile: (String) -> Unit, scrollState: LazyListState, contentPadding: EdgeInsets = EdgeInsets(), onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onMessageLikeToggled: (messageId: String) -> Unit = { _ -> }) {
+fun MessagesScreen(messages: List<Message>, navigateToProfile: (String) -> Unit, scrollState: LazyListState, contentPadding: PaddingValues = PaddingValues(), onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onMessageLikeToggled: (messageId: String) -> Unit = { _ -> }) {
     val actionScope = rememberCoroutineScope()
     var jumpToBottomButtonEnabled by remember { mutableStateOf(false) }
 
@@ -114,7 +115,7 @@ fun MessagesScreen(messages: List<Message>, navigateToProfile: (String) -> Unit,
                 }
             }
         }
-        Box(modifier = Modifier.padding(bottom = (contentPadding.bottom).dp).fillMaxSize()) {
+        Box(modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()).fillMaxSize()) {
             JumpToBottomViewScreen(enabled = jumpToBottomButtonEnabled, onClicked = {
 actionScope.launch {
                     scrollState.animateScrollToItem(0)
