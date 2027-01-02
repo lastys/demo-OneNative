@@ -17,9 +17,13 @@ if what=="all":
 e=[n for n in nodes if at(n,"class")=="android.widget.EditText"]
 if what=="state": print(" ".join("%d=%r%s"%(i+1,at(n,"text"),"*" if at(n,"focused")=="true" else "") for i,n in enumerate(e))); sys.exit()
 a,b,c,d=map(int,re.findall(r"\d+",at(next(n for n in nodes if at(n,"text")=="FormViewController") if what=="row" else e[int(sys.argv[2])-1],"bounds"))); print((a+c)//2,(b+d)//2)' "$@"; }
-start() { adb shell am force-stop $pkg; adb shell am start -W -n $pkg/.MainActivity >/dev/null; sleep 3; adb shell input tap $(dump | edits row); sleep 2; }   # the app opens on its list of screens
+fields() { dump | edits state | grep -oE '(^| )[1-9]=' | wc -l; }
+start() { # the app opens on its list of screens; waits for the list, then for the form
+  adb shell am force-stop $pkg; adb shell am start -W -n $pkg/.MainActivity >/dev/null
+  local xy=""; for _ in $(seq 20); do xy=$(dump | edits row 2>/dev/null); [ -n "$xy" ] && break; sleep 1; done
+  adb shell input tap $xy; for _ in $(seq 10); do [ "$(fields)" = 5 ] && break; sleep 1; done; }
 start
-[ "$(dump | edits state | grep -oE '(^| )[1-9]=' | wc -l)" = 5 ] || { echo "RESULT $label the form did not open: $(dump | edits all)"; exit 1; }
+[ "$(fields)" = 5 ] || { echo "RESULT $label the form did not open: $(dump | edits all)"; exit 1; }
 echo "SHOWN $label $(dump | edits all)"
 adb exec-out screencap -p > "$label.png"
 python3 -c 'import PIL' 2>/dev/null || pip install -q pillow
