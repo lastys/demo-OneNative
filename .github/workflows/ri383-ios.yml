@@ -1,0 +1,42 @@
+name: ri-383 iOS sample
+
+# OneNative remaining-issues 383: where an iPhone simulator puts small content beside a search field or a `.safeAreaInset` bar (ri383/sample/source).
+on:
+  push:
+    branches: [ri-383]
+    paths: ['ri383/sample/source/**', 'ri383/ios-harness/**', '.github/workflows/ri383-ios.yml']
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: The sample on a simulator
+        run: |
+          set -x
+          out="$PWD/shots"; mkdir -p "$out"
+          app="$RUNNER_TEMP/Bars.app"; mkdir -p "$app"
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios18.0-simulator -o "$app/Bars" ri383/ios-harness/HarnessApp.swift $(ls ri383/sample/source/*.swift | grep -v BarsApp)
+          cat > "$app/Info.plist" <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.onenative.ri383</string><key>CFBundleExecutable</key><string>Bars</string><key>CFBundleName</key><string>Bars</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1</string><key>CFBundleDevelopmentRegion</key><string>en</string><key>LSRequiresIPhoneOS</key><true/><key>MinimumOSVersion</key><string>18.0</string><key>UILaunchScreen</key><dict/><key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array></dict></plist>
+          P
+          codesign -s - -f "$app"
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS-18" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null
+          xcrun simctl install "$udid" "$app"
+          for l in A B C D E F G H I J K L M N; do
+            xcrun simctl launch --terminate-running-process "$udid" com.onenative.ri383 -shot $l
+            sleep $([ $l = A ] && echo 10 || echo 4); xcrun simctl io "$udid" screenshot "$out/$l.png"; sips -Z 1100 "$out/$l.png" >/dev/null
+          done
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          echo "-----BEGIN SHOTS-----"; tar czf - shots | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END SHOTS-----"
