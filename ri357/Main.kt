@@ -35,8 +35,9 @@ private fun write(language: String, put: (String) -> Unit) {
         for (m in moments) line("template.$template", m) { f.string(Date(m)) }
     }
 
+    java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("GMT"))   // Swift's format styles are in the device's zone, which is GMT on a simulator; NSTimeZone.default does not change it
     val days = listOf("omitted" to "", "numeric" to "y M d", "abbreviated" to "y MMM d", "long" to "y MMMM d", "complete" to "y MMMM d EEEE")
-    val times = listOf("omitted" to "", "shortened" to "j m", "standard" to "j m s", "complete" to "j m s z")
+    val times = listOf("omitted" to "", "shortened" to "j mm", "standard" to "j mm ss", "complete" to "j mm ss z")
     fun style(letters: String) = letters.split(" ").filter { it.isNotEmpty() }.fold(OneNativeDateStyle.parts()) { made, part -> made.show(part) }
     for (m in moments) {
         line("formatted", m) { Date(m).formatted() }
@@ -46,11 +47,12 @@ private fun write(language: String, put: (String) -> Unit) {
         tell("parts.$part") { generator.getBestPattern(part.replace(" ", "")) }
         for (m in moments) line("parts.$part", m) { Date(m).formatted(style(part)) }
     }
-    for ((name, a, b) in listOf(Triple("day", 1835442309000L, 1835472309000L), Triple("days", 1835442309000L, 1835615109000L), Triple("years", 1794598245000L, 1835442309000L))) {
+    for ((name, a, b) in listOf(Triple("day", 1835442309000L, 1835472309000L), Triple("days", 1835442309000L, 1835615109000L), Triple("years", 1794598245000L, 1835442309000L), Triple("early", 1798779600000L, 1798786800000L), Triple("early days", 1798779600000L, 1798959900000L))) {
         line("interval", name) { OneNativeDateStyle.parts().interval(Date(a), Date(b)) }
         for ((d, day) in days) for ((t, time) in times.take(3)) if (d != "omitted" || t != "omitted") line("interval.$d.$t", name) { style("$day $time").interval(Date(a), Date(b)) }
     }
 
+    java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("America/New_York"))
     val units = listOf<Pair<Calendar.Component, (Int) -> DateComponents>>(Calendar.Component.year to { DateComponents(year = it) }, Calendar.Component.month to { DateComponents(month = it) }, Calendar.Component.weekOfMonth to { DateComponents(weekOfMonth = it) },
         Calendar.Component.day to { DateComponents(day = it) }, Calendar.Component.hour to { DateComponents(hour = it) }, Calendar.Component.minute to { DateComponents(minute = it) }, Calendar.Component.second to { DateComponents(second = it) })
     val (hour, minute, second) = Triple(Calendar.Component.hour, Calendar.Component.minute, Calendar.Component.second)

@@ -50,7 +50,7 @@ let parts: [(String, S)] = [
     ("QQQ y", S.dateTime.quarter().year()), ("G y", S.dateTime.era().year()), ("w", S.dateTime.week()),
 ]
 for (name, style) in parts { for m in moments { line("parts.\(name)", "\(m)", date(m).formatted(style)) } }
-let spansOfDays: [(String, Int, Int)] = [("day", 1835442309000, 1835472309000), ("days", 1835442309000, 1835615109000), ("years", 1794598245000, 1835442309000)]
+let spansOfDays: [(String, Int, Int)] = [("day", 1835442309000, 1835472309000), ("days", 1835442309000, 1835615109000), ("years", 1794598245000, 1835442309000), ("early", 1798779600000, 1798786800000), ("early days", 1798779600000, 1798959900000)]
 for (name, a, b) in spansOfDays {
     line("interval", name, (date(a)..<date(b)).formatted())
     for (d, day) in days { for (t, time) in times.prefix(3) where (d != "omitted" || t != "omitted") { line("interval.\(d).\(t)", name, (date(a)..<date(b)).formatted(date: day, time: time)) } }

@@ -21,9 +21,67 @@ private fun icuZone(zone: java.util.TimeZone?): android.icu.util.TimeZone {
 /** Numbers in words. The class behind it (`RuleBasedNumberFormat`) is not in the SDK, and a message's `spellout` is. */
 private fun spelledOut(locale: android.icu.util.ULocale): android.icu.text.NumberFormat = android.icu.text.MessageFormat("{0,spellout}", locale).formats[0] as android.icu.text.NumberFormat
 
-/** iOS writes `Nov 13, 2026 at 2:30 PM` in English; the language data of newer Android versions has a comma there. */
-private fun asOnIos(pattern: String, locale: java.util.Locale): String =
-    if (locale.language == "en" && "MMM" in pattern) Regex(""", (?=[hHkK]{1,2}:)""").replace(pattern, " 'at' ") else pattern
+/**
+ * What iOS writes between a date and its time (remaining-issues 357, measured on iOS 26 and the same on iOS 18 but for Spanish): after a date of numbers, after one with a short month (`Nov`), after one with the month's whole
+ * name, and after one that has the weekday too; a single text is for all four. ICU has other ones, and others again in each version of Android: `13 nov. 2026 à 14:30` is `13 nov. 2026, 14:30` on Android 14.
+ * A language that is not here keeps what the device has.
+ */
+private val BETWEEN_DATE_AND_TIME = mapOf(
+    "en" to listOf(", ", " 'at' ", " 'at' ", " 'at' "), "de" to listOf(", ", ", ", " 'um' ", " 'um' "), "fr" to listOf(" ", " 'à' ", " 'à' ", " 'à' "), "es" to listOf(", ", ", ", " 'a las' ", ", "),
+    "it" to listOf(", ", ", ", " 'alle ore' ", " 'alle ore' "), "pt" to listOf(", ", ", ", " 'às' ", " 'às' "), "nl" to listOf(", ", ", ", " 'om' ", " 'om' "), "da" to listOf(", ", ", ", " 'kl.' ", " 'kl.' "),
+    "nb" to listOf(", ", ", ", " 'kl.' ", " 'kl.' "), "sv" to listOf(" "), "fi" to listOf(" 'klo' "), "pl" to listOf(", ", " 'o' ", " 'o' ", " 'o' "), "cs" to listOf(" ", " ", " 'v' ", " 'v' "),
+    "ro" to listOf(", ", ", ", " 'la' ", " 'la' "), "ru" to listOf(", ", ", ", " 'в' ", " 'в' "), "uk" to listOf(", ", ", ", " 'о' ", " 'о' "), "el" to listOf(", ", ", ", " 'στις' ", " 'στις' "), "tr" to listOf(" "),
+    "hu" to listOf(" "), "ja" to listOf(" "), "ko" to listOf(" "), "zh" to listOf(" "), "id" to listOf(", ", ", ", " 'pukul' ", " 'pukul' "), "th" to listOf(" ", " ", " 'เวลา' ", " 'เวลา' "),
+    "km" to listOf(", ", ", ", " 'នៅ\u200bម៉ោង' ", " 'នៅ\u200bម៉ោង' "), "hi" to listOf(", "), "ar" to listOf("، "), "he" to listOf(", ", ", ", " 'בשעה' ", " 'בשעה' "),
+)
+
+/** The units iOS writes in a short duration (`1h 30min`), a year's to a second's; `one/more` where one has a form of its own. ICU's differ: `1 Std., 30 Min.` in German. A region's own come before its language's. */
+private val DURATION_UNITS = mapOf(
+    "en" to "y|mo|w|d|h|m|s", "en_CA" to "y|mo|w|d|h|min|s", "de" to "J|M|W|d|h|min|s", "fr" to "a|m|sem|j|h|min|s", "fr_CA" to "a|m|sem|j|h|m|s", "es" to " a| m| sem| d| h| min| s", "es_MX" to "a|m|sem|d| h| min| s",
+    "it" to " anno/ anni| mese/ mesi| sett.| g| h| min| s", "pt" to " ano/ anos| mês/ meses| sem.| dia/ dias|h|min|s", "sv" to "\u202få|\u202fm|\u202fv|\u202fd|\u202fh|\u202fm|\u202fs",
+    "da" to " år|\u202fm|\u202fu|\u202fd|\u202ft.|\u202fm.|\u202fs", "nb" to "\u202få|\u202fm|\u202fu|\u202fd|\u202ft|\u202fm|\u202fs", "fi" to " v| kk| vk| pv| h| min| s", "hu" to " év| h.| hét| nap| ó| p| mp",
+    "ro" to " a| l|săpt| z| h| m| s", "uk" to "р|м|т|\u202fд|\u202fг|\u202fхв|\u202fс", "ja" to "y|m|w|日|時間|分|秒", "zh_TW" to "年|月|週|天|時|分|秒", "vi" to "năm|tháng|tuần|ngày|g|ph|gi", "id" to " thn| bln| mgg| hr| j|m| dtk",
+    "hi" to " वर्ष| माह| सप्ताह| दिन| घं॰| मि॰| से॰", "ar" to "سنة|شهر|أسبوع|يوم|س|د|ث",
+)
+
+/** The language's code in the two tables above: `id` and `he`, which Java may call by their old codes `in` and `iw`. */
+private fun languageOf(locale: java.util.Locale): String = when (val code = locale.language) { "in" -> "id"; "iw" -> "he"; "no" -> "nb"; else -> code }
+
+/** How long a date is written: its place in [BETWEEN_DATE_AND_TIME]. */
+private enum class DateLength { numbers, shortMonth, wholeMonth, full }
+
+/** [date] and [time], patterns of [locale], as iOS joins them; null for a language the table does not have. */
+private fun joinedAsOnIos(date: String, time: String, length: DateLength, locale: java.util.Locale): String? = BETWEEN_DATE_AND_TIME[languageOf(locale)]?.let { date + (it.getOrNull(length.ordinal) ?: it[0]) + time }
+
+/**
+ * A date's pattern as iOS has it where ICU differs: the space before a Japanese or Chinese weekday (`11月13日 金曜日`), no comma after a German short one (`Fr. 13. Nov.`), a German month with its year (`11.2026`), and the
+ * weekday first beside a day alone (`Friday 13`).
+ */
+private fun dateAsOnIos(pattern: String, locale: java.util.Locale): String = when (languageOf(locale)) {
+    "ja" -> Regex("(月.*日)(?=EEEE|cccc)").replace(pattern, "$1 ")
+    "zh" -> Regex("(月.*日)(?=E|c)").replace(pattern, "$1 ")
+    "de" -> if (pattern == "EEEE, d.") "EEEE d." else Regex("^MM?/(yy?)$").replace(Regex("(?<!E)EEE, ").replace(pattern, "EEE "), "M.$1")
+    "en" -> Regex("^d (E+)$").replace(pattern, "$1 d")
+    else -> pattern
+}
+
+/**
+ * The pattern of [locale] that shows the parts [skeleton] names, in the language's own order. With [digits], as Foundation's format styles make it: an hour that is asked for with minutes of two digits has the digits it is
+ * asked for (`jmm` is `8:05`, `jjmm` is `08:05`), where `jm` is as the language writes it (`08:05` in German).
+ */
+private fun patternOf(skeleton: String, locale: java.util.Locale, digits: Boolean): String {
+    val generator = android.icu.text.DateTimePatternGenerator.getInstance(locale)
+    val matched = if (digits) android.icu.text.DateTimePatternGenerator.MATCH_ALL_FIELDS_LENGTH else android.icu.text.DateTimePatternGenerator.MATCH_NO_OPTIONS
+    val (time, date) = skeleton.partition { it in "jJChHkKabBmsSAzZOvVXx" }
+    val whole = dateAsOnIos(generator.getBestPattern(skeleton, matched), locale)
+    if (time.isEmpty() || date.all { it in "EecG" }) return whole
+    val length = when {
+        "MMMM" in date || "LLLL" in date -> if (date.any { it in "Eec" }) DateLength.full else DateLength.wholeMonth
+        "MMM" in date || "LLL" in date -> DateLength.shortMonth
+        else -> DateLength.numbers
+    }
+    return joinedAsOnIos(dateAsOnIos(generator.getBestPattern(date, matched), locale), generator.getBestPattern(time, matched), length, locale) ?: whole
+}
 
 /** Swift's `DateComponents`: a part that is not known is null. */
 data class DateComponents(
@@ -259,7 +317,7 @@ open class DateFormatter {
 
     /** The pattern of the language that shows the parts [template] names, in the language's own order. */
     open fun setLocalizedDateFormatFromTemplate(template: String) {
-        pattern = android.icu.text.DateTimePatternGenerator.getInstance(locale).getBestPattern(template)
+        pattern = patternOf(template, locale, digits = false)
     }
 
     private fun icu(style: Style): Int = when (style) {
@@ -272,9 +330,13 @@ open class DateFormatter {
 
     private fun styled(): android.icu.text.DateFormat? = when {
         dateStyle == Style.none && timeStyle == Style.none -> null
-        timeStyle == Style.none -> android.icu.text.DateFormat.getDateInstance(icu(dateStyle), locale)
+        timeStyle == Style.none -> android.icu.text.DateFormat.getDateInstance(icu(dateStyle), locale).also { if (it is android.icu.text.SimpleDateFormat) it.applyPattern(dateAsOnIos(it.toPattern(), locale)) }
         dateStyle == Style.none -> android.icu.text.DateFormat.getTimeInstance(icu(timeStyle), locale)
-        else -> android.icu.text.DateFormat.getDateTimeInstance(icu(dateStyle), icu(timeStyle), locale).also { if (it is android.icu.text.SimpleDateFormat) it.applyPattern(asOnIos(it.toPattern(), locale)) }
+        else -> android.icu.text.DateFormat.getDateTimeInstance(icu(dateStyle), icu(timeStyle), locale).also { both ->
+            val (date, time) = listOf(android.icu.text.DateFormat.getDateInstance(icu(dateStyle), locale), android.icu.text.DateFormat.getTimeInstance(icu(timeStyle), locale)).map { (it as? android.icu.text.SimpleDateFormat)?.toPattern() }
+            if (both !is android.icu.text.SimpleDateFormat || date == null || time == null) return@also
+            both.applyPattern(joinedAsOnIos(dateAsOnIos(date, locale), time, DateLength.entries[dateStyle.ordinal - 1], locale) ?: dateAsOnIos(both.toPattern(), locale))
+        }
     }
 
     private fun formatter(): android.icu.text.DateFormat? = (pattern?.let { android.icu.text.SimpleDateFormat(it, locale) } ?: styled())?.also {
@@ -393,7 +455,10 @@ private fun relativeText(component: Calendar.Component, offset: Int, named: Bool
     }
     if (named) {
         if (component == Calendar.Component.second && offset == 0) return formatter.format(android.icu.text.RelativeDateTimeFormatter.Direction.PLAIN, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.NOW)
-        if (absolute != null) namedOffset(formatter, absolute, offset)?.let { return it }
+        if (absolute != null) namedOffset(formatter, absolute, offset)?.let {
+            // French iOS has a shorter word here: `l’an dernier`, `l’an prochain`
+            return if (locale.language == "fr" && component == Calendar.Component.year && style != android.icu.text.RelativeDateTimeFormatter.Style.LONG) it.replace("année dernière", "an dernier").replace("année prochaine", "an prochain") else it
+        }
     }
     return formatter.format(Math.abs(offset).toDouble(), if (offset < 0) android.icu.text.RelativeDateTimeFormatter.Direction.LAST else android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, unit)
 }
@@ -473,6 +538,12 @@ class DateComponentsFormatter {
             val padded = ZeroFormattingBehavior.pad in zeroFormattingBehavior
             return shown.mapIndexed { index, (_, value) -> if (index > 0 || padded) "%02d".format(locale, if (index > 0) Math.abs(value) else value) else "%d".format(locale, value) }.joinToString(":")
         }
+        val language = languageOf(locale)
+        val number = android.icu.text.NumberFormat.getInstance(locale)
+        if (unitsStyle == UnitsStyle.abbreviated) (DURATION_UNITS[language + "_" + locale.country] ?: DURATION_UNITS[language])?.let { row ->
+            val units = row.split("|")
+            return shown.joinToString(when (language) { "ja", "zh" -> ""; "nb" -> ", "; else -> " " }) { (unit, value) -> number.format(value) + units[placeOf(unit)].split("/").let { if (Math.abs(value) == 1) it.first() else it.last() } }
+        }
         val width = when (unitsStyle) {
             UnitsStyle.abbreviated -> android.icu.text.MeasureFormat.FormatWidth.NARROW
             UnitsStyle.short, UnitsStyle.brief -> android.icu.text.MeasureFormat.FormatWidth.SHORT
@@ -480,12 +551,21 @@ class DateComponentsFormatter {
         }
         val format = android.icu.text.MeasureFormat.getInstance(locale, width)
         val measures = shown.map { (unit, value) -> android.icu.util.Measure(value, measured(unit)) }
-        if (unitsStyle == UnitsStyle.brief) return measures.joinToString(" ") { format.formatMeasures(it).replace(" ", "") }
-        val text = format.formatMeasures(*measures.toTypedArray())
+        // iOS has no space between a number and its Japanese or Chinese unit, no full stop after the French short month, and `und` between two German whole words
+        fun written(of: List<android.icu.util.Measure>): String = format.formatMeasures(*of.toTypedArray()).let {
+            when (language) {
+                "ja" -> Regex("""(?<=\d)[ \u00a0](?=\D)""").replace(it, "")
+                "zh" -> Regex("""[ \u00a0]""").replace(it, "")
+                "fr" -> if (width == android.icu.text.MeasureFormat.FormatWidth.WIDE) it else Regex("""(?<=[\s\u00a0\u202f])m\.""").replace(it, "m")
+                else -> it
+            }
+        }
+        if (unitsStyle == UnitsStyle.brief) return measures.joinToString(if (language == "ja" || language == "zh") "" else " ") { one -> written(listOf(one)).let { if (language in BRIEF_WITHOUT_SPACE) it.replace(" ", "") else it } }
+        val text = if (language == "de" && measures.size == 2 && width == android.icu.text.MeasureFormat.FormatWidth.WIDE) measures.joinToString(" und ") { written(listOf(it)) } else written(measures)
         if (unitsStyle != UnitsStyle.spellOut) return text
         val words = spelledOut(android.icu.util.ULocale.forLocale(locale))
         return shown.fold(text to 0) { (written, from), (_, value) ->
-            val digits = android.icu.text.NumberFormat.getInstance(locale).format(value)
+            val digits = number.format(value)
             val at = written.indexOf(digits, from)
             if (at < 0) written to from else words.format(value.toLong()).let { written.replaceRange(at, at + digits.length, it) to at + it.length }
         }.first
@@ -501,7 +581,20 @@ class DateComponentsFormatter {
         else -> android.icu.util.MeasureUnit.SECOND
     }
 
+    /** The unit's place in a row of [DURATION_UNITS]. */
+    private fun placeOf(unit: Calendar.Component): Int = when (unit) {
+        Calendar.Component.year -> 0
+        Calendar.Component.month -> 1
+        Calendar.Component.weekOfYear, Calendar.Component.weekOfMonth -> 2
+        Calendar.Component.day -> 3
+        Calendar.Component.hour -> 4
+        Calendar.Component.minute -> 5
+        else -> 6
+    }
+
     companion object {
+        /** The languages whose brief durations iOS writes without the space before the unit: `1hr 30min`, but `1 h 30 min` in French. */
+        private val BRIEF_WITHOUT_SPACE = setOf("en", "de", "pt", "pl", "vi", "th", "ar")
         private val ALL_ZEROS = listOf(ZeroFormattingBehavior.dropLeading, ZeroFormattingBehavior.dropMiddle, ZeroFormattingBehavior.dropTrailing)
     }
 }
@@ -520,9 +613,7 @@ class OneNativeDateStyle private constructor(private val parts: Map<Char, String
         if (iso) return ISO8601DateFormatter().string(date)
         relative?.let { (named, width) -> return sinceText(date, Date(), named, width, language) }
         val skeleton = parts.values.joinToString("").ifEmpty { "yMdjmm" }
-        val generator = android.icu.text.DateTimePatternGenerator.getInstance(locale)
-        val pattern = if ("JJ" in skeleton || "jj" in skeleton) generator.getBestPattern(skeleton, android.icu.text.DateTimePatternGenerator.MATCH_HOUR_FIELD_LENGTH) else generator.getBestPattern(skeleton)
-        return android.icu.text.SimpleDateFormat(asOnIos(pattern, locale), locale).also { it.timeZone = icuZone(zone) }.format(date)
+        return android.icu.text.SimpleDateFormat(patternOf(skeleton, locale, digits = true), locale).also { it.timeZone = icuZone(zone) }.format(date)
     }
 
     /**
@@ -533,6 +624,9 @@ class OneNativeDateStyle private constructor(private val parts: Map<Char, String
         val locale = language ?: java.util.Locale.getDefault()
         val skeleton = parts.values.joinToString("").ifEmpty { "yMdjmm" }
         val format = android.icu.text.DateIntervalFormat.getInstance(skeleton, locale).also { it.timeZone = icuZone(zone) }
+        // two days with their times: each is written whole, and joined as iOS joins a date and a time
+        if (skeleton.any { it in "jJ" } && skeleton.any { it in "yMd" } && !Calendar().also { it.timeZone = zone }.isDate(from, to))
+            return format.dateIntervalInfo.fallbackIntervalPattern.replace("{0}", text(from)).replace("{1}", text(to))
         return format.format(android.icu.util.DateInterval(from.time, to.time))
     }
 
