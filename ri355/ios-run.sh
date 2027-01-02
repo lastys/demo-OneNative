@@ -18,4 +18,7 @@ rt=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[r for r in 
 udid=$(xcrun simctl list devices -j | python3 -c 'import json,sys; d=[x for x in json.load(sys.stdin)["devices"].get(sys.argv[1],[]) if x.get("isAvailable") and "iPhone" in x["name"]]; print(d[0]["udid"] if d else "")' "${rt#*=}")
 xcrun simctl bootstatus "$udid" -b > /dev/null 2>&1
 measure "ios-${rt%%=*}" xcrun simctl spawn "$udid" "$work/sim"
+xcrun --sdk iphonesimulator swiftc -target "$(uname -m)-apple-ios17.0-simulator" -o "$work/texts" apps/source/TextsUi/TextsUi/Texts.swift apps/main.swift || exit 1
+echo "-----BEGIN texts-ios-${rt%%=*}-----"; xcrun simctl spawn "$udid" "$work/texts" > "$work/texts.txt"; gzip -c "$work/texts.txt" | base64; echo "-----END texts-----"
+cat "$work/texts.txt"
 xcrun simctl shutdown "$udid"

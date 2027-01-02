@@ -1,13 +1,24 @@
-/** Swift's `String(data:encoding: .utf8)`: null for bytes that are no UTF-8 text. */
+// onenative:generated-runtime
+
+/**
+ * Swift's `String(data:encoding: .utf8)`: null for bytes that are no UTF-8 text. A byte order mark at the start is left out, as Foundation does (remaining-issues 355).
+ */
 fun swiftUtf8OrNull(bytes: ByteArray): String? = try {
-    bytes.decodeToString(throwOnInvalidSequence = true)
+    bytes.decodeToString(throwOnInvalidSequence = true).removePrefix("\uFEFF")
 } catch (e: CharacterCodingException) {
     null
 }
 
-/** Swift's `String(decoding:as: UTF8.self)`: what is no UTF-8 is U+FFFD, one for each part that a letter could not go on from. */
+/**
+ * Swift's `String(decoding:as: UTF8.self)`: bytes that are no UTF-8 are U+FFFD, one for each start of a character that does not go on and one for each byte that starts none.
+ * `decodeToString()` counts them in another way, and not the same on every Android (remaining-issues 355).
+ */
 fun swiftUtf8(bytes: ByteArray): String {
-    swiftUtf8OrNull(bytes)?.let { return it }
+    try {
+        return bytes.decodeToString(throwOnInvalidSequence = true)
+    } catch (e: CharacterCodingException) {
+        // read below, character by character
+    }
     val text = StringBuilder(bytes.size)
     var at = 0
     while (at < bytes.size) {
@@ -30,3 +41,8 @@ fun swiftUtf8(bytes: ByteArray): String {
     }
     return text.toString()
 }
+
+/** The same of a list of bytes: Swift's `[UInt8]` is a list of `Int` here, and the first bytes of a `ByteArray` are a list of `Byte`. */
+fun swiftUtf8OrNull(bytes: List<Number>): String? = swiftUtf8OrNull(ByteArray(bytes.size) { bytes[it].toByte() })
+
+fun swiftUtf8(bytes: List<Number>): String = swiftUtf8(ByteArray(bytes.size) { bytes[it].toByte() })
