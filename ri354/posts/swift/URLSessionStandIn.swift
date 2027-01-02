@@ -200,17 +200,22 @@ func onenativeBody(_ data: Data?) -> String {
 /// A header's value as an iPhone's URLSession sends it (remaining-issues 354): the text up to the first character that Latin-1 does not have, a letter joined with its accent first.
 func onenativeSentHeader(_ value: String) -> String {
     let scalars = Array(value.unicodeScalars)
+    let accents = Array("\u{300}\u{301}\u{302}\u{303}\u{304}\u{306}\u{307}\u{308}\u{30A}\u{30B}\u{30C}\u{327}\u{328}".unicodeScalars)
     var sent = String.UnicodeScalarView(), at = 0
     while at < scalars.count, scalars[at].value <= 0xFF {
-        if at + 1 < scalars.count, "\u{300}\u{301}\u{302}\u{303}\u{304}\u{306}\u{307}\u{308}\u{30A}\u{30B}\u{30C}\u{327}\u{328}".unicodeScalars.contains(scalars[at + 1]) {
-            let letter = Array(String(String.UnicodeScalarView(scalars[at...(at + 1)])).precomposedStringWithCanonicalMapping.unicodeScalars)
-            if letter.count > 1 || letter[0].value > 0xFF { break }
-            sent.append(letter[0])
-            at += 2
-        } else {
-            sent.append(scalars[at])
-            at += 1
+        var letter = scalars[at]
+        at += 1
+        if at < scalars.count, accents.contains(scalars[at]) {
+            let first = at
+            while at < scalars.count, accents.contains(scalars[at]) {
+                let joined = Array((String(letter) + String(scalars[at])).precomposedStringWithCanonicalMapping.unicodeScalars)
+                if joined.count > 1 { break }
+                letter = joined[0]
+                at += 1
+            }
+            if at == first || letter.value > 0xFF { break }
         }
+        sent.append(letter)
     }
     return String(sent)
 }

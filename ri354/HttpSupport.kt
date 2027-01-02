@@ -284,10 +284,13 @@ internal fun sentHeaderValue(value: String): String = buildString {
     var at = 0
     while (at < value.length && value[at].code <= 0xFF) {
         if (at + 1 < value.length && value[at + 1] in joinedAccents) {
-            val letter = java.text.Normalizer.normalize(value.substring(at, at + 2), java.text.Normalizer.Form.NFC)
-            if (letter.length > 1 || letter[0].code > 0xFF) break
+            var letter = value[at++].toString()
+            while (at < value.length && value[at] in joinedAccents) {
+                letter = java.text.Normalizer.normalize(letter + value[at], java.text.Normalizer.Form.NFC).takeIf { it.length == 1 } ?: break
+                at++
+            }
+            if (value[at - 1] !in joinedAccents || letter[0].code > 0xFF) break   // no such letter, or none of Latin-1 (an `a` with a line over it)
             append(letter)
-            at += 2
         } else append(value[at++])
     }
 }
