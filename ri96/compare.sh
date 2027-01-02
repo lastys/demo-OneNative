@@ -13,7 +13,7 @@ if ! swiftc -o "$work/harness" $(ls "$dir"/sources/*.swift 2>/dev/null) "$dir/ma
 fi
 grep -E "warning:" "$work/compile.log" | head -20
 "$work/harness" > "$work/swift.txt" 2>&1 || echo "(the harness stopped: exit $?)"
-values() { grep -E '^[A-Za-z_.]+#[0-9]+\.' "$1" | sort; }
+values() { grep -E '^[A-Za-z_.0-9]+#[0-9]+\.' "$1" | sort; }
 values "$work/swift.txt" > "$work/swift.values"
 values "$dir/expected.txt" > "$work/kotlin.values"
 echo "----- Swift printed -----"
