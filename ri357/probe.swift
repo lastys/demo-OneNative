@@ -4,6 +4,7 @@ import Foundation
 // A line that starts with `#` tells how the text is made (its pattern) and is not compared.
 func shown(_ text: String) -> String { text.unicodeScalars.map { $0.value < 127 && $0.value > 31 ? String($0) : "\\u{" + String($0.value, radix: 16) + "}" }.joined() }
 var out = "#locale\t\(Locale.current.identifier)\n"
+func put() { FileHandle.standardOutput.write(out.data(using: .utf8)!); out = "" }
 func line(_ form: String, _ value: String, _ text: String?) { out += "\(form)\t\(value)\t\(shown(text ?? "nil"))\n" }
 NSTimeZone.default = TimeZone(identifier: "America/New_York")!
 
@@ -23,6 +24,7 @@ for template in ["MMMd", "MMMMd", "yMMMd", "yMMMMd", "yMMMMEEEEd", "yMd", "Md", 
     for m in moments { line("template.\(template)", "\(m)", f.string(from: date(m))) }
 }
 
+put()
 // 2. formatted(date:time:) and the parts of .dateTime
 let days: [(String, Date.FormatStyle.DateStyle)] = [("omitted", .omitted), ("numeric", .numeric), ("abbreviated", .abbreviated), ("long", .long), ("complete", .complete)]
 let times: [(String, Date.FormatStyle.TimeStyle)] = [("omitted", .omitted), ("shortened", .shortened), ("standard", .standard), ("complete", .complete)]
@@ -54,6 +56,7 @@ for (name, a, b) in spansOfDays {
     for (d, day) in days { for (t, time) in times.prefix(3) where (d != "omitted" || t != "omitted") { line("interval.\(d).\(t)", name, (date(a)..<date(b)).formatted(date: day, time: time)) } }
 }
 
+put()
 // 3. DateComponentsFormatter
 let units: [(String, NSCalendar.Unit, (Int) -> DateComponents)] = [("year", .year, { DateComponents(year: $0) }), ("month", .month, { DateComponents(month: $0) }), ("weekOfMonth", .weekOfMonth, { DateComponents(weekOfMonth: $0) }), ("day", .day, { DateComponents(day: $0) }),
     ("hour", .hour, { DateComponents(hour: $0) }), ("minute", .minute, { DateComponents(minute: $0) }), ("second", .second, { DateComponents(second: $0) })]
@@ -68,10 +71,12 @@ for (s, style) in spanStyles {
         let f = DateComponentsFormatter(); f.allowedUnits = set; f.unitsStyle = style
         line("span.\(s).\(name)", "\(seconds)", f.string(from: TimeInterval(seconds)))
     } }
+    if s == "positional" { continue }   // Foundation raises an exception for units with a gap (no weeks)
     let f = DateComponentsFormatter(); f.allowedUnits = [.year, .month, .day]; f.unitsStyle = style
     line("span.\(s).ymd", "dates", f.string(from: date(moments[0]), to: date(moments[1])))
 }
 
+put()
 // 4. RelativeDateTimeFormatter and .relative
 let widths: [(String, RelativeDateTimeFormatter.UnitsStyle)] = [("full", .full), ("spellOut", .spellOut), ("short", .short), ("abbreviated", .abbreviated)]
 for (w, width) in widths { for (n, named) in [("numeric", RelativeDateTimeFormatter.DateTimeStyle.numeric), ("named", .named)] {
@@ -84,4 +89,4 @@ for (w, width) in sinceWidths { for (n, named) in [("numeric", Date.RelativeForm
         line("since.\(w).\(n)", "\(seconds)", Date(timeIntervalSinceNow: Double(seconds) + (seconds > 0 ? 0.3 : -0.3)).formatted(.relative(presentation: named, unitsStyle: width)))
     }
 } }
-FileHandle.standardOutput.write(out.data(using: .utf8)!)
+put()

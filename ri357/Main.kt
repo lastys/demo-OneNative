@@ -59,7 +59,7 @@ private fun write(language: String, put: (String) -> Unit) {
             line("span.$style.$unit", value) { DateComponentsFormatter().also { it.allowedUnits = listOf(unit); it.unitsStyle = style }.string(made(value)) }
         for ((name, set) in listOf("hm" to listOf(hour, minute), "dhm" to listOf(Calendar.Component.day, hour, minute), "hms" to listOf(hour, minute, second), "ms" to listOf(minute, second)))
             for (seconds in listOf(0, 45, 960, 3600, 5400, 3725, 90061, 183900)) line("span.$style.$name", seconds) { DateComponentsFormatter().also { it.allowedUnits = set; it.unitsStyle = style }.string(seconds.toDouble()) }
-        line("span.$style.ymd", "dates") { DateComponentsFormatter().also { it.allowedUnits = listOf(Calendar.Component.year, Calendar.Component.month, Calendar.Component.day); it.unitsStyle = style }.string(Date(moments[0]), Date(moments[1])) }
+        if (style != DateComponentsFormatter.UnitsStyle.positional) line("span.$style.ymd", "dates") { DateComponentsFormatter().also { it.allowedUnits = listOf(Calendar.Component.year, Calendar.Component.month, Calendar.Component.day); it.unitsStyle = style }.string(Date(moments[0]), Date(moments[1])) }
     }
 
     for (width in RelativeDateTimeFormatter.UnitsStyle.entries) for (named in RelativeDateTimeFormatter.DateTimeStyle.entries) {
