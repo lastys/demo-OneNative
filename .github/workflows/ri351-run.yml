@@ -96,7 +96,7 @@ jobs:
           done
           real=$(find "$RUNNER_TEMP/dd/Build/Products" -name 'CountriesSwiftUI.app' -maxdepth 3 | head -1)
           plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$real/Info.plist" || plutil -replace NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$real/Info.plist"
-          serve() { pkill -f ri351-fixture/server.py; sleep 1; nohup python3 tools/ri351-fixture/server.py 8086 "$@" >> fixture.log 2>&1 & sleep 2; }
+          serve() { pkill -f ri351-fixture/server.py || true; sleep 1; nohup python3 tools/ri351-fixture/server.py 8086 "$@" >> fixture.log 2>&1 & sleep 2; }
           serve --deprecated; xcrun simctl install "$udid" "$real"; xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI; sleep 20; shot error
           xcrun simctl uninstall "$udid" com.swiftui.CountriesSwiftUI
           serve --slow; xcrun simctl install "$udid" "$real"; xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI; sleep 10; shot spinner; sleep 30; shot list
