@@ -18,7 +18,7 @@ PY
   adb exec-out screencap -p > "$out/$1.png"
 }
 wait_for() { for _ in $(seq 1 60); do dump && grep -qE "$1" /tmp/w.xml && return 0; sleep 1; done; echo "::warning::no $1"; return 1; }
-for l in en-US de-DE es-ES hi-IN ar-EG; do
+for l in en-US de-DE es-ES pl-PL pt-PT hi-IN ar-EG; do
   adb shell am force-stop "$pkg"
   adb shell cmd locale set-app-locales "$pkg" --user 0 --locales "$l"
   adb shell am start -W -n "$pkg/.MainActivity" >/dev/null
