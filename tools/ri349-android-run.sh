@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# OneNative remaining-issues 349: storyboard text fields without code, on an emulator.
+# Usage: ri349-android-run.sh <apk> <label>. Prints SHOWN (the texts on the screen before anything is typed), one RESULT line per field and key
+# (the field's text after "ab", the key, "cd"; a new line shows as \n), the keyboard options the field asks for, and a screenshot as base64.
+set -u
+apk="$1"; label="$2"; pkg=com.onenative.ri349
+adb install -r -t "$apk" >/dev/null
+dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml; }
+edits() { # what n: the n-th text field's "center" or "state" (its text and whether it has the focus); all: one line of every text
+  python3 -c '
+import re,sys,html
+x=sys.stdin.read(); what=sys.argv[1]
+nodes=re.findall(r"<node [^>]*>",x)
+def at(n,k): return html.unescape(re.search(r" %s=\"([^\"]*)\""%k,n).group(1)).replace("\n","\\n")
+if what=="all":
+    print(" | ".join(at(n,"text") for n in nodes if at(n,"text") and at(n,"package")=="com.onenative.ri349")); sys.exit()
+e=[n for n in nodes if at(n,"class")=="android.widget.EditText"]
+if what=="state": print(" ".join("%d=%r%s"%(i+1,at(n,"text"),"*" if at(n,"focused")=="true" else "") for i,n in enumerate(e))); sys.exit()
+a,b,c,d=map(int,re.findall(r"\d+",at(e[int(sys.argv[2])-1],"bounds"))); print((a+c)//2,(b+d)//2)' "$@"; }
+start() { adb shell am force-stop $pkg; adb shell am start -W -n $pkg/.MainActivity >/dev/null; sleep 3; }
+start
+echo "SHOWN $label $(dump | edits all)"
+adb exec-out screencap -p > "$label.png"
+python3 -c 'import PIL' 2>/dev/null || pip install -q pillow
+python3 - "$label.png" <<'P'
+import sys,base64,io
+from PIL import Image
+i=Image.open(sys.argv[1]).convert("RGB"); i=i.crop((0,0,i.width,i.height*6//10)); i=i.resize((i.width//2,i.height//2)); b=io.BytesIO(); i.save(b,"JPEG",quality=70)
+print("PICTURE",sys.argv[1],base64.b64encode(b.getvalue()).decode())
+P
+for n in 1 2 3 4 5; do
+  for key in "66" "--longpress 66" "160"; do
+    [ $n != 1 ] && [ "$key" != 66 ] && continue   # the held key and the number pad's in the first field only
+    start
+    adb shell input tap $(dump | edits center $n); sleep 1
+    adb shell input text ab; adb shell input keyevent $key; sleep 1; adb shell input text cd; sleep 1
+    [ "$key" = 66 ] && echo "KEYBOARD $label field=$n $(adb shell dumpsys input_method | grep -m1 -oE 'inputType=0x[0-9a-f]+ imeOptions=0x[0-9a-f]+')"
+    echo "RESULT $label field=$n key=[$key] $(dump | edits state)"
+  done
+done
