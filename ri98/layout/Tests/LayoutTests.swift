@@ -5,7 +5,7 @@ import XCTest
 
 /// The same rules laid out by UIKit itself and by the converter's `AutoLayoutContainer` (copied from the converted app before the build): every view has to have the same frame.
 @MainActor final class LayoutTests: XCTestCase {
-    private struct Child { var name: String; var text: String?; var size: CGFloat = 17; var lines = 0 }
+    private struct Child { var name: String; var text: String?; var size: CGFloat = 17; var lines = 1 }
 
     private struct Frames: PreferenceKey {
         static let defaultValue: [String: CGRect] = [:]
@@ -20,7 +20,7 @@ import XCTest
         @ViewBuilder private var content: some View {
             ForEach(children, id: \.name) { child in
                 Group {
-                    if let text = child.text { Text(text).font(.system(size: child.size)).layoutName(child.name) } else { Color.red.layoutName(child.name) }
+                    if let text = child.text { Text(text).font(.system(size: child.size)).lineLimit(child.lines == 0 ? nil : child.lines).layoutName(child.name) } else { Color.red.layoutName(child.name) }
                 }
                 .background(GeometryReader { place in Color.clear.preference(key: Frames.self, value: [child.name: place.frame(in: .global)]) })
             }
@@ -56,7 +56,7 @@ import XCTest
                     view = made
                 } else if let text = child.text {
                     let label = UILabel()
-                    (label.text, label.font, label.numberOfLines) = (text, .systemFont(ofSize: child.size), 0)
+                    (label.text, label.font, label.numberOfLines) = (text, .systemFont(ofSize: child.size), child.lines)
                     view = label
                 } else { view = UIView() }
                 view.translatesAutoresizingMaskIntoConstraints = false
@@ -105,7 +105,7 @@ import XCTest
     private let long = "https://api.day.app/a-long-key-of-a-device that does not fit on one line of a narrow screen, so that the text has to go on to another line"
 
     func testCode() {
-        compare([Child(name: "segments", text: "URL  Key"), Child(name: "box"), Child(name: "code"), Child(name: "label", text: long)], [
+        compare([Child(name: "segments", text: "URL  Key"), Child(name: "box"), Child(name: "code"), Child(name: "label", text: long, lines: 0)], [
             LayoutRule("box", .width, .equal, 240), LayoutRule("box", .height, .equal, 240), LayoutRule("label", .width, .lessThanOrEqual, 480),
             LayoutRule("segments", .top, .equal, "parent", .top, constant: 24), LayoutRule("segments", .centerX, .equal, "parent", .centerX),
             LayoutRule("box", .top, .equal, "segments", .bottom, constant: 24), LayoutRule("box", .centerX, .equal, "parent", .centerX),
@@ -124,7 +124,7 @@ import XCTest
             ], stacks: [StackRule(stack: "stack", arranged: ["a", "b", "c", "d"], axis: .horizontal, spacing: 8, distribution: distribution, alignment: .center, hidden: ["c"])],
                priorities: ["b": ContentPriorities(huggingHorizontal: 100)], "stack \(name)")
         }
-        compare([Child(name: "stack"), Child(name: "a", text: "One"), Child(name: "b", text: long), Child(name: "d", text: "Last", size: 30)], [
+        compare([Child(name: "stack"), Child(name: "a", text: "One"), Child(name: "b", text: long, lines: 0), Child(name: "d", text: "Last", size: 30)], [
             LayoutRule("stack", .top, .equal, "parent", .top, constant: 40), LayoutRule("stack", .leading, .equal, "parent", .leading, constant: 10), LayoutRule("stack", .trailing, .equal, "parent", .trailing, constant: -10),
         ], stacks: [StackRule(stack: "stack", arranged: ["a", "b", "d"], axis: .vertical, spacing: 6)], "vertical stack")
     }

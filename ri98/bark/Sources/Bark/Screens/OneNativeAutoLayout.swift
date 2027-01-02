@@ -53,7 +53,36 @@ private struct LayoutName: LayoutValueKey {
 extension View {
     /// The name the rules of an `AutoLayoutContainer` use for this view. The view fills the frame it is given, its content at `alignment`.
     func layoutName(_ name: String, alignment: Alignment = .center) -> some View {
-        frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment).layoutValue(key: LayoutName.self, value: name)
+        FilledFrame(alignment: alignment) { self }.layoutValue(key: LayoutName.self, value: name)
+    }
+}
+
+/// Fills the frame it is given, and is as large as its content when it is asked how large it would be.
+private struct FilledFrame: Layout {
+    var alignment: Alignment
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        if let width = proposal.width, let height = proposal.height, width.isFinite, height.isFinite { return CGSize(width: width, height: height) }
+        return subviews.first?.sizeThatFits(proposal) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            let origin = place(subview.dimensions(in: ProposedViewSize(bounds.size)), bounds)
+            subview.place(at: origin, anchor: .topLeading, proposal: ProposedViewSize(bounds.size))
+        }
+    }
+
+    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGFloat? {
+        guard let dimensions = subviews.first?.dimensions(in: ProposedViewSize(bounds.size)) else { return nil }
+        return place(dimensions, bounds).y + dimensions[guide]
+    }
+
+    private func place(_ content: ViewDimensions, _ bounds: CGRect) -> CGPoint {
+        let free = CGSize(width: bounds.width - content.width, height: bounds.height - content.height)
+        let x = alignment.horizontal == .leading ? 0 : alignment.horizontal == .trailing ? free.width : free.width / 2
+        let y = alignment.vertical == .top ? 0 : alignment.vertical == .bottom ? free.height : free.height / 2
+        return CGPoint(x: bounds.minX + x, y: bounds.minY + y)
     }
 }
 
@@ -82,7 +111,9 @@ struct AutoLayoutContainer: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Solutions) {
         let frames = solution(bounds.width, bounds.height, subviews, &cache).frames
         for subview in subviews {
-            let frame = frames[subview[LayoutName.self]] ?? .zero
+            var frame = frames[subview[LayoutName.self]] ?? .zero
+            // SwiftUI mirrors what a layout places from right to left, which UIKit's constraints have done already
+            if subviews.layoutDirection == .rightToLeft { frame.origin.x = bounds.width - frame.maxX }
             subview.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), anchor: .topLeading, proposal: ProposedViewSize(frame.size))
         }
     }
@@ -174,6 +205,8 @@ struct AutoLayoutContainer: Layout {
                     if abs(made.constant - constant) > 0.01 { made.constant = constant; changed = true }
                 }
                 if !changed { break }
+                // in no window, a change of a constraint does not ask for a new layout by itself
+                needsLayout(container)
                 size = fitted(container, width, height)
             }
             container.frame = CGRect(origin: .zero, size: size)
@@ -181,6 +214,11 @@ struct AutoLayoutContainer: Layout {
             let gone = stacks.reduce(into: Set<String>()) { $0.formUnion($1.hidden) }
             return Solution(size: size, frames: views.filter { !gone.contains($0.key) }.mapValues { $0.convert($0.bounds, to: container) })
         }
+    }
+
+    @MainActor private func needsLayout(_ view: UIView) {
+        view.setNeedsLayout()
+        view.subviews.forEach(needsLayout)
     }
 
     @MainActor private func fitted(_ container: UIView, _ width: CGFloat?, _ height: CGFloat?) -> CGSize {
@@ -238,14 +276,16 @@ private final class MeasuredView: UIView {
     /// The content's size at this width (its natural one when it is nil); whether it changed.
     @discardableResult
     func measured(_ width: CGFloat?, atMost: CGFloat?) -> Bool {
-        guard let measure else { return false }
+        guard let measure, width.map({ $0 > 0 }) ?? true else { return false }
         var size = content
         if let width {
-            size.height = measure(width < natural - 0.01 ? width : natural).height
+            size = width < natural - 0.01 ? measure(width) : measure(nil)
+            size.width = min(size.width, width)
+            if width >= natural - 0.01 { size.width = natural }
         } else {
             size = measure(nil)
-            if let atMost, size.width > atMost { size = CGSize(width: atMost, height: measure(atMost).height) }
             natural = size.width
+            if let atMost, size.width > atMost { size = measure(atMost) }
         }
         if abs(size.width - content.width) < 0.01 && abs(size.height - content.height) < 0.01 { return false }
         content = size
