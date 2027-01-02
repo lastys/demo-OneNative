@@ -1,0 +1,70 @@
+name: ri-355 text of bytes
+
+# OneNative remaining-issues 355: the text Swift makes of the bytes in ri355/cases.txt (macOS, iPhone simulators, Linux) and what the converted app makes of them (Android 7, 11, 14).
+on:
+  push:
+    branches: [ri-355]
+    paths: ['ri355/**', '.github/workflows/ri355-utf8.yml']
+  workflow_dispatch:
+
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, ios: 18 }
+          - { os: macos-latest, ios: newest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ri355/ios-run.sh ${{ matrix.ios }}
+      - name: Requests of the posts app
+        if: ${{ hashFiles('ri355/compare.sh') != '' }}
+        run: bash ri355/compare.sh ri355/posts
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Text of bytes
+        run: |
+          swiftc --version
+          swiftc -O -o probe ri355/probe.swift && ./probe ri355/cases.txt > linux.txt
+          echo "-----BEGIN linux-----"; gzip -c linux.txt | base64; echo "-----END linux-----"
+      - name: Requests of the posts app
+        if: ${{ hashFiles('ri355/compare.sh') != '' }}
+        run: bash ri355/compare.sh ri355/posts
+  android:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 30, 34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build
+        run: |
+          kotlinc ri355/Main.kt ri355/Utf8.kt -include-runtime -jvm-target 11 -d main.jar
+          d8="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)d8"
+          "$d8" --min-api 24 --output probe.jar main.jar
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash ri355/android-run.sh
