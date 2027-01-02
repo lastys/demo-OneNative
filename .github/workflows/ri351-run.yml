@@ -1,0 +1,107 @@
+name: ri-351 run
+
+# OneNative remaining-issues 351: a screen whose content is a `switch` or an `if` shows each case where SwiftUI puts it.
+# Android: OneNative's output, untouched, for the sample (ri351/sample/source; `before` is the converter without the change) and for countries-swiftui (branch ri-86, ri86/source).
+# iOS: the same sources on an iPhone simulator. restcountries.com retired the API the countries app calls, so each runner's copy asks tools/ri351-fixture/server.py.
+on:
+  push:
+    branches: [ri-351]
+    paths: ['ri351/**', 'tools/ri351-*', 'tools/ri351-fixture/**', '.github/workflows/ri351-run.yml']
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: android ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: cases, what: cases, dir: ri351/sample/android, pkg: com.onenative.cases }
+          - { name: cases-before, what: cases, dir: ri351/before/android, pkg: com.onenative.cases }
+          - { name: countries, what: countries, dir: ri351/countries-android, pkg: com.onenative.countriesswiftui }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: The fixture server's address
+        if: matrix.what == 'countries'
+        run: |
+          sed -i 's|"https://restcountries.com/v2"|"http://10.0.2.2:8086/v2"|' ${{ matrix.dir }}/app/src/main/java/com/onenative/countriesswiftui/screens/CountriesWebRepository.kt
+          sed -i 's|<application |<application android:usesCleartextTraffic="true" |' ${{ matrix.dir }}/app/src/main/AndroidManifest.xml
+          git diff --stat
+      - name: Build (debug APK)
+        run: |
+          set -o pipefail
+          cd ${{ matrix.dir }}; chmod +x gradlew
+          ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon 2>&1 | tee build.log | tail -5 || { grep -E "^e: |error:" build.log | sort -u | head -60; exit 1; }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ri351-android-run.sh ${{ matrix.what }} ${{ matrix.dir }}/app/build/outputs/apk/debug/app-debug.apk ${{ matrix.pkg }}
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          [ -d ri351-run ] || exit 0
+          sudo apt-get install -y -q imagemagick >/dev/null 2>&1 || true
+          for f in ri351-run/*.png; do convert "$f" -resize 540x "$f" || true; done
+          echo "-----BEGIN SHOTS-----"; tar czf - ri351-run | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END SHOTS-----"
+
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: ri-86, path: original }
+      - name: The sample and the countries app on a simulator
+        run: |
+          set -x
+          out="$PWD/ri351-ios"; mkdir -p "$out"
+          app="$RUNNER_TEMP/Cases.app"; mkdir -p "$app"
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios18.0-simulator -o "$app/Cases" ri351/ios-harness/HarnessApp.swift $(ls ri351/sample/source/*.swift | grep -v CasesApp)
+          cat > "$app/Info.plist" <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.onenative.ri351</string><key>CFBundleExecutable</key><string>Cases</string><key>CFBundleName</key><string>Cases</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1</string><key>CFBundleDevelopmentRegion</key><string>en</string><key>LSRequiresIPhoneOS</key><true/><key>MinimumOSVersion</key><string>18.0</string><key>UILaunchScreen</key><dict/><key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array></dict></plist>
+          P
+          codesign -s - -f "$app"
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS-18" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          xcrun simctl boot "$udid"
+          sed -i '' 's|"https://restcountries.com/v2"|"http://127.0.0.1:8086/v2"|' original/ri86/source/CountriesSwiftUI/Repositories/WebAPI/CountriesWebRepository.swift
+          (cd original/ri86/source && xcodebuild -project CountriesSwiftUI.xcodeproj -scheme CountriesSwiftUI -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -5)
+          xcrun simctl bootstatus "$udid" -b >/dev/null
+          xcrun simctl install "$udid" "$app"
+          shot() { xcrun simctl io "$udid" screenshot "$out/$1.png"; sips -Z 1100 "$out/$1.png" >/dev/null; }
+          for l in A B C D E F G H I J K L M N O; do
+            xcrun simctl launch --terminate-running-process "$udid" com.onenative.ri351 -shot $l
+            sleep $([ $l = A ] && echo 10 || echo 4); shot $l
+          done
+          real=$(find "$RUNNER_TEMP/dd/Build/Products" -name 'CountriesSwiftUI.app' -maxdepth 3 | head -1)
+          plutil -insert NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$real/Info.plist" || plutil -replace NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' "$real/Info.plist"
+          serve() { pkill -f ri351-fixture/server.py; sleep 1; nohup python3 tools/ri351-fixture/server.py 8086 "$@" >> fixture.log 2>&1 & sleep 2; }
+          serve --deprecated; xcrun simctl install "$udid" "$real"; xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI; sleep 20; shot error
+          xcrun simctl uninstall "$udid" com.swiftui.CountriesSwiftUI
+          serve --slow; xcrun simctl install "$udid" "$real"; xcrun simctl launch "$udid" com.swiftui.CountriesSwiftUI; sleep 10; shot spinner; sleep 30; shot list
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          cat fixture.log || true
+          echo "-----BEGIN SHOTS-----"; tar czf - ri351-ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END SHOTS-----"
