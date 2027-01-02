@@ -160,3 +160,30 @@ https://example.com/\u{1F469}\u{200D}\u{1F4BB}
 https://example.com/\u{FEFF}a
 https://example.com/\u{202E}a
 https://example.com/a\u{D}\u{A}b
+https://us:er@example.com/a b
+https://a@b@example.com/
+https://u:p:q@example.com/
+https://u[x]:p@example.com/
+https://example.com/?q=Caf\u{E9} & cr\u{E8}me
+https://example.com/a|b
+http://localhost:3000/a b
+http://192.168.1.5:80/a b
+https://example.com/a%C3%9C\u{DC}
+https://example.com/a%c3%9c\u{DC}
+https://\u{FC}%41.de/
+https://b\u{FC}cher.de./
+https://\u{5D0}.com/
+https://\u{5D0}a.com/
+https://a.b\u{FC}\u{2F}c/
+https://\u{FF45}xample.com/
+https://b\u{FC}_cher.de/
+https://xn--bcher-kva.de/a b
+https://xn--b\u{FC}cher.de/
+https://ab--b\u{FC}cher.de/
+https://b\u{FC}cher\u{3002}de/
+https://\u{2665}.com/
+https://\u{1F469}\u{200D}\u{1F4BB}.com/
+https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{FC}.de/
+//\u{DC}.de
+ws://b\u{FC}cher.de/
+HTTPS://B\u{DC}cher.de/

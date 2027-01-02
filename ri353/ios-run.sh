@@ -11,13 +11,14 @@ run() { # name udid
   xcrun simctl spawn "$2" "$work/sim" "$PWD/cases.txt" > "$work/$1.txt" 2> "$work/$1.err" || tail -3 "$work/$1.err"
   xcrun simctl shutdown "$2"
 }
+show() { # the tables as base64: the log hides what looks like a password in a URL
+  echo "-----BEGIN $1-----"; gzip -c "$work/$1.txt" | base64; echo "-----END $1-----"
+}
+show macos
+want="$1"   # the iOS version of this job: 18, 26
 xcrun simctl list runtimes
-for rt in $(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(" ".join(r["version"]+"="+r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and "iOS" in r["name"]))'); do
-  udid=$(xcrun simctl list devices -j | python3 -c 'import json,sys; d=[x for x in json.load(sys.stdin)["devices"].get(sys.argv[1],[]) if x.get("isAvailable") and "iPhone" in x["name"]]; print(d[0]["udid"] if d else "")' "${rt#*=}")
-  [ -z "$udid" ] && { echo "no iPhone for $rt"; continue; }
-  run "ios-${rt%%=*}" "$udid"
-done
-for f in "$work"/*.txt; do
-  n=$(basename "$f" .txt)
-  echo "-----BEGIN $n ($(wc -l < "$f" | tr -d ' ') lines)-----"; cat "$f"; echo "-----END $n-----"
-done
+rt=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[r for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and "iOS" in r["name"] and r["version"].split(".")[0]==sys.argv[1]]; print(r[-1]["version"]+"="+r[-1]["identifier"] if r else "")' "$want")
+[ -z "$rt" ] && { echo "no iOS $want here"; exit 1; }
+udid=$(xcrun simctl list devices -j | python3 -c 'import json,sys; d=[x for x in json.load(sys.stdin)["devices"].get(sys.argv[1],[]) if x.get("isAvailable") and "iPhone" in x["name"]]; print(d[0]["udid"] if d else "")' "${rt#*=}")
+run "ios-${rt%%=*}" "$udid"
+show "ios-${rt%%=*}"
