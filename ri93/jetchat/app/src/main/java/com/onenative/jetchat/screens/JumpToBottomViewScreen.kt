@@ -91,7 +91,7 @@ fun JumpToBottomViewScreen(enabled: Boolean, onClicked: () -> Unit) {
         return if ((if (enabled) Visibility.VISIBLE else Visibility.GONE) == Visibility.GONE) -32f else 32f
     }
     val bottomOffsetTarget: Float by OneNativeComputed(::bottomOffsetTargetGetter)
-    val bottomOffset: Float = oneNativeSpring(bottomOffsetTarget, 1500, 77.46, 0.1)
+    val bottomOffset: Float = oneNativeSpring(bottomOffsetTarget, 1500, 77.46f, 0.1f)
     if (bottomOffset > 0) {
         val fabShape = CircleShape
     }

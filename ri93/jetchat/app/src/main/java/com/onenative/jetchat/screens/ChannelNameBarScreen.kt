@@ -114,14 +114,14 @@ fun ChannelNameBarScreen(channelName: String, channelMembers: Int, scrollBehavio
         }, actions = {
             FilledIconButton(onClick = { functionalityNotAvailablePopupShown = true }, colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = Color.White,
+                    contentColor = Color.White
                 ), modifier = Modifier.size(width = (40).dp, height = (40).dp)) {
                 Image(painterResource(R.drawable.ic_search), contentDescription = stringResource(R.string.search), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (20).dp, height = (20).dp))
             }
             Spacer(modifier = Modifier.width((8).dp))
             FilledIconButton(onClick = { functionalityNotAvailablePopupShown = true }, colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = Color.White,
+                    contentColor = Color.White
                 ), modifier = Modifier.size(width = (40).dp, height = (40).dp)) {
                 Image(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.info), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (20).dp, height = (20).dp))
             }

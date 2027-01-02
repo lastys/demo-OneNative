@@ -93,19 +93,21 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun FadingCircleBackgroundViewScreen(bubbleSize: Float, color: Color) {
-    var alphaAnimation by remember { mutableStateOf(Animatable(0.5)) }
+    var alphaAnimation by remember { mutableStateOf(Animatable(0.5f)) }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(modifier = Modifier.fillMaxSize())
     }
     LaunchedEffect(Unit) {
         try {
-            alphaAnimation.animateTo(
-        1,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2000, easing = EaseInOut),
-            repeatMode = RepeatMode.Reverse))
+                alphaAnimation.animateTo(
+            1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(2000, easing = EaseInOut),
+                repeatMode = RepeatMode.Reverse
+            )
+        )
 
-            } catch (error: Exception) {}
+                } catch (error: Exception) {}
     }
 }

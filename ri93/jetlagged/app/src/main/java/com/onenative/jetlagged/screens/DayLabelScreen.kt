@@ -89,6 +89,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun DayLabelScreen(dayOfWeek: DayOfWeek) {
     Text(dayOfWeek.getDisplayName(
-            DisplayStyle.SHORT, Locale.current,
+            java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()
         ), style = SmallHeadingStyle, textAlign = TextAlign.Center, modifier = Modifier.height((24).dp).padding(end = (24).dp).padding(start = (8).dp))
 }

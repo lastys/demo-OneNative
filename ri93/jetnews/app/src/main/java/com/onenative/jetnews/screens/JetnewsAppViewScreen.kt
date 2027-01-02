@@ -115,7 +115,7 @@ enum class OneNativeDeepLinks {
 @Composable
 fun JetnewsAppViewScreen(appContainer: AppContainer, isBackEnabled: Boolean, initialBackStack: List<NavKey>) {
     val actionScope = rememberCoroutineScope()
-    var navigationState by remember { mutableStateOf(null) }
+    val navigationState = rememberNavigationState(HomeKey(), listOf(HomeKey(), InterestsKey()), initialBackStack )
 
     val navigator = Navigator(navigationState)
     val isExpandedScreen: Bool = isWideWindow()

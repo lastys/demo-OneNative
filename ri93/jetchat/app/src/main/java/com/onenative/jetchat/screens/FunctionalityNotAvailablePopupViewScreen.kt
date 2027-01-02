@@ -93,7 +93,7 @@ fun FunctionalityNotAvailablePopupViewScreen(onDismiss: () -> Unit) {
             onDismissRequest = {  },
             title = { Text("") },
             text = {
-                Text("Functionality not available \u{1F648}")
+                Text("Functionality not available \uD83D\uDE48")
             },
             confirmButton = { TextButton(onClick = { onDismiss() }) { Text("CLOSE") } }
         )

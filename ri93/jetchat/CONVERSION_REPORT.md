@@ -179,7 +179,7 @@ Generated: `DayHeaderScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (24).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** DayHeaderLine -> DayHeaderLineScreen call — `DayHeaderLine(...)` calls another View in this project that itself got generated as `DayHeaderLineScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `DayHeaderLineScreen`'s own parameters were generated).
 - **[Low]** font modifier — `MaterialTheme.typography.labelMedium.copy(
-                fontWeight: Font.Weight.semibold,
+                fontWeight: Font.Weight.semibold
             )` is not a recognized SwiftUI Font style (.largeTitle, .title, .headline, etc.) — copied through as-is; find an equivalent MaterialTheme.typography.* token manually.
 - **[Medium]** foregroundColor modifier — SwiftUI applies foregroundColor as a modifier; Compose usually takes color as a direct Text/Icon parameter — verify placement.
 - **[Medium]** DayHeaderLine -> DayHeaderLineScreen call — `DayHeaderLine(...)` calls another View in this project that itself got generated as `DayHeaderLineScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `DayHeaderLineScreen`'s own parameters were generated).
@@ -210,7 +210,7 @@ Generated: `DayHeaderLineScreen.kt`
 Generated: `ClickableMessageScreen.kt`
 
 - **[Low]** font modifier — `MaterialTheme.typography.bodyLarge.copy(
-            color: Color.primary,
+            color: Color.primary
         )` is not a recognized SwiftUI Font style (.largeTitle, .title, .headline, etc.) — copied through as-is; find an equivalent MaterialTheme.typography.* token manually.
 
 ## ConversationContentView  _(from `Sources/Jetchat/Screens/ConversationContentView.swift`)_

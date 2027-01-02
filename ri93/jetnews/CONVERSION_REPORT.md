@@ -824,7 +824,7 @@ Generated: `HomeViewModel_Screens.kt`
 
 Generated: `HomeViewModelClasses.kt`
 
-- **[Low]** HomeUiState: class → class — `HomeUiState` (from Sources/JetNews/Screens/HomeViewModelClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads; 2 init(...) overloads. Also: its constructor takes the properties without defaults, in declaration order; its superclass `HomeUiState` wasn't carried over (it has several init(...) overloads); its constructor takes the properties without defaults, in declaration order; its superclass `HomeUiState` wasn't carried over (it has several init(...) overloads).
+- **[Medium]** HomeUiState: class → class — `HomeUiState` (from Sources/JetNews/Screens/HomeViewModelClasses.swift) was declared in Kotlin with its stored properties.
 
 ## InterestsScreen  _(from `Sources/JetNews/Screens/InterestsScreen.swift`)_
 

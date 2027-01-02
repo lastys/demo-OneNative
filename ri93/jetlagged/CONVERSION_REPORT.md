@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **51**
+Screens converted: **55**
 
 ## Windows (WindowGroup scenes)
 
@@ -36,7 +36,6 @@ Generated: `BasicInformationalCardViewScreen.kt`
 
 Generated: `BubbleBackgroundViewScreen.kt`
 
-- **[Low]** Local value of a view — Local declaration `let bubbles: [BackgroundBubbleData] = bubblesKept.value([numberBubbles]) { let m…` was not translated; what reads it needs it declared by hand.
 - **[Low]** Parser note — `@StateObject private var bubblesKept = Remembered<[BackgroundBubbleData]>()` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
 - **[Medium]** Parser note — `ForEach(bubbles, ...)` was preserved structurally — verify Compose iteration semantics.
 - **[Low]** Parser note — `TimelineView(.animation) { timeline in
@@ -119,16 +118,11 @@ Generated: `WellnessCardScreen.kt`
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .center)` was mapped to Compose's `horizontalAlignment = Alignment.CenterHorizontally`.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** HomeScreenCardHeading -> HomeScreenCardHeadingScreen call — `HomeScreenCardHeading(...)` calls another View in this project that itself got generated as `HomeScreenCardHeadingScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `HomeScreenCardHeadingScreen`'s own parameters were generated).
-- **[Low]** FlowStack composable — Not in OneNative's component catalog — copied through as-is.
-- **[Low]** FlowStack argument — `.row` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
-- **[Low]** FlowStack argument — `.center` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
-- **[Low]** FlowStack argument — `.center` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
+- **[Low]** FlowRow composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxHeight() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** WellnessBubble -> WellnessBubbleScreen call — `WellnessBubble(...)` calls another View in this project that itself got generated as `WellnessBubbleScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `WellnessBubbleScreen`'s own parameters were generated).
 - **[Medium]** WellnessBubble -> WellnessBubbleScreen call — `WellnessBubble(...)` calls another View in this project that itself got generated as `WellnessBubbleScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `WellnessBubbleScreen`'s own parameters were generated).
 - **[Medium]** WellnessBubble -> WellnessBubbleScreen call — `WellnessBubble(...)` calls another View in this project that itself got generated as `WellnessBubbleScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `WellnessBubbleScreen`'s own parameters were generated).
-- **[Low]** `.row` not translated — `.row`: the project's Swift does not state its type here.
-- **[Low]** `.center` not translated — `.center`: the project's Swift does not state its type here.
 
 ## TwoLineInfoCard  _(from `Sources/JetLagged/Screens/HomeScreenCardsClasses.swift`)_
 
@@ -231,7 +225,7 @@ Generated: `JetLaggedHeaderViewScreen.kt`
 
 Generated: `JetLaggedScreenViewScreen.kt`
 
-- **[Medium]** local functions of JetLaggedScreenView: globals → top-level declarations — The top-level declarations of JetLaggedScreenView.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
+- **[Medium]** viewModel: JetLaggedHomeScreenViewModel ViewModel bridging — `@StateObject var viewModel` was translated structurally: `JetLaggedHomeScreenViewModel`'s `@Published` properties became a generated ViewModel class exposing StateFlow, hoisted here via collectAsState(). Its methods, computed properties and other stored properties were translated into the ViewModel (published state read and written through the StateFlow); any that couldn't be are TODO(...) bodies, listed in their own note. Code outside the class that assigns a published property goes through its generated setter (`vm.tab = x` → `vm.setTab(x)`); in-place mutation from outside (`vm.items.append(x)`) isn't rewritten.
 - **[Medium]** Column composable — Compose has no ScrollView wrapper; codegen adds Modifier.verticalScroll(rememberScrollState()) to the child Column — verify scroll axis.
 - **[Medium]** Column spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Column alignment — SwiftUI's `VStack(alignment: .leading)` was mapped to Compose's `horizontalAlignment = Alignment.Start`.
@@ -241,17 +235,13 @@ Generated: `JetLaggedScreenViewScreen.kt`
 - **[Low]** drawWithCache modifier — Not converted: `drawWithCache` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Port its effect by hand.
 - **[Medium]** JetLaggedHeaderView -> JetLaggedHeaderViewScreen call — `JetLaggedHeaderView(...)` calls another View in this project that itself got generated as `JetLaggedHeaderViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetLaggedHeaderViewScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
-- **[Low]** FlowStack composable — Not in OneNative's component catalog — copied through as-is.
-- **[Low]** FlowStack argument — `.row` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
-- **[Low]** FlowStack argument — `.center` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
-- **[Low]** FlowStack argument — `.center` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
+- **[Low]** FlowRow composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** JetLaggedSleepGraphCard -> JetLaggedSleepGraphCardScreen call — `JetLaggedSleepGraphCard(...)` calls another View in this project that itself got generated as `JetLaggedSleepGraphCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetLaggedSleepGraphCardScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.widthIn(max = (600).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** AverageTimeInBedCard -> AverageTimeInBedCardScreen call — `AverageTimeInBedCard(...)` calls another View in this project that itself got generated as `AverageTimeInBedCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `AverageTimeInBedCardScreen`'s own parameters were generated).
 - **[Medium]** AverageTimeAsleepCard -> AverageTimeAsleepCardScreen call — `AverageTimeAsleepCard(...)` calls another View in this project that itself got generated as `AverageTimeAsleepCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `AverageTimeAsleepCardScreen`'s own parameters were generated).
-- **[Low]** FlowStack composable — Not in OneNative's component catalog — copied through as-is.
-- **[Low]** FlowStack argument — `.column` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
+- **[Low]** FlowColumn composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** AverageTimeInBedCard -> AverageTimeInBedCardScreen call — `AverageTimeInBedCard(...)` calls another View in this project that itself got generated as `AverageTimeInBedCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `AverageTimeInBedCardScreen`'s own parameters were generated).
 - **[Medium]** AverageTimeAsleepCard -> AverageTimeAsleepCardScreen call — `AverageTimeAsleepCard(...)` calls another View in this project that itself got generated as `AverageTimeAsleepCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `AverageTimeAsleepCardScreen`'s own parameters were generated).
 - **[Medium]** WellnessCard -> WellnessCardScreen call — `WellnessCard(...)` calls another View in this project that itself got generated as `WellnessCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `WellnessCardScreen`'s own parameters were generated).
@@ -259,19 +249,15 @@ Generated: `JetLaggedScreenViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (200).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** HeartRateCardView -> HeartRateCardViewScreen call — `HeartRateCardView(...)` calls another View in this project that itself got generated as `HeartRateCardViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `HeartRateCardViewScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.widthIn(min = (200).dp, max = (400).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
-- **[Low]** FlowStack composable — Not in OneNative's component catalog — copied through as-is.
-- **[Low]** FlowStack argument — `.column` is Swift's implicit-member shorthand — its receiver type is inferred from context, which isn't available here. Kotlin has no equivalent bare-leading-dot syntax, so this was copied through unresolved; replace it manually with the fully-qualified Kotlin value (e.g. the matching enum case or a Color/constant reference).
+- **[Low]** FlowColumn composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** WellnessCard -> WellnessCardScreen call — `WellnessCard(...)` calls another View in this project that itself got generated as `WellnessCardScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `WellnessCardScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.widthIn(max = (400).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.heightIn(min = (200).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** HeartRateCardView -> HeartRateCardViewScreen call — `HeartRateCardView(...)` calls another View in this project that itself got generated as `HeartRateCardViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `HeartRateCardViewScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.widthIn(min = (200).dp, max = (400).dp) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
-- **[Low]** Parser note — `@StateObject private var viewModel = JetLaggedHomeScreenViewModel.make()` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
+- **[Medium]** Parser note — `@StateObject private var viewModel = JetLaggedHomeScreenViewModel()` was translated structurally: `JetLaggedHomeScreenViewModel` became a generated ViewModel — its `@Published` properties exposed as StateFlow (hoisted here via collectAsState()), its methods and other members translated into the class, with any that couldn't be translated left as TODO(...) bodies.
 - **[Medium]** Parser note — Conditional view (`if windowSizeClass == WindowWidthSizeClass.Compact`) was preserved structurally — verify the condition and branches compile as translated.
 - **[Medium]** Parser note — Conditional view (`if windowSizeClass == WindowWidthSizeClass.Compact`) was preserved structurally — verify the condition and branches compile as translated.
-- **[Low]** `.row` not translated — `.row`: the project's Swift does not state its type here.
-- **[Low]** `.center` not translated — `.center`: the project's Swift does not state its type here.
-- **[Low]** `.column` not translated — `.column`: the project's Swift does not state its type here.
 
 ## JetLaggedThemeView  _(from `Sources/JetLagged/Screens/JetLaggedThemeView.swift`)_
 
@@ -384,13 +370,13 @@ Generated: `BubbleBackground.kt`
 
 Generated: `ColorClasses.kt`
 
-- **[Low]** top-level declarations in Sources/JetLagged/Screens/ColorClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/ColorClasses.swift were declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: Black (`Color` isn't declared in the project (an Apple or SDK type)); Coral (`Color` isn't declared in the project (an Apple or SDK type)); DarkBlue (`Color` isn't declared in the project (an Apple or SDK type)); DarkCoral (`Color` isn't declared in the project (an Apple or SDK type)); DarkGreen (`Color` isn't declared in the project (an Apple or SDK type)); DarkLilac (`Color` isn't declared in the project (an Apple or SDK type)); DarkMintGreen (`Color` isn't declared in the project (an Apple or SDK type)); DarkPink (`Color` isn't declared in the project (an Apple or SDK type)); DarkPurple (`Color` isn't declared in the project (an Apple or SDK type)); Green (`Color` isn't declared in the project (an Apple or SDK type)); LightBlue (`Color` isn't declared in the project (an Apple or SDK type)); Lilac (`Color` isn't declared in the project (an Apple or SDK type)); MintGreen (`Color` isn't declared in the project (an Apple or SDK type)); Pink (`Color` isn't declared in the project (an Apple or SDK type)); Purple (`Color` isn't declared in the project (an Apple or SDK type)); Red (`Color` isn't declared in the project (an Apple or SDK type)); RedVariant (`Color` isn't declared in the project (an Apple or SDK type)); SleepAwake (`Color` isn't declared in the project (an Apple or SDK type)); SleepAwakeDark (`Color` isn't declared in the project (an Apple or SDK type)); SleepDeep (`Color` isn't declared in the project (an Apple or SDK type)); SleepDeepDark (`Color` isn't declared in the project (an Apple or SDK type)); SleepLight (`Color` isn't declared in the project (an Apple or SDK type)); SleepLightDark (`Color` isn't declared in the project (an Apple or SDK type)); SleepRem (`Color` isn't declared in the project (an Apple or SDK type)); SleepRemDark (`Color` isn't declared in the project (an Apple or SDK type)); White (`Color` isn't declared in the project (an Apple or SDK type)); Yellow (`Color` isn't declared in the project (an Apple or SDK type)); YellowVariant (`Color` isn't declared in the project (an Apple or SDK type)).
+- **[Medium]** top-level declarations in Sources/JetLagged/Screens/ColorClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/ColorClasses.swift were declared in Kotlin with its stored properties.
 
 ## FakeHeartRateDataClasses  _(from `Sources/JetLagged/Screens/FakeHeartRateDataClasses.swift`)_
 
 Generated: `FakeHeartRateDataClasses.kt`
 
-- **[Low]** top-level declarations in Sources/JetLagged/Screens/FakeHeartRateDataClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/FakeHeartRateDataClasses.swift were declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: a default value needing Swift type context (`[`).
+- **[Medium]** top-level declarations in Sources/JetLagged/Screens/FakeHeartRateDataClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/FakeHeartRateDataClasses.swift were declared in Kotlin with its stored properties.
 
 ## FakeSleepDataClasses  _(from `Sources/JetLagged/Screens/FakeSleepDataClasses.swift`)_
 
@@ -413,9 +399,10 @@ Generated: `JetLaggedHeaderTabs.kt`
 
 ## JetLaggedHomeScreenViewModel  _(from `Sources/JetLagged/Screens/JetLaggedHomeScreenViewModel.swift`)_
 
-Generated: `JetLaggedHomeScreenViewModel.kt`
+Generated: `JetLaggedHomeScreenViewModel_Screens.kt`
 
-- **[Low]** Type not translated (Sources/JetLagged/Screens/JetLaggedHomeScreenViewModel.swift:5) — `JetLaggedHomeScreenViewModel` (an `ObservableObject`) isn't translated — no converted SwiftUI screen holds it as a ViewModel OneNative can write; declare its Kotlin class by hand
+- **[Low]** JetLaggedHomeScreenViewModel: extension → extension members — `JetLaggedHomeScreenViewModel` (from Sources/JetLagged/Screens/JetLaggedHomeScreenViewModel.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: static func make (Kotlin extensions can't add static members).
+- **[Low]** Not in the output: `make` of `extension JetLaggedHomeScreenViewModel` (Sources/JetLagged/Screens/JetLaggedHomeScreenViewModel.swift:12) — no Kotlin function or property has this name; check that what the app does with it is in the output, or write it by hand
 
 ## JetLaggedTheme  _(from `Sources/JetLagged/Screens/JetLaggedTheme.swift`)_
 
@@ -439,7 +426,7 @@ Generated: `ThemeClasses.kt`
 
 Generated: `TypeClasses.kt`
 
-- **[Low]** top-level declarations in Sources/JetLagged/Screens/TypeClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/TypeClasses.swift were declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: SmallHeadingStyle (`MaterialTextStyle` isn't declared in the project (an Apple or SDK type)); TitleBarStyle (`MaterialTextStyle` isn't declared in the project (an Apple or SDK type)); TitleStyle (`MaterialTextStyle` isn't declared in the project (an Apple or SDK type)); HeadingStyle (`MaterialTextStyle` isn't declared in the project (an Apple or SDK type)); fontFamily (`FontFamily` isn't declared in the project (an Apple or SDK type)); LegendHeadingStyle (`MaterialTextStyle` isn't declared in the project (an Apple or SDK type)).
+- **[Medium]** top-level declarations in Sources/JetLagged/Screens/TypeClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetLagged/Screens/TypeClasses.swift were declared in Kotlin with its stored properties.
 
 ## TypedExtensions  _(from `Sources/JetLagged/Screens/TypedExtensions.swift`)_
 
@@ -457,9 +444,15 @@ Generated: `ViewModelTypes.kt`
 - **[Medium]** HeartRateOverallData: struct → data class — `HeartRateOverallData` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin with its stored properties. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Medium]** JetLaggedHomeScreenState: struct → data class — `JetLaggedHomeScreenState` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin with its stored properties. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Low]** SleepDayData: struct → data class — `SleepDayData` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: var sleepScoreEmoji (part of the body has no direct Kotlin spelling). Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
-- **[Low]** SleepGraphData: struct → data class — `SleepGraphData` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: var earliestStartHour (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)); var latestEndHour (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)). Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
+- **[Medium]** SleepGraphData: struct → data class — `SleepGraphData` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Medium]** SleepPeriod: struct → data class — `SleepPeriod` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 - **[Medium]** WellnessData: struct → data class — `WellnessData` (from Sources/JetLagged/Screens/ViewModelTypes.swift) was declared in Kotlin with its stored properties. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
+
+## JetLaggedHomeScreenViewModel  _(from `Sources/JetLagged/Screens/JetLaggedHomeScreenViewModel.swift`)_
+
+Generated: `JetLaggedHomeScreenViewModel.kt`
+
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## OneNativeComputed  _(from ``)_
 
@@ -515,9 +508,27 @@ Generated: `OneNativeNamedStrings.kt`
 
 - **[Medium]** namedString — A string whose name is a value is looked up by that name; a name the app has no string for is given back.
 
+## OneNativeBlend  _(from ``)_
+
+Generated: `OneNativeBlend.kt`
+
+- **[Medium]** lerp — The value between two others, as Compose's own `lerp` makes it.
+
+## OneNativeAdaptiveColor  _(from ``)_
+
+Generated: `OneNativeAdaptiveColor.kt`
+
+- **[Medium]** Color.adaptive — A colour with a value for the dark theme, chosen when it is made: a colour kept in an object stays as it is when the theme changes while the app runs.
+
 ## OneNativeAppContext  _(from ``)_
 
 Generated: `OneNativeAppContext.kt`
 
 - **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
+
+## ScalarTypes  _(from ``)_
+
+Generated: `ScalarTypes.kt`
+
+- **[Medium]** Swift scalar type names — Swift's fixed-width integers and `Never` have no Kotlin declaration, so ScalarTypes.kt aliases the ones the generated code still uses: `Int32` is `Int`, `Int64` is `Long`, `Int16` is `Short`, `Int8` is `Byte`, `Never` is `Nothing`, and the unsigned integers are the signed type that holds their range (`UInt8`, `UInt16` are `Int`; `UInt32` is `Long`; `UInt64` and `UInt` are `Long`, so a value above `Long.MAX_VALUE` wraps). Numeric initialisers (`Int32(x)`, `Double(x)`) became conversions (`x.toInt()`, `x.toDouble()`): a failable `Int("12")` of a String is `toInt()`, which throws on bad input instead of giving nil. Not compiled.
 

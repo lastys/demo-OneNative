@@ -21,12 +21,12 @@ val colleagueProfile = ProfileScreenState(
     position = "Senior Android Dev at Openlane",
     twitter = "twitter.com/taylorbrookscodes",
     timeZone = "12:25 AM local time (Eastern Daylight Time)",
-    commonChannels = "2",
+    commonChannels = "2"
 )
 val exampleUiState by lazy { ConversationUiState(
     channelName = "#composers",
     channelMembers = 42,
-    initialMessages = initialMessages,
+    initialMessages = initialMessages
 ) }
 val initialMessages = listOf(Message(author = "me", content = "Check it out!", timestamp = "8:07 PM"), Message(author = "Taylor Brooks", content = "Here's a demo of the new blur regions feature in action! 🎥", timestamp = "8:06 PM", videoUri = "asset:///delightful_tips.mp4"), Message(author = "me", content = "Thank you!${EMOJIS.EMOJI_PINK_HEART}", timestamp = "8:06 PM", image = "sticker"), Message(author = "Taylor Brooks", content = "You can use all the same stuff", timestamp = "8:05 PM"), Message(author = "Taylor Brooks", content = "@aliconors Take a look at the `Flow.collectAsStateWithLifecycle()` APIs", timestamp = "8:05 PM"), Message(author = "John Glenn", content = "Compose newbie as well ${EMOJIS.EMOJI_FLAMINGO}, have you looked at the JetNews sample? " +
             "Most blog posts end up out of date pretty fast but this sample is always up to " +
@@ -43,6 +43,6 @@ val meProfile = ProfileScreenState(
     position = "Senior Android Dev at Yearin\nGoogle Developer Expert",
     twitter = "twitter.com/aliconors",
     timeZone = "In your timezone",
-    commonChannels = null,
+    commonChannels = null
 )
 

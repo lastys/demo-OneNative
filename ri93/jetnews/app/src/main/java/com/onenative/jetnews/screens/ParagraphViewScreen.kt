@@ -101,9 +101,10 @@ fun ParagraphViewScreen(paragraph: Paragraph) {
     val paragraphStyle = paragraph.type.getTextAndParagraphStyle().paragraphStyle
     val trailingPadding = paragraph.type.getTextAndParagraphStyle().trailingPadding
     val annotatedString = paragraphToAnnotatedString(
-    paragraph,
-    MaterialTheme.typography,
-    MaterialTheme.colorScheme.codeBlockBackground)
+        paragraph,
+        MaterialTheme.typography,
+        MaterialTheme.colorScheme.codeBlockBackground
+    )
     Box(contentAlignment = Alignment.TopStart, modifier = Modifier.padding(bottom = (trailingPadding).dp)) {
         if (paragraph.type == ParagraphType.bullet) {
             BulletParagraphScreen(text = annotatedString, textStyle = textStyle, paragraphStyle = paragraphStyle)

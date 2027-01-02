@@ -96,8 +96,8 @@ sealed class DataPoint {
 //     let variancePath = DrawPath()
 //     let totalSeconds: Int = 60 * 60 * 24
 //     let widthPerSecond: CGFloat = size.width / CGFloat(totalSeconds)
-//     let maxValue: Int = data.max(by: { (lhs: HeartRateData, rhs: HeartRateData) -> Bool in lhs.amount < rhs.amount })!.amount
-//     let minValue: Int = data.min(by: { (lhs: HeartRateData, rhs: HeartRateData) -> Bool in lhs.amount < rhs.amount })!.amount
+//     let maxValue: Int = data.max(by: { lhs, rhs in lhs.amount < rhs.amount })!.amount
+//     let minValue: Int = data.min(by: { lhs, rhs in lhs.amount < rhs.amount })!.amount
 //     let graphTop: Int = (CGFloat((maxValue + 5)) / 10.0).roundedToInt() * 10
 //     let graphBottom: Int = (CGFloat(minValue) / 10.0).truncatedToInt() * 10
 //     let range: Int = graphTop - graphBottom
@@ -106,11 +106,11 @@ sealed class DataPoint {
 //     var previousY: CGFloat = size.height
 //     var previousMaxX: CGFloat = 0.0
 //     var previousMaxY: CGFloat = size.height
-//     let groupedMeasurements: [DataPoint] = Array(stride(from: 0, through: numberEntries, by: 1)).map { (bracketStart: Int) -> [HeartRateData] in heartRateGraphData.filter { (item: HeartRateData) -> Bool in (item.date.toSecondOfDay() >= bracketStart * bracketInSeconds && item.date.toSecondOfDay() <= (bracketStart + 1) * bracketInSeconds) } }.map { (heartRates: [HeartRateData]) -> DataPoint in
+//     let groupedMeasurements: [DataPoint] = Array(stride(from: 0, through: numberEntries, by: 1)).map { bracketStart in heartRateGraphData.filter { item in (item.date.toSecondOfDay() >= bracketStart * bracketInSeconds && item.date.toSecondOfDay() <= (bracketStart + 1) * bracketInSeconds) } }.map { (heartRates: [HeartRateData]) -> DataPoint in
 //         if heartRates.isEmpty {
 //             return DataPoint.NoMeasurement
 //         } else {
-//             return DataPoint.Measurement(heartRates.map { (item: HeartRateData) -> Int in item.date.toSecondOfDay() }.average().roundedToInt(), heartRates.min(by: { (lhs: HeartRateData, rhs: HeartRateData) -> Bool in lhs.amount < rhs.amount })!.amount, heartRates.max(by: { (lhs: HeartRateData, rhs: HeartRateData) -> Bool in lhs.amount < rhs.amount })!.amount, heartRates.map { (item: HeartRateData) -> Int in item.amount }.average().roundedToInt())
+//             return DataPoint.Measurement(heartRates.map { item in item.date.toSecondOfDay() }.average().roundedToInt(), heartRates.min(by: { lhs, rhs in lhs.amount < rhs.amount })!.amount, heartRates.max(by: { lhs, rhs in lhs.amount < rhs.amount })!.amount, heartRates.map { item in item.amount }.average().roundedToInt())
 //         }
 //     }
 //     for (i, dataPoint) in groupedMeasurements.enumerated() {
@@ -160,6 +160,6 @@ fun generateSmoothPath(data: List<HeartRateData>, size: Size): Pair<Path, Path> 
 
 @Composable
 fun GraphScreen(listData: List<HeartRateData>, waveLineColors: List<Color> = JetLaggedTheme.extraColors.heartWave, pathBackground: Color = JetLaggedTheme.extraColors.heartWaveBackground) {
-    val _: Void = precondition(!(waveLineColors.count() < 2), "waveLineColors requires 2+ colors")
+    require(!(waveLineColors.count() < 2)) { "waveLineColors requires 2+ colors" }
     Box(modifier = Modifier.fillMaxSize())
 }

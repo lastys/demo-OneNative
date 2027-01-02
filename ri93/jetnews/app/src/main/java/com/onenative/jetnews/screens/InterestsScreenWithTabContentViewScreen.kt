@@ -103,7 +103,7 @@ fun InterestsScreenWithTabContentViewScreen(tabContent: List<TabContent>, curren
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = {
-                            OneNativeToasts.shared.show("Search is not yet implemented in this configuration", seconds = 3.5)
+                            android.widget.Toast.makeText(OneNativeAppContext.application, "Search is not yet implemented in this configuration", android.widget.Toast.LENGTH_LONG).show()
                         }, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
                         Image(painterResource(R.drawable.ic_search), contentDescription = stringResource(R.string.cd_search), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
                     }

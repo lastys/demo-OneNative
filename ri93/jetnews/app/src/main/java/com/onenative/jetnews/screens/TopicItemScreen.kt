@@ -88,7 +88,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun TopicItemScreen(itemTitle: String, selected: Boolean, onToggle: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.padding(horizontal = (16).dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable(perform = { onToggle() }).semantics { role = Role.Button }) {
+        Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onToggle()  }.semantics { role = Role.Button }) {
             val image = "placeholder_1_1"
             Image(namedPainter(image), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.clip(RoundedCornerShape((4).dp)).size(width = (56).dp, height = (56).dp))
             Text(itemTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding((16).dp).fillMaxWidth())

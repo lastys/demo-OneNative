@@ -5,14 +5,16 @@ data class ErrorMessage(val id: Long, val messageId: String)
 data class HomeViewModelState(val postsFeed: PostsFeed? = null, val favorites: Set<String> = emptySet(), val isLoading: Boolean = false, val errorMessages: List<ErrorMessage> = emptyList(), val searchInput: String = "") {
     fun toUiState(): HomeUiState {
         return if (postsFeed == null) HomeUiState.NoPosts(
-        isLoading = isLoading,
-        errorMessages = errorMessages,
-        searchInput = searchInput) else HomeUiState.HasPosts(
-        postsFeed = postsFeed!!,
-        favorites = favorites,
-        isLoading = isLoading,
-        errorMessages = errorMessages,
-        searchInput = searchInput)
+            isLoading = isLoading,
+            errorMessages = errorMessages,
+            searchInput = searchInput
+        ) else HomeUiState.HasPosts(
+            postsFeed = postsFeed!!,
+            favorites = favorites,
+            isLoading = isLoading,
+            errorMessages = errorMessages,
+            searchInput = searchInput
+        )
     }
 }
 

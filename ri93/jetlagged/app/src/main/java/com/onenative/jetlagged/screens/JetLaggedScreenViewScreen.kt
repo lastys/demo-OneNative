@@ -1,5 +1,6 @@
 package com.onenative.jetlagged.screens
 
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,10 +88,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact, onDrawerClicked: () -> Unit) {
-    fun uiStateGetter(): JetLaggedHomeScreenState {
-        return viewModel.uiState
-    }
-    val uiState: JetLaggedHomeScreenState by OneNativeComputed(::uiStateGetter)
+    val viewModel: JetLaggedHomeScreenViewModel = viewModel()
+    val uiState by viewModel.uiState.collectAsState()
+
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.background(IosColors.systemBackground).fillMaxSize()) {
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
@@ -98,10 +98,7 @@ fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidt
                     JetLaggedHeaderViewScreen(onDrawerClicked = onDrawerClicked)
                 }
             }
-            // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .row
-            // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
-            // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
-            FlowStack(line = TODO("Port from Swift: .row"), along = TODO("Port from Swift: .center"), across = TODO("Port from Swift: .center"), maxItems = 3, modifier = Modifier.fillMaxSize()) {
+            FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.Center, maxItemsInEachRow = 3, modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.widthIn(max = (600).dp)) {
                     JetLaggedSleepGraphCardScreen(sleepState = uiState.sleepGraphData)
                 }
@@ -110,8 +107,7 @@ fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidt
                     AverageTimeAsleepCardScreen()
                 }
                 else {
-                    // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .column
-                    FlowStack(line = TODO("Port from Swift: .column")) {
+                    FlowColumn {
                         AverageTimeInBedCardScreen()
                         AverageTimeAsleepCardScreen()
                     }
@@ -125,8 +121,7 @@ fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidt
                     }
                 }
                 else {
-                    // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .column
-                    FlowStack(line = TODO("Port from Swift: .column")) {
+                    FlowColumn {
                         Box(modifier = Modifier.widthIn(max = (400).dp).heightIn(min = (200).dp)) {
                             WellnessCardScreen(wellnessData = uiState.wellnessData)
                         }

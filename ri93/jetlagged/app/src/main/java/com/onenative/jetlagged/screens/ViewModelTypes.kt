@@ -43,18 +43,10 @@ data class SleepDayData(val startDate: LocalDateTime, val sleepPeriods: List<Sle
 }
 
 data class SleepGraphData(val sleepDayData: List<SleepDayData>) {
-    // ONENATIVE-REVIEW (confidence: low): not translated — part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding). Original Swift:
-    // var earliestStartHour: Int {
-    //     return self.sleepDayData.map({ (item: SleepDayData) -> Int in item.firstSleepStart.hour }).min()!
-    // }
     val earliestStartHour: Int
-        get() = TODO("Port from Swift: earliestStartHour")
-    // ONENATIVE-REVIEW (confidence: low): not translated — part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding). Original Swift:
-    // var latestEndHour: Int {
-    //     return self.sleepDayData.map({ (item: SleepDayData) -> Int in item.lastSleepEnd.hour }).max()!
-    // }
+        get() = this.sleepDayData.map { item -> item.firstSleepStart.hour }.minOrNull()!!
     val latestEndHour: Int
-        get() = TODO("Port from Swift: latestEndHour")
+        get() = this.sleepDayData.map { item -> item.lastSleepEnd.hour }.maxOrNull()!!
 }
 
 data class SleepPeriod(val startTime: LocalDateTime, val endTime: LocalDateTime, val type: SleepType) {

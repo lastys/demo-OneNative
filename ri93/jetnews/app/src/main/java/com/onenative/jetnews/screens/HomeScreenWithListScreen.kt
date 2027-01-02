@@ -134,7 +134,8 @@ fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRef
             Box(modifier = Modifier.size(width = (0).dp, height = (0).dp).fillMaxSize().background(Color.Transparent))
             LaunchedEffect(errorMessageText) {
                 val snackbarResult = snackbarHostState.showSnackbar(errorMessageText,
-                    actionLabel = retryMessageText)
+                    actionLabel = retryMessageText
+                )
                 if (snackbarResult == SnackbarResult.ActionPerformed) {
                     onRefreshPosts()
                 }

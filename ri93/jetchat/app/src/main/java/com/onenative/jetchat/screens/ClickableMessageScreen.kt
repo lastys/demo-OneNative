@@ -89,6 +89,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun ClickableMessageScreen(message: Message, authorClicked: (String) -> Unit) {
     val styledMessage = message.content
     Text(styledMessage, style = MaterialTheme.typography.bodyLarge.copy(
-            color = MaterialTheme.colorScheme.onBackground,
+            color = MaterialTheme.colorScheme.onBackground
         ), modifier = Modifier.padding(vertical = (12).dp).padding(horizontal = (16).dp))
 }

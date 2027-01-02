@@ -94,11 +94,11 @@ fun ChatItemBubbleScreen(message: Message, isUserMe: Boolean, authorClicked: (St
     val isLiked = message.isLiked
     val backgroundBubbleColor = if (isUserMe) MaterialTheme.colorScheme.inversePrimary else MaterialTheme.colorScheme.primaryContainer
     val likeProgressTarget: Float = if (isLiked) 1f else 0f
-    val likeProgress: Float = oneNativeTween(likeProgressTarget, 0.35, 0, 0.4, 0, 0.2, 1)
+    val likeProgress: Float = oneNativeTween(likeProgressTarget, 0.35f, 0, 0.4f, 0, 0.2f, 1)
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         val hasText = message.content.isNotBlank() || (message.image == null && message.videoUri == null)
         if (hasText) {
-            Box(contentAlignment = Alignment.TopStart, modifier = Modifier.background(if (isLiked) Color.Transparent else backgroundBubbleColor).clickable(count = 2, perform = { toggleLiked() })) {
+            Box(contentAlignment = Alignment.TopStart, modifier = Modifier.background(if (isLiked) Color.Transparent else backgroundBubbleColor).clickable(count = 2, { toggleLiked()  })) {
                 ClickableMessageScreen(message = message, authorClicked = authorClicked)
             }
         }

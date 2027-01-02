@@ -4,9 +4,11 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -17,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 val ColorScheme.codeBlockBackground: Color
     get() = onSurface.opacity(0.15)
 
+@Composable
 fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
     val typography = MaterialTheme.typography
             var textStyle: TextStyle = typography.bodyLarge
@@ -31,18 +34,19 @@ fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
         }
         ParagraphType.subhead -> {
             textStyle = typography.headlineSmall
-            trailingPadding = 16
+            trailingPadding = 16f
         }
         ParagraphType.text -> {
             textStyle = typography.bodyLarge.copy(lineHeight = 28.sp)
         }
         ParagraphType.header -> {
             textStyle = typography.headlineMedium
-            trailingPadding = 16
+            trailingPadding = 16f
         }
         ParagraphType.codeBlock -> {
             textStyle = typography.bodyLarge.copy(
-            fontFamily = FontFamily.Monospace)
+            fontFamily = FontFamily.Monospace
+            )
         }
         ParagraphType.quote -> {
             textStyle = typography.bodyLarge
@@ -60,26 +64,30 @@ fun Markup.toAnnotatedStringItem(typography: Typography, codeBlockBackground: Co
             AnnotatedString.Range(
             typography.bodyLarge.copy(fontStyle = FontStyle.Italic).toSpanStyle(),
             start,
-            end)
+            end
+            )
         }
         MarkupType.link -> {
             AnnotatedString.Range(
             typography.bodyLarge.copy(textDecoration = TextDecoration.Underline).toSpanStyle(),
             start,
-            end)
+            end
+            )
         }
         MarkupType.bold -> {
             AnnotatedString.Range(
             typography.bodyLarge.copy(fontWeight = FontWeight.Bold).toSpanStyle(),
             start,
-            end)
+            end
+            )
         }
         MarkupType.code -> {
             AnnotatedString.Range(
             typography.bodyLarge
             .copy(fontFamily = FontFamily.Monospace, background = codeBlockBackground).toSpanStyle(),
             start,
-            end)
+            end
+            )
         }
     }
 }

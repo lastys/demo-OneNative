@@ -35,13 +35,13 @@ class FakeInterestsRepository : InterestsRepository {
         }
     }
     override fun observeTopicsSelected(): kotlinx.coroutines.flow.Flow<Set<TopicSelection>> {
-        return selectedTopics.stream
+        return selectedTopics
     }
     override fun observePeopleSelected(): kotlinx.coroutines.flow.Flow<Set<String>> {
-        return selectedPeople.stream
+        return selectedPeople
     }
     override fun observePublicationSelected(): kotlinx.coroutines.flow.Flow<Set<String>> {
-        return selectedPublications.stream
+        return selectedPublications
     }
 }
 

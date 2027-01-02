@@ -11,7 +11,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(7)
                         .withHour(21)
                         .withMinute(40),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(7)
@@ -21,7 +21,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(7)
                         .withHour(22)
                         .withMinute(20),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(7)
@@ -31,7 +31,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(7)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(7)
@@ -41,7 +41,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(7)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(7)
@@ -51,7 +51,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(1)
                         .withMinute(10),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -61,7 +61,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -71,7 +71,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(4)
                         .withMinute(10),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -81,7 +81,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(5)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 )), sleepScore = 90), SleepDayData(startDate = LocalDateTime.now().minusDays(6), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -91,7 +91,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -101,7 +101,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -111,7 +111,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(6)
                         .withHour(23)
                         .withMinute(55),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(6)
@@ -121,7 +121,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(2)
                         .withMinute(40),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -131,7 +131,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(2)
                         .withMinute(50),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -141,7 +141,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(4)
                         .withMinute(12),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 )), sleepScore = 70), SleepDayData(startDate = LocalDateTime.now().minusDays(5), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -151,7 +151,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(22)
                         .withMinute(40),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -161,7 +161,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -171,7 +171,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(22)
                         .withMinute(55),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -181,7 +181,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(5)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(5)
@@ -191,7 +191,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(1)
                         .withMinute(10),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -201,7 +201,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -211,7 +211,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(3)
                         .withMinute(5),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -221,7 +221,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(4)
                         .withMinute(50),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -231,7 +231,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(6)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 )), sleepScore = 60), SleepDayData(startDate = LocalDateTime.now().minusDays(4), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -241,7 +241,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(22)
                         .withMinute(40),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -251,7 +251,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -261,7 +261,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(4)
                         .withHour(23)
                         .withMinute(55),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(4)
@@ -271,7 +271,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(3)
                         .withHour(1)
                         .withMinute(33),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(3)
@@ -281,7 +281,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(3)
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(3)
@@ -291,7 +291,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(3)
                         .withHour(3)
                         .withMinute(45),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(3)
@@ -301,7 +301,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(3)
                         .withHour(7)
                         .withMinute(15),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 )), sleepScore = 90), SleepDayData(startDate = LocalDateTime.now().minusDays(3), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(3)
@@ -311,7 +311,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(3)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(3)
@@ -321,7 +321,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(0)
                         .withMinute(10),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -331,7 +331,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(1)
                         .withMinute(10),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -341,7 +341,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -351,7 +351,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(4)
                         .withMinute(30),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -361,7 +361,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(4)
                         .withMinute(45),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -371,7 +371,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(4)
                         .withMinute(45),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 )), sleepScore = 40), SleepDayData(startDate = LocalDateTime.now().minusDays(2), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -381,7 +381,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(21)
                         .withMinute(40),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -391,7 +391,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(22)
                         .withMinute(20),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -401,7 +401,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -411,7 +411,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(2)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(2)
@@ -421,7 +421,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(1)
                         .withMinute(10),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -431,7 +431,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -441,7 +441,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(4)
                         .withMinute(10),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -451,7 +451,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(5)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 )), sleepScore = 82), SleepDayData(startDate = LocalDateTime.now().minusDays(1), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -461,7 +461,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(22)
                         .withMinute(40),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -471,7 +471,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(22)
                         .withMinute(50),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -481,7 +481,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(22)
                         .withMinute(55),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -491,7 +491,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                         .minusDays(1)
                         .withHour(23)
                         .withMinute(30),
-                    type = SleepType.REM,
+                    type = SleepType.REM
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(1)
@@ -500,7 +500,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                     endTime = LocalDateTime.now()
                         .withHour(1)
                         .withMinute(10),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .withHour(1)
@@ -508,7 +508,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                     endTime = LocalDateTime.now()
                         .withHour(2)
                         .withMinute(30),
-                    type = SleepType.Awake,
+                    type = SleepType.Awake
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .withHour(2)
@@ -516,7 +516,7 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                     endTime = LocalDateTime.now()
                         .withHour(3)
                         .withMinute(5),
-                    type = SleepType.Deep,
+                    type = SleepType.Deep
                 ), SleepPeriod(
                     startTime = LocalDateTime.now()
                         .withHour(3)
@@ -524,6 +524,6 @@ val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = Lo
                     endTime = LocalDateTime.now()
                         .withHour(4)
                         .withMinute(50),
-                    type = SleepType.Light,
+                    type = SleepType.Light
                 )), sleepScore = 70)))
 

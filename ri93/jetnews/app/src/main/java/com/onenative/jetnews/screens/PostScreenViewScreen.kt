@@ -87,7 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun PostScreenViewScreen(uiState: PostUiState, isExpandedScreen: Boolean, onBack: () -> Unit, onToggleFavorite: () -> Unit, onScroll: (index: Int, offset: Int) -> Unit) {
-    var lazyListState by remember { mutableStateOf(null) }
+    val lazyListState = rememberLazyListState(initialFirstVisibleItemIndex = uiState.initialFirstVisibleItemIndex, initialFirstVisibleItemScrollOffset = uiState.initialFirstVisibleItemScrollOffset )
 
     if (uiState.loading) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {

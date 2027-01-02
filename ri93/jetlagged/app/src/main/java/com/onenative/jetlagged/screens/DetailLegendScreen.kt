@@ -91,14 +91,14 @@ val lineThickness: Float = 2.0f
 fun generateSleepPath(canvasSize: Size, sleepData: SleepDayData, width: Float, barHeightPx: Float, heightAnimation: Float, lineThicknessPx: Float): Path {
     val path = Path()
     var previousPeriod: SleepPeriod? = null
-    path.moveTo(x = 0.0, y = 0.0)
+    path.moveTo(x = 0.0f, y = 0.0f)
     for (period in sleepData.sleepPeriods) {
         val percentageOfTotal: Float = sleepData.fractionOfTotalTime(sleepPeriod = period)
         val periodWidth: Float = percentageOfTotal.toFloat() * width
         val startOffsetPercentage: Float = sleepData.minutesAfterSleepStart(sleepPeriod = period).toFloat() / sleepData.totalTimeInBed.toMinutes().toFloat()
-        val halfBarHeight: Float = canvasSize.height / SleepType.allCases.count().toFloat() / 2.0
+        val halfBarHeight: Float = canvasSize.height / SleepType.allCases.count().toFloat() / 2.0f
         val offset: Float = if (previousPeriod == null) 0.0f else halfBarHeight
-        val offsetY: Float = lerp(0.0, period.type.heightSleepType().toFloat() * canvasSize.height, heightAnimation)
+        val offsetY: Float = lerp(0.0f, period.type.heightSleepType().toFloat() * canvasSize.height, heightAnimation)
         previousPeriod?.let { previousPeriod ->
             path.lineTo(x = startOffsetPercentage * width + lineThicknessPx, y = offsetY + offset)
         }

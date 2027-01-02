@@ -91,7 +91,6 @@ fun ProfileEntryContentScreen(key: Profile) {
     val viewModel: ProfileViewModel = viewModel()
     val userData by viewModel.userData.collectAsState()
 
-    val userData = userData
     if (userData == null) {
         ProfileErrorScreen()
     }

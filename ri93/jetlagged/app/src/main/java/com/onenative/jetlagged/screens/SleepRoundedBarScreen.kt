@@ -96,7 +96,7 @@ fun SleepRoundedBarScreen(sleepData: SleepDayData, transition: Transition<Boolea
         return if (transition.targetState) 1f else 0f
     }
     val animationProgressTarget: Float by OneNativeComputed(::animationProgressTargetGetter)
-    val height: Float = oneNativeSpring(heightTarget, 200, 21.213, 0.1)
-    val animationProgress: Float = oneNativeSpring(animationProgressTarget, 200, 21.213, 0.01)
+    val height: Float = oneNativeSpring(heightTarget, 200, 21.213f, 0.1f)
+    val animationProgress: Float = oneNativeSpring(animationProgressTarget, 200, 21.213f, 0.01f)
     Spacer(modifier = Modifier.height((height).dp).fillMaxWidth())
 }

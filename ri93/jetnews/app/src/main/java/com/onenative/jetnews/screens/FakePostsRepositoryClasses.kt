@@ -29,10 +29,10 @@ class FakePostsRepository : PostsRepository {
         TODO("Port from Swift: getPostsFeed")
     }
     override fun observeFavorites(): kotlinx.coroutines.flow.Flow<Set<String>> {
-        return favorites.stream
+        return favorites
     }
     override fun observePostsFeed(): kotlinx.coroutines.flow.Flow<PostsFeed?> {
-        return postsFeed.stream
+        return postsFeed
     }
     override suspend fun toggleFavorite(postId: String) {
         favorites.update {

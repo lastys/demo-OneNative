@@ -16,7 +16,8 @@ class NavigationState(var primaryTopLevelKey: NavKey, var topLevelKeys: Set<NavK
                     rememberDecoratedNavEntries(
                         backStack = stack,
                         entryDecorators = entryDecorators,
-                        entryProvider = entryProvider)
+                        entryProvider = entryProvider
+                    )
                 }
         return currentTopLevelKeys
         .flatMap { decoratedEntries[it] ?: emptyList() }

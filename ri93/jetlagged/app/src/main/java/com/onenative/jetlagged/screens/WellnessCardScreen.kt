@@ -94,10 +94,7 @@ fun WellnessCardScreen(wellnessData: WellnessData = WellnessData(snoring = 0, co
             FadingCircleBackgroundViewScreen(bubbleSize = 36f, color = JetLaggedTheme.extraColors.wellness.copy(alpha = 0.25f))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 HomeScreenCardHeadingScreen(text = stringResource(R.string.wellness_heading))
-                // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .row
-                // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
-                // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
-                FlowStack(line = TODO("Port from Swift: .row"), along = TODO("Port from Swift: .center"), across = TODO("Port from Swift: .center"), modifier = Modifier.fillMaxHeight()) {
+                FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.Center, modifier = Modifier.fillMaxHeight()) {
                     WellnessBubbleScreen(titleText = stringResource(R.string.snoring_heading), countText = String(wellnessData.snoring), metric = "min")
                     WellnessBubbleScreen(titleText = stringResource(R.string.coughing_heading), countText = String(wellnessData.coughing), metric = "times")
                     WellnessBubbleScreen(titleText = stringResource(R.string.respiration_heading), countText = String(wellnessData.respiration), metric = "rpm")

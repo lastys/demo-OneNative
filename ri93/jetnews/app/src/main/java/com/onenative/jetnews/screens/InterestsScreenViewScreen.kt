@@ -87,8 +87,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun InterestsScreenViewScreen(interestsViewModel: InterestsViewModel, isExpandedScreen: Boolean, openDrawer: () -> Unit) {
-    var tabContent by remember { mutableStateOf(null) }
-    var currentSection by remember { mutableStateOf(null) }
+    val tabContent = rememberTabContent(interestsViewModel)
+    var currentSection by remember { mutableStateOf((rememberTabContent(interestsViewModel)).firstOrNull()!!.section) }
     var snackbarHostState by remember { mutableStateOf(SnackbarHostState()) }
     val uiState by interestsViewModel.uiState.collectAsState()
     val selectedTopics by interestsViewModel.selectedTopics.collectAsState()

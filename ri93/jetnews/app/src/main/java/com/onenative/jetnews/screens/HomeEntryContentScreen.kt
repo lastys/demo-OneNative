@@ -89,7 +89,7 @@ class HomeKey
 
 fun submitSearch(onSearchInputChanged: (String) -> Unit, context: Any?) {
     onSearchInputChanged("")
-    OneNativeToasts.shared.show("Search is not yet implemented", seconds = 2)
+    android.widget.Toast.makeText(OneNativeAppContext.application, "Search is not yet implemented", android.widget.Toast.LENGTH_SHORT).show()
 }
 
 @Composable
