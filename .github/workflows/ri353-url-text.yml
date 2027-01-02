@@ -21,12 +21,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash ri353/ios-run.sh ${{ matrix.ios }}
+      - name: Requests of the posts app
+        run: bash ri353/compare.sh ri353/posts
   linux:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: swiftc --version && swiftc -o /tmp/probe ri353/probe.swift && cat ri353/cases.txt ri353/random.txt > /tmp/all.txt && echo "-----BEGIN linux-----" && /tmp/probe /tmp/all.txt | gzip -c | base64 && echo "-----END linux-----"
+      - name: Requests of the posts app
+        run: bash ri353/compare.sh ri353/posts
   android:
     strategy:
       fail-fast: false

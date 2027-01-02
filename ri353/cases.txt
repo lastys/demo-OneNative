@@ -194,3 +194,8 @@ https://example.com:?q=a b
 https://u@:/a b
 tel://\u{FC}:/a b
 wss+unix://\u{FC}/
+:a#b c
+:a#b
+tel:*#06#
+mailto:a@b.com?subject=C# notes
+myapp:/a#b c
