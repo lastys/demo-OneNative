@@ -2,13 +2,14 @@
 # Runs probe.swift on macOS and on an iPhone simulator of every iOS version this machine has; prints each table between markers.
 set -u
 cd "$(dirname "$0")"
+cat cases.txt random.txt > all.txt
 work="$(mktemp -d)"
 sw_vers; swiftc --version 2>&1 | head -1
-swiftc -o "$work/mac" probe.swift && "$work/mac" cases.txt > "$work/macos.txt"
+swiftc -o "$work/mac" probe.swift && "$work/mac" all.txt > "$work/macos.txt"
 xcrun --sdk iphonesimulator swiftc -target "$(uname -m)-apple-ios17.0-simulator" -o "$work/sim" probe.swift || exit 1
 run() { # name udid
   xcrun simctl bootstatus "$2" -b > /dev/null 2>&1
-  xcrun simctl spawn "$2" "$work/sim" "$PWD/cases.txt" > "$work/$1.txt" 2> "$work/$1.err" || tail -3 "$work/$1.err"
+  xcrun simctl spawn "$2" "$work/sim" "$PWD/all.txt" > "$work/$1.txt" 2> "$work/$1.err" || tail -3 "$work/$1.err"
   xcrun simctl shutdown "$2"
 }
 show() { # the tables as base64: the log hides what looks like a password in a URL

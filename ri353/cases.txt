@@ -187,3 +187,10 @@ https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{FC}.d
 //\u{DC}.de
 ws://b\u{FC}cher.de/
 HTTPS://B\u{DC}cher.de/
+mailto:a:b c
+myapp:a b:c/d:e f
+http://[fe80::1%25e n]/
+https://example.com:?q=a b
+https://u@:/a b
+tel://\u{FC}:/a b
+wss+unix://\u{FC}/
