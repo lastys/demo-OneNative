@@ -88,6 +88,5 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun ImmersiveSystemBarsEffectViewScreen() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        EmptyView()
     }
 }

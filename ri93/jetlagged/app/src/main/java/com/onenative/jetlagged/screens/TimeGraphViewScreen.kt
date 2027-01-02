@@ -87,5 +87,4 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun TimeGraphViewScreen(dayItemsCount: Int, hoursHeader: @Composable () -> Unit, dayLabel: @Composable (Int) -> Unit, bar: @Composable (Int) -> Unit) {
-    EmptyView()
 }

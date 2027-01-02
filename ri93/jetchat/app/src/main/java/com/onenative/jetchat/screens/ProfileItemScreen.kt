@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun ProfileItemScreen(background: Any? = null, text: String, profilePic: String? = null, key: Profile, selectedKey: NavKey, onNavigate: (NavKey) -> ()) {
+fun ProfileItemScreen(background: Any? = null, text: String, profilePic: String? = null, key: Profile, selectedKey: NavKey, onNavigate: (NavKey) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = (56).dp).padding(horizontal = (12).dp).clip(CircleShape)) {
         if (profilePic != null) {
             val profilePic = profilePic!!

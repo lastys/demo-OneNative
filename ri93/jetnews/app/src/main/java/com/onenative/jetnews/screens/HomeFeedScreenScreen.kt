@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun HomeFeedScreenScreen(uiState: HomeUiState, showTopAppBar: Boolean, onToggleFavorite: (String) -> (), onSelectPost: (String) -> (), onRefreshPosts: () -> (), onErrorDismiss: (Long) -> (), openDrawer: () -> (), homeListLazyListState: LazyListState, snackbarHostState: SnackbarHostState, searchInput: String = "", onSearchInputChanged: (String) -> ()) {
+fun HomeFeedScreenScreen(uiState: HomeUiState, showTopAppBar: Boolean, onToggleFavorite: (String) -> Unit, onSelectPost: (String) -> Unit, onRefreshPosts: () -> Unit, onErrorDismiss: (Long) -> Unit, openDrawer: () -> Unit, homeListLazyListState: LazyListState, snackbarHostState: SnackbarHostState, searchInput: String = "", onSearchInputChanged: (String) -> Unit) {
     HomeScreenWithListScreen(uiState = uiState, showTopAppBar = showTopAppBar, onRefreshPosts = onRefreshPosts, onErrorDismiss = onErrorDismiss, openDrawer = openDrawer, snackbarHostState = snackbarHostState, hasPostsContent = { hasPostsUiState, contentPadding ->
         PostListScreen(postsFeed = hasPostsUiState.postsFeed, favorites = hasPostsUiState.favorites, showExpandedSearch = !showTopAppBar, onPostTapped = onSelectPost, onToggleFavorite = onToggleFavorite, contentPadding = contentPadding, state = homeListLazyListState, searchInput = searchInput, onSearchInputChanged = onSearchInputChanged)
     })

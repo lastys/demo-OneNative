@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetchatAppBarViewScreen(scrollBehavior: TopAppBarScrollBehavior? = null, onNavIconPressed: () -> (), title: @Composable () -> Unit, actions: @Composable () -> Unit, navigationIcon: @Composable () -> Unit) {
+fun JetchatAppBarViewScreen(scrollBehavior: TopAppBarScrollBehavior? = null, onNavIconPressed: () -> Unit, title: @Composable () -> Unit, actions: @Composable () -> Unit, navigationIcon: @Composable () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.background(IosColors.systemBackground).padding(horizontal = (4).dp).height((64).dp).fillMaxWidth()) {
         navigationIcon()
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top, modifier = Modifier.padding(horizontal = (12).dp)) {

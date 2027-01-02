@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun FunctionalityNotAvailablePopupViewScreen(onDismiss: () -> ()) {
+fun FunctionalityNotAvailablePopupViewScreen(onDismiss: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize().background(Color.Transparent))
     if (true) {
         AlertDialog(

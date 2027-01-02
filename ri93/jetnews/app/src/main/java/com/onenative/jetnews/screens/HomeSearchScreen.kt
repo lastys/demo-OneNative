@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun HomeSearchScreen(searchInput: String = "", onSearchInputChanged: (String) -> ()) {
+fun HomeSearchScreen(searchInput: String = "", onSearchInputChanged: (String) -> Unit) {
     val context: Any? = null
 
     OutlinedTextField(value = Binding(get = { searchInput }, set = { onSearchInputChanged(it) }).wrappedValue, onValueChange = { Binding(get = { searchInput }, set = { onSearchInputChanged(it) }).wrappedValue = it }, label = { Text("") }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = {  submitSearch(onSearchInputChanged, context)  }), singleLine = true, modifier = Modifier.fillMaxWidth())

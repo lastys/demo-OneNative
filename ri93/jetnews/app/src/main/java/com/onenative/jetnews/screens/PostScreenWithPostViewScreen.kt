@@ -87,7 +87,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostScreenWithPostViewScreen(post: Post, isExpandedScreen: Boolean, onBack: () -> (), isFavorite: Boolean, onToggleFavorite: () -> (), lazyListState: LazyListState = rememberLazyListState()) {
+fun PostScreenWithPostViewScreen(post: Post, isExpandedScreen: Boolean, onBack: () -> Unit, isFavorite: Boolean, onToggleFavorite: () -> Unit, lazyListState: LazyListState = rememberLazyListState()) {
     var showUnimplementedActionDialog by remember { mutableStateOf(false) }
     val context: Any? = null
 
@@ -101,7 +101,7 @@ fun PostScreenWithPostViewScreen(post: Post, isExpandedScreen: Boolean, onBack: 
             PostScreenContentScreen(post = post, lazyListState = lazyListState, showTopAppBar = !isExpandedScreen, navigationIconContent = {
                 if (!isExpandedScreen) {
                     TextButton(onClick = onBack, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-                        Image(painterResource(R.drawable.ic_arrow_back), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("cd_navigate_up") })
+                        Image(painterResource(R.drawable.ic_arrow_back), contentDescription = OneNativeAppContext.application.getString(R.string.cd_navigate_up), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary))
                     }
                 }
             }, bottomBarContent = {

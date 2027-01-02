@@ -87,7 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoadingContentScreen(empty: Boolean, loading: Boolean, onRefresh: () -> (), emptyContent: @Composable () -> Unit, content: @Composable () -> Unit) {
+fun LoadingContentScreen(empty: Boolean, loading: Boolean, onRefresh: () -> Unit, emptyContent: @Composable () -> Unit, content: @Composable () -> Unit) {
     if (empty) {
         emptyContent()
     }

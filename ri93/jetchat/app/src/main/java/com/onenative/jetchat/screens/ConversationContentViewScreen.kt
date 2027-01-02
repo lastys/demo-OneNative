@@ -1,5 +1,7 @@
 package com.onenative.jetchat.screens
 
+import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,7 +88,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun ConversationContentViewScreen(uiState: ConversationUiState, navigateToProfile: (String) -> (), onNavIconPressed: () -> (), onMessageLikeToggled: (messageId: String) -> ()) {
+fun ConversationContentViewScreen(uiState: ConversationUiState, navigateToProfile: (String) -> Unit, onNavIconPressed: () -> Unit, onMessageLikeToggled: (messageId: String) -> Unit) {
     var scrollState by remember { mutableStateOf(rememberLazyListState()) }
     var topBarState by remember { mutableStateOf(rememberTopAppBarState()) }
     var background by remember { mutableStateOf(Color.Transparent) }
@@ -94,8 +96,8 @@ fun ConversationContentViewScreen(uiState: ConversationUiState, navigateToProfil
     var activeVideoUri: String? by remember { mutableStateOf(null) }
     var activeVideoText: String? by remember { mutableStateOf(null) }
 
-    val authorMe: String = OneNativeStrings.string("author_me")
-    val timeNow: String = OneNativeStrings.string("now")
+    val authorMe: String = stringResource(R.string.author_me)
+    val timeNow: String = stringResource(R.string.now)
     val scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topBarState)
     Box(contentAlignment = Alignment.TopStart, modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {

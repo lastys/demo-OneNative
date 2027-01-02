@@ -200,7 +200,7 @@ data class JumpToBottomViewOneNativeMotion(val curve: Curve, val threshold: Doub
 }
 
 @Composable
-fun JumpToBottomViewScreen(enabled: Boolean, onClicked: () -> ()) {
+fun JumpToBottomViewScreen(enabled: Boolean, onClicked: () -> Unit) {
     var motionsEnd by remember { mutableStateOf(Date.distantPast) }
     // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .spring(stiffness = 1500, damping = 77.46)
     var bottomOffsetMotion by remember { mutableStateOf(JumpToBottomViewOneNativeMotion(TODO("Port from Swift: .spring"), threshold = 0.1)) }

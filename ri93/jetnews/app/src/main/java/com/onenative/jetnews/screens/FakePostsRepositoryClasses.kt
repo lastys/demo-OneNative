@@ -1,5 +1,8 @@
 package com.onenative.jetnews.screens
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
 class FakePostsRepository : PostsRepository {
     val favorites: MutableStateFlow<Set<String>> = MutableStateFlow<Set<String>>(emptyList())
     val postsFeed: MutableStateFlow<PostsFeed?> = MutableStateFlow<PostsFeed?>(null)

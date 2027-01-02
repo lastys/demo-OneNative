@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -92,7 +93,7 @@ fun TopAppBarScreen(title: String, scrollBehavior: TopAppBarScrollBehavior? = nu
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally)) {
             Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
                 Image(painterResource(R.drawable.icon_post_background), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.clip(CircleShape).size(width = (36).dp, height = (36).dp))
-                Text(OneNativeStrings.format("published_in", title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = (8).dp))
+                Text(stringResource(R.string.published_in, title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = (8).dp))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {

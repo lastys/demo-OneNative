@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostScreenViewScreen(uiState: PostUiState, isExpandedScreen: Boolean, onBack: () -> (), onToggleFavorite: () -> (), onScroll: (index: Int, offset: Int) -> ()) {
+fun PostScreenViewScreen(uiState: PostUiState, isExpandedScreen: Boolean, onBack: () -> Unit, onToggleFavorite: () -> Unit, onScroll: (index: Int, offset: Int) -> Unit) {
     var lazyListState by remember { mutableStateOf(null) }
 
     if (uiState.loading) {
@@ -98,7 +98,6 @@ fun PostScreenViewScreen(uiState: PostUiState, isExpandedScreen: Boolean, onBack
         val post = uiState.post
         if (post != null) {
             val post = post!!
-            EmptyView()
             PostScreenWithPostViewScreen(post = post, isExpandedScreen = isExpandedScreen, onBack = onBack, isFavorite = uiState.isFavorite, onToggleFavorite = onToggleFavorite, lazyListState = lazyListState)
         }
         else {

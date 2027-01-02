@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,9 +88,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostListPopularSectionScreen(posts: List<Post>, navigateToPost: (String) -> ()) {
+fun PostListPopularSectionScreen(posts: List<Post>, navigateToPost: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxHeight()) {
-        Text(OneNativeStrings.string("home_popular_section_title"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding((16).dp))
+        Text(stringResource(R.string.home_popular_section_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding((16).dp))
         Column(modifier = Modifier.horizontalScroll(rememberScrollState())) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top, modifier = Modifier.fixedSize(horizontal = false, vertical = true).padding(horizontal = (16).dp)) {
                 for (post in posts) {

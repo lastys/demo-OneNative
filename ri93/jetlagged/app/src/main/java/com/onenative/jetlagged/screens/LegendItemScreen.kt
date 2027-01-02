@@ -89,6 +89,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun LegendItemScreen(sleepType: SleepType) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(contentAlignment = Alignment.TopStart, modifier = Modifier.clip(CircleShape).background(colorForSleepType(sleepType)).size(width = (10).dp, height = (10).dp))
-        Text(OneNativeStrings.string(sleepType.title), style = LegendHeadingStyle, modifier = Modifier.padding(start = (4).dp))
+        Text(NSLocalizedString(sleepType.title, comment = ""), style = LegendHeadingStyle, modifier = Modifier.padding(start = (4).dp))
     }
 }

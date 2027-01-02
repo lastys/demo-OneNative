@@ -1,6 +1,7 @@
 // onenative:generated-runtime
 package com.onenative.jetchat.screens
 
+import androidx.compose.runtime.getValue
 import kotlin.reflect.KProperty
 
 /** A Swift computed property of a view, as a local of its composable: [get] runs on each read, as the Swift getter does. */

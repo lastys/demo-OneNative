@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetnewsNavDisplayViewScreen(navigationState: NavigationState, navigator: Navigator, appContainer: AppContainer, onBack: () -> (), isExpandedScreen: Boolean, isBackEnabled: Boolean, openDrawer: () -> ()) {
+fun JetnewsNavDisplayViewScreen(navigationState: NavigationState, navigator: Navigator, appContainer: AppContainer, onBack: () -> Unit, isExpandedScreen: Boolean, isBackEnabled: Boolean, openDrawer: () -> Unit) {
     val navEntries = navigationState.toDecoratedEntries(entryProvider)
     NavDisplay(entries = navEntries, onBack = onBack, isExpandedScreen = isExpandedScreen)
 }

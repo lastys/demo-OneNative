@@ -1,5 +1,7 @@
 package com.onenative.jetlagged.screens
 
+import java.time.LocalDateTime
+
 val sleepData = SleepGraphData(sleepDayData = listOf(SleepDayData(startDate = LocalDateTime.now().minusDays(7), sleepPeriods = listOf(SleepPeriod(
                     startTime = LocalDateTime.now()
                         .minusDays(7)

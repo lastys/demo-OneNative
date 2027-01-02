@@ -89,7 +89,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun JetLaggedSleepGraphCardScreen(sleepState: SleepGraphData) {
     var selectedTab by remember { mutableStateOf(SleepTab.Week) }
 
-    BasicInformationalCardViewScreen(borderColor = Color.accentColor) {
+    BasicInformationalCardViewScreen(borderColor = MaterialTheme.colorScheme.primary) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxHeight()) {
             HomeScreenCardHeadingScreen(text = "Sleep")
             Box(modifier = Modifier.padding(top = (16).dp)) {

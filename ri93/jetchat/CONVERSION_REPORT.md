@@ -69,14 +69,12 @@ Generated: `ChannelNameBarScreen.kt`
 - **[Low]** FilledIconButton composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (40).dp, height = (40).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (20).dp, height = (20).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.width((8).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Low]** FilledIconButton composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (40).dp, height = (40).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (20).dp, height = (20).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.width((8).dp) with dp units appended automatically — verify the resulting layout matches.
@@ -245,7 +243,7 @@ Generated: `FunctionalityNotAvailablePopupViewScreen.kt`
 
 Generated: `ImmersiveSystemBarsEffectViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## JetchatAppBarView  _(from `Sources/Jetchat/Screens/JetchatAppBarView.swift`)_
 
@@ -530,7 +528,7 @@ Generated: `ConversationUiState.kt`
 
 Generated: `ConversationUiStateClasses.kt`
 
-- **[Low]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads; func addMessage (the body uses an array `insert`/`remove(at:)`). Also: its constructor takes the properties without defaults, in declaration order.
+- **[Low]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: init(...) (it does more than assign values to properties); func addMessage (the body uses an array `insert`/`remove(at:)`). Also: its constructor takes the properties without defaults, in declaration order.
 
 ## ConversationViewModel  _(from `Sources/Jetchat/Screens/ConversationViewModel.swift`)_
 

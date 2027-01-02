@@ -91,5 +91,4 @@ fun HomeScreenDrawerViewScreen(windowSizeClass: WindowSizeClass) {
     var screenState by remember { mutableStateOf(Screen.Home) }
     var clip by remember { mutableStateOf(false) }
 
-    EmptyView()
 }

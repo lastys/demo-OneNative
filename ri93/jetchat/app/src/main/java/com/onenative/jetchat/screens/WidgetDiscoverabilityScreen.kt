@@ -1,5 +1,7 @@
 package com.onenative.jetchat.screens
 
+import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -91,6 +93,6 @@ fun WidgetDiscoverabilityScreen() {
 
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { addWidgetToHomeScreen(context)
              }.heightIn(min = (56).dp).padding(horizontal = (12).dp).clip(CircleShape)) {
-        Text(OneNativeStrings.string("add_widget_to_home_page"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = (12).dp))
+        Text(stringResource(R.string.add_widget_to_home_page), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = (12).dp))
     }
 }

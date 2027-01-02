@@ -1,5 +1,8 @@
 package com.onenative.jetnews.screens
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
 class FakeInterestsRepository : InterestsRepository {
     val selectedTopics: MutableStateFlow<Set<TopicSelection>> = MutableStateFlow<Set<TopicSelection>>(emptyList())
     val selectedPeople: MutableStateFlow<Set<String>> = MutableStateFlow<Set<String>>(emptyList())

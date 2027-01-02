@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
@@ -87,7 +89,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostCardPopularViewScreen(post: Post, navigateToPost: (String) -> ()) {
+fun PostCardPopularViewScreen(post: Post, navigateToPost: (String) -> Unit) {
     TextButton(onClick = { navigateToPost(post.id) }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.clip(RoundedCornerShape((12).dp)).width((280).dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
@@ -96,7 +98,7 @@ fun PostCardPopularViewScreen(post: Post, navigateToPost: (String) -> ()) {
                     Text(post.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2)
                     Spacer(modifier = Modifier.fillMaxHeight())
                     Text(post.metadata.author.name, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
-                    Text(OneNativeStrings.format("home_post_min_read", String(post.metadata.date), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.home_post_min_read, String(post.metadata.date), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

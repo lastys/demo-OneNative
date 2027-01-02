@@ -1,6 +1,7 @@
 package com.onenative.jetchat.screens
 
 import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import java.util.Date
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
@@ -204,7 +205,7 @@ data class ChatItemBubbleOneNativeMotion(val curve: Curve, val threshold: Double
 val ConversationTestTag: String = "ConversationTestTag"
 
 @Composable
-fun ChannelNameBarScreen(channelName: String, channelMembers: Int, scrollBehavior: TopAppBarScrollBehavior? = null, onNavIconPressed: () -> () = { }) {
+fun ChannelNameBarScreen(channelName: String, channelMembers: Int, scrollBehavior: TopAppBarScrollBehavior? = null, onNavIconPressed: () -> Unit = { }) {
     var functionalityNotAvailablePopupShown by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -214,7 +215,7 @@ fun ChannelNameBarScreen(channelName: String, channelMembers: Int, scrollBehavio
             }
         }
         JetchatAppBarViewScreen(scrollBehavior = scrollBehavior, onNavIconPressed = onNavIconPressed, title = {
-            val navDrawerDescription = OneNativeStrings.string("navigation_drawer_open")
+            val navDrawerDescription = stringResource(R.string.navigation_drawer_open)
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.padding(vertical = (8).dp).padding(horizontal = (16).dp).fillMaxHeight().semantics { contentDescription = navDrawerDescription }.clip(RoundedCornerShape((20).dp)).background(IosColors.systemBackground.opacity(0.65))) {
                 Text(channelName.removePrefix("#"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Spacer(modifier = Modifier.height((4).dp))
@@ -226,17 +227,17 @@ fun ChannelNameBarScreen(channelName: String, channelMembers: Int, scrollBehavio
             }
         }, actions = {
             FilledIconButton(onClick = { functionalityNotAvailablePopupShown = true }, colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = Color.accentColor,
+                    containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White,
                 ), modifier = Modifier.size(width = (40).dp, height = (40).dp)) {
-                Image(painterResource(R.drawable.ic_search), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("search") }.size(width = (20).dp, height = (20).dp))
+                Image(painterResource(R.drawable.ic_search), contentDescription = stringResource(R.string.search), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (20).dp, height = (20).dp))
             }
             Spacer(modifier = Modifier.width((8).dp))
             FilledIconButton(onClick = { functionalityNotAvailablePopupShown = true }, colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = Color.accentColor,
+                    containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White,
                 ), modifier = Modifier.size(width = (40).dp, height = (40).dp)) {
-                Image(painterResource(R.drawable.ic_info), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("info") }.size(width = (20).dp, height = (20).dp))
+                Image(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.info), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (20).dp, height = (20).dp))
             }
             Spacer(modifier = Modifier.width((8).dp))
         }, navigationIcon = {

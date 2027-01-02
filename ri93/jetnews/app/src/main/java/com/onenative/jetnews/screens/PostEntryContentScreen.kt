@@ -90,7 +90,7 @@ fun sharePost(post: Post, context: Any?) {
 }
 
 @Composable
-fun PostEntryContentScreen(it: PostKey, postsRepository: PostsRepository, isExpandedScreen: () -> Boolean, onBack: () -> ()) {
+fun PostEntryContentScreen(it: PostKey, postsRepository: PostsRepository, isExpandedScreen: () -> Boolean, onBack: () -> Unit) {
     val postViewModel: PostViewModel = viewModel()
     val uiState by postViewModel.uiState.collectAsState()
 

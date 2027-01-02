@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,8 +88,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun ShareButtonScreen(onClick: () -> ()) {
+fun ShareButtonScreen(onClick: () -> Unit) {
     TextButton(onClick = onClick, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-        Image(painterResource(R.drawable.ic_share), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("cd_share") })
+        Image(painterResource(R.drawable.ic_share), contentDescription = stringResource(R.string.cd_share), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
     }
 }

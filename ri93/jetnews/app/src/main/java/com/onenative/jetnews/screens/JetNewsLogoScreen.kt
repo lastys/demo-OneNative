@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -91,6 +92,6 @@ fun JetNewsLogoScreen() {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
         Image(painterResource(R.drawable.ic_jetnews_logo), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary))
         Spacer(modifier = Modifier.width((8).dp))
-        Image(painterResource(R.drawable.ic_jetnews_wordmark), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("app_name") })
+        Image(painterResource(R.drawable.ic_jetnews_wordmark), contentDescription = stringResource(R.string.app_name), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant))
     }
 }

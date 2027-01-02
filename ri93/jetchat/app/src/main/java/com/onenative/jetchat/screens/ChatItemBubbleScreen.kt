@@ -89,7 +89,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun ChatItemBubbleScreen(message: Message, isUserMe: Boolean, authorClicked: (String) -> (), onVideoClick: (videoUri: String, messageText: String) -> () = { _, _ -> }, onLikeToggled: (messageId: String) -> () = { _ -> }) {
+fun ChatItemBubbleScreen(message: Message, isUserMe: Boolean, authorClicked: (String) -> Unit, onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onLikeToggled: (messageId: String) -> Unit = { _ -> }) {
     var motionsEnd by remember { mutableStateOf(Date.distantPast) }
     // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .tween(duration = 0.35, delay = 0, easing = (0.4, 0, 0.2, 1))
     var likeProgressMotion by remember { mutableStateOf(ChatItemBubbleOneNativeMotion(TODO("Port from Swift: .tween"), threshold = 0.01)) }

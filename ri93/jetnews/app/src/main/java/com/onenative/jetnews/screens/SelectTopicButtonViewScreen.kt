@@ -88,8 +88,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun SelectTopicButtonViewScreen(selected: Boolean = false) {
     val icon = if (selected) "ic_check" else "ic_add"
-    val iconColor = if (selected) Color.White else Color.accentColor
-    val borderColor = if (selected) Color.accentColor else Color.primary.opacity(0.1)
-    val backgroundColor = if (selected) Color.accentColor else Color.White
+    val iconColor = if (selected) Color.White else MaterialTheme.colorScheme.primary
+    val borderColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground.opacity(0.1)
+    val backgroundColor = if (selected) MaterialTheme.colorScheme.primary else Color.White
     Image(icon, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.size(width = (36).dp, height = (36).dp).background(backgroundColor).padding((8).dp))
 }

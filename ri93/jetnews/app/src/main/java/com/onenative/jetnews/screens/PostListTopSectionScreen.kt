@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,9 +88,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostListTopSectionScreen(post: Post, navigateToPost: (String) -> ()) {
+fun PostListTopSectionScreen(post: Post, navigateToPost: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(OneNativeStrings.string("home_top_section_title"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = (16).dp).padding(top = (16).dp).padding(start = (16).dp))
+        Text(stringResource(R.string.home_top_section_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = (16).dp).padding(top = (16).dp).padding(start = (16).dp))
         Box(modifier = Modifier.clickable { navigateToPost(post.id)  }) {
             PostCardTopViewScreen(post = post)
         }

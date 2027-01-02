@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetchatDrawerContentViewScreen(selectedKey: NavKey, onNavigate: (NavKey) -> ()) {
+fun JetchatDrawerContentViewScreen(selectedKey: NavKey, onNavigate: (NavKey) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxHeight()) {
         Spacer(modifier = Modifier.weight(1f))
         DrawerHeaderScreen()

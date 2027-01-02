@@ -1,29 +1,23 @@
 package com.onenative.recyclerviewkotlin.screens
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+
 class DataSource(val initialFlowerList: List<Flower>, val flowersLiveData: MutableLiveData<List<Flower>>) {
     // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
     // init(resources: Resources) {
     //     self.initialFlowerList = flowerList(resources)
     //     self.flowersLiveData = MutableLiveData(initialFlowerList)
     // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ resources: Resources) {
-    //     self.initialFlowerList = flowerList(resources)
-    //     self.flowersLiveData = MutableLiveData(initialFlowerList)
-    // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — the body uses an array `insert`/`remove(at:)`. Original Swift:
-    // func addFlower(_ flower: Flower) {
-    //     let currentList = flowersLiveData.value
-    //     if (currentList == nil) {
-    //         flowersLiveData.postValue([flower])
-    //     } else {
-    //         var updatedList = currentList!
-    //         updatedList.insert(flower, at: 0)
-    //         flowersLiveData.postValue(updatedList)
-    //     }
-    // }
     fun addFlower(flower: Flower) {
-        TODO("Port from Swift: addFlower")
+        val currentList = flowersLiveData.value
+        if (currentList == null) {
+            flowersLiveData.postValue(listOf(flower))
+        } else {
+            var updatedList = currentList!!
+            updatedList = updatedList.toMutableList().apply { add(0, flower) }
+            flowersLiveData.postValue(updatedList)
+        }
     }
     fun removeFlower(flower: Flower) {
         val currentList = flowersLiveData.value

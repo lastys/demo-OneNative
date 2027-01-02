@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,6 +90,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun AuthorAndReadTimeViewScreen(post: Post) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
-        Text(OneNativeStrings.format("home_post_min_read", String(post.metadata.author.name), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.home_post_min_read, String(post.metadata.author.name), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodyMedium)
     }
 }

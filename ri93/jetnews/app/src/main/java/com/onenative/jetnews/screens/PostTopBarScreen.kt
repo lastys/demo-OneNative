@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostTopBarScreen(isFavorite: Boolean, onToggleFavorite: () -> (), onSharePost: () -> ()) {
+fun PostTopBarScreen(isFavorite: Boolean, onToggleFavorite: () -> Unit, onSharePost: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top, modifier = Modifier.border((0.5).dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), RoundedCornerShape((8).dp)).clip(RoundedCornerShape((8).dp)).padding(end = (16).dp).padding(horizontal = (8).dp)) {
         FavoriteButtonViewScreen(onClick = { /* Functionality not available */ })
         BookmarkButtonScreen(isBookmarked = isFavorite, onClick = onToggleFavorite)

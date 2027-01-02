@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,24 +88,24 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun InterestsScreenWithTabContentViewScreen(tabContent: List<TabContent>, currentSection: Sections, isExpandedScreen: Boolean, onTabChange: (Sections) -> (), openDrawer: () -> (), snackbarHostState: SnackbarHostState) {
+fun InterestsScreenWithTabContentViewScreen(tabContent: List<TabContent>, currentSection: Sections, isExpandedScreen: Boolean, onTabChange: (Sections) -> Unit, openDrawer: () -> Unit, snackbarHostState: SnackbarHostState) {
     Box(contentAlignment = Alignment.BottomCenter) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.background(IosColors.systemBackground).padding(horizontal = (4).dp).height((64).dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally)) {
-                    Text(OneNativeStrings.string("cd_interests"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.cd_interests), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     if (!isExpandedScreen) {
                         TextButton(onClick = openDrawer, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-                            Image(painterResource(R.drawable.ic_jetnews_logo), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("cd_open_navigation_drawer") })
+                            Image(painterResource(R.drawable.ic_jetnews_logo), contentDescription = stringResource(R.string.cd_open_navigation_drawer), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = {
                             OneNativeToasts.shared.show("Search is not yet implemented in this configuration", seconds = 3.5)
                         }, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-                        Image(painterResource(R.drawable.ic_search), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("cd_search") })
+                        Image(painterResource(R.drawable.ic_search), contentDescription = stringResource(R.string.cd_search), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
                     }
                 }
             }

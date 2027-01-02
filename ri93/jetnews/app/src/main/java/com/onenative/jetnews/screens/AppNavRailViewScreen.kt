@@ -86,6 +86,5 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun AppNavRailViewScreen(currentTopLevelKey: NavKey, navigate: (NavKey) -> (), navigationItems: List<NavigationItem>) {
-    EmptyView()
+fun AppNavRailViewScreen(currentTopLevelKey: NavKey, navigate: (NavKey) -> Unit, navigationItems: List<NavigationItem>) {
 }

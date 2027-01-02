@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,6 +90,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun HomeEntryContentPlaceholderScreen() {
     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-        Text(OneNativeStrings.string("home_detail_placeholder"), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.home_detail_placeholder), style = MaterialTheme.typography.titleSmall)
     }
 }

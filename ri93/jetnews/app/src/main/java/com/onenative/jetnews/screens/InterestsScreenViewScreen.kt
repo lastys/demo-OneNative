@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun InterestsScreenViewScreen(interestsViewModel: InterestsViewModel, isExpandedScreen: Boolean, openDrawer: () -> ()) {
+fun InterestsScreenViewScreen(interestsViewModel: InterestsViewModel, isExpandedScreen: Boolean, openDrawer: () -> Unit) {
     var tabContent by remember { mutableStateOf(null) }
     var currentSection by remember { mutableStateOf(null) }
     val uiState by interestsViewModel.uiState.collectAsState()

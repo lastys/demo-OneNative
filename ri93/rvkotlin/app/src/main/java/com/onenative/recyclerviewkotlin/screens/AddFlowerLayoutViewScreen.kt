@@ -98,7 +98,7 @@ fun AddFlowerLayoutViewScreen() {
                 Box {
                     OutlinedTextField(value = add_flower_name, onValueChange = { add_flower_name = it }, label = { Text("Flower Name") }, colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color.Transparent), modifier = Modifier.background(Color(0xFF8E8E93).copy(alpha = 0.12f), RoundedCornerShape((4).dp)).heightIn(min = (62).dp).padding((12).dp).fillMaxWidth().semantics { contentDescription = "Flower Name" })
                     Box(modifier = Modifier.matchParentSize(), contentAlignment = Alignment.BottomCenter) {
-                        Box(modifier = Modifier.height((1).dp).fillMaxSize().clip(RectangleShape).background(Color.secondary))
+                        Box(modifier = Modifier.height((1).dp).fillMaxSize().clip(RectangleShape).background(MaterialTheme.colorScheme.onSurfaceVariant))
                     }
                 }
             }
@@ -106,7 +106,7 @@ fun AddFlowerLayoutViewScreen() {
                 Box {
                     OutlinedTextField(value = add_flower_description, onValueChange = { add_flower_description = it }, label = { Text("Flower Description") }, colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color.Transparent), modifier = Modifier.background(Color(0xFF8E8E93).copy(alpha = 0.12f), RoundedCornerShape((4).dp)).heightIn(min = (62).dp).padding((12).dp).fillMaxWidth().semantics { contentDescription = "Flower Description" })
                     Box(modifier = Modifier.matchParentSize(), contentAlignment = Alignment.BottomCenter) {
-                        Box(modifier = Modifier.height((1).dp).fillMaxSize().clip(RectangleShape).background(Color.secondary))
+                        Box(modifier = Modifier.height((1).dp).fillMaxSize().clip(RectangleShape).background(MaterialTheme.colorScheme.onSurfaceVariant))
                     }
                 }
             }

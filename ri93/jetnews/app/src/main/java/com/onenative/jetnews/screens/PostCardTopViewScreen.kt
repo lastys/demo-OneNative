@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
@@ -93,6 +95,6 @@ fun PostCardTopViewScreen(post: Post) {
         Spacer(modifier = Modifier.height((16).dp))
         Text(post.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = (8).dp))
         Text(post.metadata.author.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(bottom = (4).dp))
-        Text(OneNativeStrings.format("home_post_min_read", String(post.metadata.date), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.home_post_min_read, String(post.metadata.date), post.metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,16 +88,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun FunctionalityNotAvailablePopupScreen(onDismiss: () -> ()) {
+fun FunctionalityNotAvailablePopupScreen(onDismiss: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize().background(Color.Transparent))
     if (true) {
         AlertDialog(
             onDismissRequest = {  },
             title = { Text("") },
             text = {
-                Text(OneNativeStrings.string("post_functionality_not_available"))
+                Text(stringResource(R.string.post_functionality_not_available))
             },
-            confirmButton = { TextButton(onClick = { onDismiss() }) { Text(OneNativeStrings.string("close")) } }
+            confirmButton = { TextButton(onClick = { onDismiss() }) { Text(stringResource(R.string.close)) } }
         )
     }
 }

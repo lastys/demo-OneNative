@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun TabWithTopicsScreen(topics: List<String>, selectedTopics: Set<String>, onTopicSelect: (String) -> ()) {
+fun TabWithTopicsScreen(topics: List<String>, selectedTopics: Set<String>, onTopicSelect: (String) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
         InterestsAdaptiveContentLayoutScreen(topPadding = 16f) {
             for (topic in topics) {

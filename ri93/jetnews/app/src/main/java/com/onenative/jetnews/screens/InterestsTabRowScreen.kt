@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun InterestsTabRowScreen(selectedTabIndex: Int, updateSection: (Sections) -> (), tabContent: List<TabContent>, isExpandedScreen: Boolean) {
+fun InterestsTabRowScreen(selectedTabIndex: Int, updateSection: (Sections) -> Unit, tabContent: List<TabContent>, isExpandedScreen: Boolean) {
     if (isExpandedScreen == false) {
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally)) {
             InterestsTabRowContentScreen(selectedTabIndex = selectedTabIndex, updateSection = updateSection, tabContent = tabContent)

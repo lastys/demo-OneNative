@@ -1,5 +1,7 @@
 package com.onenative.jetchat.screens
 
+import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -90,12 +92,12 @@ fun UserInfoFieldsScreen(userData: ProfileScreenState) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxHeight()) {
         Spacer(modifier = Modifier.height((40).dp))
         NameAndPositionScreen(userData = userData)
-        ProfilePropertyScreen(label = OneNativeStrings.string("display_name"), value = userData.displayName)
-        ProfilePropertyScreen(label = OneNativeStrings.string("status"), value = userData.status)
-        ProfilePropertyScreen(label = OneNativeStrings.string("twitter"), value = userData.twitter, isLink = true)
+        ProfilePropertyScreen(label = stringResource(R.string.display_name), value = userData.displayName)
+        ProfilePropertyScreen(label = stringResource(R.string.status), value = userData.status)
+        ProfilePropertyScreen(label = stringResource(R.string.twitter), value = userData.twitter, isLink = true)
         if (userData.timeZone != null) {
             val it = userData.timeZone!!
-            ProfilePropertyScreen(label = OneNativeStrings.string("timezone"), value = it)
+            ProfilePropertyScreen(label = stringResource(R.string.timezone), value = it)
         }
     }
 }

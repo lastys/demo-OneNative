@@ -1,5 +1,7 @@
 package com.onenative.jetlagged.screens
 
+import com.onenative.jetlagged.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -90,7 +92,7 @@ fun HeartRateCardViewScreen(heartRateData: HeartRateOverallData) {
     Box(modifier = Modifier.height((260).dp)) {
         BasicInformationalCardViewScreen(borderColor = JetLaggedTheme.extraColors.heart) {
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxSize()) {
-                HomeScreenCardHeadingScreen(text = OneNativeStrings.string("heart_rate_heading"))
+                HomeScreenCardHeadingScreen(text = stringResource(R.string.heart_rate_heading))
                 Row(horizontalArrangement = Arrangement.spacedBy(0.dp), modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).padding(top = (8).dp)) {
                     Text(String(heartRateData.averageBpm), style = TitleStyle, textAlign = TextAlign.Center)
                     Text("bpm", style = SmallHeadingStyle)

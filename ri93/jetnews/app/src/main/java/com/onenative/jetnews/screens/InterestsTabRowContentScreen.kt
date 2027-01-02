@@ -86,18 +86,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun InterestsTabRowContentScreen(selectedTabIndex: Int, updateSection: (Sections) -> (), tabContent: List<TabContent>) {
+fun InterestsTabRowContentScreen(selectedTabIndex: Int, updateSection: (Sections) -> Unit, tabContent: List<TabContent>) {
     for ((index, content) in tabContent.withIndex()) {
-        val colorText = if (selectedTabIndex == index) Color.accentColor else Color.primary.opacity(0.8)
+        val colorText = if (selectedTabIndex == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground.opacity(0.8)
         Box {
             TextButton(onClick = { updateSection(content.section) }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth().heightIn(min = (48).dp)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    Text(OneNativeStrings.string(content.section.titleResId), color = colorText, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = (20).dp))
+                    Text(NSLocalizedString(content.section.titleResId, comment = ""), color = colorText, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = (20).dp))
                 }
             }
             Box(modifier = Modifier.matchParentSize(), contentAlignment = Alignment.BottomCenter) {
                 if (selectedTabIndex == index) {
-                    Box(modifier = Modifier.height((2).dp).fillMaxSize().clip(RectangleShape).background(Color.accentColor))
+                    Box(modifier = Modifier.height((2).dp).fillMaxSize().clip(RectangleShape).background(MaterialTheme.colorScheme.primary))
                 }
             }
         }

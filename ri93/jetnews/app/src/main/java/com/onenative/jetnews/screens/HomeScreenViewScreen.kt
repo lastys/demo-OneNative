@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun HomeScreenViewScreen(homeViewModel: HomeViewModel, isExpandedScreen: Boolean, openDrawer: () -> (), navigateToPost: (String) -> ()) {
+fun HomeScreenViewScreen(homeViewModel: HomeViewModel, isExpandedScreen: Boolean, openDrawer: () -> Unit, navigateToPost: (String) -> Unit) {
     val viewModelState by homeViewModel.viewModelState.collectAsState()
 
     val uiState = homeViewModel.uiState

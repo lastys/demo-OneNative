@@ -1,5 +1,9 @@
 package com.onenative.jetchat.screens
 
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
+
 enum class InlineStyle {
     Bold,
     Italic,

@@ -1,5 +1,7 @@
 package com.onenative.jetchat.screens
 
+import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,5 +89,5 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun ProfileErrorScreen() {
-    Text(OneNativeStrings.string("profile_error"))
+    Text(stringResource(R.string.profile_error))
 }

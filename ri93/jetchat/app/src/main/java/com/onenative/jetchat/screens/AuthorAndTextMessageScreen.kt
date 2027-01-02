@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun AuthorAndTextMessageScreen(msg: Message, isUserMe: Boolean, isFirstMessageByAuthor: Boolean, isLastMessageByAuthor: Boolean, authorClicked: (String) -> (), onVideoClick: (videoUri: String, messageText: String) -> () = { _, _ -> }, onLikeToggled: (messageId: String) -> () = { _ -> }) {
+fun AuthorAndTextMessageScreen(msg: Message, isUserMe: Boolean, isFirstMessageByAuthor: Boolean, isLastMessageByAuthor: Boolean, authorClicked: (String) -> Unit, onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onLikeToggled: (messageId: String) -> Unit = { _ -> }) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         ChatItemBubbleScreen(message = msg, isUserMe = isUserMe, authorClicked = authorClicked, onVideoClick = onVideoClick, onLikeToggled = onLikeToggled)
         if (isFirstMessageByAuthor) {

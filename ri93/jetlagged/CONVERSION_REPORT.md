@@ -22,7 +22,7 @@ The App's secondary `WindowGroup(id:)` scenes and the `openWindow(id:)` calls th
 
 Generated: `JetLaggedAppRootViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## BasicInformationalCardView  _(from `Sources/JetLagged/Screens/BasicInformationalCardView.swift`)_
 
@@ -190,7 +190,6 @@ Generated: `WellnessBubbleScreen.kt`
 
 Generated: `HomeScreenDrawerViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
 - **[Low]** Parser note — `@StateObject private var translationX = Animatable(0)` was not translated — @StateObject has no direct Compose equivalent: it owns a reference-type ObservableObject, not a plain value — hoist a ViewModel and observe its state manually.
 
 ## SleepTabText  _(from `Sources/JetLagged/Screens/JetLaggedHeaderTabsClasses.swift`)_
@@ -228,7 +227,6 @@ Generated: `JetLaggedHeaderViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Low]** font modifier — `TitleBarStyle` is not a recognized SwiftUI Font style (.largeTitle, .title, .headline, etc.) — copied through as-is; find an equivalent MaterialTheme.typography.* token manually.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 
@@ -377,7 +375,7 @@ Generated: `SleepBarViewScreen.kt`
 
 Generated: `TimeGraphViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## BubbleBackground  _(from `Sources/JetLagged/Screens/BubbleBackground.swift`)_
 

@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun TopicItemScreen(itemTitle: String, selected: Boolean, onToggle: () -> ()) {
+fun TopicItemScreen(itemTitle: String, selected: Boolean, onToggle: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.padding(horizontal = (16).dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable(perform = { onToggle() }).semantics { role = Role.Button }) {
             val image = "placeholder_1_1"

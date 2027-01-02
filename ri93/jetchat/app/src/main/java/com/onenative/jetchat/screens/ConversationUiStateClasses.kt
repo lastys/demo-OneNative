@@ -7,12 +7,6 @@ class ConversationUiState(var channelName: String, var channelMembers: Int, var 
     //     self.channelMembers = channelMembers
     //     self._messages = initialMessages.toMutableStateList()
     // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ channelName: String, _ channelMembers: Int, _ initialMessages: [Message]) {
-    //     self.channelName = channelName
-    //     self.channelMembers = channelMembers
-    //     self._messages = initialMessages.toMutableStateList()
-    // }
     val messages: List<Message>
         get() = _messages
     // ONENATIVE-REVIEW (confidence: low): not translated — the body uses an array `insert`/`remove(at:)`. Original Swift:

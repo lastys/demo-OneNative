@@ -86,6 +86,5 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun NewIntentEffectViewScreen(onNewIntent: (android.net.Uri) -> ()) {
-    EmptyView()
+fun NewIntentEffectViewScreen(onNewIntent: (android.net.Uri) -> Unit) {
 }

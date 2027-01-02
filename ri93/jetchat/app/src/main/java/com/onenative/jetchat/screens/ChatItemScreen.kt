@@ -94,11 +94,11 @@ fun addWidgetToHomeScreen(context: Any?) {
 }
 
 @Composable
-fun ChatItemScreen(background: Any? = null, key: Conversation, selectedKey: NavKey, onNavigate: (NavKey) -> ()) {
+fun ChatItemScreen(background: Any? = null, key: Conversation, selectedKey: NavKey, onNavigate: (NavKey) -> Unit) {
     val selected = key == selectedKey
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = (56).dp).padding(horizontal = (12).dp).clip(CircleShape)) {
-        val iconTint = if (selected) Color.accentColor else Color.secondary
+        val iconTint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
         Image(painterResource(R.drawable.ic_jetchat), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.padding(bottom = (16).dp).padding(top = (16).dp).padding(start = (16).dp))
-        Text(key.channel, style = MaterialTheme.typography.bodyMedium, color = if (selected) Color.accentColor else Color.primary, modifier = Modifier.padding(start = (12).dp))
+        Text(key.channel, style = MaterialTheme.typography.bodyMedium, color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(start = (12).dp))
     }
 }

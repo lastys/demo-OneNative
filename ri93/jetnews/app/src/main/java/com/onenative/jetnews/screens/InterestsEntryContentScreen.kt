@@ -88,16 +88,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 class InterestsKey
 
 class TabContent(var section: Sections, var content: () -> AnyView) {
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(section: Sections, content: () -> AnyView) {
-    //     self.section = section
-    //     self.content = content
-    // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ section: Sections, _ content: () -> AnyView) {
-    //     self.section = section
-    //     self.content = content
-    // }
     /** Swift's `==`. */
     private fun isEqualTo(rhs: TabContent): Boolean {
         return this === rhs
@@ -120,7 +110,7 @@ fun rememberTabContent(interestsViewModel: InterestsViewModel): List<TabContent>
 }
 
 @Composable
-fun InterestsEntryContentScreen(it: InterestsKey, interestsRepository: InterestsRepository, isExpandedScreen: () -> Boolean, openDrawer: () -> ()) {
+fun InterestsEntryContentScreen(it: InterestsKey, interestsRepository: InterestsRepository, isExpandedScreen: () -> Boolean, openDrawer: () -> Unit) {
     val interestsViewModel: InterestsViewModel = viewModel()
     val uiState by interestsViewModel.uiState.collectAsState()
     val selectedTopics by interestsViewModel.selectedTopics.collectAsState()

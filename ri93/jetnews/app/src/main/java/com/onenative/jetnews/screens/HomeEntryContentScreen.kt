@@ -93,7 +93,7 @@ fun submitSearch(onSearchInputChanged: (String) -> Unit, context: Any?) {
 }
 
 @Composable
-fun HomeEntryContentScreen(it: HomeKey, postsRepository: PostsRepository, isExpandedScreen: () -> Boolean, openDrawer: () -> (), navigateToPost: (String) -> ()) {
+fun HomeEntryContentScreen(it: HomeKey, postsRepository: PostsRepository, isExpandedScreen: () -> Boolean, openDrawer: () -> Unit, navigateToPost: (String) -> Unit) {
     val homeViewModel: HomeViewModel = viewModel()
     val viewModelState by homeViewModel.viewModelState.collectAsState()
 

@@ -1,5 +1,7 @@
 package com.onenative.jetnews.screens
 
+import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,7 +88,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRefreshPosts: () -> (), onErrorDismiss: (Long) -> (), openDrawer: () -> (), snackbarHostState: SnackbarHostState, hasPostsContent: @Composable (HomeUiState.HasPosts, EdgeInsets) -> Unit) {
+fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRefreshPosts: () -> Unit, onErrorDismiss: (Long) -> Unit, openDrawer: () -> Unit, snackbarHostState: SnackbarHostState, hasPostsContent: @Composable (HomeUiState.HasPosts, EdgeInsets) -> Unit) {
     var topAppBarState by remember { mutableStateOf(rememberTopAppBarState()) }
 
     val scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topAppBarState)
@@ -111,7 +113,7 @@ fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRef
                                     val uiState = uiState as? HomeUiState.NoPosts!!
                                     if (uiState.errorMessages.isEmpty()) {
                                         TextButton(onClick = onRefreshPosts, modifier = Modifier.padding((innerPadding).dp).fillMaxSize()) {
-                                            Text(OneNativeStrings.string("home_tap_to_load_content"), textAlign = TextAlign.Center)
+                                            Text(stringResource(R.string.home_tap_to_load_content), textAlign = TextAlign.Center)
                                         }
                                     }
                                     else {
@@ -127,8 +129,7 @@ fun HomeScreenWithListScreen(uiState: HomeUiState, showTopAppBar: Boolean, onRef
         }
         if (!uiState.errorMessages.isEmpty()) {
             val errorMessage = uiState.errorMessages[0]
-            val errorMessageText: String = OneNativeStrings.string(errorMessage.messageId)
-            val retryMessageText = OneNativeStrings.string("retry")
+            val retryMessageText = stringResource(R.string.retry)
             Box(modifier = Modifier.size(width = (0).dp, height = (0).dp).fillMaxSize().background(Color.Transparent))
             LaunchedEffect(errorMessageText) {
                 val snackbarResult = snackbarHostState.showSnackbar(errorMessageText,

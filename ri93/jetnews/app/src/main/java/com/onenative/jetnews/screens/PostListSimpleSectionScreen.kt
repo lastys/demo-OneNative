@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostListSimpleSectionScreen(posts: List<Post>, navigateToPost: (String) -> (), favorites: Set<String>, onToggleFavorite: (String) -> ()) {
+fun PostListSimpleSectionScreen(posts: List<Post>, navigateToPost: (String) -> Unit, favorites: Set<String>, onToggleFavorite: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         for (post in posts) {
             PostCardSimpleScreen(post = post, navigateToPost = navigateToPost, isFavorite = favorites.contains(post.id), onToggleFavorite = { onToggleFavorite(post.id) })

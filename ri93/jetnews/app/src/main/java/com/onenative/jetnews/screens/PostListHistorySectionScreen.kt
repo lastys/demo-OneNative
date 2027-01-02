@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostListHistorySectionScreen(posts: List<Post>, navigateToPost: (String) -> ()) {
+fun PostListHistorySectionScreen(posts: List<Post>, navigateToPost: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         for (post in posts) {
             PostCardHistoryScreen(post = post, navigateToPost = navigateToPost)

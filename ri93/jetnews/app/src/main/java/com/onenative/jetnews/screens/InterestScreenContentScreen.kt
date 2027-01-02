@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun InterestScreenContentScreen(currentSection: Sections, isExpandedScreen: Boolean, updateSection: (Sections) -> (), tabContent: List<TabContent>) {
+fun InterestScreenContentScreen(currentSection: Sections, isExpandedScreen: Boolean, updateSection: (Sections) -> Unit, tabContent: List<TabContent>) {
     val selectedTabIndex: Int = tabContent.indexOfFirst { it.section == currentSection }.takeIf { it >= 0 } ?: -1
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         InterestsTabRowScreen(selectedTabIndex = selectedTabIndex, updateSection = updateSection, tabContent = tabContent, isExpandedScreen = isExpandedScreen)

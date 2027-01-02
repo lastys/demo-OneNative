@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetLaggedHeaderTabsViewScreen(onTabSelected: (SleepTab) -> (), selectedTab: SleepTab) {
+fun JetLaggedHeaderTabsViewScreen(onTabSelected: (SleepTab) -> Unit, selectedTab: SleepTab) {
     Column(modifier = Modifier.horizontalScroll(rememberScrollState())) {
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
             for ((index, sleepTab) in SleepTab.allCases.withIndex()) {

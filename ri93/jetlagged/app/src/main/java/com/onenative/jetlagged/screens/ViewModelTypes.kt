@@ -1,5 +1,9 @@
 package com.onenative.jetlagged.screens
 
+import java.time.Duration
+import java.time.LocalDateTime
+import java.time.LocalTime
+
 data class HeartRateData(val date: LocalTime, val amount: Int)
 
 data class HeartRateOverallData(val averageBpm: Int = 65, val listData: List<HeartRateData> = heartRateGraphData)

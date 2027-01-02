@@ -86,8 +86,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun MessageViewScreen(onAuthorClick: (String) -> (), msg: Message, isUserMe: Boolean, isFirstMessageByAuthor: Boolean, isLastMessageByAuthor: Boolean, onVideoClick: (videoUri: String, messageText: String) -> () = { _, _ -> }, onLikeToggled: (messageId: String) -> () = { _ -> }) {
-    val borderColor = if (isUserMe) Color.accentColor else MaterialTheme.colorScheme.tertiary
+fun MessageViewScreen(onAuthorClick: (String) -> Unit, msg: Message, isUserMe: Boolean, isFirstMessageByAuthor: Boolean, isLastMessageByAuthor: Boolean, onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onLikeToggled: (messageId: String) -> Unit = { _ -> }) {
+    val borderColor = if (isUserMe) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth()) {
         if (!isUserMe && isLastMessageByAuthor) {
             Box(modifier = Modifier.padding(bottom = (6).dp).padding(start = (16).dp)) {

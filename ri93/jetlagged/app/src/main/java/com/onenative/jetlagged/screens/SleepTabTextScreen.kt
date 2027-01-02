@@ -86,18 +86,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun SleepTabTextScreen(sleepTab: SleepTab, selected: Boolean, index: Int, onTabSelected: (SleepTab) -> ()) {
+fun SleepTabTextScreen(sleepTab: SleepTab, selected: Boolean, index: Int, onTabSelected: (SleepTab) -> Unit) {
     Box {
         TextButton(onClick = {
             onTabSelected(SleepTab.allCases[index])
         }, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current), contentPadding = PaddingValues(0.dp), shape = RectangleShape, modifier = Modifier.fillMaxWidth()) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).padding(horizontal = (2).dp).clip(RoundedCornerShape((16).dp))) {
-                Text(OneNativeStrings.string(sleepTab.title), style = SmallHeadingStyle, modifier = Modifier.padding(horizontal = (4).dp).padding(vertical = (6).dp))
+                Text(NSLocalizedString(sleepTab.title, comment = ""), style = SmallHeadingStyle, modifier = Modifier.padding(horizontal = (4).dp).padding(vertical = (6).dp))
             }
         }
         Box(modifier = Modifier.matchParentSize(), contentAlignment = Alignment.BottomCenter) {
             if (selected) {
-                Box(modifier = Modifier.height((2).dp).fillMaxSize().clip(RectangleShape).background(Color.accentColor))
+                Box(modifier = Modifier.height((2).dp).fillMaxSize().clip(RectangleShape).background(MaterialTheme.colorScheme.primary))
             }
         }
     }

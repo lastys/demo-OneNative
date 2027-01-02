@@ -14,7 +14,8 @@ Screens converted: **5**
 
 Generated: `RecyclerViewSimpleAppRootViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+- **[Low]** Scaffold composable — Navigation architecture differs substantially between platforms — treat as a structural stub, not a translation.
+- **[Medium]** ActivityMainView -> ActivityMainViewScreen call — `ActivityMainView(...)` calls another View in this project that itself got generated as `ActivityMainViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `ActivityMainViewScreen`'s own parameters were generated).
 
 ## ActivityMainView  _(from `Sources/RecyclerViewSimple/Screens/ActivityMainView.swift`)_
 

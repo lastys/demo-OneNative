@@ -1,5 +1,6 @@
 package com.onenative.jetlagged.screens
 
+import androidx.compose.ui.geometry.Rect
 import java.util.Date
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale

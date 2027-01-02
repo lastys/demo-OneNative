@@ -1,5 +1,6 @@
 package com.onenative.jetlagged.screens
 
+import java.time.DayOfWeek
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource

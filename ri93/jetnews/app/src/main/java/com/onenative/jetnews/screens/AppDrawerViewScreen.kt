@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun AppDrawerViewScreen(drawerState: DrawerState, currentTopLevelKey: NavKey, navigate: (NavKey) -> (), navigationItems: List<NavigationItem>, closeDrawer: () -> ()) {
+fun AppDrawerViewScreen(drawerState: DrawerState, currentTopLevelKey: NavKey, navigate: (NavKey) -> Unit, navigationItems: List<NavigationItem>, closeDrawer: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.padding(vertical = (24).dp).padding(horizontal = (28).dp)) {
             JetNewsLogoScreen()
@@ -99,7 +99,7 @@ fun AppDrawerViewScreen(drawerState: DrawerState, currentTopLevelKey: NavKey, na
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = (12).dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.background(Color.Transparent).height((56).dp).padding(horizontal = (16).dp).fillMaxWidth()) {
                         Image(navigationItem.iconResourceId, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
-                        Text(OneNativeStrings.string(navigationItem.labelResourceId))
+                        Text(NSLocalizedString(navigationItem.labelResourceId, comment = ""))
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }

@@ -1,6 +1,7 @@
 package com.onenative.jetlagged.screens
 
 import com.onenative.jetlagged.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,13 +88,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetLaggedHeaderViewScreen(onDrawerClicked: () -> ()) {
+fun JetLaggedHeaderViewScreen(onDrawerClicked: () -> Unit) {
     Box(contentAlignment = Alignment.TopStart, modifier = Modifier.height((150).dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Top) {
             TextButton(onClick = onDrawerClicked, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-                Image(painterResource(R.drawable.ic_menu), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("not_implemented") })
+                Image(painterResource(R.drawable.ic_menu), contentDescription = stringResource(R.string.not_implemented), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
             }
-            Text(OneNativeStrings.string("jetlagged_app_heading"), style = TitleBarStyle, modifier = Modifier.fillMaxWidth().padding(top = (8).dp))
+            Text(stringResource(R.string.jetlagged_app_heading), style = TitleBarStyle, modifier = Modifier.fillMaxWidth().padding(top = (8).dp))
         }
     }
 }

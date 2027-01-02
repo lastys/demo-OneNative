@@ -87,7 +87,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
 fun RecyclerViewSimpleAppRootViewScreen() {
-    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-        EmptyView()
+    Scaffold {
+        ActivityMainViewScreen()
     }
 }

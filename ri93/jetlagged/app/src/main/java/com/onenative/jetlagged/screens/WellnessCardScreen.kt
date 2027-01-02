@@ -1,5 +1,7 @@
 package com.onenative.jetlagged.screens
 
+import com.onenative.jetlagged.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -91,14 +93,14 @@ fun WellnessCardScreen(wellnessData: WellnessData = WellnessData(snoring = 0, co
         BasicInformationalCardViewScreen(borderColor = JetLaggedTheme.extraColors.wellness) {
             FadingCircleBackgroundViewScreen(bubbleSize = 36f, color = JetLaggedTheme.extraColors.wellness.copy(alpha = 0.25))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                HomeScreenCardHeadingScreen(text = OneNativeStrings.string("wellness_heading"))
+                HomeScreenCardHeadingScreen(text = stringResource(R.string.wellness_heading))
                 // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .row
                 // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
                 // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .center
                 FlowStack(line = TODO("Port from Swift: .row"), along = TODO("Port from Swift: .center"), across = TODO("Port from Swift: .center"), modifier = Modifier.fillMaxHeight()) {
-                    WellnessBubbleScreen(titleText = OneNativeStrings.string("snoring_heading"), countText = String(wellnessData.snoring), metric = "min")
-                    WellnessBubbleScreen(titleText = OneNativeStrings.string("coughing_heading"), countText = String(wellnessData.coughing), metric = "times")
-                    WellnessBubbleScreen(titleText = OneNativeStrings.string("respiration_heading"), countText = String(wellnessData.respiration), metric = "rpm")
+                    WellnessBubbleScreen(titleText = stringResource(R.string.snoring_heading), countText = String(wellnessData.snoring), metric = "min")
+                    WellnessBubbleScreen(titleText = stringResource(R.string.coughing_heading), countText = String(wellnessData.coughing), metric = "times")
+                    WellnessBubbleScreen(titleText = stringResource(R.string.respiration_heading), countText = String(wellnessData.respiration), metric = "rpm")
                 }
             }
         }

@@ -1,20 +1,9 @@
 package com.onenative.jetnews.screens
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+
 class NavigationState(var primaryTopLevelKey: NavKey, var topLevelKeys: Set<NavKey>, var backStacks: Map<NavKey, NavBackStack<NavKey>>, val _topLevelKey: MutableState<NavKey>) {
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(primaryTopLevelKey: NavKey, topLevelKey: MutableState<NavKey>, topLevelKeys: Set<NavKey>, backStacks: [NavKey: NavBackStack<NavKey>]) {
-    //     self.primaryTopLevelKey = primaryTopLevelKey
-    //     self.topLevelKeys = topLevelKeys
-    //     self.backStacks = backStacks
-    //     self._topLevelKey = topLevelKey
-    // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ primaryTopLevelKey: NavKey, _ topLevelKey: MutableState<NavKey>, _ topLevelKeys: Set<NavKey>, _ backStacks: [NavKey: NavBackStack<NavKey>]) {
-    //     self.primaryTopLevelKey = primaryTopLevelKey
-    //     self.topLevelKeys = topLevelKeys
-    //     self.backStacks = backStacks
-    //     self._topLevelKey = topLevelKey
-    // }
     var topLevelKey: NavKey
         get() = _topLevelKey.value
         set(value) {

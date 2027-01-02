@@ -1,5 +1,7 @@
 package com.onenative.jetlagged.screens
 
+import com.onenative.jetlagged.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -88,6 +90,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun AverageTimeInBedCardScreen() {
     Box(modifier = Modifier.heightIn(min = (156).dp).fillMaxWidth()) {
-        TwoLineInfoCardScreen(borderColor = JetLaggedTheme.extraColors.bed, firstLineText = OneNativeStrings.string("ave_time_in_bed_heading"), secondLineText = "8h42min", icon = "ic_watch")
+        TwoLineInfoCardScreen(borderColor = JetLaggedTheme.extraColors.bed, firstLineText = stringResource(R.string.ave_time_in_bed_heading), secondLineText = "8h42min", icon = "ic_watch")
     }
 }

@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -93,7 +94,7 @@ fun PostMetadataScreen(metadata: Metadata) {
         Spacer(modifier = Modifier.width((8).dp))
         Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
             Text(metadata.author.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = (4).dp))
-            Text(OneNativeStrings.format("post_min_read", String(metadata.date), metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.post_min_read, String(metadata.date), metadata.readTimeMinutes), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

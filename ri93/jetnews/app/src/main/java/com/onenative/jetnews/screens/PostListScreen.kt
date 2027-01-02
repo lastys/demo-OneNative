@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostListScreen(postsFeed: PostsFeed, favorites: Set<String>, showExpandedSearch: Boolean, onPostTapped: (postId: String) -> (), onToggleFavorite: (String) -> (), contentPadding: EdgeInsets = EdgeInsets(), state: LazyListState = rememberLazyListState(), searchInput: String = "", onSearchInputChanged: (String) -> ()) {
+fun PostListScreen(postsFeed: PostsFeed, favorites: Set<String>, showExpandedSearch: Boolean, onPostTapped: (postId: String) -> Unit, onToggleFavorite: (String) -> Unit, contentPadding: EdgeInsets = EdgeInsets(), state: LazyListState = rememberLazyListState(), searchInput: String = "", onSearchInputChanged: (String) -> Unit) {
     LazyColumn {
         item {
             if (showExpandedSearch) {

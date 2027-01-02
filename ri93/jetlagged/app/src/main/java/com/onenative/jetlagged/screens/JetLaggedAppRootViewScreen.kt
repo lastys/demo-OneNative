@@ -88,6 +88,5 @@ import androidx.compose.ui.layout.onGloballyPositioned
 @Composable
 fun JetLaggedAppRootViewScreen() {
     Box(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-        EmptyView()
     }
 }

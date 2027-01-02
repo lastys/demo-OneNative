@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact, onDrawerClicked: () -> ()) {
+fun JetLaggedScreenViewScreen(windowSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact, onDrawerClicked: () -> Unit) {
     fun uiStateGetter(): JetLaggedHomeScreenState {
         return viewModel.uiState
     }

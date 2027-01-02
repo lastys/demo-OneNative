@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **92**
+Screens converted: **93**
 
 ## Windows (WindowGroup scenes)
 
@@ -40,7 +40,6 @@ Generated: `JetNewsLogoScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.width((8).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 - **[Low]** foregroundColor modifier — SwiftUI's .foregroundColor() applies to any view, but Compose's `color` parameter only exists on Text — attaching it to Image would be invalid Kotlin, so it was dropped here; wrap the affected content in one of those composables, or apply the equivalent styling another way, manually.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 
 ## AppDrawerView  _(from `Sources/JetNews/Screens/AppDrawerView.swift`)_
 
@@ -66,7 +65,7 @@ Generated: `AppDrawerViewScreen.kt`
 
 Generated: `AppNavRailViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## AuthorAndReadTimeView  _(from `Sources/JetNews/Screens/AuthorAndReadTimeView.swift`)_
 
@@ -84,7 +83,6 @@ Generated: `FavoriteButtonViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 
 ## HomeEntryContent  _(from `Sources/JetNews/Screens/HomeScreensClasses.swift`)_
 
@@ -132,6 +130,7 @@ Generated: `HomeScreenWithListScreen.kt`
 - **[Medium]** padding modifier — SwiftUI's .padding(...) single argument was assumed to be a plain CGFloat length and rendered with a `.dp` suffix — if this is actually SwiftUI's separate `.padding(_ insets: EdgeInsets)` overload (an `EdgeInsets` value or variable, not a plain number), that's wrong, since Compose has no single-Dp equivalent for per-edge insets; verify the argument's real type.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** JetnewsSnackbarHostView -> JetnewsSnackbarHostViewScreen call — `JetnewsSnackbarHostView(...)` calls another View in this project that itself got generated as `JetnewsSnackbarHostViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `JetnewsSnackbarHostViewScreen`'s own parameters were generated).
+- **[Low]** Local value of a view — Local declaration `let errorMessageText: String = NSLocalizedString(errorMessage.messageId, comment…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** Color -> filled Box — SwiftUI's Color conforms to View directly (used as one, it fills all available space) — rewritten to a Box filling max size with that color as its background; verify sizing matches — a Color used inside an already-constrained parent (e.g. as an .overlay/.background's content) may not need the fillMaxSize() this adds by default.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (0).dp, height = (0).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** task -> LaunchedEffect — SwiftUI's .task was rewritten to Compose's LaunchedEffect(errorMessageText) { ... } — verify this runs/restarts at the intended time (LaunchedEffect restarts whenever its key changes, matching .task(id:)'s restart-on-id-change semantics; a plain .task with no id runs once per composition entry like .onAppear, and is auto-cancelled the same way SwiftUI cancels the underlying Task on disappearance).
@@ -195,13 +194,11 @@ Generated: `HomeTopAppBarScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** Button -> TextButton — A SwiftUI Button with no `.buttonStyle` is borderless (accent-coloured label, no container) on iOS, so it became Compose's `TextButton`; spell out `.buttonStyle(.borderedProminent)` in the source for the filled look.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 
 ## LoadingContent  _(from `Sources/JetNews/Screens/HomeScreensClasses.swift`)_
 
@@ -287,7 +284,7 @@ Generated: `InterestsEntryContentScreen.kt`
 
 - **[Low]** Declaration not translated — `extension EntryProviderScope where ...` isn't translated — a constrained extension has no direct Kotlin equivalent
 - **[Medium]** InterestsKey: struct → data class — `InterestsKey` (from InterestsEntryContent.swift) was declared in Kotlin with its stored properties.
-- **[Low]** TabContent: class → class — `TabContent` (from InterestsEntryContent.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads. Also: its constructor takes the properties without defaults, in declaration order.
+- **[Medium]** TabContent: class → class — `TabContent` (from InterestsEntryContent.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 - **[Medium]** top-level declarations in InterestsEntryContent.swift: globals → top-level declarations — The top-level declarations of InterestsEntryContent.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 - **[Medium]** interestsViewModel: InterestsViewModel ViewModel bridging — `@StateObject var interestsViewModel` was translated structurally: `InterestsViewModel`'s `@Published` properties became a generated ViewModel class exposing StateFlow, hoisted here via collectAsState(). Its methods, computed properties and other stored properties were translated into the ViewModel (published state read and written through the StateFlow); any that couldn't be are TODO(...) bodies, listed in their own note. Code outside the class that assigns a published property goes through its generated setter (`vm.tab = x` → `vm.setTab(x)`); in-place mutation from outside (`vm.items.append(x)`) isn't rewritten.
 - **[Medium]** InterestsScreenView -> InterestsScreenViewScreen call — `InterestsScreenView(...)` calls another View in this project that itself got generated as `InterestsScreenViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `InterestsScreenViewScreen`'s own parameters were generated).
@@ -429,13 +426,11 @@ Generated: `InterestsScreenWithTabContentViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** Spacer composable — SwiftUI Spacer fills remaining space implicitly; Compose Spacer needs Modifier.weight(1f) in a Row/Column to do the same — verify layout.
 - **[Medium]** Button -> TextButton — A SwiftUI Button with no `.buttonStyle` is borderless (accent-coloured label, no container) on iOS, so it became Compose's `TextButton`; spell out `.buttonStyle(.borderedProminent)` in the source for the filled look.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** InterestScreenContent -> InterestScreenContentScreen call — `InterestScreenContent(...)` calls another View in this project that itself got generated as `InterestScreenContentScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `InterestScreenContentScreen`'s own parameters were generated).
 - **[Low]** SnackbarHost composable — Not in OneNative's component catalog — copied through as-is.
@@ -462,6 +457,7 @@ Generated: `JetnewsAppViewScreen.kt`
 
 Generated: `BookmarkButtonScreen.kt`
 
+- **[Low]** Local value of a view — Local declaration `let clickLabel: String = NSLocalizedString(isBookmarked ? "unbookmark" : "bookma…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** buttonStyle -> composable choice — SwiftUI's .buttonStyle(.plain) was translated to a choice of Compose composable (TextButton) rather than a modifier — Compose has no Modifier.buttonStyle extension at all; verify the chosen composable's default appearance matches what you want (Button is filled/prominent, FilledTonalButton bordered, TextButton plain/text-only).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
@@ -478,7 +474,6 @@ Generated: `ShareButtonScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 
 ## TextSettingsButton  _(from `Sources/JetNews/Screens/JetnewsIconsClasses.swift`)_
 
@@ -488,7 +483,6 @@ Generated: `TextSettingsButtonScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 
 ## JetnewsNavDisplayView  _(from `Sources/JetNews/Screens/JetnewsNavDisplayView.swift`)_
 
@@ -514,7 +508,7 @@ No review items — every construct used was a direct, unambiguous mapping.
 
 Generated: `NewIntentEffectViewScreen.kt`
 
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
+No review items — every construct used was a direct, unambiguous mapping.
 
 ## PostCardPopularView  _(from `Sources/JetNews/Screens/PostCardPopularView.swift`)_
 
@@ -561,13 +555,13 @@ Generated: `PostCardHistoryScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.size(width = (48).dp, height = (48).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** alert -> AlertDialog — SwiftUI's .alert(_:isPresented:) was rewritten to a conditionally-shown Compose AlertDialog — verify each button's action/label and that the dismiss button (if two buttons were present) is the one actually intended as the cancel action (OneNative assumes source order: first = dismiss, last = confirm).
 
 ## PostCardSimple  _(from `Sources/JetNews/Screens/PostCardsClasses.swift`)_
 
 Generated: `PostCardSimpleScreen.kt`
 
+- **[Low]** Local value of a view — Local declaration `let bookmarkAction: String = NSLocalizedString(isFavorite ? "unbookmark" : "book…` was not translated; what reads it needs it declared by hand.
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Row alignment — SwiftUI's `HStack(alignment: .top)` was mapped to Compose's `verticalAlignment = Alignment.Top`.
 - **[Medium]** onTapGesture modifier — Compose clickable also affects ripple/focus semantics not present in SwiftUI's onTapGesture — verify.
@@ -774,7 +768,6 @@ Generated: `PostScreenViewScreen.kt`
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.width((64).dp) with dp units appended automatically — verify the resulting layout matches.
 - **[Medium]** Optional binding condition — Swift's `if let post = ...` was translated to a null check plus a force-unwrapped local — safe here since the check right above it already guarantees non-null, but this only handles a single, simple optional binding; verify that's really all the original condition was doing.
-- **[Low]** EmptyView composable — Not in OneNative's component catalog — copied through as-is.
 - **[Medium]** PostScreenWithPostView -> PostScreenWithPostViewScreen call — `PostScreenWithPostView(...)` calls another View in this project that itself got generated as `PostScreenWithPostViewScreen` — this call site was renamed to match; verify the argument shape (a named argument here may need to become positional, or vice versa, depending on how `PostScreenWithPostViewScreen`'s own parameters were generated).
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxSize() with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
 - **[Medium]** Parser note — Conditional view (`if let post = post`) was preserved structurally — verify the condition and branches compile as translated.
@@ -793,7 +786,6 @@ Generated: `PostScreenWithPostViewScreen.kt`
 - **[Medium]** contentShape modifier — Not converted: `contentShape` has no entry in OneNative's modifier catalog, so it was left off the output instead of being written in the source spelling, which does not compile. Compose's `clickable` already hit-tests the whole composable bounds, so the SwiftUI hit-test shape has nothing to map to; left off. Check that a transparent or padded area that was tappable still is.
 - **[Medium]** renderingMode modifier — SwiftUI's `.renderingMode`: the picture is drawn in one colour, the one of the content around it or its own.
 - **[Low]** foregroundColor modifier — SwiftUI's .foregroundColor() applies to any view, but Compose's `color` parameter only exists on Text — attaching it to Image would be invalid Kotlin, so it was dropped here; wrap the affected content in one of those composables, or apply the equivalent styling another way, manually.
-- **[Medium]** accessibilityLabel modifier — SwiftUI's .accessibilityLabel(...) was translated to Modifier.semantics { contentDescription = ... } — verify the value reads naturally with a screen reader (SwiftUI's accessibility label and Compose's contentDescription serve the same role but aren't guaranteed identical in every edge case).
 - **[Medium]** Row spacing — SwiftUI stack spacing was mapped to Arrangement.spacedBy(...) — verify the value is a plain number (dp units were appended automatically).
 - **[Medium]** Row alignment — SwiftUI's `HStack(alignment: .center)` was mapped to Compose's `verticalAlignment = Alignment.CenterVertically`.
 - **[Medium]** frame modifier — SwiftUI's .frame(...) was translated to Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally) with dp units appended automatically — verify the resulting layout matches. The flexible frame arguments became fillMaxWidth()/fillMaxHeight()/fillMaxSize() for `.infinity` and widthIn/heightIn bounds for numbers.
@@ -828,7 +820,7 @@ Generated: `SelectTopicButtonViewScreen.kt`
 Generated: `AppContainerImplClasses.kt`
 
 - **[Medium]** AppContainer: protocol → interface — `AppContainer` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared as a Kotlin interface — every requirement's signature was carried over (Kotlin interface members are abstract by default, so no bodies are needed), and every conforming class/struct's matching member was marked `override`.
-- **[Low]** AppContainerImpl: class → class — `AppContainerImpl` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads. Also: its constructor takes the properties without defaults, in declaration order.
+- **[Medium]** AppContainerImpl: class → class — `AppContainerImpl` (from Sources/JetNews/Screens/AppContainerImplClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## AppDependencies  _(from `Sources/JetNews/Screens/AppDependencies.swift`)_
 
@@ -902,7 +894,7 @@ Generated: `NavigationItemClasses.kt`
 
 Generated: `NavigationStateClasses.kt`
 
-- **[Low]** NavigationState: class → class — `NavigationState` (from Sources/JetNews/Screens/NavigationStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads. Also: its constructor takes the properties without defaults, in declaration order.
+- **[Medium]** NavigationState: class → class — `NavigationState` (from Sources/JetNews/Screens/NavigationStateClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 - **[Medium]** top-level declarations in Sources/JetNews/Screens/NavigationStateClasses.swift: globals → top-level declarations — The top-level declarations of Sources/JetNews/Screens/NavigationStateClasses.swift were declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## Navigator  _(from `Sources/JetNews/Screens/Navigator.swift`)_
@@ -915,7 +907,7 @@ Generated: `Navigator.kt`
 
 Generated: `NavigatorClasses.kt`
 
-- **[Low]** Navigator: class → class — `Navigator` (from Sources/JetNews/Screens/NavigatorClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads; func navigate (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)). Also: its constructor takes the properties without defaults, in declaration order.
+- **[Low]** Navigator: class → class — `Navigator` (from Sources/JetNews/Screens/NavigatorClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func navigate (part of the body needs Swift type context (`.member`, argument labels, `#selector`, a capture list or a conditional binding)).
 
 ## PostContent  _(from `Sources/JetNews/Screens/PostContent.swift`)_
 
@@ -1026,6 +1018,12 @@ Generated: `OneNativeBinding.kt`
 Generated: `OneNativeStrings.kt`
 
 No review items — every construct used was a direct, unambiguous mapping.
+
+## OneNativeAppContext  _(from ``)_
+
+Generated: `OneNativeAppContext.kt`
+
+- **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
 
 ## OneNativeSystemColors  _(from ``)_
 

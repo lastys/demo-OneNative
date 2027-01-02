@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **15**
+Screens converted: **17**
 
 ## Windows (WindowGroup scenes)
 
@@ -170,7 +170,7 @@ Generated: `HeaderItemViewScreen.kt`
 
 Generated: `DataSourceClasses.kt`
 
-- **[Low]** DataSource: class → class — `DataSource` (from Sources/RecyclerViewKotlin/Screens/DataSourceClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: 2 init(...) overloads; func addFlower (the body uses an array `insert`/`remove(at:)`). Also: its constructor takes the properties without defaults, in declaration order.
+- **[Low]** DataSource: class → class — `DataSource` (from Sources/RecyclerViewKotlin/Screens/DataSourceClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: init(...) (it does more than assign values to properties). Also: its constructor takes the properties without defaults, in declaration order.
 
 ## FlowerDetailViewModel  _(from `Sources/RecyclerViewKotlin/Screens/FlowerDetailViewModel.swift`)_
 
@@ -197,12 +197,6 @@ Generated: `ViewModelTypes.kt`
 
 - **[Medium]** Flower: struct → data class — `Flower` (from Sources/RecyclerViewKotlin/Screens/ViewModelTypes.swift) was declared in Kotlin with its stored properties. Also: its `var` properties became `val` — a Kotlin data class isn't copied on assignment, so a change is a new value assigned back (`x = x.copy(...)`).
 
-## WindowLauncher  _(from `Sources/RecyclerViewKotlin/Screens/WindowLauncher.swift`)_
-
-Generated: `WindowLauncher.kt`
-
-- **[Low]** WindowLauncher: enum → enum class — `WindowLauncher` (from Sources/RecyclerViewKotlin/Screens/WindowLauncher.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func launch (the body uses an Apple framework type (UIKit / Foundation `UI…` / `NS…`)); func presentFullScreen (the body uses an Apple framework type (UIKit / Foundation `UI…` / `NS…`)).
-
 ## FlowersListViewModel  _(from `Sources/RecyclerViewKotlin/Screens/FlowersListViewModel.swift`)_
 
 Generated: `FlowersListViewModel.kt`
@@ -221,4 +215,22 @@ Generated: `AppDependencies.kt`
 Generated: `OneNativeOpacity.kt`
 
 - **[Medium]** Color.opacity — SwiftUI's `opacity(_:)` of a colour multiplies the transparency it has.
+
+## OneNativeActivityResults  _(from ``)_
+
+Generated: `OneNativeActivityResults.kt`
+
+- **[Medium]** OneNativeActivityResult — The result code and the extras a started screen gave back, as the iOS app kept them.
+
+## OneNativeResources  _(from ``)_
+
+Generated: `OneNativeResources.kt`
+
+- **[Medium]** Resources — The app's strings by their name, as the iOS app read them: a name the app has no string for is given back.
+
+## OneNativeAppContext  _(from ``)_
+
+Generated: `OneNativeAppContext.kt`
+
+- **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
 

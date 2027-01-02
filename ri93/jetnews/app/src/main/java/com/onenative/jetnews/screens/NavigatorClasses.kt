@@ -1,14 +1,6 @@
 package com.onenative.jetnews.screens
 
 class Navigator(var state: NavigationState) {
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(state: NavigationState) {
-    //     self.state = state
-    // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ state: NavigationState) {
-    //     self.state = state
-    // }
     val currentStack: NavBackStack<NavKey>
         get() = state.backStacks[state.topLevelKey] ?: { throw AssertionError("Stack for ${state.topLevelKey} not found") }()
     val currentKey: NavKey

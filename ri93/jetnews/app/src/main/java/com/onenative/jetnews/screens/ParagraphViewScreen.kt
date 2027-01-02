@@ -1,6 +1,8 @@
 package com.onenative.jetnews.screens
 
 import kotlinx.coroutines.flow.map
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource

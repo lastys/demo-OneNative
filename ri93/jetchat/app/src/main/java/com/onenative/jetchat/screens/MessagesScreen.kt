@@ -1,5 +1,7 @@
 package com.onenative.jetchat.screens
 
+import com.onenative.jetchat.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -86,12 +88,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun MessagesScreen(messages: List<Message>, navigateToProfile: (String) -> (), scrollState: LazyListState, contentPadding: EdgeInsets = EdgeInsets(), onVideoClick: (videoUri: String, messageText: String) -> () = { _, _ -> }, onMessageLikeToggled: (messageId: String) -> () = { _ -> }) {
+fun MessagesScreen(messages: List<Message>, navigateToProfile: (String) -> Unit, scrollState: LazyListState, contentPadding: EdgeInsets = EdgeInsets(), onVideoClick: (videoUri: String, messageText: String) -> Unit = { _, _ -> }, onMessageLikeToggled: (messageId: String) -> Unit = { _ -> }) {
     val actionScope = rememberCoroutineScope()
     var jumpToBottomButtonEnabled by remember { mutableStateOf(false) }
 
     Box(contentAlignment = Alignment.TopStart) {
-        val authorMe = OneNativeStrings.string("author_me")
+        val authorMe = stringResource(R.string.author_me)
         LazyColumn(modifier = Modifier.testTag(ConversationTestTag).fillMaxSize()) {
             item {
                 for (index in messages.indices) {

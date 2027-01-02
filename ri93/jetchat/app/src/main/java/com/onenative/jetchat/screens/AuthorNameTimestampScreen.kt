@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun AuthorNameTimestampScreen(msg: Message, onAuthorClick: (String) -> () = { _ -> }) {
+fun AuthorNameTimestampScreen(msg: Message, onAuthorClick: (String) -> Unit = { _ -> }) {
     Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.background(MaterialTheme.colorScheme.secondaryContainer).padding(vertical = (4).dp).padding(horizontal = (12).dp).fillMaxWidth().clickable { onAuthorClick(msg.author)   }.clip(RoundedCornerShape((24).dp)).semantics(mergeDescendants = true) { }.clip(RoundedCornerShape((24).dp))) {
         Text(msg.author, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.width((8).dp))

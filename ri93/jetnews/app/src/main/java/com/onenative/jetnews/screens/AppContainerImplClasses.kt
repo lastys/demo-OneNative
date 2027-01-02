@@ -5,18 +5,9 @@ interface AppContainer {
     val interestsRepository: InterestsRepository
 }
 
-class AppContainerImpl : AppContainer {
-    var applicationContext: Any? = null
+class AppContainerImpl(var applicationContext: Any?) : AppContainer {
     override var postsRepository: PostsRepository = FakePostsRepository()
     override var interestsRepository: InterestsRepository = FakeInterestsRepository()
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(applicationContext: Any?) {
-    //     self.applicationContext = applicationContext
-    // }
-    // ONENATIVE-REVIEW (confidence: low): not translated — it does more than assign values to properties. Original Swift:
-    // init(_ applicationContext: Any?) {
-    //     self.applicationContext = applicationContext
-    // }
     /** Swift's `==`. */
     private fun isEqualTo(rhs: AppContainerImpl): Boolean {
         return this === rhs

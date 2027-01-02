@@ -1,6 +1,7 @@
 package com.onenative.jetnews.screens
 
 import com.onenative.jetnews.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -87,7 +88,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun PostCardHistoryScreen(post: Post, navigateToPost: (String) -> ()) {
+fun PostCardHistoryScreen(post: Post, navigateToPost: (String) -> Unit) {
     var openDialog by remember { mutableStateOf(false) }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -96,25 +97,25 @@ fun PostCardHistoryScreen(post: Post, navigateToPost: (String) -> ()) {
                 PostImageScreen(post = post)
             }
             Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth().padding(vertical = (12).dp)) {
-                Text(OneNativeStrings.string("home_post_based_on_history"), style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.home_post_based_on_history), style = MaterialTheme.typography.labelMedium)
                 PostTitleScreen(post = post)
                 Box(modifier = Modifier.padding(top = (4).dp)) {
                     AuthorAndReadTimeViewScreen(post = post)
                 }
             }
             TextButton(onClick = { openDialog = true }, modifier = Modifier.size(width = (48).dp, height = (48).dp)) {
-                Image(painterResource(R.drawable.ic_more_vert), contentDescription = null, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current), modifier = Modifier.semantics { contentDescription = OneNativeStrings.string("cd_more_actions") })
+                Image(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.cd_more_actions), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalContentColor.current))
             }
         }
     }
     if (openDialog) {
         AlertDialog(
             onDismissRequest = { openDialog = false },
-            title = { Text(OneNativeStrings.string("fewer_stories")) },
+            title = { Text(stringResource(R.string.fewer_stories)) },
             text = {
-                Text(OneNativeStrings.string("fewer_stories_content"))
+                Text(stringResource(R.string.fewer_stories_content))
             },
-            confirmButton = { TextButton(onClick = { openDialog = false }) { Text(OneNativeStrings.string("agree")) } }
+            confirmButton = { TextButton(onClick = { openDialog = false }) { Text(stringResource(R.string.agree)) } }
         )
     }
 }

@@ -86,7 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onGloballyPositioned
 
 @Composable
-fun JetchatDrawerViewScreen(selectedKey: NavKey, onNavigate: (NavKey) -> (), drawerState: DrawerState, content: @Composable () -> Unit) {
+fun JetchatDrawerViewScreen(selectedKey: NavKey, onNavigate: (NavKey) -> Unit, drawerState: DrawerState, content: @Composable () -> Unit) {
     JetchatThemeViewScreen {
         ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
                     // ONENATIVE-REVIEW (confidence: low): not translated — the project's Swift does not state its type here. Original Swift: .leading
