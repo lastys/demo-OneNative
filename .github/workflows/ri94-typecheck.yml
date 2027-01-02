@@ -1,0 +1,26 @@
+name: ri-94 countries round trip type-check
+
+# OneNative remaining-issues 94: clean-architecture-swiftui (nalexn, MIT) converted to Android and back to iOS by OneNative, type-checked against
+# the real iOS SDK. ri94/<name>/Sources is the converter's output, untouched.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ri-94*']
+    paths: ['ri94/**', '.github/workflows/ri94-typecheck.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ri94-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: ri94 }
+      - name: Type-check
+        run: bash ri94/tools/typecheck.sh
