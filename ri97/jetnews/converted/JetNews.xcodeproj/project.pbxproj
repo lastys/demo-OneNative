@@ -1,0 +1,664 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000A4 /* JetNewsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A3 /* JetNewsApp.swift */; };
+		0000000000000000000000A6 /* AppDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A5 /* AppDrawerView.swift */; };
+		0000000000000000000000A8 /* JetnewsAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A7 /* JetnewsAppView.swift */; };
+		0000000000000000000000AA /* JetnewsNavDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A9 /* JetnewsNavDisplayView.swift */; };
+		0000000000000000000000AC /* AppNavRailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AB /* AppNavRailView.swift */; };
+		0000000000000000000000AE /* JetnewsSnackbarHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AD /* JetnewsSnackbarHostView.swift */; };
+		0000000000000000000000B0 /* HomeScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000AF /* HomeScreenView.swift */; };
+		0000000000000000000000B2 /* AuthorAndReadTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* AuthorAndReadTimeView.swift */; };
+		0000000000000000000000B4 /* PostCardTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* PostCardTopView.swift */; };
+		0000000000000000000000B6 /* PostCardPopularView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B5 /* PostCardPopularView.swift */; };
+		0000000000000000000000B8 /* InterestsScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B7 /* InterestsScreenView.swift */; };
+		0000000000000000000000BA /* SelectTopicButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B9 /* SelectTopicButtonView.swift */; };
+		0000000000000000000000BC /* PostContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BB /* PostContentView.swift */; };
+		0000000000000000000000BE /* PostScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BD /* PostScreenView.swift */; };
+		0000000000000000000000C0 /* JetnewsThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BF /* JetnewsThemeView.swift */; };
+		0000000000000000000000C2 /* FavoriteButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C1 /* FavoriteButtonView.swift */; };
+		0000000000000000000000C4 /* NewIntentEffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C3 /* NewIntentEffectView.swift */; };
+		0000000000000000000000C6 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C5 /* HomeViewModel.swift */; };
+		0000000000000000000000C8 /* InterestsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C7 /* InterestsViewModel.swift */; };
+		0000000000000000000000CA /* PostViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C9 /* PostViewModel.swift */; };
+		0000000000000000000000CC /* ViewModelTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CB /* ViewModelTypes.swift */; };
+		0000000000000000000000CE /* ViewModelScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CD /* ViewModelScope.swift */; };
+		0000000000000000000000D0 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CF /* AppDependencies.swift */; };
+		0000000000000000000000D2 /* Result.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D1 /* Result.swift */; };
+		0000000000000000000000D4 /* DeepLinkMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D3 /* DeepLinkMatcher.swift */; };
+		0000000000000000000000D6 /* HomeViewModelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D5 /* HomeViewModelModels.swift */; };
+		0000000000000000000000D8 /* InterestsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D7 /* InterestsScreen.swift */; };
+		0000000000000000000000DA /* ListDetailScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D9 /* ListDetailScene.swift */; };
+		0000000000000000000000DC /* NavigationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DB /* NavigationItem.swift */; };
+		0000000000000000000000DE /* Navigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DD /* Navigator.swift */; };
+		0000000000000000000000E0 /* PostContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000DF /* PostContent.swift */; };
+		0000000000000000000000E2 /* PostScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E1 /* PostScreen.swift */; };
+		0000000000000000000000E4 /* InterestsScreenWithTabContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E3 /* InterestsScreenWithTabContentView.swift */; };
+		0000000000000000000000E6 /* PostScreenWithPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E5 /* PostScreenWithPostView.swift */; };
+		0000000000000000000000E8 /* HomeScreensClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* HomeScreensClasses.swift */; };
+		0000000000000000000000EA /* InterestsScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E9 /* InterestsScreenClasses.swift */; };
+		0000000000000000000000EC /* PostScreenClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EB /* PostScreenClasses.swift */; };
+		0000000000000000000000EE /* AppContainerImplClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000ED /* AppContainerImplClasses.swift */; };
+		0000000000000000000000F0 /* HomeViewModelClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EF /* HomeViewModelClasses.swift */; };
+		0000000000000000000000F2 /* NavigationStateClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F1 /* NavigationStateClasses.swift */; };
+		0000000000000000000000F4 /* NavigatorClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F3 /* NavigatorClasses.swift */; };
+		0000000000000000000000F6 /* JetnewsAppClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F5 /* JetnewsAppClasses.swift */; };
+		0000000000000000000000F8 /* JetnewsIconsClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F7 /* JetnewsIconsClasses.swift */; };
+		0000000000000000000000FA /* AppDrawerClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F9 /* AppDrawerClasses.swift */; };
+		0000000000000000000000FC /* PostContentClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FB /* PostContentClasses.swift */; };
+		0000000000000000000000FE /* NavigationItemClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FD /* NavigationItemClasses.swift */; };
+		000000000000000000000100 /* PostsDataClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000FF /* PostsDataClasses.swift */; };
+		000000000000000000000102 /* FakeInterestsRepositoryClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000101 /* FakeInterestsRepositoryClasses.swift */; };
+		000000000000000000000104 /* FakePostsRepositoryClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000103 /* FakePostsRepositoryClasses.swift */; };
+		000000000000000000000106 /* PostCardsClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000105 /* PostCardsClasses.swift */; };
+		000000000000000000000108 /* BlockingFakePostsRepositoryNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000107 /* BlockingFakePostsRepositoryNotWritten.swift */; };
+		00000000000000000000010A /* DeepLinkRequestNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000109 /* DeepLinkRequestNotWritten.swift */; };
+		00000000000000000000010C /* KeyDecoderNotWritten.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010B /* KeyDecoderNotWritten.swift */; };
+		00000000000000000000010E /* OneNativeNavigation3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010D /* OneNativeNavigation3.swift */; };
+		000000000000000000000110 /* OneNativeComposeState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000010F /* OneNativeComposeState.swift */; };
+		000000000000000000000112 /* OneNativeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000111 /* OneNativeTextField.swift */; };
+		000000000000000000000114 /* OneNativeMaterial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000113 /* OneNativeMaterial.swift */; };
+		000000000000000000000116 /* OneNativeRichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000115 /* OneNativeRichText.swift */; };
+		000000000000000000000118 /* OneNativeFlows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000117 /* OneNativeFlows.swift */; };
+		00000000000000000000011A /* KotlinExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000119 /* KotlinExtensions.swift */; };
+		00000000000000000000011C /* ProjectExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011B /* ProjectExtensions.swift */; };
+		00000000000000000000011E /* OneNativeStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011D /* OneNativeStrings.swift */; };
+		000000000000000000000120 /* OneNativeCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000011F /* OneNativeCapture.swift */; };
+		000000000000000000000122 /* OneNativeToasts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000121 /* OneNativeToasts.swift */; };
+		000000000000000000000124 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000123 /* ShareSheet.swift */; };
+		0000000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A1 /* Assets.xcassets */; };
+		000000000000000000000126 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000125 /* Localizable.xcstrings */; };
+		000000000000000000000138 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000137 /* CaptureTests.swift */; };
+		7E74AA27B681E1347B01CF79 /* ChecklistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B399A8EEB9FB97D4F613B559 /* ChecklistTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000A0 /* JetNews.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JetNews.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000A3 /* JetNewsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetNewsApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000A5 /* AppDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDrawerView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A7 /* JetnewsAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsAppView.swift; sourceTree = "<group>"; };
+		0000000000000000000000A9 /* JetnewsNavDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsNavDisplayView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AB /* AppNavRailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavRailView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AD /* JetnewsSnackbarHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsSnackbarHostView.swift; sourceTree = "<group>"; };
+		0000000000000000000000AF /* HomeScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B1 /* AuthorAndReadTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorAndReadTimeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* PostCardTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCardTopView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B5 /* PostCardPopularView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCardPopularView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B7 /* InterestsScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestsScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B9 /* SelectTopicButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectTopicButtonView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BB /* PostContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostContentView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BD /* PostScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostScreenView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BF /* JetnewsThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsThemeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C1 /* FavoriteButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButtonView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C3 /* NewIntentEffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewIntentEffectView.swift; sourceTree = "<group>"; };
+		0000000000000000000000C5 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000C7 /* InterestsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestsViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000C9 /* PostViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000CB /* ViewModelTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTypes.swift; sourceTree = "<group>"; };
+		0000000000000000000000CD /* ViewModelScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelScope.swift; sourceTree = "<group>"; };
+		0000000000000000000000CF /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		0000000000000000000000D1 /* Result.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Result.swift; sourceTree = "<group>"; };
+		0000000000000000000000D3 /* DeepLinkMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkMatcher.swift; sourceTree = "<group>"; };
+		0000000000000000000000D5 /* HomeViewModelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelModels.swift; sourceTree = "<group>"; };
+		0000000000000000000000D7 /* InterestsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestsScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000D9 /* ListDetailScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListDetailScene.swift; sourceTree = "<group>"; };
+		0000000000000000000000DB /* NavigationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationItem.swift; sourceTree = "<group>"; };
+		0000000000000000000000DD /* Navigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigator.swift; sourceTree = "<group>"; };
+		0000000000000000000000DF /* PostContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostContent.swift; sourceTree = "<group>"; };
+		0000000000000000000000E1 /* PostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000E3 /* InterestsScreenWithTabContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestsScreenWithTabContentView.swift; sourceTree = "<group>"; };
+		0000000000000000000000E5 /* PostScreenWithPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostScreenWithPostView.swift; sourceTree = "<group>"; };
+		0000000000000000000000E7 /* HomeScreensClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreensClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000E9 /* InterestsScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestsScreenClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000EB /* PostScreenClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostScreenClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000ED /* AppContainerImplClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainerImplClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000EF /* HomeViewModelClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000F1 /* NavigationStateClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationStateClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000F3 /* NavigatorClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigatorClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000F5 /* JetnewsAppClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsAppClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000F7 /* JetnewsIconsClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetnewsIconsClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000F9 /* AppDrawerClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDrawerClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000FB /* PostContentClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostContentClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000FD /* NavigationItemClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationItemClasses.swift; sourceTree = "<group>"; };
+		0000000000000000000000FF /* PostsDataClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostsDataClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000101 /* FakeInterestsRepositoryClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeInterestsRepositoryClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000103 /* FakePostsRepositoryClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakePostsRepositoryClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000105 /* PostCardsClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCardsClasses.swift; sourceTree = "<group>"; };
+		000000000000000000000107 /* BlockingFakePostsRepositoryNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockingFakePostsRepositoryNotWritten.swift; sourceTree = "<group>"; };
+		000000000000000000000109 /* DeepLinkRequestNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkRequestNotWritten.swift; sourceTree = "<group>"; };
+		00000000000000000000010B /* KeyDecoderNotWritten.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyDecoderNotWritten.swift; sourceTree = "<group>"; };
+		00000000000000000000010D /* OneNativeNavigation3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeNavigation3.swift; sourceTree = "<group>"; };
+		00000000000000000000010F /* OneNativeComposeState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeComposeState.swift; sourceTree = "<group>"; };
+		000000000000000000000111 /* OneNativeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeTextField.swift; sourceTree = "<group>"; };
+		000000000000000000000113 /* OneNativeMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeMaterial.swift; sourceTree = "<group>"; };
+		000000000000000000000115 /* OneNativeRichText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeRichText.swift; sourceTree = "<group>"; };
+		000000000000000000000117 /* OneNativeFlows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeFlows.swift; sourceTree = "<group>"; };
+		000000000000000000000119 /* KotlinExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KotlinExtensions.swift; sourceTree = "<group>"; };
+		00000000000000000000011B /* ProjectExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectExtensions.swift; sourceTree = "<group>"; };
+		00000000000000000000011D /* OneNativeStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeStrings.swift; sourceTree = "<group>"; };
+		00000000000000000000011F /* OneNativeCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeCapture.swift; sourceTree = "<group>"; };
+		000000000000000000000121 /* OneNativeToasts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneNativeToasts.swift; sourceTree = "<group>"; };
+		000000000000000000000123 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		000000000000000000000125 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		000000000000000000000137 /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		B399A8EEB9FB97D4F613B559 /* ChecklistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistTests.swift; sourceTree = "<group>"; };
+		000000000000000000000139 /* JetNewsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JetNewsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000000013E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000127 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00000000000000000000012D;
+			remoteInfo = JetNews;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		00000000000000000000013F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000012D /* JetNews */;
+			targetProxy = 00000000000000000000013E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000012F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000013D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000128 = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000012A /* Sources */,
+				00000000000000000000013A /* JetNewsUITests */,
+				000000000000000000000129 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000012A /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000012B /* JetNews */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012B /* JetNews */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* JetNewsApp.swift */,
+				0000000000000000000000A1 /* Assets.xcassets */,
+				00000000000000000000012C /* Screens */,
+				000000000000000000000125 /* Localizable.xcstrings */,
+			);
+			path = JetNews;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012C /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A5 /* AppDrawerView.swift */,
+				0000000000000000000000A7 /* JetnewsAppView.swift */,
+				0000000000000000000000A9 /* JetnewsNavDisplayView.swift */,
+				0000000000000000000000AB /* AppNavRailView.swift */,
+				0000000000000000000000AD /* JetnewsSnackbarHostView.swift */,
+				0000000000000000000000AF /* HomeScreenView.swift */,
+				0000000000000000000000B1 /* AuthorAndReadTimeView.swift */,
+				0000000000000000000000B3 /* PostCardTopView.swift */,
+				0000000000000000000000B5 /* PostCardPopularView.swift */,
+				0000000000000000000000B7 /* InterestsScreenView.swift */,
+				0000000000000000000000B9 /* SelectTopicButtonView.swift */,
+				0000000000000000000000BB /* PostContentView.swift */,
+				0000000000000000000000BD /* PostScreenView.swift */,
+				0000000000000000000000BF /* JetnewsThemeView.swift */,
+				0000000000000000000000C1 /* FavoriteButtonView.swift */,
+				0000000000000000000000C3 /* NewIntentEffectView.swift */,
+				0000000000000000000000C5 /* HomeViewModel.swift */,
+				0000000000000000000000C7 /* InterestsViewModel.swift */,
+				0000000000000000000000C9 /* PostViewModel.swift */,
+				0000000000000000000000CB /* ViewModelTypes.swift */,
+				0000000000000000000000CD /* ViewModelScope.swift */,
+				0000000000000000000000CF /* AppDependencies.swift */,
+				0000000000000000000000D1 /* Result.swift */,
+				0000000000000000000000D3 /* DeepLinkMatcher.swift */,
+				0000000000000000000000D5 /* HomeViewModelModels.swift */,
+				0000000000000000000000D7 /* InterestsScreen.swift */,
+				0000000000000000000000D9 /* ListDetailScene.swift */,
+				0000000000000000000000DB /* NavigationItem.swift */,
+				0000000000000000000000DD /* Navigator.swift */,
+				0000000000000000000000DF /* PostContent.swift */,
+				0000000000000000000000E1 /* PostScreen.swift */,
+				0000000000000000000000E3 /* InterestsScreenWithTabContentView.swift */,
+				0000000000000000000000E5 /* PostScreenWithPostView.swift */,
+				0000000000000000000000E7 /* HomeScreensClasses.swift */,
+				0000000000000000000000E9 /* InterestsScreenClasses.swift */,
+				0000000000000000000000EB /* PostScreenClasses.swift */,
+				0000000000000000000000ED /* AppContainerImplClasses.swift */,
+				0000000000000000000000EF /* HomeViewModelClasses.swift */,
+				0000000000000000000000F1 /* NavigationStateClasses.swift */,
+				0000000000000000000000F3 /* NavigatorClasses.swift */,
+				0000000000000000000000F5 /* JetnewsAppClasses.swift */,
+				0000000000000000000000F7 /* JetnewsIconsClasses.swift */,
+				0000000000000000000000F9 /* AppDrawerClasses.swift */,
+				0000000000000000000000FB /* PostContentClasses.swift */,
+				0000000000000000000000FD /* NavigationItemClasses.swift */,
+				0000000000000000000000FF /* PostsDataClasses.swift */,
+				000000000000000000000101 /* FakeInterestsRepositoryClasses.swift */,
+				000000000000000000000103 /* FakePostsRepositoryClasses.swift */,
+				000000000000000000000105 /* PostCardsClasses.swift */,
+				000000000000000000000107 /* BlockingFakePostsRepositoryNotWritten.swift */,
+				000000000000000000000109 /* DeepLinkRequestNotWritten.swift */,
+				00000000000000000000010B /* KeyDecoderNotWritten.swift */,
+				00000000000000000000010D /* OneNativeNavigation3.swift */,
+				00000000000000000000010F /* OneNativeComposeState.swift */,
+				000000000000000000000111 /* OneNativeTextField.swift */,
+				000000000000000000000113 /* OneNativeMaterial.swift */,
+				000000000000000000000115 /* OneNativeRichText.swift */,
+				000000000000000000000117 /* OneNativeFlows.swift */,
+				000000000000000000000119 /* KotlinExtensions.swift */,
+				00000000000000000000011B /* ProjectExtensions.swift */,
+				00000000000000000000011D /* OneNativeStrings.swift */,
+				00000000000000000000011F /* OneNativeCapture.swift */,
+				000000000000000000000121 /* OneNativeToasts.swift */,
+				000000000000000000000123 /* ShareSheet.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		000000000000000000000129 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A0 /* JetNews.app */,
+				000000000000000000000139 /* JetNewsUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00000000000000000000013A /* JetNewsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000137 /* CaptureTests.swift */,
+				B399A8EEB9FB97D4F613B559 /* ChecklistTests.swift */,
+			);
+			path = JetNewsUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000000012D /* JetNews */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000134 /* Build configuration list for PBXNativeTarget "JetNews" */;
+			buildPhases = (
+				00000000000000000000012E /* Sources */,
+				00000000000000000000012F /* Frameworks */,
+				000000000000000000000130 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JetNews;
+			productName = JetNews;
+			productReference = 0000000000000000000000A0 /* JetNews.app */;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000013B /* JetNewsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000140 /* Build configuration list for PBXNativeTarget "JetNewsUITests" */;
+			buildPhases = (
+				00000000000000000000013C /* Sources */,
+				00000000000000000000013D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00000000000000000000013F /* PBXTargetDependency */,
+			);
+			name = JetNewsUITests;
+			productName = JetNewsUITests;
+			productReference = 000000000000000000000139 /* JetNewsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000127 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					00000000000000000000012D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					00000000000000000000013B = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 00000000000000000000012D;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000131 /* Build configuration list for PBXProject "JetNews" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000128;
+			productRefGroup = 000000000000000000000129 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000000012D /* JetNews */,
+				00000000000000000000013B /* JetNewsUITests */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000130 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A2 /* Assets.xcassets in Resources */,
+				000000000000000000000126 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000012E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000A4 /* JetNewsApp.swift in Sources */,
+				0000000000000000000000A6 /* AppDrawerView.swift in Sources */,
+				0000000000000000000000A8 /* JetnewsAppView.swift in Sources */,
+				0000000000000000000000AA /* JetnewsNavDisplayView.swift in Sources */,
+				0000000000000000000000AC /* AppNavRailView.swift in Sources */,
+				0000000000000000000000AE /* JetnewsSnackbarHostView.swift in Sources */,
+				0000000000000000000000B0 /* HomeScreenView.swift in Sources */,
+				0000000000000000000000B2 /* AuthorAndReadTimeView.swift in Sources */,
+				0000000000000000000000B4 /* PostCardTopView.swift in Sources */,
+				0000000000000000000000B6 /* PostCardPopularView.swift in Sources */,
+				0000000000000000000000B8 /* InterestsScreenView.swift in Sources */,
+				0000000000000000000000BA /* SelectTopicButtonView.swift in Sources */,
+				0000000000000000000000BC /* PostContentView.swift in Sources */,
+				0000000000000000000000BE /* PostScreenView.swift in Sources */,
+				0000000000000000000000C0 /* JetnewsThemeView.swift in Sources */,
+				0000000000000000000000C2 /* FavoriteButtonView.swift in Sources */,
+				0000000000000000000000C4 /* NewIntentEffectView.swift in Sources */,
+				0000000000000000000000C6 /* HomeViewModel.swift in Sources */,
+				0000000000000000000000C8 /* InterestsViewModel.swift in Sources */,
+				0000000000000000000000CA /* PostViewModel.swift in Sources */,
+				0000000000000000000000CC /* ViewModelTypes.swift in Sources */,
+				0000000000000000000000CE /* ViewModelScope.swift in Sources */,
+				0000000000000000000000D0 /* AppDependencies.swift in Sources */,
+				0000000000000000000000D2 /* Result.swift in Sources */,
+				0000000000000000000000D4 /* DeepLinkMatcher.swift in Sources */,
+				0000000000000000000000D6 /* HomeViewModelModels.swift in Sources */,
+				0000000000000000000000D8 /* InterestsScreen.swift in Sources */,
+				0000000000000000000000DA /* ListDetailScene.swift in Sources */,
+				0000000000000000000000DC /* NavigationItem.swift in Sources */,
+				0000000000000000000000DE /* Navigator.swift in Sources */,
+				0000000000000000000000E0 /* PostContent.swift in Sources */,
+				0000000000000000000000E2 /* PostScreen.swift in Sources */,
+				0000000000000000000000E4 /* InterestsScreenWithTabContentView.swift in Sources */,
+				0000000000000000000000E6 /* PostScreenWithPostView.swift in Sources */,
+				0000000000000000000000E8 /* HomeScreensClasses.swift in Sources */,
+				0000000000000000000000EA /* InterestsScreenClasses.swift in Sources */,
+				0000000000000000000000EC /* PostScreenClasses.swift in Sources */,
+				0000000000000000000000EE /* AppContainerImplClasses.swift in Sources */,
+				0000000000000000000000F0 /* HomeViewModelClasses.swift in Sources */,
+				0000000000000000000000F2 /* NavigationStateClasses.swift in Sources */,
+				0000000000000000000000F4 /* NavigatorClasses.swift in Sources */,
+				0000000000000000000000F6 /* JetnewsAppClasses.swift in Sources */,
+				0000000000000000000000F8 /* JetnewsIconsClasses.swift in Sources */,
+				0000000000000000000000FA /* AppDrawerClasses.swift in Sources */,
+				0000000000000000000000FC /* PostContentClasses.swift in Sources */,
+				0000000000000000000000FE /* NavigationItemClasses.swift in Sources */,
+				000000000000000000000100 /* PostsDataClasses.swift in Sources */,
+				000000000000000000000102 /* FakeInterestsRepositoryClasses.swift in Sources */,
+				000000000000000000000104 /* FakePostsRepositoryClasses.swift in Sources */,
+				000000000000000000000106 /* PostCardsClasses.swift in Sources */,
+				000000000000000000000108 /* BlockingFakePostsRepositoryNotWritten.swift in Sources */,
+				00000000000000000000010A /* DeepLinkRequestNotWritten.swift in Sources */,
+				00000000000000000000010C /* KeyDecoderNotWritten.swift in Sources */,
+				00000000000000000000010E /* OneNativeNavigation3.swift in Sources */,
+				000000000000000000000110 /* OneNativeComposeState.swift in Sources */,
+				000000000000000000000112 /* OneNativeTextField.swift in Sources */,
+				000000000000000000000114 /* OneNativeMaterial.swift in Sources */,
+				000000000000000000000116 /* OneNativeRichText.swift in Sources */,
+				000000000000000000000118 /* OneNativeFlows.swift in Sources */,
+				00000000000000000000011A /* KotlinExtensions.swift in Sources */,
+				00000000000000000000011C /* ProjectExtensions.swift in Sources */,
+				00000000000000000000011E /* OneNativeStrings.swift in Sources */,
+				000000000000000000000120 /* OneNativeCapture.swift in Sources */,
+				000000000000000000000122 /* OneNativeToasts.swift in Sources */,
+				000000000000000000000124 /* ShareSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000013C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000138 /* CaptureTests.swift in Sources */,
+				7E74AA27B681E1347B01CF79 /* ChecklistTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000132 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000133 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000135 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.jetnews;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000000000136 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.jetnews;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		000000000000000000000141 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.jetnews.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = JetNews;
+			};
+			name = Debug;
+		};
+		000000000000000000000142 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onenative.jetnews.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TEST_TARGET_NAME = JetNews;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		000000000000000000000131 /* Build configuration list for PBXProject "JetNews" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000132 /* Debug */,
+				000000000000000000000133 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000134 /* Build configuration list for PBXNativeTarget "JetNews" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000135 /* Debug */,
+				000000000000000000000136 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000140 /* Build configuration list for PBXNativeTarget "JetNewsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000141 /* Debug */,
+				000000000000000000000142 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000127 /* Project object */;
+}

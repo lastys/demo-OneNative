@@ -1,0 +1,35 @@
+name: ri-97 text fields
+
+# OneNative remaining-issues 97: Compose text fields converted to SwiftUI, built and operated on an iPad simulator. See ri97/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ri-97*']
+    paths: ['ri97/**', '.github/workflows/ri97-fields.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ri97-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fields:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [jetnews, fields]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: ri97 }
+      - name: Build and test
+        run: bash ri97/tools/run.sh ${{ matrix.sample }}
+      - name: Pictures in the log (base64 tar)
+        if: always()
+        run: |
+          cd out || exit 0
+          for f in *.png; do [ -f "$f" ] && sips -Z 900 "$f" >/dev/null; done
+          echo "-----BEGIN RI97-----"; tar czf - $(ls *.png) | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END RI97-----"
