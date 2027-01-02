@@ -51,7 +51,7 @@ for (name, style) in parts { for m in moments { line("parts.\(name)", "\(m)", da
 let spansOfDays: [(String, Int, Int)] = [("day", 1835442309000, 1835472309000), ("days", 1835442309000, 1835615109000), ("years", 1794598245000, 1835442309000)]
 for (name, a, b) in spansOfDays {
     line("interval", name, (date(a)..<date(b)).formatted())
-    for (d, day) in days { for (t, time) in times.prefix(3) where (d != "omitted" || t != "omitted") { line("interval.\(d).\(t)", name, (date(a)..<date(b)).formatted(date: Date.IntervalFormatStyle.DateStyle(day), time: Date.IntervalFormatStyle.TimeStyle(time))) } }
+    for (d, day) in days { for (t, time) in times.prefix(3) where (d != "omitted" || t != "omitted") { line("interval.\(d).\(t)", name, (date(a)..<date(b)).formatted(date: day, time: time)) } }
 }
 
 // 3. DateComponentsFormatter
