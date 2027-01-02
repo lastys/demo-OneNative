@@ -35,7 +35,7 @@ private object SwiftUrlText {
         val url = (if (scheme == null) "" else "$scheme:") + (authority ?: "") +
             (if (isValid(path, PATH)) path else escaped(path.substring(0, firstSlash), PATH.replace(":", "")) + escaped(path.substring(firstSlash), PATH)) +
             (if (question < hash) "?" + valid(rest.substring(question + 1, hash), QUERY) else "") +
-            (if (hash == rest.length) "" else (if (scheme == null || authority != null || rest.startsWith("/")) "#" else "%23") + valid(rest.substring(hash + 1), QUERY))   // `tel:*#06#` has no fragment
+            (if (hash < rest.length) "#" + valid(rest.substring(hash + 1), QUERY) else "")
         // Swift writes the URL anew when a part was encoded, and an empty port goes then
         return if (url == text || authority?.endsWith(":") != true) url else url.replaceFirst(authority, authority.dropLast(1))
     }
