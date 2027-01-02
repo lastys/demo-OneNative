@@ -10,20 +10,30 @@ struct ModalFlagViewScreenView: View {
     var body: some View {
         AttachEnvironmentOverrides {
             NavigationStack {
-                if let flag = country.flag {
-                    let url = flag
-                    HStack(alignment: .center, spacing: 0) {
-                        Spacer()
-                            .frame(maxWidth: .infinity)
-                        ZStack(alignment: .topLeading) {
-                            ImageViewScreenView(imageURL: url)
+                Group {
+                    if let flag = country.flag {
+                        let url = flag
+                        HStack(alignment: .center, spacing: 0) {
+                            Spacer()
+                                .frame(maxWidth: .infinity)
+                            ZStack(alignment: .topLeading) {
+                                ImageViewScreenView(imageURL: url)
+                            }
+                                .frame(width: (300), height: (200), alignment: .topLeading)
+                            Spacer()
+                                .frame(maxWidth: .infinity)
                         }
-                            .frame(width: (300), height: (200), alignment: .topLeading)
-                        Spacer()
-                            .frame(maxWidth: .infinity)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                    .navigationBarTitleDisplayMode(.large)
+                    .navigationTitle(country.name)
+                    .toolbar(content: { ToolbarItem(placement: .topBarTrailing) { Button(action: {
+            onIsDisplayedChange(false)
+        }) {
+    Text(OneNativeStrings.string("close"))
+}
+ } })
             }
         }
             .onChange(of: inspection.notice) {

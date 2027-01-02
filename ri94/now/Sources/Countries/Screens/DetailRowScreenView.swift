@@ -15,7 +15,6 @@ struct DetailRowScreenView: View {
         }
             .frame(maxHeight: (40))
             .frame(maxWidth: .infinity, alignment: .leading)
-            .wrapContentHeight(Alignment.CenterVertically, unbounded: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
     }

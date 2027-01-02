@@ -2,8 +2,6 @@ import SwiftUI
 
 struct CountriesListScreenView: View {
     @State private var navigationPath = NavigationPath()
-    // ONENATIVE-REVIEW (confidence: low): Local value `val navigationPath = OneNativeNavigationPath(navController, navController.currentBackStack.collectAsState().value.size)` was not translated as a real binding — only `remember { mutableStateOf(...) }` state round-trips to @State — a placeholder property was declared below so this screen's existing references to `navigationPath` are at least declared; replace its type and add the real logic manually.
-    var navigationPath: Any?
     @State private var countries: [DBModel_Country] = []
     @State private var countriesState: Loadable<Void>
     @State private var canRequestPushPermission = false

@@ -14,7 +14,6 @@ struct CountryCellScreenView: View {
         }
             .frame(maxHeight: (60))
             .frame(maxWidth: .infinity, alignment: .leading)
-            .wrapContentHeight(Alignment.CenterVertically, unbounded: true)
             .padding(16)
     }
 }
