@@ -1,0 +1,264 @@
+@language en_US America/New_York
+@0 Kind#0
+Kind#0.self = case:plain
+Kind#0.rawValue = "plain"
+@1 Kind#1
+Kind#1.self = case:markdown
+Kind#1.rawValue = "markdown"
+@2 Server#0
+Server#0.address = "Hello"
+Server#0.name = "Hello"
+Server#0.host = ""
+Server#0.displayName = "Hello"
+Server#0.clean = "Hello"
+@3 Server#1
+Server#1.address = ""
+Server#1.name = "Hello"
+Server#1.host = ""
+Server#1.displayName = "Hello"
+Server#1.clean = ""
+@4 Server#2
+Server#2.address = "https://example.com/a/b/"
+Server#2.name = "Hello"
+Server#2.host = "example.com"
+Server#2.displayName = "Hello"
+Server#2.clean = "https://example.com/a/b"
+@5 Server#3
+Server#3.address = "  padded text  "
+Server#3.name = "Hello"
+Server#3.host = ""
+Server#3.displayName = "Hello"
+Server#3.clean = "  padded text  "
+@6 Server#4
+Server#4.address = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Server#4.name = "Hello"
+Server#4.host = ""
+Server#4.displayName = "Hello"
+Server#4.clean = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+@7 Server#5
+Server#5.address = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Server#5.name = "Hello"
+Server#5.host = ""
+Server#5.displayName = "Hello"
+Server#5.clean = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+@8 Server#6
+Server#6.address = "Hello"
+Server#6.name = nil
+Server#6.host = ""
+Server#6.displayName = ""
+Server#6.clean = "Hello"
+@9 Server#7
+Server#7.address = "Hello"
+Server#7.name = ""
+Server#7.host = ""
+Server#7.displayName = ""
+Server#7.clean = "Hello"
+@10 Server#8
+Server#8.address = "Hello"
+Server#8.name = "https://example.com/a/b/"
+Server#8.host = ""
+Server#8.displayName = "https://example.com/a/b/"
+Server#8.clean = "Hello"
+@11 Server#9
+Server#9.address = "Hello"
+Server#9.name = "  padded text  "
+Server#9.host = ""
+Server#9.displayName = "  padded text  "
+Server#9.clean = "Hello"
+@12 Server#10
+Server#10.address = "Hello"
+Server#10.name = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Server#10.host = ""
+Server#10.displayName = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Server#10.clean = "Hello"
+@13 Server#11
+Server#11.address = "Hello"
+Server#11.name = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Server#11.host = ""
+Server#11.displayName = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Server#11.clean = "Hello"
+@14 Message#0
+Message#0.id = "Hello"
+Message#0.title = "Hello"
+Message#0.radius = double:4028000000000000
+Message#0.scale = double:4004000000000000
+Message#0.kindRaw = "Hello"
+Message#0.kind = case:plain
+Message#0.isLong = false
+@15 Message#1
+Message#1.id = ""
+Message#1.title = "Hello"
+Message#1.radius = double:4028000000000000
+Message#1.scale = double:4004000000000000
+Message#1.kindRaw = "Hello"
+Message#1.kind = case:plain
+Message#1.isLong = false
+@16 Message#2
+Message#2.id = "https://example.com/a/b/"
+Message#2.title = "Hello"
+Message#2.radius = double:4028000000000000
+Message#2.scale = double:4004000000000000
+Message#2.kindRaw = "Hello"
+Message#2.kind = case:plain
+Message#2.isLong = false
+@17 Message#3
+Message#3.id = "  padded text  "
+Message#3.title = "Hello"
+Message#3.radius = double:4028000000000000
+Message#3.scale = double:4004000000000000
+Message#3.kindRaw = "Hello"
+Message#3.kind = case:plain
+Message#3.isLong = false
+@18 Message#4
+Message#4.id = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Message#4.title = "Hello"
+Message#4.radius = double:4028000000000000
+Message#4.scale = double:4004000000000000
+Message#4.kindRaw = "Hello"
+Message#4.kind = case:plain
+Message#4.isLong = false
+@19 Message#5
+Message#5.id = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Message#5.title = "Hello"
+Message#5.radius = double:4028000000000000
+Message#5.scale = double:4004000000000000
+Message#5.kindRaw = "Hello"
+Message#5.kind = case:plain
+Message#5.isLong = false
+@20 Message#6
+Message#6.id = "Hello"
+Message#6.title = nil
+Message#6.radius = double:4028000000000000
+Message#6.scale = double:4004000000000000
+Message#6.kindRaw = "Hello"
+Message#6.kind = case:plain
+Message#6.isLong = false
+@21 Message#7
+Message#7.id = "Hello"
+Message#7.title = ""
+Message#7.radius = double:4028000000000000
+Message#7.scale = double:4004000000000000
+Message#7.kindRaw = "Hello"
+Message#7.kind = case:plain
+Message#7.isLong = false
+@22 Message#8
+Message#8.id = "Hello"
+Message#8.title = "https://example.com/a/b/"
+Message#8.radius = double:4028000000000000
+Message#8.scale = double:4004000000000000
+Message#8.kindRaw = "Hello"
+Message#8.kind = case:plain
+Message#8.isLong = true
+@23 Message#9
+Message#9.id = "Hello"
+Message#9.title = "  padded text  "
+Message#9.radius = double:4028000000000000
+Message#9.scale = double:4004000000000000
+Message#9.kindRaw = "Hello"
+Message#9.kind = case:plain
+Message#9.isLong = true
+@24 Message#10
+Message#10.id = "Hello"
+Message#10.title = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Message#10.radius = double:4028000000000000
+Message#10.scale = double:4004000000000000
+Message#10.kindRaw = "Hello"
+Message#10.kind = case:plain
+Message#10.isLong = false
+@25 Message#11
+Message#11.id = "Hello"
+Message#11.title = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Message#11.radius = double:4028000000000000
+Message#11.scale = double:4004000000000000
+Message#11.kindRaw = "Hello"
+Message#11.kind = case:plain
+Message#11.isLong = false
+@26 Message#12
+Message#12.id = "Hello"
+Message#12.title = "Hello"
+Message#12.radius = double:0000000000000000
+Message#12.scale = double:4004000000000000
+Message#12.kindRaw = "Hello"
+Message#12.kind = case:plain
+Message#12.isLong = false
+@27 Message#13
+Message#13.id = "Hello"
+Message#13.title = "Hello"
+Message#13.radius = double:3fe0000000000000
+Message#13.scale = double:4004000000000000
+Message#13.kindRaw = "Hello"
+Message#13.kind = case:plain
+Message#13.isLong = false
+@28 Message#14
+Message#14.id = "Hello"
+Message#14.title = "Hello"
+Message#14.radius = double:4028000000000000
+Message#14.scale = double:0000000000000000
+Message#14.kindRaw = "Hello"
+Message#14.kind = case:plain
+Message#14.isLong = false
+@29 Message#15
+Message#15.id = "Hello"
+Message#15.title = "Hello"
+Message#15.radius = double:4028000000000000
+Message#15.scale = double:bfe0000000000000
+Message#15.kindRaw = "Hello"
+Message#15.kind = case:plain
+Message#15.isLong = false
+@30 Message#16
+Message#16.id = "Hello"
+Message#16.title = "Hello"
+Message#16.radius = double:4028000000000000
+Message#16.scale = double:4341c37937e08000
+Message#16.kindRaw = "Hello"
+Message#16.kind = case:plain
+Message#16.isLong = false
+@31 Message#17
+Message#17.id = "Hello"
+Message#17.title = "Hello"
+Message#17.radius = double:4028000000000000
+Message#17.scale = double:3fb999999999999a
+Message#17.kindRaw = "Hello"
+Message#17.kind = case:plain
+Message#17.isLong = false
+@32 Message#18
+Message#18.id = "Hello"
+Message#18.title = "Hello"
+Message#18.radius = double:4028000000000000
+Message#18.scale = double:4004000000000000
+Message#18.kindRaw = ""
+Message#18.kind = case:plain
+Message#18.isLong = false
+@33 Message#19
+Message#19.id = "Hello"
+Message#19.title = "Hello"
+Message#19.radius = double:4028000000000000
+Message#19.scale = double:4004000000000000
+Message#19.kindRaw = "https://example.com/a/b/"
+Message#19.kind = case:plain
+Message#19.isLong = false
+@34 Message#20
+Message#20.id = "Hello"
+Message#20.title = "Hello"
+Message#20.radius = double:4028000000000000
+Message#20.scale = double:4004000000000000
+Message#20.kindRaw = "  padded text  "
+Message#20.kind = case:plain
+Message#20.isLong = false
+@35 Message#21
+Message#21.id = "Hello"
+Message#21.title = "Hello"
+Message#21.radius = double:4028000000000000
+Message#21.scale = double:4004000000000000
+Message#21.kindRaw = "\u{DC}n\u{EF}c\u{F6}d\u{E9}"
+Message#21.kind = case:plain
+Message#21.isLong = false
+@36 Message#22
+Message#22.id = "Hello"
+Message#22.title = "Hello"
+Message#22.radius = double:4028000000000000
+Message#22.scale = double:4004000000000000
+Message#22.kindRaw = "\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"
+Message#22.kind = case:plain
+Message#22.isLong = false
+@end

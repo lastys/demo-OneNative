@@ -1,0 +1,87 @@
+@language en_US America/New_York
+@0 Level#0
+Level#0.self = case:low
+Level#0.rawValue = 1
+@1 Level#1
+Level#1.self = case:high
+Level#1.rawValue = 10
+@2 TallyModel#0
+TallyModel#0.0.init.total = 0
+TallyModel#0.0.init.names = []
+TallyModel#0.0.init.level = case:low
+TallyModel#0.0.init.summary = "0 names, 0 letters"
+TallyModel#0.1.add(_:).total = 5
+TallyModel#0.1.add(_:).names = ["Hello"]
+TallyModel#0.1.add(_:).level = case:low
+TallyModel#0.1.add(_:).summary = "1 names, 5 letters"
+TallyModel#0.2.clear().total = 0
+TallyModel#0.2.clear().names = []
+TallyModel#0.2.clear().level = case:low
+TallyModel#0.2.clear().summary = "0 names, 0 letters"
+@3 TallyModel#1
+TallyModel#1.0.init.total = 0
+TallyModel#1.0.init.names = []
+TallyModel#1.0.init.level = case:low
+TallyModel#1.0.init.summary = "0 names, 0 letters"
+TallyModel#1.1.add(_:).total = 0
+TallyModel#1.1.add(_:).names = [""]
+TallyModel#1.1.add(_:).level = case:low
+TallyModel#1.1.add(_:).summary = "1 names, 0 letters"
+@4 TallyModel#2
+TallyModel#2.0.init.total = 0
+TallyModel#2.0.init.names = []
+TallyModel#2.0.init.level = case:low
+TallyModel#2.0.init.summary = "0 names, 0 letters"
+TallyModel#2.1.add(_:).total = 24
+TallyModel#2.1.add(_:).names = ["https://example.com/a/b/"]
+TallyModel#2.1.add(_:).level = case:high
+TallyModel#2.1.add(_:).summary = "1 names, 24 letters"
+@5 TallyModel#3
+TallyModel#3.0.init.total = 0
+TallyModel#3.0.init.names = []
+TallyModel#3.0.init.level = case:low
+TallyModel#3.0.init.summary = "0 names, 0 letters"
+TallyModel#3.1.add(_:).total = 15
+TallyModel#3.1.add(_:).names = ["  padded text  "]
+TallyModel#3.1.add(_:).level = case:high
+TallyModel#3.1.add(_:).summary = "1 names, 15 letters"
+@6 TallyModel#4
+TallyModel#4.0.init.total = 0
+TallyModel#4.0.init.names = []
+TallyModel#4.0.init.level = case:low
+TallyModel#4.0.init.summary = "0 names, 0 letters"
+TallyModel#4.1.add(_:).total = 7
+TallyModel#4.1.add(_:).names = ["\u{DC}n\u{EF}c\u{F6}d\u{E9}"]
+TallyModel#4.1.add(_:).level = case:low
+TallyModel#4.1.add(_:).summary = "1 names, 7 letters"
+@7 TallyModel#5
+TallyModel#5.0.init.total = 0
+TallyModel#5.0.init.names = []
+TallyModel#5.0.init.level = case:low
+TallyModel#5.0.init.summary = "0 names, 0 letters"
+TallyModel#5.1.add(_:).total = 3
+TallyModel#5.1.add(_:).names = ["\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}\u{1F44D}\u{1F3FD}"]
+TallyModel#5.1.add(_:).level = case:low
+TallyModel#5.1.add(_:).summary = "1 names, 3 letters"
+@8 TallyModel#6
+TallyModel#6.0.init.total = 0
+TallyModel#6.0.init.names = []
+TallyModel#6.0.init.level = case:low
+TallyModel#6.0.init.summary = "0 names, 0 letters"
+TallyModel#6.1.add(_:).total = 5
+TallyModel#6.1.add(_:).names = ["Hello"]
+TallyModel#6.1.add(_:).level = case:low
+TallyModel#6.1.add(_:).summary = "1 names, 5 letters"
+TallyModel#6.2.clear().total = 0
+TallyModel#6.2.clear().names = []
+TallyModel#6.2.clear().level = case:low
+TallyModel#6.2.clear().summary = "0 names, 0 letters"
+TallyModel#6.3.add(_:).total = 5
+TallyModel#6.3.add(_:).names = ["Hello"]
+TallyModel#6.3.add(_:).level = case:low
+TallyModel#6.3.add(_:).summary = "1 names, 5 letters"
+TallyModel#6.4.clear().total = 0
+TallyModel#6.4.clear().names = []
+TallyModel#6.4.clear().level = case:low
+TallyModel#6.4.clear().summary = "0 names, 0 letters"
+@end
