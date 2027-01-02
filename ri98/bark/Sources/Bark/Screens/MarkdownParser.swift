@@ -195,7 +195,7 @@ struct AttributedStringWalker: MarkupWalker {
         }
         attributedString.append(NSAttributedString(string: "\(prefix)", attributes: attributes))
         if let checkbox = listItem.checkbox {
-            let text = checkbox == ListItem.Checkbox.checked ? "☑ " : "☐ "
+            let text = checkbox == Checkbox.checked ? "☑ " : "☐ "
             attributedString.append(NSAttributedString(string: text, attributes: attributes))
         }
         for child in listItem.children {

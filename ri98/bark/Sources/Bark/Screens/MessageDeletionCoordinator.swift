@@ -4,11 +4,11 @@ import RealmSwift
 enum MessageDeletionCoordinator {
 
     // from MessageDeletionCoordinator.delete
-    static func delete(ids: [String]) async {
+    @MainActor static func delete(ids: [String]) async {
         if (!(!ids.isEmpty)) {
             return
         }
-        let realm = try! Realm()
+        let realm = try! await Realm()
         let messages = realm.objects(Message.self).filter("id IN %@", ids)
         let imageUrls = deleteInCurrentRealm(messages: messages, in: realm)
         await removeImageCaches(imageUrls: imageUrls)
