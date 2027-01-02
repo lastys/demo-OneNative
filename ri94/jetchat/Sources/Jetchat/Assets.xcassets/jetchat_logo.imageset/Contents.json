@@ -1,0 +1,6 @@
+{
+  "images" : [
+    { "idiom" : "universal", "filename" : "jetchat_logo.svg" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

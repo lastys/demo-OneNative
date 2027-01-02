@@ -12,8 +12,8 @@ struct CountryCellScreenView: View {
             Text(OneNativeStrings.format("population_lld", country.population))
                 .font(.caption)
         }
+            .padding(16)
             .frame(maxHeight: (60))
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
     }
 }

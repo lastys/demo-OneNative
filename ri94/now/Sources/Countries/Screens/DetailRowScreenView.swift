@@ -13,9 +13,9 @@ struct DetailRowScreenView: View {
             Text(rightLabel)
                 .font(.callout)
         }
-            .frame(maxHeight: (40))
-            .frame(maxWidth: .infinity, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
+            .frame(maxHeight: (40))
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

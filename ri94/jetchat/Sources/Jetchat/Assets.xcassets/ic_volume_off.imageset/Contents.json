@@ -1,0 +1,6 @@
+{
+  "images" : [
+    { "idiom" : "universal", "filename" : "ic_volume_off.svg" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}
