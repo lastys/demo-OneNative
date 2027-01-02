@@ -39,3 +39,7 @@ struct PostsAPI {
         return try JSONDecoder().decode(Post.self, from: data)
     }
 }
+
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
