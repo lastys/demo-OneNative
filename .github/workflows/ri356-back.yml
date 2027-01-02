@@ -1,0 +1,19 @@
+name: ri-356 the way back
+
+# OneNative remaining-issues 356: the Swift converted from an Android app's String.format(Locale.US, …) compiles and writes the same texts.
+on:
+  push:
+    branches: [ri-356]
+    paths: ['ri356/back/**', '.github/workflows/ri356-back.yml']
+
+jobs:
+  back:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -o back ri356/back/Meter.swift ri356/back/main.swift && ./back
