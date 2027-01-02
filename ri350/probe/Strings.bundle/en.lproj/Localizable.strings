@@ -1,0 +1,5 @@
+"Population %lld" = "Pop. %lld";
+"two %lld %lld" = "second %2$lld first %1$lld";
+"price %.2f" = "Price %.2f";
+"amount %lf" = "Amount %lf";
+"padded %lld" = "Padded %08lld";

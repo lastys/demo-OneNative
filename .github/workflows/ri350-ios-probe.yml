@@ -1,0 +1,33 @@
+name: ri-350 iOS probe
+
+# OneNative remaining-issues 350: what SwiftUI writes for a number in a Text, per locale (ri350/probe/main.swift), on macOS and on an iPhone simulator.
+on:
+  push:
+    branches: ['ri-350*']
+    paths: ['ri350/probe/**', '.github/workflows/ri350-ios-probe.yml']
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: macOS
+        run: |
+          swiftc -o /tmp/probe-mac ri350/probe/main.swift
+          /tmp/probe-mac "$PWD/ri350/probe/Strings.bundle" | tee /tmp/mac.txt
+      - name: iPhone simulator
+        run: |
+          xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios18.0-simulator -o /tmp/probe-ios ri350/probe/main.swift
+          codesign -s - -f /tmp/probe-ios || true
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS-18" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null
+          xcrun simctl spawn "$udid" /tmp/probe-ios "$PWD/ri350/probe/Strings.bundle" > /tmp/ios.txt
+          diff /tmp/mac.txt /tmp/ios.txt && echo "the same on the simulator"
+          grep '^current' /tmp/ios.txt
+          echo "de_DE process:"; xcrun simctl spawn "$udid" /tmp/probe-ios "$PWD/ri350/probe/Strings.bundle" -AppleLocale de_DE -AppleLanguages '(de)' | grep '^current'
