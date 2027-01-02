@@ -610,8 +610,11 @@ class OneNativeDateStyle private constructor(private val parts: Map<Char, String
         if (iso) return ISO8601DateFormatter().string(date)
         relative?.let { (named, width) -> return sinceText(date, Date(), named, width, language) }
         val skeleton = parts.values.joinToString("").ifEmpty { "yMdjmm" }
-        return android.icu.text.SimpleDateFormat(patternOf(skeleton, locale, digits = true), locale).also { it.timeZone = icuZone(zone) }.format(date)
+        return written(date, skeleton, locale, digits = true)
     }
+
+    private fun written(date: Date, skeleton: String, locale: java.util.Locale, digits: Boolean): String =
+        android.icu.text.SimpleDateFormat(patternOf(skeleton, locale, digits), locale).also { it.timeZone = icuZone(zone) }.format(date)
 
     /**
      * The time from [from] to [to], as Swift's `.interval` style and `(a..<b).formatted(date:time:)` write it (remaining-issues 245): ICU's interval format of the same parts, which leaves out what both
@@ -621,9 +624,9 @@ class OneNativeDateStyle private constructor(private val parts: Map<Char, String
         val locale = language ?: java.util.Locale.getDefault()
         val skeleton = parts.values.joinToString("").ifEmpty { "yMdjmm" }
         val format = android.icu.text.DateIntervalFormat.getInstance(skeleton, locale).also { it.timeZone = icuZone(zone) }
-        // two days with their times: each is written whole, and joined as iOS joins a date and a time
+        // two days with their times: each is written whole, a date and its time joined as iOS joins them, and the hour as the language writes it
         if (skeleton.any { it in "jJ" } && skeleton.any { it in "yMd" } && !Calendar().also { it.timeZone = zone }.isDate(from, to))
-            return format.dateIntervalInfo.fallbackIntervalPattern.replace("{0}", text(from)).replace("{1}", text(to))
+            return format.dateIntervalInfo.fallbackIntervalPattern.replace("{0}", written(from, skeleton, locale, digits = false)).replace("{1}", written(to, skeleton, locale, digits = false))
         return format.format(android.icu.util.DateInterval(from.time, to.time))
     }
 
