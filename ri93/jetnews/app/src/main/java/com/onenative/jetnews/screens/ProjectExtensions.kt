@@ -1,0 +1,76 @@
+package com.onenative.jetnews.screens
+
+import androidx.compose.ui.graphics.Color
+val MaterialColorScheme.codeBlockBackground: Color
+    get() = onSurface.opacity(0.15)
+
+fun ParagraphType.getTextAndParagraphStyle(): ParagraphStyling {
+    val typography = MaterialTheme.typography
+            var textStyle: MaterialTextStyle = typography.bodyLarge
+            var paragraphStyle = ParagraphStyle()
+            var trailingPadding: Float = 24.0f
+    when (this) {
+        ParagraphType.caption -> {
+            textStyle = typography.labelMedium
+        }
+        ParagraphType.title -> {
+            textStyle = typography.headlineLarge
+        }
+        ParagraphType.subhead -> {
+            textStyle = typography.headlineSmall
+            trailingPadding = 16
+        }
+        ParagraphType.text -> {
+            textStyle = typography.bodyLarge.copy(lineHeight = 28)
+        }
+        ParagraphType.header -> {
+            textStyle = typography.headlineMedium
+            trailingPadding = 16
+        }
+        ParagraphType.codeBlock -> {
+            textStyle = typography.bodyLarge.copy(
+            fontFamily = FontFamily.Monospace)
+        }
+        ParagraphType.quote -> {
+            textStyle = typography.bodyLarge
+        }
+        ParagraphType.bullet -> {
+            paragraphStyle = ParagraphStyle(textIndent = TextIndent(firstLine = 8))
+        }
+    }
+            return ParagraphStyling(textStyle = textStyle, paragraphStyle = paragraphStyle, trailingPadding = trailingPadding)
+}
+
+fun Markup.toAnnotatedStringItem(typography: Typography, codeBlockBackground: Color): AnnotatedString.Range<SpanStyle> {
+    return when (this.type) {
+        MarkupType.italic -> {
+            AnnotatedString.Range(
+            typography.bodyLarge.copy(fontStyle = FontStyle.Italic).toSpanStyle(),
+            start,
+            end)
+        }
+        MarkupType.link -> {
+            AnnotatedString.Range(
+            typography.bodyLarge.copy(textDecoration = TextDecoration.Underline).toSpanStyle(),
+            start,
+            end)
+        }
+        MarkupType.bold -> {
+            AnnotatedString.Range(
+            typography.bodyLarge.copy(fontWeight = Font.Weight.bold).toSpanStyle(),
+            start,
+            end)
+        }
+        MarkupType.code -> {
+            AnnotatedString.Range(
+            typography.bodyLarge
+            .copy(fontFamily = FontFamily.Monospace, background = codeBlockBackground).toSpanStyle(),
+            start,
+            end)
+        }
+    }
+}
+
+val LazyListState.isScrolled: Boolean
+    get() = (firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0)
+
