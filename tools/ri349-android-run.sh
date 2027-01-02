@@ -8,10 +8,11 @@ adb install -r -t "$apk" >/dev/null
 dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml; }
 edits() { # what n: the n-th text field's "center" or "state" (its text and whether it has the focus); all: one line of every text
   python3 -c '
-import re,sys,html
+import re,sys
+import xml.etree.ElementTree as E
 x=sys.stdin.read(); what=sys.argv[1]
-nodes=re.findall(r"<node [^>]*>",x)
-def at(n,k): return html.unescape(re.search(r" %s=\"([^\"]*)\""%k,n).group(1)).replace("\n","\\n")
+nodes=list(E.fromstring(x[x.index("<hierarchy"):]).iter("node"))
+def at(n,k): return n.get(k,"").replace("\n","\\n")
 if what=="all":
     print(" | ".join(at(n,"text") for n in nodes if at(n,"text") and at(n,"package")=="com.onenative.ri349")); sys.exit()
 e=[n for n in nodes if at(n,"class")=="android.widget.EditText"]
@@ -43,3 +44,11 @@ for n in 1 2 3 4 5; do
     echo "RESULT $label field=$n key=[$key] $(dump | edits state)"
   done
 done
+# the last field (40 points high) with typed text in it
+adb exec-out screencap -p > "$label-typed.png"
+python3 - "$label-typed.png" <<'P'
+import sys,base64,io
+from PIL import Image
+i=Image.open(sys.argv[1]).convert("RGB"); i=i.crop((0,i.height*4//10,i.width,i.height*6//10)); i=i.resize((i.width//2,i.height//2)); b=io.BytesIO(); i.save(b,"JPEG",quality=70)
+print("PICTURE",sys.argv[1],base64.b64encode(b.getvalue()).decode())
+P
