@@ -32,7 +32,7 @@ jobs:
           print(c[-1]["udid"])')
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null
           xcrun simctl install "$udid" "$app"
-          for l in A B C D E F G H I J K L M N; do
+          for l in A B C D E F G H I J K L M N O; do
             xcrun simctl launch --terminate-running-process "$udid" com.onenative.ri383 -shot $l
             sleep $([ $l = A ] && echo 10 || echo 4); xcrun simctl io "$udid" screenshot "$out/$l.png"; sips -Z 1100 "$out/$l.png" >/dev/null
           done

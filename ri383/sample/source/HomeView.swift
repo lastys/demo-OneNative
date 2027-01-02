@@ -18,6 +18,7 @@ struct HomeView: View {
                 NavigationLink("L bar leading") { ScreenLView() }
                 NavigationLink("M search and bar") { ScreenMView() }
                 NavigationLink("N bar other file") { ScreenNView() }
+                NavigationLink("O bar other rows") { ScreenOView() }
             }
             .navigationTitle("Bars")
         }

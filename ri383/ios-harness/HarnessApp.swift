@@ -24,7 +24,8 @@ struct HarnessApp: App {
                         case "K": ScreenKView()
                         case "L": ScreenLView()
                         case "M": ScreenMView()
-                        default: ScreenNView()
+                        case "N": ScreenNView()
+                        default: ScreenOView()
                         }
                     }
             }
