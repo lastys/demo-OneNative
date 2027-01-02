@@ -45,5 +45,5 @@ Generated: `OneNativeTextCharacters.kt`
 
 Generated: `HttpSupport.kt`
 
-- **[Medium]** URLSession -> OkHttp — Swift's `URLSession` / `URLRequest` / `HTTPURLResponse` are HttpSupport.kt's, over OkHttp on the IO dispatcher; a request's `Data` body and a response's `Data` are bytes. The session's caching and background sessions are not translated. A session's delegate (`URLSession(configuration:delegate:delegateQueue:)`) is told an upload task's progress and end, and a web socket's opening and closing, on the session's delegate queue (remaining-issues 326); its other methods are not called.
+- **[Medium]** URLSession -> OkHttp — Swift's `URLSession` / `URLRequest` / `HTTPURLResponse` are HttpSupport.kt's, over OkHttp on the IO dispatcher; a request's `Data` body and a response's `Data` are bytes. A header's value is sent as far as URLSession sends it, up to the first character that Latin-1 does not have (remaining-issues 354); an accented letter leaves as UTF-8, where URLSession writes Latin-1. The session's caching and background sessions are not translated. A session's delegate (`URLSession(configuration:delegate:delegateQueue:)`) is told an upload task's progress and end, and a web socket's opening and closing, on the session's delegate queue (remaining-issues 326); its other methods are not called.
 

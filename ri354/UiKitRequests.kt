@@ -137,7 +137,7 @@ internal fun sentHeaderValue(value: String): String = buildString {
     }
 }
 
-private const val joinedAccents = "\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030A\u030B\u030C\u0327\u0328"
+private const val joinedAccents = "\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030A\u030B\u030C\u030F\u0311\u031B\u0327\u0328"
 
 /** Whether URLSession takes the text as a header's value: a line break is refused (the header stays as it was), unless a space or a tab follows it (remaining-issues 354). */
 internal fun isHeaderValue(value: String): Boolean = value.replace(foldedLine, "").none { it == '\r' || it == '\n' }

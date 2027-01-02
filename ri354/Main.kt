@@ -33,6 +33,7 @@ fun main(args: Array<String>) {
     val client = okhttp3.OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, trusting).hostnameVerifier { _, _ -> true }.build()
     for ((i, case) in cases.withIndex()) {
         val (name, value) = case
+        if (i % 100 == 0) android.util.Log.i("ri354", "case $i")
         show("/h1/$i") { sent(request(plain, "/h1/$i").apply { setValue(value, name) }) }
         show("/h2/$i") { runBlocking { httpBytes(request(secure, "/h2/$i").apply { setValue(value, name) }, client) }.response.code.toString() }
         show("/uh1/$i") { uiKit(UiKitSession.shared, UiKitRequest(android.net.Uri.parse("$plain/uh1/$i")).apply { setValue(value, name) }) }
@@ -68,8 +69,20 @@ fun main(args: Array<String>) {
         }
     }
     File(args[5]).writeText(out.toString())
-    println("done")
-    System.exit(0)
+}
+
+/** Starts the requests in an app of its own; the results are in its files folder, and `done` when it is over. */
+class ProbeActivity : android.app.Activity() {
+    override fun onCreate(saved: android.os.Bundle?) {
+        super.onCreate(saved)
+        val (cases, out) = File(filesDir, "cases.txt") to File(filesDir, "out.txt")
+        cases.writeBytes(assets.open("cases.txt").readBytes())
+        val chosen = assets.open("chosen.txt").readBytes().decodeToString()
+        Thread {
+            try { main(arrayOf(cases.path, "10.0.2.2", "8354", "8355", chosen, out.path)) } catch (e: Throwable) { android.util.Log.e("ri354", "stopped", e) }
+            File(filesDir, "done").writeText("done")
+        }.start()
+    }
 }
 
 private fun uiKit(session: UiKitSession, request: UiKitRequest): String {
