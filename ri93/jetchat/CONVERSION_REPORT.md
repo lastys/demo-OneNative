@@ -518,7 +518,7 @@ Generated: `ConversationUiState.kt`
 
 Generated: `ConversationUiStateClasses.kt`
 
-- **[Low]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin, but these members couldn't be translated and are TODO(...) bodies with the Swift kept in a comment: func addMessage (the body uses an array `insert`/`remove(at:)`).
+- **[Medium]** ConversationUiState: class → class — `ConversationUiState` (from Sources/Jetchat/Screens/ConversationUiStateClasses.swift) was declared in Kotlin; member bodies were translated statement by statement — verify behavior, especially collection and string methods.
 
 ## ConversationViewModel  _(from `Sources/Jetchat/Screens/ConversationViewModel.swift`)_
 
