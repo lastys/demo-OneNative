@@ -1,0 +1,42 @@
+name: ri-350 iOS sample
+
+# OneNative remaining-issues 350: the sample (ri350/sample/source) itself on an iPhone simulator, in the same languages, for comparison with its Android conversion.
+on:
+  push:
+    branches: [ri-350]
+    paths: ['ri350/sample/source/**', '.github/workflows/ri350-ios-sample.yml']
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        run: |
+          set -x
+          app="$RUNNER_TEMP/Numbers.app"; mkdir -p "$app"; out="$PWD/ri350-ios"; mkdir -p "$out"
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios18.0-simulator -o "$app/Numbers" ri350/sample/source/*.swift
+          cp -R ri350/sample/source/*.lproj "$app/"
+          cat > "$app/Info.plist" <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.onenative.ri350</string><key>CFBundleExecutable</key><string>Numbers</string><key>CFBundleName</key><string>Numbers</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1</string><key>CFBundleDevelopmentRegion</key><string>en</string><key>LSRequiresIPhoneOS</key><true/><key>MinimumOSVersion</key><string>18.0</string><key>UILaunchScreen</key><dict/><key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array></dict></plist>
+          P
+          codesign -s - -f "$app"
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS-18" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null
+          xcrun simctl install "$udid" "$app"
+          for l in en_US de_DE es_ES hi_IN ar_EG; do
+            xcrun simctl launch --terminate-running-process "$udid" com.onenative.ri350 -AppleLocale $l -AppleLanguages "(${l%_*})"
+            sleep 8; xcrun simctl io "$udid" screenshot "$out/$l.png"; sips -Z 1100 "$out/$l.png" >/dev/null
+          done
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          echo "-----BEGIN SHOTS-----"; tar czf - ri350-ios | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END SHOTS-----"

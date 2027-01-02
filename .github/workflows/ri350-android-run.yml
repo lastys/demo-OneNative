@@ -1,0 +1,59 @@
+name: ri-350 Android run
+
+# OneNative remaining-issues 350: the whole numbers of a SwiftUI Text are grouped on Android as on the iPhone. Builds OneNative's output, untouched
+# (ri350/sample/android for ri350/sample/source; ri350/countries-android for ri86/source on branch ri-86), and prints the texts of each screen in several languages.
+# restcountries.com retired the API the countries app calls (see ri-86), so the runner's copy asks tools/ri350-fixture/server.py.
+on:
+  push:
+    branches: [ri-350]
+    paths: ['ri350/sample/android/**', 'ri350/countries-android/**', 'tools/ri350-android-run.sh', '.github/workflows/ri350-android-run.yml']
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { what: numbers, dir: ri350/sample/android }
+          - { what: countries, dir: ri350/countries-android }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: The fixture server
+        if: matrix.what == 'countries'
+        run: |
+          sed -i 's|"https://restcountries.com/v2"|"http://10.0.2.2:8086/v2"|' ${{ matrix.dir }}/app/src/main/java/com/onenative/countriesswiftui/screens/CountriesWebRepository.kt
+          sed -i 's|<application |<application android:usesCleartextTraffic="true" |' ${{ matrix.dir }}/app/src/main/AndroidManifest.xml
+          git diff --stat
+          nohup python3 tools/ri350-fixture/server.py 8086 > fixture.log 2>&1 &
+      - name: Build (debug APK)
+        run: |
+          set -o pipefail
+          cd ${{ matrix.dir }}; chmod +x gradlew
+          ./gradlew :app:assembleDebug -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" --no-daemon 2>&1 | tee build.log | tail -40; s=$?
+          grep -E "^e: |error:" build.log | sort -u | head -60; exit $s
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ri350-android-run.sh ${{ matrix.what }} ${{ matrix.dir }}/app/build/outputs/apk/debug/app-debug.apk
+      - name: Screens in the log (base64 tar)
+        if: always()
+        run: |
+          [ -d ri350-run ] || exit 0
+          echo "-----BEGIN SHOTS-----"; tar czf - ri350-run | base64 | tr -d '\n' | fold -w 4000; echo; echo "-----END SHOTS-----"

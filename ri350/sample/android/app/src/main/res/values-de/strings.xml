@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="padded_lld">C2 aufgefüllt %08d</string>
+    <string name="swapped_lld_lld">C4 erst %1$s dann %2$s</string>
+    <string name="table_lld">C1 Tabelle %s</string>
+    <plurals name="items_lld">
+        <item quantity="one">C3 %s Ding</item>
+        <item quantity="other">C3 %s Dinge</item>
+    </plurals>
+</resources>

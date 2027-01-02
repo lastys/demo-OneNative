@@ -1,0 +1,3 @@
+"table %lld" = "C1 table %lld";
+"padded %lld" = "C2 padded %08lld";
+"swapped %lld %lld" = "C4 second %2$lld first %1$lld";
