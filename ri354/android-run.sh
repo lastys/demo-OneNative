@@ -8,7 +8,7 @@ node ri354/server2.js 8355 android.wire key cert & b=$!
 adb logcat -c
 adb install -r "$1" > /dev/null
 adb shell am start -n com.onenative.headersui/com.demo.screens.ProbeActivity
-for _ in $(seq 1 90); do
+for _ in $(seq 1 180); do
   sleep 5
   adb shell run-as com.onenative.headersui ls files 2> /dev/null | grep -q done && break
 done

@@ -20,7 +20,7 @@ fun main(args: Array<String>) {
     val out = StringBuilder()
     fun show(path: String, outcome: () -> String) {
         val told = try { outcome() } catch (e: Throwable) { "error " + e.javaClass.simpleName + " " + escaped(e.message ?: "") }
-        out.append(path).append('\t').append(told.take(200)).append('\n')
+        synchronized(out) { out.append(path).append('\t').append(told.take(200)).append('\n') }
     }
     fun request(base: String, path: String) = HttpRequest(android.net.Uri.parse(base + path))
     fun sent(request: HttpRequest) = runBlocking { httpBytes(request) }.response.code.toString()
@@ -31,13 +31,14 @@ fun main(args: Array<String>) {
     }
     val tls = javax.net.ssl.SSLContext.getInstance("TLS").apply { init(null, arrayOf(trusting), null) }
     val client = okhttp3.OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, trusting).hostnameVerifier { _, _ -> true }.build()
-    for ((i, case) in cases.withIndex()) {
+    val workers = java.util.concurrent.Executors.newFixedThreadPool(24)   // a request takes a third of a second on a newer emulator
+    for ((i, case) in cases.withIndex()) workers.execute {
         val (name, value) = case
         if (i % 100 == 0) android.util.Log.i("ri354", "case $i")
         show("/h1/$i") { sent(request(plain, "/h1/$i").apply { setValue(value, name) }) }
         show("/h2/$i") { runBlocking { httpBytes(request(secure, "/h2/$i").apply { setValue(value, name) }, client) }.response.code.toString() }
         show("/uh1/$i") { uiKit(UiKitSession.shared, UiKitRequest(android.net.Uri.parse("$plain/uh1/$i")).apply { setValue(value, name) }) }
-        if (i >= chosen) continue
+        if (i >= chosen) return@execute
         show("/set/$i") { sent(request(plain, "/set/$i").apply { setValue("first", name.lowercase()); setValue(value, name) }) }
         show("/all/$i") { sent(request(plain, "/all/$i").apply { allHTTPHeaderFields = mapOf(name to value, "X-Other" to "other") }) }
         show("/post/$i") { sent(request(plain, "/post/$i").apply { httpMethod = "POST"; httpBodyBytes = "{}".toByteArray(); setValue(value, name) }) }
@@ -68,6 +69,8 @@ fun main(args: Array<String>) {
             connection.responseCode.toString().also { connection.disconnect() }
         }
     }
+    workers.shutdown()
+    workers.awaitTermination(20, TimeUnit.MINUTES)
     File(args[5]).writeText(out.toString())
 }
 

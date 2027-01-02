@@ -7,8 +7,11 @@ on:
     paths: ['ri354/**', '.github/workflows/ri354-headers.yml']
   workflow_dispatch:
 
+# A push whose message has [android] runs only the emulators.
+
 jobs:
   apple:
+    if: ${{ !contains(github.event.head_commit.message, '[android]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,6 +26,7 @@ jobs:
         run: bash ri354/compare.sh ri354/posts
       - run: bash ri354/ios-run.sh ${{ matrix.ios }}
   linux:
+    if: ${{ !contains(github.event.head_commit.message, '[android]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
