@@ -74,15 +74,20 @@ data class Texts(val last: ByteArray? = null) {
         return swiftUtf8(data.take(2))
     }
     fun guarded(data: ByteArray): Int {
-        val text = swiftUtf8OrNull(data) ?: return -1
-        return text.count()
+        val text = swiftUtf8OrNull(data)
+        if (text == null) {
+            return -1
+        }
+        return text.count
     }
     fun bound(data: ByteArray): String {
-        val text = swiftUtf8OrNull(data)
-        if (text != null && (!text.isEmpty())) {
-                    return text
-                }
-                return "none"
+        run {
+            val text = swiftUtf8OrNull(data)
+            if (text != null && !text.isEmpty()) {
+                return text
+            }
+        }
+        return "none"
     }
     fun lines(data: ByteArray): String {
         return swiftUtf8(data).trim().uppercase()
@@ -94,7 +99,7 @@ data class Texts(val last: ByteArray? = null) {
         return rows.map { swiftUtf8(it) }.joinToString("+")
     }
     fun lastText(): String {
-        return last?.let { swiftUtf8OrNull(it) } ?: "nil"
+        return last?.let() { swiftUtf8OrNull(it) } ?: "nil"
     }
     fun inText(data: ByteArray): String {
         return "got ${swiftUtf8(data)}"

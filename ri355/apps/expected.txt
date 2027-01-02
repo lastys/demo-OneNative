@@ -1,1 +1,25 @@
-
+ri355 0 any=Hello strict=Hello count=5 bound=Hello first=He lines=HELLO
+ri355 0 note=Hello|Hello title=Hello body=Hello data=Hello|Hello got Hello
+ri355 1 any=Ünï strict=Ünï count=3 bound=Ünï first=Ü lines=ÜNÏ
+ri355 1 note=Ünï|Ünï title=Ünï body=Ünï data=Ünï|Ünï got Ünï
+ri355 2 any=👍🏽 strict=👍🏽 count=1 bound=👍🏽 first=� lines=👍🏽
+ri355 2 note=👍🏽|👍🏽 title=👍🏽 body=👍🏽 data=👍🏽|👍🏽 got 👍🏽
+ri355 3 any=សួ strict=សួ count=1 bound=សួ first=� lines=សួ
+ri355 3 note=សួ|សួ title=សួ body=សួ data=សួ|សួ got សួ
+ri355 4 any=a�b strict=nil count=-1 bound=none first=a� lines=A�B
+ri355 4 note=a�b|nil title=nil body=a�b data=a�b|nil got a�b
+ri355 5 any=a� strict=nil count=-1 bound=none first=a� lines=A�
+ri355 5 note=a�|nil title=nil body=a� data=a�|nil got a�
+ri355 6 any=���b strict=nil count=-1 bound=none first=�� lines=���B
+ri355 6 note=���b|nil title=nil body=���b data=���b|nil got ���b
+ri355 7 any=﻿Hi strict=Hi count=2 bound=Hi first=� lines=﻿HI
+ri355 7 note=﻿Hi|Hi title=Hi body=﻿Hi data=﻿Hi|Hi got ﻿Hi
+ri355 8 any= ab  strict= ab  count=4 bound= ab  first= a lines=AB
+ri355 8 note= ab | ab  title= ab  body= ab  data= ab | ab  got  ab 
+ri355 9 any=caf� strict=nil count=-1 bound=none first=ca lines=CAF�
+ri355 9 note=caf�|nil title=nil body=caf� data=caf�|nil got caf�
+ri355 all=Hello+Ünï+👍🏽+សួ+Hi+ ab 
+ri355 anyAll=Hello+Ünï+👍🏽+សួ+a�b+a�+���b+﻿Hi+ ab +caf�
+ri355 bytes=Hé/Hé H�/nil
+ri355 last=nil Hello nil
+ri355 greeting=Hi
