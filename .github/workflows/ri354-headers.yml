@@ -20,3 +20,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash ri354/ios-run.sh ${{ matrix.ios }}
+  android:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 30, 34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and dex
+        run: |
+          curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.2.20/kotlin-compiler-2.2.20.zip   # the runner's own is newer than d8 reads
+          unzip -q kotlinc.zip -d "$RUNNER_TEMP/kc" && PATH="$RUNNER_TEMP/kc/kotlinc/bin:$PATH"
+          jar=$(ls -d $ANDROID_HOME/platforms/android-3[0-9]/android.jar | sort -V | tail -1)
+          d8=$(ls -d $ANDROID_HOME/build-tools/*/d8 | sort -V | tail -1)
+          mkdir -p out libs
+          for lib in com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0 com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0 org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0; do
+            curl -sSLf -o "libs/$(basename $lib).jar" "https://repo1.maven.org/maven2/$lib.jar"
+          done
+          kotlinc ri354/HttpSupport.kt ri354/UiKitRequests.kt ri354/Main.kt -cp "$jar:$(ls libs/*.jar | paste -sd:)" -include-runtime -d out/app.jar
+          "$d8" --min-api 24 --lib "$jar" --output out/app.dex.jar out/app.jar libs/*.jar
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash ri354/android-run.sh out/app.dex.jar

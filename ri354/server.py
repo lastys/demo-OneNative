@@ -19,6 +19,8 @@ class Handler(socketserver.StreamRequestHandler):
                 block += line
             first, _, rest = block.partition(b"\r\n")
             out.write(shown(first.split(b" ")[1]) + "\t" + shown(rest[:-2]) + "\n")
+            length = [int(l.split(b":")[1]) for l in rest.split(b"\r\n") if l.lower().startswith(b"content-length:") and l.split(b":")[1].strip().isdigit()]
+            if length: self.rfile.read(length[-1])
             upgrade = b"\r\nupgrade: websocket" in block.lower()
             self.wfile.write(b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n" if upgrade else b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
             return

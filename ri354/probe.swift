@@ -2,7 +2,7 @@ import Foundation
 
 // OneNative remaining-issues 354: sends one request for each line of cases.txt (`name|value`, `\u{..}` is a code point) with `setValue(_:forHTTPHeaderField:)`, and prints
 // `<path>\t<status, or the error>\t<what the request says the header is>`. The servers write what was on the wire.
-// Usage: probe <cases> <HTTP/1.1 port> <HTTP/2 port>
+// Usage: probe <cases> <HTTP/1.1 port> <HTTP/2 port> <how many cases are not random>
 func unescaped(_ line: String) -> String {
     var result = String.UnicodeScalarView(), rest = Substring(line)
     while let open = rest.range(of: "\\u{"), let close = rest[open.upperBound...].firstIndex(of: "}") {
@@ -53,18 +53,34 @@ for (mode, base) in [("h1", plain), ("h2", secure)] {
         show(path, send(session, request), request.value(forHTTPHeaderField: name))
     }
 }
-// the session's own headers, a second value, and a web socket's first request: the first 80 cases
-for (i, (name, value)) in cases.prefix(80).enumerated() {
+// the other ways a header is set, a web socket's first request and an upload: the cases before the random ones
+for (i, (name, value)) in cases.prefix(Int(CommandLine.arguments[4])!).enumerated() {
+    func request(_ mode: String) -> URLRequest { URLRequest(url: URL(string: plain + "/" + mode + "/" + String(i))!) }
     let own = URLSessionConfiguration.ephemeral
     own.httpAdditionalHeaders = [name: value]
     own.timeoutIntervalForRequest = 10
     let configured = URLSession(configuration: own)
-    show("/cfg/" + String(i), send(configured, URLRequest(url: URL(string: plain + "/cfg/" + String(i))!)), nil)
+    show("/cfg/" + String(i), send(configured, request("cfg")), nil)
     configured.invalidateAndCancel()
-    var added = URLRequest(url: URL(string: plain + "/add/" + String(i))!)
+    var added = request("add")   // a second value
     added.setValue("first", forHTTPHeaderField: name)
     added.addValue(value, forHTTPHeaderField: name)
     show("/add/" + String(i), send(session, added), added.value(forHTTPHeaderField: name))
+    var again = request("set")   // in place of a value, by the same name in lower case
+    again.setValue("first", forHTTPHeaderField: name.lowercased())
+    again.setValue(value, forHTTPHeaderField: name)
+    show("/set/" + String(i), send(session, again), again.value(forHTTPHeaderField: name))
+    var all = request("all")
+    all.allHTTPHeaderFields = [name: value, "X-Other": "other"]
+    show("/all/" + String(i), send(session, all), all.value(forHTTPHeaderField: name))
+    var posted = request("post")   // with a body
+    posted.httpMethod = "POST"
+    posted.httpBody = Data("{}".utf8)
+    posted.setValue(value, forHTTPHeaderField: name)
+    show("/post/" + String(i), send(session, posted), posted.value(forHTTPHeaderField: name))
+    var wide = request("utf16")   // the text as Objective-C has it
+    wide.setValue(NSMutableString(string: value).copy() as? String, forHTTPHeaderField: name)
+    show("/utf16/" + String(i), send(session, wide), wide.value(forHTTPHeaderField: name))
     var socket = URLRequest(url: URL(string: plain.replacingOccurrences(of: "http:", with: "ws:") + "/ws/" + String(i))!)
     socket.setValue(value, forHTTPHeaderField: name)
     let task = session.webSocketTask(with: socket), done = DispatchSemaphore(value: 0)

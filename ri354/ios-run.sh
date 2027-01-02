@@ -17,7 +17,7 @@ measure() { # name, then the command that runs the probe
   python3 -I server.py 8354 "$work/$name.wire" & a=$!
   node server2.js 8355 "$work/$name.wire" "$work/key" "$work/cert" & b=$!
   sleep 2
-  "$@" "$PWD/cases.txt" 8354 8355 > "$work/$name.txt" 2> "$work/$name.err" || tail -3 "$work/$name.err"
+  "$@" "$PWD/cases.txt" 8354 8355 "$(cat chosen.txt)" > "$work/$name.txt" 2> "$work/$name.err" || tail -3 "$work/$name.err"
   kill $a $b
   head -4 "$work/$name.txt" "$work/$name.wire" | cut -c1-300; wc -l "$work/$name.txt" "$work/$name.wire"
   for kind in txt wire; do echo "-----BEGIN $name.$kind-----"; gzip -c "$work/$name.$kind" | base64; echo "-----END $name.$kind-----"; done
