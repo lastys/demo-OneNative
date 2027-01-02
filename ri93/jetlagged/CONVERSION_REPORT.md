@@ -1,7 +1,7 @@
 # OneNative Conversion Report
 
 Target platform: **Android**
-Screens converted: **55**
+Screens converted: **54**
 
 ## Windows (WindowGroup scenes)
 
@@ -525,10 +525,4 @@ Generated: `OneNativeAdaptiveColor.kt`
 Generated: `OneNativeAppContext.kt`
 
 - **[Medium]** Application context — Code that reaches an app-wide service without a context in Swift (a SwiftData container) reads the application's context from `OneNativeAppContext`, set first by the generated Application class.
-
-## ScalarTypes  _(from ``)_
-
-Generated: `ScalarTypes.kt`
-
-- **[Medium]** Swift scalar type names — Swift's fixed-width integers and `Never` have no Kotlin declaration, so ScalarTypes.kt aliases the ones the generated code still uses: `Int32` is `Int`, `Int64` is `Long`, `Int16` is `Short`, `Int8` is `Byte`, `Never` is `Nothing`, and the unsigned integers are the signed type that holds their range (`UInt8`, `UInt16` are `Int`; `UInt32` is `Long`; `UInt64` and `UInt` are `Long`, so a value above `Long.MAX_VALUE` wraps). Numeric initialisers (`Int32(x)`, `Double(x)`) became conversions (`x.toInt()`, `x.toDouble()`): a failable `Int("12")` of a String is `toInt()`, which throws on bad input instead of giving nil. Not compiled.
 

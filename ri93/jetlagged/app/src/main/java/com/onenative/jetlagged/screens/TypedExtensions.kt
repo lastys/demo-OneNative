@@ -8,14 +8,16 @@ import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.unit.dp
 
 fun DrawScope.drawSleepBar(roundedRectPath: Path, sleepGraphPath: Path, gradientBrush: Brush, roundedCornerStroke: DrawStyle, animationProgress: Float, textResult: TextLayoutResult, cornerRadiusStartPx: Float) {
     this.clipPath(path = roundedRectPath) {
         this.drawPath(path = sleepGraphPath, brush = gradientBrush)
         this.drawPath(path = sleepGraphPath, brush = gradientBrush, style = roundedCornerStroke)
     }
-    this.translate(left = -animationProgress * (textResult.extent.width + this.toPx(textPadding))) {
-        this.drawText(textLayoutResult = textResult, topLeft = Offset(x = this.toPx(textPadding), y = cornerRadiusStartPx))
+    this.translate(left = -animationProgress * (textResult.size.width + textPadding.dp.toPx())) {
+        this.drawText(textLayoutResult = textResult, topLeft = Offset(x = textPadding.dp.toPx(), y = cornerRadiusStartPx))
     }
 }
 

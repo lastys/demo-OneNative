@@ -98,7 +98,7 @@ fun ChatItemBubbleScreen(message: Message, isUserMe: Boolean, authorClicked: (St
     Column(verticalArrangement = Arrangement.spacedBy(0.dp), horizontalAlignment = Alignment.Start) {
         val hasText = message.content.isNotBlank() || (message.image == null && message.videoUri == null)
         if (hasText) {
-            Box(contentAlignment = Alignment.TopStart, modifier = Modifier.background(if (isLiked) Color.Transparent else backgroundBubbleColor).clickable(count = 2, { toggleLiked()  })) {
+            Box(contentAlignment = Alignment.TopStart, modifier = Modifier.background(if (isLiked) Color.Transparent else backgroundBubbleColor).pointerInput(Unit) { detectTapGestures(onDoubleTap = { toggleLiked()  }) }) {
                 ClickableMessageScreen(message = message, authorClicked = authorClicked)
             }
         }

@@ -92,8 +92,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 fun BubbleBackgroundViewScreen(numberBubbles: Int, bubbleColor: Color) {
     var animationStart by remember { mutableStateOf(Date()) }
 
-    val bubbles: List<BackgroundBubbleData> = bubblesKept.value(listOf(numberBubbles)) { val made: List<BackgroundBubbleData> = (0 until numberBubbles step 1).toList().map { _ -> BackgroundBubbleData(startPosition = Offset(x = CGFloat.random(0..<1), y = CGFloat.random(0..<1)), endPosition = Offset(x = CGFloat.random(0..<1), y = CGFloat.random(0..<1)), durationMillis = Int64.random(3000..<10000), easingFunction = EaseInOut, radius = CGFloat.random(0..<1) * 30 + 20) }
-    made }
+    val bubbles: List<BackgroundBubbleData> = remember(numberBubbles) { (0 until numberBubbles step 1).toList().map { _ -> BackgroundBubbleData(startPosition = Offset(x = kotlin.random.Random.nextFloat(), y = kotlin.random.Random.nextFloat()), endPosition = Offset(x = kotlin.random.Random.nextFloat(), y = kotlin.random.Random.nextFloat()), durationMillis = (3000L until 10000L).random(), easingFunction = EaseInOut, radius = kotlin.random.Random.nextFloat() * 30 + 20) } }
     Box(contentAlignment = Alignment.TopStart) {
         for (bubble in bubbles) {
             // ONENATIVE-REVIEW (confidence: low): unparsed source, copy/fix manually:

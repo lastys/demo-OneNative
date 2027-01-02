@@ -1,7 +1,7 @@
 package com.onenative.jetchat.screens
 
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.snapshots.toMutableStateList
+import androidx.compose.runtime.toMutableStateList
 
 class ConversationUiState(var channelName: String, var channelMembers: Int, initialMessages: List<Message>) {
     var _messages: SnapshotStateList<Message> = initialMessages.toMutableStateList()
